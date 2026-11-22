@@ -2,6 +2,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/fi
 import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, where } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
 import { getAcademicSubjects } from "./academic-subjects.js?v=20261022-subject-catalog2";
+import { printQuestionPaper } from "./question-paper-print.js?v=20261122-page-mode1";
 
 const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
 const collectionName = "questionPapers";
@@ -26,9 +27,32 @@ function setMessage(text, error = false) {
   $("questionPaperMessage").classList.toggle("is-error", error);
 }
 
+function paperSavedDate(paper) {
+  const value = paper.updatedAt;
+  const date = value?.toDate?.() || (value instanceof Date ? value : value?.seconds ? new Date(value.seconds * 1000) : null);
+  return date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "short", year: "numeric" }).format(date)
+    : "—";
+}
+
+function paperTimestamp(value) {
+  return value?.toMillis?.() || (value instanceof Date ? value.getTime() : value?.seconds ? value.seconds * 1000 : 0);
+}
+
 function fillSelect(select, values, placeholder) {
   select.replaceChildren(new Option(placeholder, ""));
   values.forEach((value) => select.add(new Option(value.label, value.value)));
+}
+
+function savedDurationParts(paper) {
+  if (paper.durationAmount && paper.durationUnit) return { amount: paper.durationAmount, unit: paper.durationUnit };
+  const text = String(paper.duration || "1 ঘণ্টা").replace(/[০-৯]/g, (digit) => "০১২৩৪৫৬৭৮৯".indexOf(digit));
+  const hours = Number(text.match(/([\d.]+)\s*(?:ঘণ্টা|ঘন্টা|hours?)/i)?.[1] || 0);
+  const minutes = Number(text.match(/([\d.]+)\s*(?:মিনিট|minutes?)/i)?.[1] || 0);
+  if (hours && minutes) return { amount: hours * 60 + minutes, unit: "মিনিট" };
+  if (minutes) return { amount: minutes, unit: "মিনিট" };
+  if (hours) return { amount: hours, unit: "ঘণ্টা" };
+  return { amount: 1, unit: "ঘণ্টা" };
 }
 
 function updateSubjects(selected = "") {
@@ -82,7 +106,7 @@ function instructionMarks() {
 }
 
 function addInstructionSection(data = {}) {
-  if (!data.id && instructionMarks() >= Number($("questionPaperMarks").value || $("questionPaperCustomMarks").value || 0)) {
+  if (!data.id && instructionMarks() >= Number($("questionPaperMarks").value || 0)) {
     setMessage("পূর্ণমান শেষ হয়েছে; আর বিভাগীয় নির্দেশনা যোগ করা যাবে না।", true); return;
   }
   sectionCounter += 1;
@@ -106,7 +130,7 @@ function addInstructionSection(data = {}) {
 }
 
 function updateInstructionTotals() {
-  const max = Number($("questionPaperMarks").value || $("questionPaperCustomMarks").value || 0);
+  const max = Number($("questionPaperMarks").value || 0);
   sectionHost.querySelectorAll(".question-paper-instruction-section").forEach((section) => {
     const count = Number(section.querySelector(".qp-section-count").value) || 0;
     const each = Number(section.querySelector(".qp-section-each").value) || 0;
@@ -200,7 +224,9 @@ function addQuestion(data = {}, targetHost = rowsHost) {
 function renumberQuestions() { document.querySelectorAll(".qp-question-row").forEach((row, index) => { row.querySelector(".qp-question-top strong").textContent = `প্রশ্ন ${bnDigits(index + 1)}.`; }); }
 
 function collectPaper() {
-  const marks = Number($("questionPaperMarks").value || $("questionPaperCustomMarks").value);
+  const marks = Number($("questionPaperMarks").value);
+  const durationUnit = document.querySelector('input[name="questionPaperDurationUnit"]:checked')?.value || "";
+  const durationAmount = Number($("questionPaperDuration").value);
   const sections = [...sectionHost.querySelectorAll(".question-paper-instruction-section")].map((section) => ({
     id: section.dataset.sectionId, enabled: true, name: section.querySelector(".qp-section-name").value.trim(), count: Number(section.querySelector(".qp-section-count").value), each: Number(section.querySelector(".qp-section-each").value)
   }));
@@ -215,12 +241,15 @@ function collectPaper() {
         ...( $("questionPaperGeneralModeCustom").checked ? { custom: { text: $("questionPaperGeneralCustomText").value.trim() } } : {} )
       }
     : null;
-  return { institution: $("questionPaperInstitution").value.trim(), english: $("questionPaperEnglish").checked, creative: $("questionPaperCreative").checked, exam: $("questionPaperExam").value, year: Number($("questionPaperYear").value), className: $("questionPaperClass").value, subject: selectedSubject(), subjectCode: $("questionPaperSubjectCode").value.trim(), duration: $("questionPaperDuration").value, fullMarks: marks, generalInstruction, sections, questions, printFont: Number($("questionPrintFont").value), printPages: Number($("questionPrintPages").value), printColumns: Number($("questionPrintColumns").value) };
+  const pageCopies = [...document.querySelectorAll(".qp-page-copy-rule:checked")].map((input) => input.value);
+  const pageHeaders = [...document.querySelectorAll(".qp-page-header-rule:checked")].map((input) => Number(input.value));
+  const pageMode = document.querySelector('input[name="questionPaperPageMode"]:checked')?.value || "single";
+  return { institution: $("questionPaperInstitution").value.trim(), english: $("questionPaperEnglish").checked, creative: $("questionPaperCreative").checked, exam: $("questionPaperExam").value, year: Number($("questionPaperYear").value), className: $("questionPaperClass").value, subject: selectedSubject(), subjectCode: $("questionPaperSubjectCode").value.trim(), duration: `${durationAmount} ${durationUnit}`, durationAmount, durationUnit, fullMarks: marks, generalInstruction, sections, questions, printFont: Number($("questionPrintFont").value), pageCopies, pageHeaders, pageMode };
 }
 
 function validatePaper(paper) {
   if (!Number.isFinite(paper.fullMarks) || paper.fullMarks < 1) throw new Error("পূর্ণমান নির্বাচন বা লিখুন।");
-  if (!paper.exam || !paper.year || !paper.className || !paper.duration) throw new Error("পরীক্ষা, সাল, শ্রেণি ও সময় নির্বাচন করুন।");
+  if (!paper.exam || !paper.year || !paper.className || !paper.durationAmount || !paper.durationUnit) throw new Error("পরীক্ষা, সাল, শ্রেণি ও সময় পূরণ করুন।");
   if (!paper.subject) throw new Error("বিষয় নির্বাচন বা লিখুন।");
   if (!paper.questions.length || paper.questions.some((question) => (!paper.creative && !question.text) || !question.confirmed)) throw new Error("প্রতিটি প্রশ্ন লিখে ✓ চিহ্নে নিশ্চিত করুন।");
   if (paper.creative && paper.questions.some((question) => !question.stimulus || question.branches.length !== 4 || question.branches.some((branch) => !branch.text || !Number.isFinite(branch.marks) || branch.marks <= 0))) throw new Error("প্রতিটি সৃজনশীল প্রশ্নে উদ্দীপক, চারটি প্রশ্ন ও তাদের নম্বর পূরণ করুন।");
@@ -235,10 +264,10 @@ function validatePaper(paper) {
 
 function renderRows() {
   const host = $("questionPaperRows"); host.replaceChildren();
-  if (!papers.length) { host.innerHTML = '<tr><td colspan="6">এখনো কোনো প্রশ্নপত্র সংরক্ষণ করা হয়নি।</td></tr>'; return; }
-  [...papers].sort((a,b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0)).forEach((paper) => {
+  if (!papers.length) { host.innerHTML = '<tr><td colspan="7">এখনো কোনো প্রশ্নপত্র সংরক্ষণ করা হয়নি।</td></tr>'; return; }
+  [...papers].sort((a,b) => paperTimestamp(b.updatedAt) - paperTimestamp(a.updatedAt)).forEach((paper) => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${esc(paper.exam)}</td><td>${esc(paper.className)}</td><td>${esc(paper.subject)}${paper.subjectCode ? ` · ${esc(paper.subjectCode)}` : ""}</td><td>${bnDigits(paper.year)}</td><td>${esc(paper.authorName || (paper.ownerUid ? "শিক্ষক" : "অ্যাডমিন"))}</td><td></td>`;
+    tr.innerHTML = `<td>${esc(paper.exam)}</td><td>${esc(paper.className)}</td><td>${esc(paper.subject)}${paper.subjectCode ? ` · ${esc(paper.subjectCode)}` : ""}</td><td>${bnDigits(paper.year)}</td><td>${paperSavedDate(paper)}</td><td>${esc(paper.authorName || (paper.ownerUid ? "শিক্ষক" : "অ্যাডমিন"))}</td><td></td>`;
     const actions = tr.lastElementChild;
     const edit = document.createElement("button"); edit.type = "button"; edit.className = "table-action"; edit.textContent = "এডিট"; edit.addEventListener("click", () => loadPaper(paper));
     const print = document.createElement("button"); print.type = "button"; print.className = "table-action"; print.textContent = "প্রিন্ট"; print.addEventListener("click", () => { loadPaper(paper); setTimeout(printPaper, 0); });
@@ -253,10 +282,11 @@ function loadPaper(paper) {
   $("questionPaperEnglish").checked = !!paper.english; $("questionPaperCreative").checked = !!paper.creative;
   $("questionPaperExam").value = paper.exam || ""; $("questionPaperYear").value = String(paper.year || new Date().getFullYear());
   $("questionPaperClass").value = paper.className || ""; updateSubjects(paper.subject || ""); $("questionPaperSubjectCode").value = paper.subjectCode || "";
-  $("questionPaperDuration").value = paper.duration || "1 ঘণ্টা";
-  const standardMarks = [30,45,60,80,100].map(String).includes(String(paper.fullMarks));
-  $("questionPaperMarks").value = standardMarks ? String(paper.fullMarks) : "__custom__";
-  $("questionPaperCustomMarks").hidden = standardMarks; if (!standardMarks) $("questionPaperCustomMarks").value = paper.fullMarks || "";
+  const savedDuration = savedDurationParts(paper);
+  $("questionPaperDuration").value = savedDuration.amount;
+  const unitValue = savedDuration.unit;
+  document.querySelectorAll('input[name="questionPaperDurationUnit"]').forEach((input) => { input.checked = input.value === unitValue; });
+  $("questionPaperMarks").value = paper.fullMarks || "";
   const general = paper.generalInstruction;
   const generalItems = generalInstructionItems(general);
   const structuredGeneral = generalItems.find((item) => item.mode === "structured");
@@ -270,7 +300,12 @@ function loadPaper(paper) {
   sectionHost.replaceChildren(); sectionCounter = 0; (paper.sections || []).forEach((item) => addInstructionSection(item));
   rowsHost.replaceChildren(); sectionHost.querySelectorAll(".qp-section-question-list").forEach((host) => host.replaceChildren());
   (paper.questions || []).forEach((item) => { const target = item.sectionId && item.sectionId !== "all" ? sectionHost.querySelector(`.qp-section-question-list[data-section-id="${CSS.escape(item.sectionId)}"]`) : null; addQuestion(item, target || rowsHost); if (item.confirmed) (target || rowsHost).lastElementChild.classList.add("is-confirmed"); });
-  $("questionPrintFont").value = Math.max(13, Math.min(22, paper.printFont || 16)); $("questionPrintFontValue").value = `${$("questionPrintFont").value}px`; $("questionPrintPages").value = String(paper.printPages ?? 2); $("questionPrintColumns").value = String(paper.printColumns || 1);
+  const pageCopies = new Set(paper.pageCopies || []);
+  document.querySelectorAll(".qp-page-copy-rule").forEach((input) => { input.checked = pageCopies.has(input.value); });
+  const pageHeaders = new Set(paper.pageHeaders || [1]);
+  document.querySelectorAll(".qp-page-header-rule").forEach((input) => { input.checked = pageHeaders.has(Number(input.value)); });
+  document.querySelectorAll('input[name="questionPaperPageMode"]').forEach((input) => { input.checked = input.value === (paper.pageMode || "single"); });
+  $("questionPrintFont").value = Math.max(13, Math.min(22, paper.printFont || 16)); $("questionPrintFontValue").value = `${$("questionPrintFont").value}px`;
   form.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -290,129 +325,66 @@ function instructionMarkup(item, english, label = "", kind = "") {
   return `<div class="${classes}">${division ? `<h4>${esc(division)}</h4>` : ""}<p>${label ? "" : "<span>{</span>"}<span>${esc(direction)}</span><b>${product}</b>${label ? "" : "<span>}</span>"}</p></div>`;
 }
 
-function imposeFourPageBooklet(print) {
-  const header = print.querySelector(".qp-print-header")?.outerHTML || "";
-  const meta = print.querySelector(".qp-print-meta")?.outerHTML || "";
-  const questionHost = print.querySelector(".qp-print-questions");
-  const units = [...(questionHost?.children || [])];
-  if (units.length < 4) return false;
-
-  const totalWeight = units.reduce((sum, unit) => sum + Math.max(1, unit.textContent.trim().length), 0);
-  const targetWeight = totalWeight / 4;
-  const pages = [[], [], [], []];
-  let pageIndex = 0;
-  let pageWeight = 0;
-  units.forEach((unit, index) => {
-    const remainingUnits = units.length - index;
-    const remainingPages = 3 - pageIndex;
-    if (pageIndex < 3 && remainingUnits <= remainingPages) {
-      pageIndex++;
-      pageWeight = 0;
-    } else if (pageIndex < 3 && pageWeight >= targetWeight) {
-      pageIndex++;
-      pageWeight = 0;
-    }
-    pages[pageIndex].push(unit.outerHTML);
-    pageWeight += Math.max(1, unit.textContent.trim().length);
-  });
-
-  const logicalPage = (index) => `<div class="qp-booklet-page">${index === 0 ? `${header}${meta}` : ""}${pages[index].join("")}</div>`;
-  print.innerHTML = `<div class="qp-booklet-sheet">${logicalPage(0)}${logicalPage(3)}</div><div class="qp-booklet-sheet">${logicalPage(1)}${logicalPage(2)}</div>`;
-  print.classList.add("is-booklet");
-  return true;
-}
-
-function printPaper(downloadWord = false) {
+async function printPaper(downloadWord = false) {
   const paper = collectPaper();
   try { validatePaper(paper); } catch (error) { setMessage(error.message, true); return; }
   const english = paper.english;
+  const landscape = true;
+  const baseFont = Math.max(13, paper.printFont || 16);
   const examName = english ? ({ "অর্ধবার্ষিক পরীক্ষা":"Half-Yearly Examination", "নির্বাচনী পরীক্ষা":"Selection Examination", "বার্ষিক পরীক্ষা":"Annual Examination", "প্রাক-নির্বাচনী পরীক্ষা":"Pre-Selection Examination" }[paper.exam] || paper.exam) : paper.exam;
   const className = classOrdinal(paper.className, english);
   const heading = `${className} — ${examName} · ${english ? paper.year : bnDigits(paper.year)}`;
+  const durationUnit = english ? (paper.durationUnit === "মিনিট" ? "minutes" : "hours") : (paper.durationUnit === "মিনিট" ? "মিনিট" : "ঘণ্টা");
+  const printDuration = `${english ? paper.durationAmount : bnDigits(paper.durationAmount)} ${durationUnit}`;
+  const printHeader = `<header class="qp-print-header"><h1>${esc(english ? englishName : paper.institution)}</h1><h2>${esc(heading)}</h2><h3>${esc(paper.subject)}${paper.subjectCode ? ` · ${esc(paper.subjectCode)}` : ""}</h3></header>`;
+  const printMeta = `<div class="qp-print-meta"><span>${english ? "Time" : "সময়"}: ${esc(printDuration)}</span><span>${english ? "Full Marks" : "পূর্ণমান"}: ${english ? paper.fullMarks : bnDigits(paper.fullMarks)}</span></div>`;
   const renderQuestion = (question, index) => `<article class="qp-print-question"><div class="qp-print-question-main"><b>${english ? `${index + 1}.` : `${bnDigits(index + 1)}.`}</b><span>${esc(paper.creative ? `${english ? "Stimulus: " : "উদ্দীপক: "}${question.stimulus}` : question.text)}</span></div>${question.branches.map((branch) => `<div class="qp-print-branch"><span>${esc(branch.label)} ${esc(branch.text)}</span><b>${branch.marks ? `(${english ? branch.marks : bnDigits(branch.marks)})` : ""}</b></div>`).join("")}</article>`;
-  const generalQuestions = paper.questions.map((question, index) => ({ question, index })).filter(({ question }) => !paper.sections.some((section) => section.enabled && section.id === question.sectionId));
   const generalInstructions = generalInstructionItems(paper.generalInstruction)
     .map((item) => instructionMarkup(item, english, "", "qp-print-general-instruction")).join("");
-  const general = `${generalInstructions ? `<div class="qp-print-general-instructions">${generalInstructions}</div>` : ""}${generalQuestions.map(({ question, index }) => renderQuestion(question, index)).join("")}`;
-  const divisionGroups = paper.sections.filter((section) => section.enabled).map((section, index) => {
+  const enabledSections = paper.sections.filter((section) => section.enabled);
+  const sectionInstructions = new Map(enabledSections.map((section, index) => {
     const label = english ? `Section ${String.fromCharCode(65 + index)}` : `${bnDigits(index + 1)} বিভাগ`;
-    const instruction = instructionMarkup(section, english, label);
-    const items = paper.questions.map((question, questionIndex) => ({ question, questionIndex })).filter(({ question }) => question.sectionId === section.id);
-    return `${instruction}${items.map(({ question, questionIndex }) => renderQuestion(question, questionIndex)).join("")}`;
-  }).join("");
-  let print = document.getElementById("questionPaperPrintRoot");
-  if (!print) { print = document.createElement("div"); print.id = "questionPaperPrintRoot"; document.body.append(print); }
-  const printDuration = english
-    ? paper.duration.replace(" ঘণ্টা", " hour").replace(" মিনিট", " minutes")
-    : bnDigits(paper.duration).replace(/ঘণ্টা/g, "ঘন্টা");
-  print.innerHTML = `<header class="qp-print-header"><h1>${esc(english ? englishName : paper.institution)}</h1><h2>${esc(heading)}</h2><h3>${esc(paper.subject)}${paper.subjectCode ? ` · ${esc(paper.subjectCode)}` : ""}</h3></header><div class="qp-print-meta"><span>${english ? "Time" : "সময়"}: ${esc(printDuration)}</span><span>${english ? "Full Marks" : "পূর্ণমান"}: ${english ? paper.fullMarks : bnDigits(paper.fullMarks)}</span></div><div class="qp-print-questions">${general}${divisionGroups}</div>`;
-  const textLength = print.textContent.length;
-  const maxPages = Number(paper.printPages);
-  const baseFont = Math.max(13, paper.printFont || 16);
-  const landscape = paper.printColumns === 2;
-  print.classList.remove("is-booklet");
-  const estimatedPages = Math.max(1, Math.ceil(textLength / (landscape ? 2300 : 4200)));
-  const adjustedFont = maxPages > 0 && estimatedPages > maxPages ? Math.max(13, baseFont * Math.sqrt(maxPages / estimatedPages)) : baseFont;
-  print.style.setProperty("--question-paper-print-font", `${adjustedFont.toFixed(1)}px`);
-  print.classList.toggle("is-landscape", landscape);
-  print.style.setProperty("--question-paper-columns", landscape ? "2" : "1");
-  if (!downloadWord && landscape && maxPages === 4 && estimatedPages >= 4) imposeFourPageBooklet(print);
-  if (downloadWord) {
-    const wordStyles = `
-      @page { size: A4 ${landscape ? "landscape" : "portrait"}; margin: 18mm; }
-      body { font-family: Kalpurush, Arial, sans-serif; font-size: ${adjustedFont}pt; color: #111; line-height: 1.4; }
-      .qp-print-header { text-align: center; margin-bottom: 12pt; }
-      .qp-print-header h1 { margin: 0; font-size: 20pt; }
-      .qp-print-header h2 { margin: 5pt 0; font-size: 15pt; }
-      .qp-print-header h3 { margin: 3pt 0; font-size: 13pt; }
-      .qp-print-meta { margin: 8pt 0 14pt; font-weight: bold; }
-      .qp-print-instruction-block { margin: 8pt 0; text-align: center; page-break-inside: avoid; }
-      .qp-print-general-instructions { margin-bottom: 20pt; }
-      .qp-print-instruction-block p { text-align: center; font-weight: bold; }
-      .qp-print-instruction-block h4 { text-align: center; margin: 4pt 0; }
-      .qp-print-question { margin: 0 0 10pt 10mm; page-break-inside: avoid; }
-      .qp-print-question-main b { margin-right: 6pt; }
-      .qp-print-branch { margin: 4pt 0 0 12mm; }
-      .qp-print-branch b { float: right; }
-      ${landscape && paper.printColumns === 2 ? "#questionPaperPrintRoot { column-count: 2; column-gap: 12mm; }" : ""}
-    `;
-    const wordDocument = `<!doctype html><html lang="${english ? "en" : "bn"}"><head><meta charset="utf-8"><title>${esc(heading)} · ${esc(paper.subject)}</title><style>${wordStyles}</style></head><body>${print.innerHTML}</body></html>`;
-    const blob = new Blob(["\ufeff", wordDocument], { type: "application/msword;charset=utf-8" });
-    const downloadUrl = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = downloadUrl;
-    link.download = `Question-Paper-${paper.year}.doc`;
-    document.body.append(link); link.click(); link.remove();
-    setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-    return;
-  }
-  document.getElementById("questionPaperPrintPageRule")?.remove();
-  if (landscape) {
-    const pageRule = document.createElement("style");
-    pageRule.id = "questionPaperPrintPageRule";
-    pageRule.textContent = "@media print { @page { size: A4 landscape; margin: 8mm; } }";
-    document.head.append(pageRule);
-  }
-  document.body.classList.add("question-paper-printing");
-  window.print();
+    return [section.id, instructionMarkup(section, english, label)];
+  }));
+  const entries = [];
+  let previousSectionId = null;
+  paper.questions.forEach((question, index) => {
+    const sectionId = sectionInstructions.has(question.sectionId) ? question.sectionId : null;
+    const sectionInstruction = sectionId && sectionId !== previousSectionId ? sectionInstructions.get(sectionId) : "";
+    entries.push(`${sectionInstruction}${renderQuestion(question, index)}`);
+    previousSectionId = sectionId;
+  });
+  const headerMarkup = `${printHeader}${generalInstructions ? `<div class="qp-print-general-instructions">${generalInstructions}</div>` : ""}${printMeta}`;
+
+  await printQuestionPaper({
+    entries,
+    headerMarkup,
+    pageHeaders: paper.pageHeaders || [1],
+    pageCopies: paper.pageCopies || [],
+    pageMode: paper.pageMode || "single",
+    landscape,
+    fontSize: baseFont,
+    downloadWord,
+    english,
+    heading,
+    subject: paper.subject,
+    year: paper.year
+  });
 }
-
-window.addEventListener("afterprint", () => {
-  document.body.classList.remove("question-paper-printing");
-  document.getElementById("questionPaperPrintPageRule")?.remove();
-});
-
 function resetForm() {
   form.reset(); $("questionPaperId").value = ""; $("questionPaperYear").value = String(new Date().getFullYear());
-  $("questionPaperDuration").value = "1 ঘণ্টা"; $("questionPrintColumns").value = "1"; $("questionPaperCustomSubject").hidden = true; $("questionPaperCustomMarks").hidden = true;
+  document.querySelector('input[name="questionPaperPageMode"][value="single"]').checked = true;
+  $("questionPaperDuration").value = "1"; document.querySelectorAll('input[name="questionPaperDurationUnit"]').forEach((input) => { input.checked = input.value === "ঘণ্টা"; }); $("questionPaperCustomSubject").hidden = true;
   $("questionPaperGeneralInstruction").hidden = true; sectionHost.replaceChildren(); sectionCounter = 0; rowsHost.replaceChildren(); addQuestion();
   updateSubjects(); updateInstructionTotals(); setMessage("");
 }
 
 $("questionPaperClass").addEventListener("change", () => updateSubjects());
 $("questionPaperSubject").addEventListener("change", subjectChanged);
-$("questionPaperMarks").addEventListener("change", () => { const custom = $("questionPaperMarks").value === "__custom__"; $("questionPaperCustomMarks").hidden = !custom; if (!custom) $("questionPaperCustomMarks").value = ""; updateInstructionTotals(); });
-$("questionPaperCustomMarks").addEventListener("input", updateInstructionTotals);
+$("questionPaperMarks").addEventListener("input", updateInstructionTotals);
+document.querySelectorAll('input[name="questionPaperDurationUnit"]').forEach((input) => input.addEventListener("change", () => {
+  if (input.checked) document.querySelectorAll('input[name="questionPaperDurationUnit"]').forEach((other) => { if (other !== input) other.checked = false; });
+}));
 $("questionPaperEnglish").addEventListener("change", () => {
   const english = $("questionPaperEnglish").checked;
   document.querySelectorAll(".qp-branch-label").forEach((select) => { const index = select.selectedIndex; const labels = branchLabels(english); select.replaceChildren(...labels.map((label) => new Option(label, label))); select.selectedIndex = Math.min(index, labels.length - 1); });
@@ -455,7 +427,8 @@ form.addEventListener("submit", async (event) => {
       : {};
     const saved = { ...record, ...author, updatedAt: serverTimestamp() };
     await setDoc(doc(db, collectionName, id), saved, { merge: true });
-    papers = [...papers.filter((paper) => paper.id !== id), { ...saved, id, updatedAt: null }]; renderRows(); $("questionPaperId").value = id; setMessage("প্রশ্নপত্র সংরক্ষিত হয়েছে।");
+    const savedNow = new Date();
+    papers = [...papers.filter((paper) => paper.id !== id), { ...saved, id, updatedAt: savedNow }]; renderRows(); $("questionPaperId").value = id; setMessage("প্রশ্নপত্র সংরক্ষিত হয়েছে।");
   } catch (error) { console.error(error); setMessage("সংরক্ষণ করা যায়নি। Firestore Rules পরীক্ষা করুন।", true); }
   finally { busy = false; $("saveQuestionPaper").disabled = false; }
 });
@@ -463,8 +436,6 @@ form.addEventListener("submit", async (event) => {
 function initialize() {
   const year = new Date().getFullYear();
   fillSelect($("questionPaperYear"), [year, year + 1].map((value) => ({ value: String(value), label: bnDigits(value) })), "সাল নির্বাচন করুন");
-  fillSelect($("questionPaperDuration"), Array.from({ length: 7 }, (_, index) => { const minutes = 30 + index * 30; const value = [Math.floor(minutes / 60) ? `${Math.floor(minutes / 60)} ঘণ্টা` : "", minutes % 60 ? `${minutes % 60} মিনিট` : ""].filter(Boolean).join(" "); return { value, label: value.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit]) }; }), "সময় নির্বাচন করুন");
-  fillSelect($("questionPaperMarks"), [30,45,60,80,100].map((value) => ({ value: String(value), label: bnDigits(value) })), "পূর্ণমান নির্বাচন করুন"); $("questionPaperMarks").add(new Option("নিজে পূর্ণমান লিখুন…", "__custom__"));
   resetForm();
 }
 
@@ -511,5 +482,5 @@ onAuthStateChanged(auth, async (user) => {
       }
     }
   }
-  catch (error) { console.error(error); $("questionPaperRows").innerHTML = '<tr><td colspan="6">প্রশ্নপত্রের তথ্য লোড হয়নি। Firestore Rules পরীক্ষা করুন।</td></tr>'; }
+  catch (error) { console.error(error); $("questionPaperRows").innerHTML = '<tr><td colspan="7">প্রশ্নপত্রের তথ্য লোড হয়নি। Firestore Rules পরীক্ষা করুন।</td></tr>'; }
 });

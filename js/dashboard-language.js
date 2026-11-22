@@ -1,5 +1,7 @@
 const pairs = [
   ["অ্যাডমিন ড্যাশবোর্ড", "Admin Dashboard"],
+  ["পরীক্ষার সময়", "Exam Duration"], ["সময় লিখুন", "Enter duration"], ["ঘণ্টা", "Hours"], ["মিনিট", "Minutes"], ["পূর্ণমান লিখুন", "Enter full marks"],
+  ["সংরক্ষণের তারিখ", "Saved Date"],
   ["তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ", "Tabiul Mursaleen Nogor Karigori School & College"],
   ["অ্যাডমিন মেনু", "Admin menu"],
   ["বাম পাশের মেনু থেকে একটি বিভাগ বেছে নিন।", "Select a section from the menu on the left."],

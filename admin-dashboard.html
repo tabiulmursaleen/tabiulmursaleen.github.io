@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>অ্যাডমিন ড্যাশবোর্ড | TMNKSC</title>
-  <link rel="stylesheet" href="css/admin.css?v=20261025-calendar-year-width23">
+  <link rel="stylesheet" href="css/admin.css?v=20261122-page-mode1">
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="icon" href="favicon.ico" sizes="256x256" type="image/x-icon">
 </head>
-<body>
+<body class="admin-dashboard-page">
 
   <header class="dashboard-header">
     <div>
@@ -799,8 +799,8 @@
           <label><select id="questionPaperYear" aria-label="সাল" required></select></label>
           <label><select id="questionPaperClass" aria-label="শ্রেণি" required><option value="">শ্রেণি নির্বাচন করুন</option><option value="ষষ্ঠ">ষষ্ঠ</option><option value="সপ্তম">সপ্তম</option><option value="অষ্টম">অষ্টম</option><option value="নবম">নবম</option><option value="দশম">দশম</option><option value="একাদশ">একাদশ</option><option value="দ্বাদশ">দ্বাদশ</option></select></label>
           <label class="question-paper-subject-field"><select id="questionPaperSubject" aria-label="বিষয়" required><option value="">আগে শ্রেণি নির্বাচন করুন</option></select><input id="questionPaperCustomSubject" placeholder="বিষয়ের নাম লিখুন" hidden><input id="questionPaperSubjectCode" placeholder="বিষয় কোড (ঐচ্ছিক)"></label>
-          <label><select id="questionPaperDuration" aria-label="পরীক্ষার সময়"></select></label>
-          <label><select id="questionPaperMarks" aria-label="পূর্ণমান" required></select><input id="questionPaperCustomMarks" type="number" min="1" placeholder="পূর্ণমান লিখুন" hidden></label>
+          <div class="qp-duration-field"><label for="questionPaperDuration">পরীক্ষার সময়</label><input id="questionPaperDuration" type="number" min="1" step="0.5" placeholder="সময় লিখুন" required><div class="qp-duration-units"><label><input type="checkbox" name="questionPaperDurationUnit" value="ঘণ্টা" checked> ঘণ্টা</label><label><input type="checkbox" name="questionPaperDurationUnit" value="মিনিট"> মিনিট</label></div></div>
+          <label>পূর্ণমান<input id="questionPaperMarks" type="number" min="1" step="any" placeholder="পূর্ণমান লিখুন" required></label>
         </div>
         <div class="question-paper-instruction-controls">
           <label class="question-paper-checkbox"><input id="questionPaperGeneralInstructionEnabled" type="checkbox"> উত্তর লেখার প্রধান নির্দেশনা <small>(সব প্রশ্নে প্রযোজ্য)</small></label>
@@ -830,10 +830,38 @@
           </div>
           <div id="questionPaperSections"></div>
         </section>
-        <div class="question-paper-actions">
+        <details class="question-print-settings" open>
+          <summary>প্রিন্ট ভিউ সেটিংস</summary>
+          <div class="question-print-settings-grid">
           <label>প্রিন্ট ফন্টের আকার <input id="questionPrintFont" type="range" min="13" max="22" value="16"><output id="questionPrintFontValue">16px</output></label>
-          <label>সর্বোচ্চ পৃষ্ঠা <select id="questionPrintPages"><option value="1">১ পৃষ্ঠা</option><option value="2" selected>২ পৃষ্ঠা</option><option value="3">৩ পৃষ্ঠা</option><option value="4">৪ পৃষ্ঠা</option><option value="0">সীমা নেই</option></select></label>
-          <label>প্রিন্ট কলাম <select id="questionPrintColumns"><option value="1" selected>এক কলাম · পোর্ট্রেট</option><option value="2">দুই কলাম · ল্যান্ডস্কেপ</option></select></label>
+          </div>
+          <fieldset class="qp-page-copy-settings">
+            <legend>পৃষ্ঠা ও হেডার নিয়ন্ত্রণ</legend>
+            <div class="qp-page-mode-options" role="radiogroup" aria-label="পৃষ্ঠা বিন্যাস">
+              <label><input type="radio" name="questionPaperPageMode" value="single" checked> সিঙ্গেল পেজ · ২ কলাম · ১ থেকে প্রিন্ট</label>
+              <label><input type="radio" name="questionPaperPageMode" value="double"> ডাবল পেজ · ৪ কলাম · ২, ৩, ৪, ১ ক্রমে</label>
+            </div>
+            <p>প্রশ্নগুলো জায়গা অনুযায়ী ধারাবাহিকভাবে ১, ২, ৩ ও ৪ নম্বর পৃষ্ঠায় যাবে। ল্যান্ডস্কেপে প্রতি শিটের দুই কলাম হবে যথাক্রমে ১–২ এবং ৩–৪ নম্বর পৃষ্ঠা।</p>
+            <fieldset class="qp-page-header-settings">
+              <legend>যে পৃষ্ঠায় হেডার দেখাবেন</legend>
+              <div class="qp-page-header-options">
+                <label><input class="qp-page-header-rule" type="checkbox" value="1" checked> ১ নং পৃষ্ঠা</label>
+                <label><input class="qp-page-header-rule" type="checkbox" value="2"> ২ নং পৃষ্ঠা</label>
+                <label><input class="qp-page-header-rule" type="checkbox" value="3"> ৩ নং পৃষ্ঠা</label>
+                <label><input class="qp-page-header-rule" type="checkbox" value="4"> ৪ নং পৃষ্ঠা</label>
+              </div>
+            </fieldset>
+            <div class="qp-page-copy-options">
+              <label><input class="qp-page-copy-rule" type="checkbox" value="1-2"> ১ম পৃষ্ঠা → ২য় পৃষ্ঠা</label>
+              <label><input class="qp-page-copy-rule" type="checkbox" value="1-3"> ১ম পৃষ্ঠা → ৩য় পৃষ্ঠা</label>
+              <label><input class="qp-page-copy-rule" type="checkbox" value="1-4"> ১ম পৃষ্ঠা → ৪র্থ পৃষ্ঠা</label>
+              <label><input class="qp-page-copy-rule" type="checkbox" value="2-3"> ২য় পৃষ্ঠা → ৩য় পৃষ্ঠা</label>
+              <label><input class="qp-page-copy-rule" type="checkbox" value="2-4"> ২য় পৃষ্ঠা → ৪র্থ পৃষ্ঠা</label>
+              <label><input class="qp-page-copy-rule" type="checkbox" value="3-4"> ৩য় পৃষ্ঠা → ৪র্থ পৃষ্ঠা</label>
+            </div>
+          </fieldset>
+        </details>
+        <div class="question-paper-actions">
           <div class="qp-output-actions">
             <button id="saveQuestionPaper" type="submit">সংরক্ষণ</button>
             <button id="printQuestionPaper" class="secondary-button" type="button">প্রিন্ট</button>
@@ -843,7 +871,7 @@
       </form>
       <p id="questionPaperMessage" class="module-message" role="status" aria-live="polite"></p>
       <h3>সংরক্ষিত প্রশ্নপত্র</h3>
-      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>পরীক্ষা</th><th>শ্রেণি</th><th>বিষয়</th><th>সাল</th><th>প্রণেতা</th><th>কাজ</th></tr></thead><tbody id="questionPaperRows"><tr><td colspan="6">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>পরীক্ষা</th><th>শ্রেণি</th><th>বিষয়</th><th>সাল</th><th>সংরক্ষণের তারিখ</th><th>প্রণেতা</th><th>কাজ</th></tr></thead><tbody id="questionPaperRows"><tr><td colspan="7">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
     </section>
 
     <section id="people-management" class="dashboard-section" hidden>
@@ -941,7 +969,7 @@
   </main>
 
   <script src="js/themed-calendar.js?v=20261024-1"></script>
-  <script type="module" src="js/dashboard-language.js?v=20261025-footer-edit22"></script>
+  <script type="module" src="js/dashboard-language.js?v=20261122-question-fields1"></script>
   <script type="module" src="js/admin-dashboard.js?v=20261021-1"></script>
   <script type="module" src="js/admin-notices.js?v=20261025-footer-edit22"></script>
   <script type="module" src="js/admin-students.js?v=20261031-attendance-mode1"></script>
@@ -951,6 +979,6 @@
   <script src="js/staffs-data.js?v=20261023-private-dob1"></script>
   <script type="module" src="js/admin-community.js?v=20261025-footer-edit22"></script>
   <script type="module" src="js/admin-textbooks.js?v=20261025-3"></script>
-  <script type="module" src="js/admin-question-papers.js?v=20261025-question-owner24"></script>
+  <script type="module" src="js/admin-question-papers.js?v=20261122-page-mode1"></script>
 </body>
 </html>
