@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>নম্বরপত্র ফরম | তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</title>
+  <style>
+    @font-face { font-family: Kalpurush; src: url("fonts/kalpurush.ttf") format("truetype"); font-display: swap; }
+    :root { --navy:#183d63; --blue:#285981; --gold:#c79b42; --ink:#172b40; --line:#8799aa; --pale:#edf3f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:#e9eef3; color:var(--ink); font-family:Kalpurush,Arial,sans-serif; }
+    .toolbar { display:flex; justify-content:center; gap:10px; margin:0 auto 16px; }
+    .toolbar button { border:0; border-radius:7px; padding:9px 18px; background:var(--navy); color:#fff; font:inherit; font-size:16px; cursor:pointer; }
+    .toolbar button.secondary { background:#fff; color:var(--navy); border:1px solid #b8c6d3; }
+    .sheet { width:100%; max-width:1120px; min-height:790px; margin:auto; padding:22px 25px; background:#fff; box-shadow:0 5px 24px #183d6322; }
+    .brand { position:relative; display:flex; align-items:center; justify-content:center; min-height:88px; border-bottom:2px solid var(--gold); padding:0 82px 10px; text-align:center; }
+    .brand img { position:absolute; left:8px; top:0; width:72px; height:72px; object-fit:contain; }
+    .brand h1 { margin:0; color:var(--navy); font-size:29px; line-height:1.25; }
+    .brand p { margin:3px 0 0; color:#4a5d70; font-size:16px; }
+    .eiin { position:absolute; right:0; top:4px; padding:4px 9px; border:1px solid var(--gold); border-radius:14px; color:var(--navy); font-family:Arial,sans-serif; font-size:10px; font-weight:700; }
+    .exam-title { display:grid; justify-items:center; gap:2px; margin:10px 0 12px; text-align:center; }
+    .exam-title .exam { color:var(--navy); font-size:19px; font-weight:700; }
+    .exam-title .marksheet { color:var(--ink); font-size:16px; font-weight:700; }
+    [contenteditable="true"] { outline:none; }
+    [contenteditable="true"]:focus { background:#fff9e9; box-shadow:0 0 0 1px #d7b565; }
+    .editable-line { display:inline-block; min-width:105px; border-bottom:1px dotted #8293a4; padding:0 5px 1px; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px; }
+    col.roll { width:7%; } col.name { width:15%; } col.trade { width:12%; }
+    col.small { width:4%; } col.drawing { width:5%; } col.computer { width:5%; }
+    col.total { width:5%; } col.comment { width:7%; }
+    th,td { border:1px solid var(--line); text-align:center; vertical-align:middle; padding:3px 2px; overflow-wrap:anywhere; }
+    .subject-dash { display:block; text-align:left; padding-left:2px; }
+    thead th { height:38px; background:#eaf3fb; color:var(--navy); font-weight:700; line-height:1.12; border-bottom:2px solid #b9cee0; }
+    tbody td { height:37px; color:#273b50; }
+    tbody tr:nth-child(even) td { background:#f7f9fb; }
+    tbody td[contenteditable="true"]:focus { background:#fff7df; }
+    .table-note { margin:6px 0 0; color:#64778a; text-align:right; font-size:11px; }
+    @media(max-width:700px) { body{padding:8px}.sheet{padding:14px;min-height:0}.brand{padding:0 54px 8px;min-height:78px}.brand img{left:0;width:48px;height:54px}.brand h1{font-size:19px}.brand p{font-size:14px}.eiin{top:auto;right:0;bottom:2px;font-size:8px}.table-wrap{overflow-x:auto}table{min-width:1050px} }
+    @page { size:A4 landscape; margin:7mm; }
+    @media print {
+      body { padding:0; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .toolbar { display:none; }
+      .sheet { width:100%; max-width:none; min-height:0; margin:0; padding:0; box-shadow:none; }
+      .brand { min-height:24mm; padding-bottom:2mm; }
+      .brand img { width:21mm; height:21mm; left:2mm; }
+      .brand h1 { font-size:22pt; }
+      .brand p { font-size:11.5pt; }
+      .eiin { font-size:8pt; }
+      .exam-title { margin:2.5mm 0 3mm; gap:0; }
+      .exam-title .exam { font-size:14pt; }
+      .exam-title .marksheet { font-size:12pt; }
+      table { font-size:8.5pt; }
+      thead th { height:10mm; }
+      tbody td { height:9mm; }
+      th,td { padding:1mm .5mm; }
+      .table-note { display:none; }
+      [contenteditable="true"]:focus { background:transparent; box-shadow:none; }
+      table, tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" aria-label="ফরম নিয়ন্ত্রণ">
+    <button type="button" onclick="window.print()">প্রিন্ট / PDF</button>
+    <button class="secondary" type="button" id="addRow">+ সারি যোগ</button>
+    <button class="secondary" type="button" id="removeRow">− শেষ সারি বাদ</button>
+  </div>
+  <main class="sheet">
+    <header class="brand">
+      <img src="images/logo/logo-transparent.png" alt="প্রতিষ্ঠানের লোগো">
+      <div>
+        <h1 contenteditable="true">তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</h1>
+        <p contenteditable="true">টেঙ্গুরি, কেন্দুয়া, নেত্রকোণা।</p>
+      </div>
+      <span class="eiin">EIIN No. 136065</span>
+    </header>
+    <section class="exam-title">
+      <div class="exam" contenteditable="true"><span class="editable-line"></span> পরীক্ষা&nbsp; ২০২<span class="editable-line" style="min-width:34px"></span></div>
+      <div class="marksheet" contenteditable="true">নম্বরপত্র ( <span class="editable-line"></span> শ্রেণি )</div>
+    </section>
+    <div class="table-wrap">
+      <table aria-label="শিক্ষার্থীদের নম্বরপত্র">
+        <colgroup><col class="roll"><col class="name"><col class="trade"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="drawing"><col class="computer"><col class="total"><col class="comment"></colgroup>
+        <thead><tr>
+          <th>রোল</th><th>নাম</th><th>ট্রেড</th><th>বাংলা<br><span class="subject-dash">–</span></th><th>ইংরেজি<br><span class="subject-dash">–</span></th><th>গণিত<br><span class="subject-dash">–</span></th><th>পদার্থ<br><span class="subject-dash">–</span></th><th>রসায়ন<br><span class="subject-dash">–</span></th><th>বাওবি<br><span class="subject-dash">–</span></th><th>ধর্ম<br><span class="subject-dash">–</span></th><th>কৃষি<br><span class="subject-dash">–</span></th><th>ট্রেড–১</th><th>ট্রেড–২</th><th>ইঞ্জিনিয়ারিং<br>ড্রইং</th><th>কম্পিউটার<br>অ্যাপ্লিকেশন</th><th>মোট<br>নম্বর</th><th>মন্তব্য</th>
+        </tr></thead>
+        <tbody id="markRows"></tbody>
+      </table>
+    </div>
+    <p class="table-note">শিরোনাম ও ঘরগুলোতে ক্লিক করে প্রয়োজনীয় তথ্য লিখুন। প্রিন্টের আগে চাইলে সারি যোগ বা বাদ দিতে পারবেন।</p>
+  </main>
+  <script>
+    const rows = document.getElementById('markRows');
+    function addRow() {
+      const row = document.createElement('tr');
+      for (let i = 0; i < 17; i++) {
+        const cell = document.createElement('td');
+        cell.contentEditable = 'true';
+        cell.setAttribute('aria-label', `সারি ${rows.children.length + 1}, কলাম ${i + 1}`);
+        row.append(cell);
+      }
+      rows.append(row);
+    }
+    for (let i = 0; i < 14; i++) addRow();
+    document.getElementById('addRow').addEventListener('click', addRow);
+    document.getElementById('removeRow').addEventListener('click', () => { if (rows.children.length > 1) rows.lastElementChild.remove(); });
+  </script>
+</body>
+</html>
