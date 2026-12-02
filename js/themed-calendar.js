@@ -9,8 +9,11 @@
     return new Date(year, month - 1, day);
   };
   const formatDate = (value) => {
-    const date = fromISO(value);
-    return date ? `${banglaDigits(date.getDate())} ${monthNames[date.getMonth()]} ${banglaDigits(date.getFullYear())}` : "";
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+    if (!match) return "";
+    const [, year, month, day] = match;
+    const monthName = monthNames[Number(month) - 1];
+    return monthName ? `${banglaDigits(Number(day))} ${monthName} ${banglaDigits(year)} ইং` : "";
   };
 
   document.querySelectorAll('input[type="date"]').forEach((nativeInput) => {
@@ -80,6 +83,9 @@
     const setNativeValue = (value) => {
       originalValue.set.call(nativeInput, value);
       syncVisible();
+      const selectedDate = fromISO(value);
+      if (selectedDate) viewDate = selectedDate;
+      draw();
     };
     Object.defineProperty(nativeInput, "value", {
       configurable: true,
