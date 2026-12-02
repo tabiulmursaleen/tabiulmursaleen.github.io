@@ -200,6 +200,14 @@
 @media print{@page{size:A4 portrait;margin:18mm}body.application-printing #leaveApplicationPreview{position:fixed;inset:0;width:auto}}
 .leave-preview,.leave-preview *{text-align:left!important}.leave-preview .letter-body{text-align:justify!important}.leave-preview .signoff{margin-left:0!important;margin-right:0!important}.leave-preview .signature-line{margin-left:0!important;margin-right:0!important}
 .leave-preview{font-size:16px}.leave-preview .salutation{margin-top:18px;font-weight:400!important}.leave-preview .signoff{margin-top:30px!important}.leave-preview .signoff-intro{margin-top:12px!important}.leave-preview .signature-line{margin-top:14px!important}@media print{body.application-printing #leaveApplicationPreview{font-size:13pt!important}body.application-printing #leaveApplicationPreview .salutation{margin-top:8mm!important;font-weight:400!important}body.application-printing #leaveApplicationPreview .signoff{margin-top:22mm!important}body.application-printing #leaveApplicationPreview .signoff-intro{margin-top:10mm!important}body.application-printing #leaveApplicationPreview .signature-line{margin-top:11mm!important}}
+.other-application-panel{padding:14px;border:1px solid #dce5ed;border-radius:9px;background:#f7f9fc}.other-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.other-controls label{display:grid;gap:4px;color:#183d63;font-weight:700}.other-controls input,.other-controls select,.other-controls textarea{width:100%;min-width:0;padding:7px 9px;border:1px solid #bdcbd8;border-radius:6px;background:#fff;color:#263b50;font:inherit}.other-controls input,.other-controls select{min-height:38px}.other-controls textarea{min-height:76px;resize:vertical}.other-paragraph-field{grid-column:1/-1}.leave-preview.other-application-preview{font-size:16px;line-height:1.55}.other-application-preview .application-date{margin-bottom:5mm}.other-application-preview .recipient{margin-bottom:4mm}.other-application-preview .letter-title{margin-bottom:3mm}.other-application-preview .salutation{margin-top:5mm!important}.other-application-preview .letter-body{margin-bottom:4mm;white-space:pre-line}.other-application-preview .signoff{margin-top:8mm!important}.other-application-preview .signoff-intro{margin-top:5mm!important}.other-application-preview .signature-line{margin-top:5mm!important}
+@media screen and (max-width:600px){.other-controls{grid-template-columns:1fr;gap:8px}.other-paragraph-field{grid-column:auto}.other-controls textarea{min-height:88px}.other-application-panel{padding:10px}}
+#otherApplicationPanel.other-application-panel{padding:20px 24px;border:1px solid #d6e0e9;border-radius:8px;background:#fff;color:#202b36;font-size:16px;line-height:1.75}.other-letter-page{width:100%;max-width:760px;margin:0 auto}.other-date-line{text-align:right;margin:0 0 16px}.other-date-line input{width:170px}.other-recipient{margin-bottom:13px}.other-recipient span{display:block}.other-recipient input{display:block;width:min(100%,420px)}.other-subject-line{margin:0 0 12px}.other-subject-line input{width:calc(100% - 54px);min-width:0}.other-salutation{margin:0 0 8px}.other-letter-page input{padding:2px 4px;border:0;border-bottom:1px dotted #8092a3;border-radius:0;background:transparent;color:inherit;font:inherit;outline-color:#c79b42}.other-letter-page input::placeholder,.other-paragraph::placeholder{color:#718196;opacity:.9}.other-paragraph{display:block;width:100%;min-height:88px;margin:0 0 8px;padding:4px 2px;border:0;border-bottom:1px dotted #a9b5c0;border-radius:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.75em - 1px),#e6ebf0 1.75em);color:inherit;font:inherit;line-height:1.75;resize:vertical}.other-signoff{width:min(100%,360px);margin:22px 0 0}.other-signoff p{margin:0}.other-signature-line{width:150px;margin:22px 0 4px;border-top:1px solid #394b5b}.other-signoff input{display:block;width:100%;margin-top:3px}.other-signoff input::placeholder{color:#718196}@media screen and (max-width:600px){#otherApplicationPanel.other-application-panel{padding:14px 12px;font-size:15px}.other-date-line{margin-bottom:13px}.other-date-line input{width:145px}.other-subject-line input{width:calc(100% - 50px)}.other-paragraph{min-height:98px}.other-signoff{margin-top:20px}}
+@media screen{.other-letter-page input{min-height:40px;padding:7px 10px;border:1px solid #bdcbd8;border-radius:7px;background:#fff;color:#263b50;font:inherit}.other-letter-page .other-date-line{display:grid;width:min(100%,300px);gap:4px;margin:0 0 16px auto;color:#183d63;font-weight:700;text-align:left}.other-letter-page .other-date-line input{width:100%;min-width:0;min-height:40px;padding:7px 10px;border:1px solid #bdcbd8;border-radius:7px;background:#fff;color:#263b50;font:inherit}.other-letter-page .other-date-line .site-calendar-control{padding:2px;border-radius:10px;background:#f7f9fc}.other-letter-page .other-date-line .site-calendar-value{min-height:40px;padding:9px 11px;border:1px solid #c7d4e1;border-right:0;border-radius:8px 0 0 8px;background:linear-gradient(135deg,#fffdf6,#f8f3e4);color:#183d63;font:inherit}.other-letter-page .other-date-line .site-calendar-open{width:42px;min-height:40px;border-color:#183d63;border-radius:0 8px 8px 0;background:#183d63;color:#f4e8bf}.other-letter-page .other-subject-line input{width:calc(100% - 58px)}.other-letter-page textarea.other-paragraph{min-height:88px;padding:8px 10px;border:1px solid #bdcbd8;border-radius:7px;background:#fff;color:#263b50;font:inherit;line-height:1.65}.other-letter-page .other-signoff input{width:min(100%,360px);margin-top:5px}.other-letter-page input:focus,.other-letter-page textarea:focus{border-color:#183d63;outline:2px solid #183d6320}.other-letter-page input::placeholder,.other-letter-page textarea::placeholder{color:#718196;opacity:1}}@media screen and (max-width:600px){.other-letter-page .other-date-line{width:min(100%,260px)}.other-letter-page .other-subject-line input{width:calc(100% - 54px)}}
+@media screen{.other-letter-page .other-date-line{margin-left:0;margin-right:auto}}
+@media screen{.other-letter-page input:not(.site-calendar-native):not(.site-calendar-value),.other-letter-page textarea.other-paragraph{border:1px solid #c7d4e1;background:linear-gradient(135deg,#fffdf6,#f8f3e4);box-shadow:0 0 0 3px #f7f9fc}.other-letter-page .other-paragraph{background:linear-gradient(135deg,#fffdf6,#f8f3e4);resize:vertical}}
+.other-paragraph-label{display:block;margin:8px 0 5px;color:#183d63;font-weight:700}
+#applicationOutputActions[hidden]{display:none!important}
 </style>
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
@@ -311,10 +319,23 @@
       <label id="leaveEndWrap" hidden>শেষের তারিখ<input type="date" id="leaveEnd" lang="bn-BD"></label>
     </div>
     <div class="other-application-empty" id="directoryStatus" hidden></div>
-    <article class="leave-preview" id="leaveApplicationPreview" hidden></article>
-    <div class="application-actions"><button type="button" id="buildLeaveApplication">আবেদন তৈরি করুন</button><button type="button" class="secondary" id="printLeaveApplication" hidden>প্রিন্ট করুন</button></div>
+    <div class="application-actions"><button type="button" id="buildLeaveApplication">আবেদন তৈরি করুন</button></div>
   </div>
-  <div class="other-application-empty" id="otherApplicationPanel" hidden>অন্যান্য ধরনের আবেদনপত্র পরে যোগ করা হবে।</div>
+  <section id="otherApplicationPanel" class="other-application-panel" hidden aria-label="অন্যান্য আবেদনপত্র">
+    <div class="other-letter-page" id="otherApplicationPaper">
+      <label class="other-date-line">আবেদনের তারিখ<input type="date" id="otherApplicationDate" aria-label="আবেদনের তারিখ" lang="bn-BD"></label>
+      <div class="other-recipient"><span>বরাবর</span><input type="text" id="otherRecipient" aria-label="প্রাপকের পদবি" placeholder="প্রাপকের পদবি"><input type="text" id="otherInstitutionName" aria-label="প্রতিষ্ঠানের নাম" placeholder="প্রতিষ্ঠানের নাম"><input type="text" id="otherInstitutionAddress" aria-label="প্রাপকের ঠিকানা" placeholder="ঠিকানা"></div>
+      <p class="other-subject-line">বিষয়: <input type="text" id="otherSubject" aria-label="আবেদনের বিষয়" placeholder="আবেদনের বিষয়"></p>
+      <p class="other-salutation">জনাব,</p>
+      <label class="other-paragraph-label" for="otherMainParagraph">মূল বক্তব্য লিখুন</label>
+      <textarea class="other-paragraph" id="otherMainParagraph" rows="4" aria-label="মূল বক্তব্য" placeholder="মূল বক্তব্য"></textarea>
+      <label class="other-paragraph-label" for="otherPrayer">প্রার্থনার বক্তব্য লিখুন</label>
+      <textarea class="other-paragraph" id="otherPrayer" rows="3" aria-label="প্রার্থনা" placeholder="আর্জি"></textarea>
+      <div class="other-signoff"><p>বিনীত নিবেদক</p><div class="other-signature-line"></div><input type="text" id="otherApplicantName" aria-label="আবেদনকারীর নাম" placeholder="নাম"><input type="text" id="otherApplicantDesignation" aria-label="পদবি বা পরিচয়" placeholder="পদবি / পরিচয়"><input type="tel" id="otherApplicantPhone" aria-label="মোবাইল নম্বর" placeholder="মোবাইল নম্বর"><input type="text" id="otherApplicantAddress" aria-label="আবেদনকারীর ঠিকানা" placeholder="ঠিকানা"></div>
+    </div>
+  </section>
+  <article class="leave-preview" id="leaveApplicationPreview" hidden></article>
+  <div class="application-actions" id="applicationOutputActions" hidden><button type="button" id="downloadApplicationPdf">PDF ডাউনলোড</button><button type="button" class="secondary" id="downloadApplicationWord">Word ডাউনলোড</button><button type="button" class="secondary" id="printLeaveApplication">প্রিন্ট করুন</button></div>
 </div></section></main>
 
 
@@ -399,7 +420,10 @@
 
 
 <script src="js/staffs-data.js?v=20261023-staffs1"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.13/html-to-image.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="js/themed-calendar.js?v=20261024-1"></script>
-<script src="js/application-writer.js?v=20261202-printfix3"></script>
+<script src="js/application-writer.js?v=20261202-pdf-spacing1"></script>
 </body>
 </html>
