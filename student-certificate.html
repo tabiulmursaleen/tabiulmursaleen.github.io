@@ -17,22 +17,22 @@
     .toolbar { display:flex; justify-content:center; margin-top:16px; }
     .toolbar button { border:0; border-radius:6px; padding:9px 22px; background:var(--navy); color:#fff; font:inherit; font-size:16px; cursor:pointer; }
     .certificate { position:relative; width:210mm; min-height:285mm; margin:0 auto; padding:17mm 19mm; background:#fff; box-shadow:0 5px 24px #183d6322; }
-    .cert-border { min-height:250mm; border:3px double var(--gold); padding:11mm 12mm; }
+    .cert-border { position:relative; min-height:250mm; border:3px double var(--navy); box-shadow:inset 0 0 0 1mm #fff, inset 0 0 0 1.3mm var(--gold); padding:11mm 12mm; }
+    .cert-border::before { content:""; position:absolute; inset:5mm; border:0.35mm solid #d9bd7f; pointer-events:none; }
     .cert-header { position:relative; display:flex; align-items:center; justify-content:center; min-height:28mm; padding:0 20mm 4mm; border-bottom:2px solid var(--gold); text-align:center; }
     .cert-header img { position:absolute; left:0; top:0; width:23mm; height:23mm; object-fit:contain; }
     .cert-header h2 { margin:0; color:var(--navy); font-size:23pt; line-height:1.2; }
-    .cert-header p { margin:3px 0 0; font-size:12pt; }
-    .cert-eiin { position:absolute; right:0; top:0; color:var(--navy); font:700 8pt Arial,sans-serif; }
+    .cert-header p { display:flex; justify-content:center; align-items:baseline; gap:8px; margin:3px 0 0; font-size:14pt; }
+    .cert-eiin { color:var(--navy); font:700 9pt Arial,sans-serif; white-space:nowrap; }
     .certificate-title { margin:14mm auto 12mm; width:max-content; padding:3mm 12mm; border:2px solid var(--gold); color:var(--navy); font-size:21pt; font-weight:700; }
-    .certificate-meta { display:flex; justify-content:space-between; gap:12mm; font-size:12pt; }
-    .certificate-body { margin:13mm 0 0; font-size:17pt; line-height:2.25; text-align:justify; text-indent:12mm; }
+    .certificate-meta { display:flex; justify-content:space-between; gap:12mm; margin-top:6mm; font-size:12pt; }
+    .certificate-body { margin:0; padding-top:18mm; font-size:17pt; line-height:2.25; text-align:justify; text-indent:12mm; }
     .certificate-value { display:inline-block; min-width:30mm; padding:0 2mm 1px; border-bottom:1px dotted #62778b; text-align:center; text-indent:0; }
     .certificate-value.long { min-width:44mm; }
     .certificate-note { margin:8mm 0 0; font-size:15pt; line-height:1.9; text-align:justify; }
-    .signature-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10mm; align-items:end; margin-top:35mm; text-align:center; font-size:12pt; }
+    .signature-row { display:grid; grid-template-columns:1fr 1fr; gap:18mm; align-items:end; margin-top:35mm; text-align:center; font-size:12pt; }
     .signature-block { min-height:26mm; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
     .signature-line { width:100%; margin-bottom:2mm; border-top:1px solid var(--ink); }
-    .seal-box { width:28mm; height:28mm; margin-bottom:1mm; border:1px dashed #8293a4; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#718397; font-size:10pt; }
     @media(max-width:760px) {
       body { padding:10px; }
       .form-panel { padding:14px; }
@@ -49,6 +49,12 @@
     @media print {
       body { padding:0; background:#fff; }
       .form-panel { display:none !important; }
+      .cert-header { padding-right:0; padding-left:26mm; }
+      .cert-header h2 { font-size:22pt; white-space:nowrap; }
+      .cert-header p { font-size:16pt !important; }
+      .cert-eiin { font-size:11pt !important; }
+      .certificate-body { margin-top:0; padding-top:18mm; }
+      .signature-row { gap:28mm; margin-top:45mm; font-size:15pt; }
       .certificate { width:210mm; min-height:297mm; margin:0; padding:7mm; box-shadow:none; }
       .cert-border { min-height:283mm; padding:11mm 12mm; }
       .signature-row { break-inside:avoid; page-break-inside:avoid; }
@@ -59,18 +65,12 @@
   <section class="form-panel" aria-labelledby="formTitle">
     <h1 id="formTitle">ছাত্রত্ব সনদপত্রের তথ্য</h1>
     <div class="form-grid">
-      <label>স্মারক/সনদ নম্বর<input data-field="certificateNo" type="text"></label>
-      <label>তারিখ<input data-field="date" type="text" placeholder="দিন-মাস-বছর"></label>
       <label>শিক্ষার্থীর নাম<input data-field="studentName" type="text"></label>
       <label>পিতার নাম<input data-field="fatherName" type="text"></label>
       <label>মাতার নাম<input data-field="motherName" type="text"></label>
-      <label>শ্রেণি/বিভাগ<input data-field="classDepartment" type="text"></label>
+      <label>শ্রেণি<input data-field="classDepartment" type="text"></label>
       <label>শিক্ষাবর্ষ<input data-field="academicYear" type="text"></label>
       <label>শ্রেণি রোল<input data-field="classRoll" type="text"></label>
-      <label>বোর্ড রোল<input data-field="boardRoll" type="text"></label>
-      <label>রেজিস্ট্রেশন নম্বর<input data-field="registrationNo" type="text"></label>
-      <label>সনদ প্রদানকারীর নাম<input data-field="authorityName" type="text"></label>
-      <label>পদবি<input data-field="authorityDesignation" type="text" value="প্রধান শিক্ষক / অধ্যক্ষ"></label>
     </div>
     <div class="toolbar"><button type="button" onclick="window.print()">সনদপত্র প্রিন্ট / PDF</button></div>
   </section>
@@ -81,33 +81,59 @@
         <img src="images/logo/logo-transparent.png" alt="প্রতিষ্ঠানের লোগো">
         <div>
           <h2>তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</h2>
-          <p>টেঙ্গুরি, কেন্দুয়া, নেত্রকোণা।</p>
+          <p><span>টেঙ্গুরি, কেন্দুয়া, নেত্রকোণা।</span><span class="cert-eiin">EIIN No. 136065</span></p>
         </div>
-        <span class="cert-eiin">EIIN No. 136065</span>
       </header>
-      <h1 class="certificate-title">ছাত্রত্ব সনদপত্র</h1>
       <div class="certificate-meta">
         <span>স্মারক/সনদ নং: <span class="certificate-value" data-output="certificateNo"></span></span>
         <span>তারিখ: <span class="certificate-value" data-output="date"></span></span>
       </div>
+      <h1 class="certificate-title">ছাত্রত্ব সনদপত্র</h1>
       <p class="certificate-body">
-        এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, <span class="certificate-value long" data-output="studentName"></span>, পিতা: <span class="certificate-value long" data-output="fatherName"></span>, মাতা: <span class="certificate-value long" data-output="motherName"></span>, অত্র প্রতিষ্ঠানের <span class="certificate-value" data-output="classDepartment"></span>-এর <span class="certificate-value" data-output="academicYear"></span> শিক্ষাবর্ষের একজন নিয়মিত শিক্ষার্থী। তার শ্রেণি রোল <span class="certificate-value" data-output="classRoll"></span>, বোর্ড রোল <span class="certificate-value" data-output="boardRoll"></span> এবং রেজিস্ট্রেশন নম্বর <span class="certificate-value" data-output="registrationNo"></span>।
+        এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, <span class="certificate-value long" data-output="studentName"></span>, পিতা: <span class="certificate-value long" data-output="fatherName"></span>, মাতা: <span class="certificate-value long" data-output="motherName"></span>, অত্র প্রতিষ্ঠানের <span class="certificate-value" data-output="classDepartment"></span> শ্রেণির <span class="certificate-value" data-output="academicYear"></span> শিক্ষাবর্ষের একজন নিয়মিত শিক্ষার্থী। তার শ্রেণি রোল <span class="certificate-value" data-output="classRoll"></span>।
       </p>
       <p class="certificate-note">আমার জানামতে তার আচরণ ও চরিত্র সন্তোষজনক। আমি তার উজ্জ্বল ভবিষ্যৎ ও সর্বাঙ্গীণ মঙ্গল কামনা করি।</p>
       <div class="signature-row">
         <div class="signature-block"><span class="signature-line"></span><span>শ্রেণি শিক্ষকের স্বাক্ষর</span></div>
-        <div class="signature-block"><div class="seal-box">প্রতিষ্ঠানের সিল</div><span>সিল</span></div>
-        <div class="signature-block"><span class="signature-line"></span><span data-output="authorityName"></span><span data-output="authorityDesignation">প্রধান শিক্ষক / অধ্যক্ষ</span></div>
+        <div class="signature-block"><span class="signature-line"></span><span>অধ্যক্ষ</span></div>
       </div>
     </div>
   </main>
   <script>
+    function getCertificateDateParts() {
+      const today = new Date();
+      const year = String(today.getFullYear());
+      const shortYear = year.slice(-2);
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      return { dateKey: `${shortYear}${month}${day}`, datePrefix: `${shortYear}${month}${day}`, formattedDate: `${day}/${month}/${year}` };
+    }
+    const bengaliDigits = value => String(value).replace(/\d/g, digit => '০১২৩৪৫৬৭৮৯'[digit]);
+    function getUsedSerial(dateKey) {
+      try { return Number.parseInt(localStorage.getItem(`student-certificate-serial-${dateKey}`) || '0', 10) || 0; }
+      catch { return 0; }
+    }
+    function showNextCertificateNumber() {
+      const { dateKey, datePrefix } = getCertificateDateParts();
+      const serial = Math.min(99, getUsedSerial(dateKey) + 1);
+      document.querySelector('[data-output="certificateNo"]').textContent = bengaliDigits(`${datePrefix}${String(serial).padStart(2, '0')}`);
+      document.querySelector('[data-output="date"]').textContent = bengaliDigits(getCertificateDateParts().formattedDate);
+    }
+    window.addEventListener('beforeprint', () => {
+      const { dateKey, datePrefix } = getCertificateDateParts();
+      const currentSerial = Math.min(99, getUsedSerial(dateKey) + 1);
+      try { localStorage.setItem(`student-certificate-serial-${dateKey}`, String(currentSerial)); } catch {}
+      document.querySelector('[data-output="certificateNo"]').textContent = bengaliDigits(`${datePrefix}${String(currentSerial).padStart(2, '0')}`);
+      document.querySelector('[data-output="date"]').textContent = bengaliDigits(getCertificateDateParts().formattedDate);
+    });
+    window.addEventListener('afterprint', showNextCertificateNumber);
     document.querySelectorAll('[data-field]').forEach(input => {
       const output = document.querySelectorAll(`[data-output="${input.dataset.field}"]`);
       const update = () => output.forEach(node => { node.textContent = input.value.trim(); });
       input.addEventListener('input', update);
       update();
     });
+    showNextCertificateNumber();
   </script>
 </body>
 </html>

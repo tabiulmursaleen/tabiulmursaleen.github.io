@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>প্রতিষ্ঠানের প্যাডে ডকুমেন্ট লিখুন | তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.13/html-to-image.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    @font-face { font-family:Kalpurush; src:url("fonts/kalpurush.ttf") format("truetype"); font-display:swap; }
+    :root { --navy:#183d63; --gold:#c79b42; --ink:#172b40; --line:#c8d2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:18px; background:#e9eef3; color:var(--ink); font-family:Kalpurush,Arial,sans-serif; }
+    .editor-shell { max-width:1120px; margin:auto; }
+    .editor-heading { margin:0 0 12px; color:var(--navy); font-size:23px; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:12px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .toolbar button,.toolbar select,.toolbar input[type=color] { min-height:34px; border:1px solid #b8c6d3; border-radius:5px; background:#fff; color:var(--ink); font:inherit; }
+    .toolbar button { min-width:36px; padding:4px 10px; cursor:pointer; transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease; }
+    .toolbar button:hover { background:#e7f0f7; border-color:#7893aa; color:var(--navy); box-shadow:0 2px 6px #183d631c; transform:translateY(-1px); }
+    .toolbar button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .toolbar button:disabled { opacity:.62; cursor:wait; transform:none; box-shadow:none; }
+    .toolbar .action { padding:5px 13px; border-color:var(--navy); background:linear-gradient(135deg,#183d63,#285981); color:#fff; font-weight:700; }
+    .toolbar .action:hover { border-color:#b28735; background:linear-gradient(135deg,#c79b42,#e2c478); color:#172b40; }
+    .toolbar select { padding:4px 8px; }
+    .toolbar input[type=number],.toolbar input[type=text] { width:76px; min-height:34px; padding:4px 8px; border:1px solid #b8c6d3; border-radius:5px; font:inherit; }
+    .toolbar input[type=number] { appearance:textfield; -moz-appearance:textfield; }
+    .toolbar input[type=number]::-webkit-inner-spin-button,.toolbar input[type=number]::-webkit-outer-spin-button { margin:0; -webkit-appearance:none; }
+    .font-size-combo { position:relative; display:inline-flex; align-items:center; }
+    .font-size-combo input { width:54px !important; min-width:54px; border-radius:5px 0 0 5px !important; }
+    .font-size-combo > button { min-width:25px; width:25px; padding:2px; border-radius:0 5px 5px 0; }
+    .font-size-menu { position:absolute; z-index:20; top:calc(100% + 3px); right:0; display:flex; flex-direction:column; min-width:79px; max-height:230px; overflow:auto; padding:4px; border:1px solid #b8c6d3; border-radius:6px; background:#fff; box-shadow:0 5px 16px #183d6326; }
+    .font-size-menu[hidden] { display:none; }
+    .font-size-menu button { min-height:30px; border:0; text-align:left; }
+    .font-size-menu button:hover { background:#e7f0f7; }
+    .line-spacing-combo { position:relative; display:inline-flex; }
+    .table-insert-wrap { position:relative; display:inline-flex; }
+    .table-grid-menu { position:absolute; z-index:21; top:calc(100% + 3px); left:0; width:270px; padding:9px; border:1px solid #b8c6d3; border-radius:7px; background:#fff; box-shadow:0 5px 16px #183d6326; }
+    .table-grid-menu[hidden] { display:none; }
+    .table-grid-label { min-height:22px; margin-bottom:7px; color:#526477; font:13px Arial,sans-serif; }
+    .table-grid { display:grid; grid-template-columns:repeat(10,22px); gap:3px; }
+    .table-grid button { width:22px; min-width:22px; height:22px; min-height:22px; padding:0; border:1px solid #9aaaba; border-radius:2px; background:#fff; }
+    .table-grid button.active,.table-grid button:hover { border-color:var(--navy); background:#dceaf5; }
+    .toolbar input[type=color] { width:42px; padding:3px; }
+    .toolbar .header-toggle { display:flex; align-items:center; gap:6px; margin:0 6px; white-space:nowrap; }
+    .paper { width:210mm; min-height:297mm; margin:0 auto; padding:0; background:#fff; box-shadow:0 5px 24px #183d6322; }
+    .paper-header { margin:0 0 8mm; }
+    .paper-header img { display:block; width:100%; height:auto; }
+    .document-body { min-height:240mm; padding:0 18mm; outline:none; font-family:Kalpurush,Arial,sans-serif; font-size:12px; line-height:1.7; }
+    .document-body, .document-body * { font-family:Kalpurush,Arial,sans-serif !important; }
+    .paper.no-header .document-body { padding-top:20mm; }
+    .document-body:empty::before { content:"এখানে ডকুমেন্ট লিখুন…"; color:#9aa7b4; }
+    .document-body table { width:100%; table-layout:fixed; border-collapse:collapse; margin:4mm 0; }
+    .document-body td,.document-body th { height:9mm; padding:2mm; border:1px solid #526477; vertical-align:top; overflow-wrap:anywhere; word-break:break-word; }
+    .document-body td[data-resize="column"] { cursor:col-resize; box-shadow:inset -3px 0 var(--gold); }
+    .document-body td[data-resize="row"] { cursor:row-resize; box-shadow:inset 0 -3px var(--gold); }
+    body.resizing-table { user-select:none; cursor:col-resize; }
+    body.resizing-table[data-resize-mode="row"] { cursor:row-resize; }
+    .toolbar button[aria-pressed="true"] { background:#e8f1f8; border-color:var(--navy); }
+    @media(max-width:850px) { body{padding:10px}.paper{width:100%;min-height:0;padding:0}.document-body{min-height:65vh;padding:0 22px}.toolbar{gap:5px} }
+    @page { size:A4 portrait; margin:20mm 0 0; }
+    @page :first { margin:0; }
+    @media print {
+      body { padding:0; background:#fff; }
+      .editor-heading,.toolbar { display:none !important; }
+      .paper { width:210mm; min-height:297mm; margin:0; padding:0; box-shadow:none; }
+      .paper-header { margin-bottom:8mm; }
+      .document-body { min-height:0; padding:0 18mm; }
+      .document-body:empty::before { content:""; }
+    }
+  </style>
+</head>
+<body>
+  <main class="editor-shell">
+    <h1 class="editor-heading">ডকুমেন্ট লিখুন</h1>
+    <div class="toolbar" role="toolbar" aria-label="লেখা ফরম্যাটিং">
+      <label class="header-toggle"><input id="showHeader" type="checkbox"> প্যাডের হেডার</label>
+      <button type="button" data-command="bold" aria-label="Bold" title="গাঢ়"><strong>B</strong></button>
+      <button type="button" data-command="italic" aria-label="Italic" title="বাঁকা"><em>I</em></button>
+      <button type="button" data-command="underline" aria-label="Underline" title="আন্ডারলাইন"><u>U</u></button>
+      <button type="button" data-command="justifyLeft" aria-label="বামে সাজান" title="বামে সাজান">☰</button>
+      <button type="button" data-command="justifyCenter" aria-label="মাঝে সাজান" title="মাঝে সাজান">≡</button>
+      <button type="button" data-command="justifyRight" aria-label="ডানে সাজান" title="ডানে সাজান">☷</button>
+      <span class="line-spacing-combo"><button type="button" id="lineSpacingToggle" title="লাইন ব্যবধান" aria-label="লাইন ব্যবধান" aria-expanded="false">↕</button><span id="lineSpacingMenu" class="font-size-menu" role="listbox" hidden><button type="button" data-line-height="1">১.০</button><button type="button" data-line-height="1.15">১.১৫</button><button type="button" data-line-height="1.5">১.৫</button><button type="button" data-line-height="2">২.০</button></span></span>
+      <button type="button" data-command="insertUnorderedList" title="বুলেট তালিকা">• তালিকা</button>
+      <label>সাইজ <span class="font-size-combo"><input id="fontSize" type="text" inputmode="decimal" value="12" aria-label="ফন্ট সাইজ, ৬ থেকে ৭২ পিক্সেল"><button id="fontSizeToggle" type="button" aria-label="ফন্ট সাইজের তালিকা খুলুন" aria-expanded="false">▾</button><span id="fontSizeMenu" class="font-size-menu" role="listbox" hidden><button type="button" data-font-size="8">8</button><button type="button" data-font-size="9">9</button><button type="button" data-font-size="10">10</button><button type="button" data-font-size="11">11</button><button type="button" data-font-size="12">12</button><button type="button" data-font-size="14">14</button><button type="button" data-font-size="16">16</button><button type="button" data-font-size="18">18</button><button type="button" data-font-size="20">20</button><button type="button" data-font-size="24">24</button><button type="button" data-font-size="28">28</button><button type="button" data-font-size="32">32</button><button type="button" data-font-size="36">36</button><button type="button" data-font-size="48">48</button><button type="button" data-font-size="72">72</button></span></span> px</label>
+      <span class="table-insert-wrap"><button type="button" id="insertTable" title="টেবিল যোগ করুন" aria-expanded="false">টেবিল</button><span id="tableGridMenu" class="table-grid-menu" hidden><span id="tableGridLabel" class="table-grid-label">সারি ও কলাম বাছুন</span><span id="tableGrid" class="table-grid" role="grid" aria-label="টেবিলের সারি ও কলাম বাছাই"></span></span></span>
+      <label title="লেখার রং">রং <input id="fontColor" type="color" value="#172b40"></label>
+      <button type="button" class="action" id="downloadWord">ওয়ার্ড</button>
+      <button type="button" class="action" id="savePdf">পিডিএফ</button>
+      <button type="button" class="action" id="printDocument">প্রিন্ট</button>
+    </div>
+  <article class="paper no-header">
+      <div class="paper-header" id="paperHeader" hidden><img src="images/office-pad-header.jpeg" alt="প্রতিষ্ঠানের প্যাডের হেডার"></div>
+      <div class="document-body" id="documentBody" contenteditable="true" spellcheck="false" aria-label="ডকুমেন্টের লেখা"></div>
+    </article>
+  </main>
+  <script src="js/pad-editor.js?v=20261202-word-table-grid2"></script>
+</body>
+</html>
