@@ -11,6 +11,9 @@ $("leaveStart").min = localIso(today);
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
 }
+function banglaDigits(value) {
+  return String(value ?? "").replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+}
 function banglaDate(value, withWeekday = false) {
   if (!value) return "";
   const [year, month, day] = value.split("-").map(Number);
@@ -123,7 +126,7 @@ $("buildLeaveApplication").addEventListener("click", () => {
     <p class="letter-title salutation">জনাব,</p>
     <p class="letter-body">যথাযথ সম্মান প্রদর্শনপূর্বক বিনীত নিবেদন এই যে, আমি <strong>${escapeHtml(person.name)}</strong>, আপনার প্রতিষ্ঠানে ${escapeHtml(designationWithSubject ? `${designationWithSubject} হিসেবে` : "কর্মচারী হিসেবে")} কর্মরত আছি। আমি ব্যক্তিগত কারণে ${rangeSentence}</p>
     <p class="letter-body">অতএব, মহোদয়ের নিকট বিনীত প্রার্থনা, আমাকে ${leaveDuration} জন্য নৈমিত্তিক ছুটি প্রদান করে বাধিত করবেন।</p>
-    <div class="signoff"><p class="signoff-intro">বিনীত নিবেদক</p><div class="signature-line"></div><p>${escapeHtml(person.name)}</p><p>${escapeHtml(designationWithSubject)}</p><p>মোবাইল: ${escapeHtml(person.phone || "")}</p><p>তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</p><p>টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা।</p></div>`;
+    <div class="signoff"><p class="signoff-intro">বিনীত নিবেদক</p><div class="signature-line"></div><p>${escapeHtml(person.name)}</p><p>${escapeHtml(designationWithSubject)}</p><p>মোবাইল: ${escapeHtml(banglaDigits(person.phone || ""))}</p><p>তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</p><p>টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা।</p></div>`;
   preview.hidden = false;
   $("printLeaveApplication").hidden = false;
   preview.scrollIntoView({ behavior: "smooth", block: "nearest" });

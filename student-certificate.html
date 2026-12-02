@@ -33,17 +33,28 @@
     .signature-row { display:grid; grid-template-columns:1fr 1fr; gap:18mm; align-items:end; margin-top:35mm; text-align:center; font-size:12pt; }
     .signature-block { min-height:26mm; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
     .signature-line { width:100%; margin-bottom:2mm; border-top:1px solid var(--ink); }
-    @media(max-width:760px) {
-      body { padding:10px; }
-      .form-panel { padding:14px; }
-      .form-grid { grid-template-columns:1fr; }
-      .certificate { width:100%; min-height:0; padding:10px; overflow:auto; }
-      .cert-border { min-height:0; padding:18px; }
-      .cert-header h2 { font-size:19px; }
-      .cert-header p { font-size:12px; }
-      .certificate-title { margin:30px auto 24px; font-size:20px; }
-      .certificate-body { margin-top:25px; font-size:18px; line-height:2; }
-      .signature-row { margin-top:90px; gap:10px; font-size:13px; }
+    @media screen and (max-width:760px) {
+      body { padding:8px; }
+      .form-panel { padding:12px; margin-bottom:12px; }
+      .form-panel h1 { font-size:21px; }
+      .form-grid { grid-template-columns:1fr; gap:9px; }
+      .form-grid input { min-height:42px; }
+      .certificate { width:100%; min-height:0; padding:6px; overflow:visible; }
+      .cert-border { min-height:0; padding:14px 12px; }
+      .cert-border::before { inset:7px; }
+      .cert-header { min-height:0; padding:0 0 10px 46px; }
+      .cert-header img { width:40px; height:40px; }
+      .cert-header h2 { font-size:16px; line-height:1.35; overflow-wrap:anywhere; }
+      .cert-header p { flex-wrap:wrap; gap:2px 6px; margin-top:4px; font-size:11px; line-height:1.4; }
+      .cert-eiin { font-size:9px; }
+      .certificate-meta { flex-wrap:wrap; gap:4px 12px; margin-top:12px; font-size:12px; }
+      .certificate-title { max-width:100%; margin:22px auto 16px; padding:6px 18px; font-size:19px; text-align:center; }
+      .certificate-body { margin:0; padding-top:10px; font-size:16px; line-height:1.9; text-indent:8px; overflow-wrap:anywhere; }
+      .certificate-value,.certificate-value.long { min-width:0; max-width:100%; padding:0 2px; }
+      .certificate-note { margin-top:12px; font-size:15px; line-height:1.8; }
+      .signature-row { grid-template-columns:1fr 1fr; margin-top:55px; gap:12px; font-size:11px; }
+      .signature-block { min-height:22mm; }
+      .toolbar button { width:100%; }
     }
     @page { size:A4 portrait; margin:0; }
     @media print {
