@@ -12,6 +12,14 @@
     .toolbar { display:flex; justify-content:center; gap:10px; margin:0 auto 16px; }
     .toolbar button { border:0; border-radius:7px; padding:9px 18px; background:var(--navy); color:#fff; font:inherit; font-size:16px; cursor:pointer; }
     .toolbar button.secondary { background:#fff; color:var(--navy); border:1px solid #b8c6d3; }
+    .subject-picker { width:100%; max-width:1120px; margin:0 auto 14px; padding:10px 14px; background:#fff; border:1px solid #d2dce5; border-radius:8px; }
+    .exam-picker { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px; width:100%; max-width:1120px; margin:0 auto 10px; padding:10px 14px; background:#fff; border:1px solid #d2dce5; border-radius:8px; }
+    .exam-picker label { display:flex; align-items:center; gap:6px; color:var(--navy); font-weight:700; }
+    .exam-picker select { min-width:120px; padding:5px 8px; border:1px solid #b8c6d3; border-radius:5px; color:var(--ink); font:inherit; }
+    .subject-picker strong { display:block; margin-bottom:6px; color:var(--navy); }
+    .subject-options { display:flex; flex-wrap:wrap; gap:5px 14px; }
+    .subject-options label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+    .column-hidden { display:none !important; }
     .sheet { width:100%; max-width:1120px; min-height:790px; margin:auto; padding:22px 25px; background:#fff; box-shadow:0 5px 24px #183d6322; }
     .brand { position:relative; display:flex; align-items:center; justify-content:center; min-height:88px; border-bottom:2px solid var(--gold); padding:0 82px 10px; text-align:center; }
     .brand img { position:absolute; left:8px; top:0; width:72px; height:72px; object-fit:contain; }
@@ -26,12 +34,19 @@
     .editable-line { display:inline-block; min-width:105px; border-bottom:1px dotted #8293a4; padding:0 5px 1px; }
     .table-wrap { overflow:auto; }
     table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px; }
-    col.roll { width:7%; } col.name { width:15%; } col.trade { width:12%; }
-    col.small { width:4%; } col.drawing { width:5%; } col.computer { width:5%; }
+    col.roll { width:4%; } col.name { width:20%; } col.trade { width:12%; }
+    col.small { width:2%; } col.drawing { width:4%; } col.computer { width:4%; }
     col.total { width:5%; } col.comment { width:7%; }
     th,td { border:1px solid var(--line); text-align:center; vertical-align:middle; padding:3px 2px; overflow-wrap:anywhere; }
+    .score-types { display:grid; grid-template-columns:1fr 1fr; margin-top:3px; font-size:9px; }
+    .score-types.single { grid-template-columns:1fr; }
+    .score-types span + span { border-left:1px solid var(--line); }
+    .split-score-cell { padding:0; }
+    .split-score-fields { display:grid; grid-template-columns:1fr 1fr; height:100%; min-height:36px; }
+    .split-score-fields input { width:100%; min-width:0; border:0; border-radius:0; padding:3px 1px; text-align:center; font:inherit; color:var(--ink); }
+    .split-score-fields input + input { border-left:1px solid var(--line); }
     .subject-dash { display:block; text-align:left; padding-left:2px; }
-    thead th { height:38px; background:#eaf3fb; color:var(--navy); font-weight:700; line-height:1.12; border-bottom:2px solid #b9cee0; }
+    thead th { height:38px; background:#eaf3fb; color:var(--navy); font-size:13px; font-weight:700; line-height:1.12; border-bottom:2px solid #b9cee0; }
     tbody td { height:37px; color:#273b50; }
     tbody tr:nth-child(even) td { background:#f7f9fb; }
     tbody td[contenteditable="true"]:focus { background:#fff7df; }
@@ -40,7 +55,7 @@
     @page { size:A4 landscape; margin:7mm; }
     @media print {
       body { padding:0; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      .toolbar { display:none; }
+      .toolbar, .subject-picker, .exam-picker { display:none !important; }
       .sheet { width:100%; max-width:none; min-height:0; margin:0; padding:0; box-shadow:none; }
       .brand { min-height:24mm; padding-bottom:2mm; }
       .brand img { width:21mm; height:21mm; left:2mm; }
@@ -51,12 +66,12 @@
       .exam-title .exam { font-size:14pt; }
       .exam-title .marksheet { font-size:12pt; }
       table { font-size:8.5pt; }
-      thead th { height:10mm; }
+      thead th { height:10mm; font-size:9pt; }
       tbody td { height:9mm; }
       th,td { padding:1mm .5mm; }
       .table-note { display:none; }
       [contenteditable="true"]:focus { background:transparent; box-shadow:none; }
-      table, tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+      tr, td, th { break-inside:avoid; page-break-inside:avoid; }
     }
   </style>
 </head>
@@ -66,6 +81,26 @@
     <button class="secondary" type="button" id="addRow">+ সারি যোগ</button>
     <button class="secondary" type="button" id="removeRow">− শেষ সারি বাদ</button>
   </div>
+  <section class="exam-picker" aria-label="পরীক্ষা, শ্রেণি ও সাল নির্বাচন">
+    <label>পরীক্ষা
+      <select id="examSelect">
+        <option>প্রাক নির্বাচনী</option><option>নির্বাচনী</option><option>বার্ষিক</option>
+      </select>
+    </label>
+    <label>শ্রেণি
+      <select id="classSelect">
+        <option>ষষ্ঠ</option><option>সপ্তম</option><option>অষ্টম</option><option>নবম</option>
+        <option>দশম</option><option>একাদশ</option><option>দ্বাদশ</option>
+      </select>
+    </label>
+    <label>সাল
+      <select id="yearSelect"></select>
+    </label>
+  </section>
+  <section class="subject-picker" aria-labelledby="subjectPickerTitle">
+    <strong id="subjectPickerTitle">ছকে যে বিষয়/কলামগুলো রাখতে চান, সেগুলোতে টিক দিন:</strong>
+    <div class="subject-options" id="subjectOptions"></div>
+  </section>
   <main class="sheet">
     <header class="brand">
       <img src="images/logo/logo-transparent.png" alt="প্রতিষ্ঠানের লোগো">
@@ -76,14 +111,14 @@
       <span class="eiin">EIIN No. 136065</span>
     </header>
     <section class="exam-title">
-      <div class="exam" contenteditable="true"><span class="editable-line"></span> পরীক্ষা&nbsp; ২০২<span class="editable-line" style="min-width:34px"></span></div>
-      <div class="marksheet" contenteditable="true">নম্বরপত্র ( <span class="editable-line"></span> শ্রেণি )</div>
+      <div class="exam"><span id="selectedExam">প্রাক নির্বাচনী</span> পরীক্ষা&nbsp; <span id="selectedYear">২০২৬</span></div>
+      <div class="marksheet">নম্বরপত্র ( <span id="selectedClass">ষষ্ঠ</span> শ্রেণি )</div>
     </section>
     <div class="table-wrap">
       <table aria-label="শিক্ষার্থীদের নম্বরপত্র">
-        <colgroup><col class="roll"><col class="name"><col class="trade"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="drawing"><col class="computer"><col class="total"><col class="comment"></colgroup>
-        <thead><tr>
-          <th>রোল</th><th>নাম</th><th>ট্রেড</th><th>বাংলা<br><span class="subject-dash">–</span></th><th>ইংরেজি<br><span class="subject-dash">–</span></th><th>গণিত<br><span class="subject-dash">–</span></th><th>পদার্থ<br><span class="subject-dash">–</span></th><th>রসায়ন<br><span class="subject-dash">–</span></th><th>বাওবি<br><span class="subject-dash">–</span></th><th>ধর্ম<br><span class="subject-dash">–</span></th><th>কৃষি<br><span class="subject-dash">–</span></th><th>ট্রেড–১</th><th>ট্রেড–২</th><th>ইঞ্জিনিয়ারিং<br>ড্রইং</th><th>কম্পিউটার<br>অ্যাপ্লিকেশন</th><th>মোট<br>নম্বর</th><th>মন্তব্য</th>
+        <colgroup><col class="roll"><col class="name"><col class="trade"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="small"><col class="drawing"><col class="computer"><col class="total"><col class="comment"></colgroup>
+                <thead><tr>
+          <th>রোল</th><th>নাম</th><th>ট্রেড</th><th>বাংলা ১</th><th>বাংলা ২</th><th>ইংরেজি ১</th><th>ইংরেজি ২</th><th>গণিত</th><th>বিজ্ঞান</th><th>আইসিটি</th><th>পদার্থ ১</th><th>পদার্থ ২</th><th>রসায়ন ১</th><th>রসায়ন ২</th><th>বাওবি</th><th>ধর্ম</th><th>কৃষি</th><th>ট্রেড–১</th><th>ট্রেড–২</th><th>ট্রেড–৩</th><th>ট্রেড–৪</th><th>ই: ড্র:</th><th>ক: অ্যা:</th><th>মোট<br>নম্বর</th><th>মন্তব্য</th>
         </tr></thead>
         <tbody id="markRows"></tbody>
       </table>
@@ -92,15 +127,135 @@
   </main>
   <script>
     const rows = document.getElementById('markRows');
+    const examSelect = document.getElementById('examSelect');
+    const classSelect = document.getElementById('classSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    const bengaliDigits = value => String(value).replace(/\d/g, digit => '০১২৩৪৫৬৭৮৯'[digit]);
+    for (let year = 2026; year <= 2035; year++) {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = bengaliDigits(year);
+      yearSelect.append(option);
+    }
+    function updateExamHeading() {
+      document.getElementById('selectedExam').textContent = examSelect.value;
+      document.getElementById('selectedClass').textContent = classSelect.value;
+      document.getElementById('selectedYear').textContent = bengaliDigits(yearSelect.value);
+    }
+    [examSelect, yearSelect].forEach(select => select.addEventListener('change', updateExamHeading));
+    const subjectOptions = document.getElementById('subjectOptions');
+    const columns = [
+      { indices: [3], label: 'ট্রেড' },
+      { indices: [4], label: 'বাংলা ১' }, { indices: [5], label: 'বাংলা ২' },
+      { indices: [6], label: 'ইংরেজি ১' }, { indices: [7], label: 'ইংরেজি ২' },
+      { indices: [8], label: 'গণিত' }, { indices: [9], label: 'বিজ্ঞান' }, { indices: [10], label: 'আইসিটি' },
+      { indices: [11], label: 'পদার্থ ১' }, { indices: [12], label: 'পদার্থ ২' },
+      { indices: [13], label: 'রসায়ন ১' }, { indices: [14], label: 'রসায়ন ২' },
+      { indices: [15], label: 'বাওবি' }, { indices: [16], label: 'ধর্ম' }, { indices: [17], label: 'কৃষি' },
+      { indices: [18], label: 'ট্রেড–১' }, { indices: [19], label: 'ট্রেড–২' },
+      { indices: [20], label: 'ট্রেড–৩' }, { indices: [21], label: 'ট্রেড–৪' },
+      { indices: [22], label: 'ই: ড্র:' }, { indices: [23], label: 'ক: অ্যা:' },
+      { indices: [24], label: 'মোট নম্বর' }, { indices: [25], label: 'মন্তব্য' }
+    ];
+    const splitScoreIndexes = [4, 5, 6, 7, 8, 9, 10, 15, 16, 17];
+    function setColumnsVisible(indices, visible) {
+      indices.forEach(index => {
+        document.querySelectorAll(`table tr > :nth-child(${index}), table colgroup > col:nth-child(${index})`).forEach(cell => {
+          cell.classList.toggle('column-hidden', !visible);
+        });
+      });
+    }
+    function updateScoreFormat() {
+      const splitScores = ['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(classSelect.value);
+      splitScoreIndexes.forEach(index => {
+        const header = document.querySelector(`thead tr > :nth-child(${index})`);
+        const col = document.querySelector(`colgroup > col:nth-child(${index})`);
+        if (header) {
+          header.dataset.baseLabel ||= header.textContent.trim();
+          if (splitScores) {
+            const englishOnlyWritten = index === 6 || index === 7;
+            const subjectLabel = header.dataset.baseLabel;
+            header.innerHTML = `<span>${subjectLabel}</span><span class="score-types${englishOnlyWritten ? ' single' : ''}"><span>লিখিত</span>${englishOnlyWritten ? '' : '<span>অব</span>'}</span>`;
+          } else {
+            header.textContent = header.dataset.baseLabel;
+          }
+        }
+        if (col) col.style.width = splitScores ? (index === 6 || index === 7 ? '4%' : '6%') : '';
+        rows.querySelectorAll(`tr > :nth-child(${index})`).forEach(cell => {
+          if (splitScores) {
+            if (!cell.classList.contains('split-score-cell')) {
+              if (cell.isContentEditable) cell.dataset.singleValue = cell.textContent;
+              cell.contentEditable = 'false';
+              cell.classList.add('split-score-cell');
+              const fields = document.createElement('div');
+              fields.className = 'split-score-fields';
+              const scoreParts = index === 6 || index === 7 ? ['written'] : ['written', 'objective'];
+              scoreParts.forEach((kind, part) => {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.min = '0';
+                input.step = 'any';
+                input.value = cell.dataset[kind] || '';
+                input.setAttribute('aria-label', `${header.dataset.baseLabel} ${part === 0 ? 'লিখিত' : 'অব'} নম্বর`);
+                input.addEventListener('input', () => { cell.dataset[kind] = input.value; });
+                fields.append(input);
+              });
+              cell.replaceChildren(fields);
+            }
+          } else if (cell.classList.contains('split-score-cell')) {
+            cell.classList.remove('split-score-cell');
+            cell.contentEditable = 'true';
+            cell.textContent = cell.dataset.singleValue || '';
+          }
+        });
+      });
+    }
+    const columnCheckboxes = [];
+    columns.forEach(({ indices, label }) => {
+      const wrapper = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      checkbox.addEventListener('change', () => setColumnsVisible(indices, checkbox.checked));
+      wrapper.append(checkbox, document.createTextNode(label));
+      subjectOptions.append(wrapper);
+      columnCheckboxes.push({ indices, label, checkbox, wrapper });
+    });
+    function applyClassPreset() {
+      const className = classSelect.value;
+      const lowerClass = ['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(className);
+      let selectedLabels;
+      if (["ষষ্ঠ", "সপ্তম", "অষ্টম"].includes(className)) {
+        selectedLabels = new Set(["বাংলা ১", "বাংলা ২", "ইংরেজি ১", "ইংরেজি ২", "গণিত", "বিজ্ঞান", "আইসিটি", "বাওবি", "ধর্ম", "কৃষি", "মোট নম্বর", "মন্তব্য"]);
+      } else if (className === "নবম") {
+        selectedLabels = new Set(["ট্রেড", "বাংলা ১", "ইংরেজি ১", "গণিত", "বিজ্ঞান", "আইসিটি", "পদার্থ ১", "রসায়ন ১", "বাওবি", "ধর্ম", "কৃষি", "ট্রেড–১", "ট্রেড–২", "ই: ড্র:", "ক: অ্যা:", "মোট নম্বর", "মন্তব্য"]);
+      } else if (className === "দশম") {
+        selectedLabels = new Set(["ট্রেড", "বাংলা ২", "ইংরেজি ২", "গণিত", "বিজ্ঞান", "আইসিটি", "পদার্থ ২", "রসায়ন ২", "বাওবি", "ধর্ম", "কৃষি", "ট্রেড–৩", "ট্রেড–৪", "ই: ড্র:", "ক: অ্যা:", "মোট নম্বর", "মন্তব্য"]);
+      } else {
+        selectedLabels = new Set(columns.map(column => column.label));
+      }
+      columnCheckboxes.forEach(({ indices, label, checkbox, wrapper }) => {
+        checkbox.checked = selectedLabels.has(label);
+        wrapper.lastChild.textContent = label;
+        wrapper.hidden = false;
+        setColumnsVisible(indices, checkbox.checked);
+      });
+      updateScoreFormat();
+    }
+    classSelect.addEventListener("change", () => { updateExamHeading(); applyClassPreset(); });
+    applyClassPreset();
     function addRow() {
       const row = document.createElement('tr');
-      for (let i = 0; i < 17; i++) {
+      for (let i = 0; i < 25; i++) {
         const cell = document.createElement('td');
         cell.contentEditable = 'true';
         cell.setAttribute('aria-label', `সারি ${rows.children.length + 1}, কলাম ${i + 1}`);
+        const column = columnCheckboxes.find(({ indices }) => indices.includes(i + 1));
+        if (column && !column.checkbox.checked) cell.classList.add('column-hidden');
         row.append(cell);
       }
       rows.append(row);
+      updateScoreFormat();
     }
     for (let i = 0; i < 14; i++) addRow();
     document.getElementById('addRow').addEventListener('click', addRow);
