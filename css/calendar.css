@@ -1,0 +1,30 @@
+/* Shared navy-and-cream popup calendar, matching the teacher login date picker. */
+.site-calendar-control{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:stretch;width:100%;min-width:0}
+.site-calendar-control>.site-calendar-native{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.site-calendar-value{box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid #c7d4e1;border-right:0;border-radius:8px 0 0 8px;background:linear-gradient(135deg,#fffdf6,#f8f3e4);color:#183d63;font:inherit;cursor:pointer}
+.site-calendar-value::placeholder{color:#718096;opacity:1}
+.site-calendar-value:focus-visible,.site-calendar-open:focus-visible{outline:2px solid #d8bd76;outline-offset:2px;z-index:1}
+.site-calendar-open{display:grid;width:46px;min-height:42px;place-items:center;margin:0;padding:0;border:1px solid #183d63;border-radius:0 8px 8px 0;background:#183d63;color:#f4e8bf;cursor:pointer}
+.site-calendar-open:hover{background:#24527d;color:#fff4cf}
+.site-calendar-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-calendar-popup{position:absolute;z-index:1000;top:calc(100% + 7px);left:0;width:min(330px,calc(100vw - 40px));padding:12px;border:1px solid #d8bd76;border-radius:14px;background:#fffdf6;color:#183d63;box-shadow:0 14px 34px #102b4933}
+.site-calendar-popup[hidden]{display:none!important}
+.site-calendar-head{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:6px;margin-bottom:9px;padding:7px;border-radius:10px;background:#183d63}
+.site-calendar-head button{display:grid;width:32px;height:32px;place-items:center;margin:0;padding:0;border:1px solid #e4d19a;border-radius:8px;background:#f4e8bf;color:#183d63;font:700 1.3rem/1 Arial,sans-serif;cursor:pointer}
+.site-calendar-head button:hover{background:#fff4cf}
+.site-calendar-selects{display:flex;justify-content:center;gap:6px;min-width:0}
+.site-calendar-selects select{min-width:0;height:32px;padding:3px 5px;border:1px solid #e4d19a;border-radius:7px;background:#fffdf6;color:#183d63;font:inherit;font-size:.9rem}
+.site-calendar-month{flex:1 1 auto}
+.site-calendar-year{flex:0 0 104px;min-width:104px}
+.site-calendar-weekdays,.site-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.site-calendar-weekdays{margin-bottom:4px;color:#68778a;font-size:.76rem;font-weight:700}
+.site-calendar-days button{min-width:0;height:35px;margin:0;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:#183d63;font:inherit;font-size:.9rem;cursor:pointer}
+.site-calendar-days button:hover:not(:disabled){border-color:#d8bd76;background:#f4e8bf}
+.site-calendar-days button.is-selected{border-color:#183d63;background:#183d63;color:#fff;font-weight:700}
+.site-calendar-days button.is-today:not(.is-selected){border-color:#d8bd76;background:#fbf4df;font-weight:700}
+.site-calendar-days button.is-outside{color:#aab2be}
+.site-calendar-days button:disabled{color:#c5cbd3;cursor:not-allowed}
+.site-calendar-foot{margin:8px 0 0;padding-top:7px;border-top:1px solid #eee4c7;color:#69778a;font-size:.78rem;text-align:center}
+.leave-controls .site-calendar-value{min-height:40px;border:1px solid #c7d4e1;border-right:0;border-radius:8px 0 0 8px;background:linear-gradient(135deg,#fffdf6,#f8f3e4);color:#183d63;font:inherit}
+.leave-controls .site-calendar-open{width:42px;min-height:40px;border-radius:0 8px 8px 0}
+@media(max-width:560px){.site-calendar-popup{width:min(330px,calc(100vw - 32px));padding:10px}.site-calendar-days button{height:34px}}
