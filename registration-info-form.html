@@ -91,6 +91,8 @@
     .field { font-size:14px; line-height:1.15; }
     .signatures { gap:18px; margin:50px 8px 0; }
     .signature { padding-top:9px; font-size:12px; }
+    .form-date { margin:30px 8px 0; text-align:left; font-size:14px; }
+    .form-date .fill-line { display:inline-block; width:105px; vertical-align:middle; }
     .sheet::after { content:""; position:absolute; top:0; bottom:0; left:50%; border-left:1px dashed #aebdcc; pointer-events:none; }
     @media(max-width:700px) {
       .sheet { grid-template-columns:1fr; gap:10px; }
@@ -124,6 +126,8 @@
       .field .fill-line { min-width:12mm; }
       .signatures { gap:8mm; margin:auto 2mm 0; }
       .signature { padding-top:2.6mm; font-size:9pt; }
+      .form-date { margin:8mm 2mm 0; text-align:left; font-size:9.5pt; }
+      .form-date .fill-line { width:30mm; }
       .sheet::after { left:50%; border-left:0.3mm dashed #9aa9b7; }
     }
   </style>
@@ -150,6 +154,7 @@
         <div class="field-row address"><div class="field"><span class="field-label">ঠিকানা: গ্রাম:</span><span class="fill-line" contenteditable="true"></span></div><div class="field"><span class="field-label">ডাকঘর:</span><span class="fill-line" contenteditable="true"></span></div></div>
         <div class="field-row address"><div class="field"><span class="field-label">উপজেলা:</span><span class="fill-line" contenteditable="true"></span></div><div class="field"><span class="field-label">জেলা:</span><span class="fill-line" contenteditable="true"></span></div></div>
       </div>
+      <div class="form-date">তারিখ: <span class="fill-line" contenteditable="true"></span></div>
       <div class="signatures"><div class="signature">ছাত্র/ছাত্রীর স্বাক্ষর</div><div class="signature">অভিভাবকের স্বাক্ষর</div></div>
     </section>
     <section class="registration-copy">
@@ -171,6 +176,7 @@
         <div class="field-row address"><div class="field"><span class="field-label">ঠিকানা: গ্রাম:</span><span class="fill-line" contenteditable="true"></span></div><div class="field"><span class="field-label">ডাকঘর:</span><span class="fill-line" contenteditable="true"></span></div></div>
         <div class="field-row address"><div class="field"><span class="field-label">উপজেলা:</span><span class="fill-line" contenteditable="true"></span></div><div class="field"><span class="field-label">জেলা:</span><span class="fill-line" contenteditable="true"></span></div></div>
       </div>
+      <div class="form-date">তারিখ: <span class="fill-line" contenteditable="true"></span></div>
       <div class="signatures"><div class="signature">ছাত্র/ছাত্রীর স্বাক্ষর</div><div class="signature">অভিভাবকের স্বাক্ষর</div></div>
     </section>
   </main>
