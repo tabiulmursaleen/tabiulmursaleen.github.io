@@ -1,8 +1,44 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-03T17:06:39+00:00",
   "sources": [
-    { "id": "daily-campus", "name": "দ্য ডেইলি ক্যাম্পাস", "url": "https://thedailycampus.com/", "items": [] },
-    { "id": "dainik-shiksha", "name": "দৈনিক শিক্ষা", "url": "https://www.dainikshiksha.com/", "items": [] },
-    { "id": "shiksha-barta", "name": "শিক্ষাবার্তা", "url": "https://shikshabarta.com/", "items": [] }
+    {
+      "id": "daily-campus",
+      "name": "দ্য ডেইলি ক্যাম্পাস",
+      "url": "https://thedailycampus.com/",
+      "items": []
+    },
+    {
+      "id": "dainik-shiksha",
+      "name": "দৈনিক শিক্ষা",
+      "url": "https://www.dainikshiksha.com/",
+      "items": []
+    },
+    {
+      "id": "shiksha-barta",
+      "name": "শিক্ষাবার্তা",
+      "url": "https://shikshabarta.com/",
+      "items": [
+        {
+          "title": "পাঠ্যবই এক মাস আগেই পৌঁছেছে উপজেলায় ২৪ ডিসেম্বর বিতরণ উৎসব",
+          "url": "https://shikshabarta.com/242612/"
+        },
+        {
+          "title": "গাংনীতে মাদরাসা সুপার ও সহকারী ঢাকা থেকে ডিবি পুলিশের হাতে আটক",
+          "url": "https://shikshabarta.com/242608/"
+        },
+        {
+          "title": "মাউশি রাজশাহীর ডিডি ও জেলা শিক্ষা কর্মকর্তা স্ট্যান্ড রিলিজ",
+          "url": "https://shikshabarta.com/242606/"
+        },
+        {
+          "title": "২০২৭ সালের হজ নিবন্ধন শুরু, যেভাবে করতে হবে আবেদন",
+          "url": "https://shikshabarta.com/242605/"
+        },
+        {
+          "title": "এমপিওভুক্ত শিক্ষকদের সামাজিক যোগাযোগ মাধ্যম ব্যবহার বিধি নিষেধ যুক্ত করার প্রস্তাব",
+          "url": "https://shikshabarta.com/242604/"
+        }
+      ]
+    }
   ]
 }
