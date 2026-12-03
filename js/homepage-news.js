@@ -2,6 +2,79 @@
   const target = document.getElementById("homeHeadlinesContent");
   if (!target) return;
 
+  const dateCard = document.getElementById("homeDateCard");
+  const dateCardFront = document.getElementById("homeDateCardFront");
+  const dateCardBack = document.getElementById("homeDateCardBack");
+  const bengaliMonths = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+  const dateValues = [];
+  let currentDateValue = 0;
+  let frontDateValue = 0;
+  let backDateValue = 1;
+
+  function showDateValue(face, index) {
+    if (!face || !dateValues[index]) return;
+    const value = face.querySelector(".home-date-card-value");
+    value.textContent = dateValues[index].value;
+  }
+
+  function updateLocalDateTime() {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka", day: "numeric", month: "numeric", year: "numeric"
+    }).formatToParts(now).reduce((result, part) => (result[part.type] = part.value, result), {});
+    const year = Number(parts.year);
+    const month = Number(parts.month);
+    const day = Number(parts.day);
+    const gregorianDate = new Date(Date.UTC(year, month - 1, day));
+    const bengaliStartYear = month < 4 || (month === 4 && day < 14) ? year - 1 : year;
+    const start = Date.UTC(bengaliStartYear, 3, 14);
+    let remainingDays = Math.floor((gregorianDate.getTime() - start) / 86400000);
+    const monthLengths = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30];
+    if (new Date(Date.UTC(bengaliStartYear + 1, 1, 29)).getUTCDate() === 29) monthLengths[10] = 31;
+    let bengaliMonth = 0;
+    while (remainingDays >= monthLengths[bengaliMonth] && bengaliMonth < 11) {
+      remainingDays -= monthLengths[bengaliMonth++];
+    }
+    const bengaliYear = bengaliStartYear - 593;
+
+    const gregorianDateParts = new Intl.DateTimeFormat("bn-BD", {
+      timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric"
+    }).formatToParts(now).reduce((result, part) => (result[part.type] = part.value, result), {});
+    const english = `${gregorianDateParts.day} ${gregorianDateParts.month} ${gregorianDateParts.year} ইং`;
+    const bangla = `${new Intl.NumberFormat("bn-BD").format(remainingDays + 1)} ${bengaliMonths[bengaliMonth]} ${new Intl.NumberFormat("bn-BD", { useGrouping: false }).format(bengaliYear)} বাং`;
+    const timeParts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(now).reduce((result, part) => (result[part.type] = part.value, result), {});
+    const hour24 = Number(timeParts.hour);
+    const hour12 = hour24 % 12 || 12;
+    const dayPeriod = hour24 < 4 ? "রাত" : hour24 < 6 ? "ভোর" : hour24 < 12 ? "সকাল" : hour24 < 15 ? "দুপুর" : hour24 < 18 ? "বিকাল" : hour24 < 20 ? "সন্ধ্যা" : "রাত";
+    const banglaNumber = new Intl.NumberFormat("bn-BD");
+    const time = `${dayPeriod} ${banglaNumber.format(hour12)}:${banglaNumber.format(Number(timeParts.minute)).padStart(2, "০")}`;
+    dateValues.splice(0, dateValues.length,
+      { value: bangla },
+      { value: english },
+      { value: time }
+    );
+    showDateValue(dateCardFront, frontDateValue);
+    showDateValue(dateCardBack, backDateValue);
+  }
+
+  function rotateDateCard() {
+    if (!dateCard || !dateCardFront || !dateCardBack || dateValues.length < 3) return;
+    dateCard.classList.add("is-turning");
+    window.setTimeout(() => dateCard.classList.remove("is-turning"), 950);
+    currentDateValue = (currentDateValue + 1) % dateValues.length;
+    if (dateCard.classList.contains("is-flipped")) {
+      frontDateValue = currentDateValue;
+      showDateValue(dateCardFront, frontDateValue);
+      dateCard.classList.remove("is-flipped");
+    } else {
+      backDateValue = currentDateValue;
+      showDateValue(dateCardBack, backDateValue);
+      dateCard.classList.add("is-flipped");
+    }
+  }
+
   const fallbackSources = [
     { id: "daily-campus", name: "দ্য ডেইলি ক্যাম্পাস", url: "https://thedailycampus.com/" },
     { id: "dainik-shiksha", name: "দৈনিক শিক্ষা", url: "https://www.dainikshiksha.com/" },
@@ -30,10 +103,6 @@
     groups.forEach((source) => {
       const section = document.createElement("section");
       section.className = "home-news-source";
-      const heading = document.createElement("h3");
-      heading.className = "home-news-source-title";
-      heading.textContent = source.name;
-      section.append(heading);
 
       if (!source.items.length) return;
       totalItems += source.items.length;
@@ -84,6 +153,9 @@
     }
   }
 
+  updateLocalDateTime();
+  window.setInterval(updateLocalDateTime, 30 * 1000);
+  window.setInterval(rotateDateCard, 3 * 1000);
   loadHeadlines();
   window.setInterval(loadHeadlines, 15 * 60 * 1000);
 })();
