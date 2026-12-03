@@ -1,11 +1,32 @@
 {
-  "updatedAt": "2026-12-03T17:06:39+00:00",
+  "updatedAt": "2026-12-03T17:14:55+00:00",
   "sources": [
     {
       "id": "daily-campus",
       "name": "দ্য ডেইলি ক্যাম্পাস",
       "url": "https://thedailycampus.com/",
-      "items": []
+      "items": [
+        {
+          "title": "উপানুষ্ঠানিক",
+          "url": "https://thedailycampus.com/section/nonformal/116"
+        },
+        {
+          "title": "ইংরেজি মাধ্যম",
+          "url": "https://thedailycampus.com/section/english-medium/117"
+        },
+        {
+          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/universities/2"
+        },
+        {
+          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
+          "url": "https://thedailycampus.com/section/engineering-university/3"
+        },
+        {
+          "title": "সরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/public-university/4"
+        }
+      ]
     },
     {
       "id": "dainik-shiksha",
