@@ -21,15 +21,15 @@ SOURCES = [
         "id": "daily-campus",
         "name": "দ্য ডেইলি ক্যাম্পাস",
         "url": "https://thedailycampus.com/",
-        "domains": {"thedailycampus.com"},
-        "fallback_feeds": ["/feed", "/rss", "/rss.xml"],
+        "domains": {"thedailycampus.com", "www.thedailycampus.com", "english.thedailycampus.com"},
+        "fallback_feeds": ["/feed", "/feed/", "/rss", "/rss.xml", "/rss/"],
     },
     {
         "id": "dainik-shiksha",
         "name": "দৈনিক শিক্ষা",
         "url": "https://www.dainikshiksha.com/",
         "domains": {"dainikshiksha.com", "www.dainikshiksha.com"},
-        "fallback_feeds": ["/feed/", "/feed", "/?feed=rss2", "/rss/"],
+        "fallback_feeds": ["/feed/", "/feed", "/?feed=rss2", "/rss/", "/rss.xml", "/atom.xml"],
     },
     {
         "id": "shiksha-barta",
@@ -55,6 +55,33 @@ class FeedLinkParser(HTMLParser):
         href = values.get("href", "")
         if "alternate" in rel and href and ("rss" in mime or "atom" in mime or "xml" in mime):
             self.links.append(href)
+
+
+class ArticleLinkParser(HTMLParser):
+    """Collect readable article links as a fallback when a publisher has no RSS feed."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "a":
+            values = {key.lower(): value or "" for key, value in attrs}
+            self._href = values.get("href") or None
+            self._text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "a" and self._href:
+            title = re.sub(r"\s+", " ", " ".join(self._text)).strip()
+            self.links.append((self._href, title))
+            self._href = None
+            self._text = []
 
 
 def request(url: str) -> bytes:
@@ -111,7 +138,37 @@ def parse_feed(payload: bytes, source: dict) -> list[dict]:
             continue
         href = urllib.parse.urljoin(source["url"], raw_link)
         parsed = urllib.parse.urlparse(href)
-        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in source["domains"]:
+        if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
+            continue
+        href = parsed._replace(scheme="https").geturl()
+        if href in seen:
+            continue
+        seen.add(href)
+        output.append({"title": title, "url": href})
+        if len(output) == 5:
+            break
+    return output
+
+
+def parse_homepage(payload: bytes, source: dict) -> list[dict]:
+    parser = ArticleLinkParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    ignored_path_parts = {
+        "about", "author", "category", "contact", "login", "page", "privacy",
+        "search", "tag", "terms", "video", "photo", "gallery", "archive",
+    }
+    output: list[dict] = []
+    seen: set[str] = set()
+    for raw_link, title in parser.links:
+        if len(title) < 12:
+            continue
+        href = urllib.parse.urljoin(source["url"], raw_link)
+        parsed = urllib.parse.urlparse(href)
+        if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
+            continue
+        href = parsed._replace(scheme="https").geturl()
+        parts = [part.lower() for part in parsed.path.split("/") if part]
+        if len(parts) < 2 or any(part in ignored_path_parts for part in parts):
             continue
         if href in seen:
             continue
@@ -133,6 +190,14 @@ def fetch_source(source: dict) -> list[dict]:
             failures.append(f"{feed_url}: no entries")
         except (urllib.error.URLError, TimeoutError, ET.ParseError, ValueError) as exc:
             failures.append(f"{feed_url}: {exc}")
+    try:
+        headlines = parse_homepage(request(source["url"]), source)
+        if headlines:
+            print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage links")
+            return headlines
+        failures.append("homepage: no article links found")
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        failures.append(f"homepage: {exc}")
     raise RuntimeError(f"No usable feed for {source['name']}: {'; '.join(failures[-4:])}")
 
 
