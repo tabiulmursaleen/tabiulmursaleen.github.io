@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Refresh the three public RSS feeds used by the homepage headline panel."""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "news-headlines.json"
+USER_AGENT = "TMN-School-Homepage-News/1.0 (+https://tabiulmursaleen.github.io/)"
+SOURCES = [
+    {
+        "id": "daily-campus",
+        "name": "দ্য ডেইলি ক্যাম্পাস",
+        "url": "https://thedailycampus.com/",
+        "domains": {"thedailycampus.com"},
+        "fallback_feeds": ["/feed", "/rss", "/rss.xml"],
+    },
+    {
+        "id": "dainik-shiksha",
+        "name": "দৈনিক শিক্ষা",
+        "url": "https://www.dainikshiksha.com/",
+        "domains": {"dainikshiksha.com", "www.dainikshiksha.com"},
+        "fallback_feeds": ["/feed/", "/feed", "/?feed=rss2", "/rss/"],
+    },
+    {
+        "id": "shiksha-barta",
+        "name": "শিক্ষাবার্তা",
+        "url": "https://shikshabarta.com/",
+        "domains": {"shikshabarta.com", "www.shikshabarta.com"},
+        "fallback_feeds": ["/feed/", "/feed", "/?feed=rss2", "/rss/"],
+    },
+]
+
+
+class FeedLinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "link":
+            return
+        values = {key.lower(): value or "" for key, value in attrs}
+        rel = values.get("rel", "").lower().split()
+        mime = values.get("type", "").lower()
+        href = values.get("href", "")
+        if "alternate" in rel and href and ("rss" in mime or "atom" in mime or "xml" in mime):
+            self.links.append(href)
+
+
+def request(url: str) -> bytes:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html;q=0.9"},
+    )
+    with urllib.request.urlopen(req, timeout=25) as response:
+        return response.read(5_000_000)
+
+
+def discover_feed_urls(source: dict) -> list[str]:
+    urls: list[str] = []
+    try:
+        page = request(source["url"]).decode("utf-8", errors="replace")
+        parser = FeedLinkParser()
+        parser.feed(page)
+        urls.extend(urllib.parse.urljoin(source["url"], item) for item in parser.links)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        print(f"Could not inspect {source['name']} homepage: {exc}")
+    urls.extend(urllib.parse.urljoin(source["url"], path) for path in source["fallback_feeds"])
+    return list(dict.fromkeys(urls))
+
+
+def child_text(element: ET.Element, names: tuple[str, ...]) -> str:
+    for child in list(element):
+        tag = child.tag.rsplit("}", 1)[-1].lower()
+        if tag in names:
+            return "".join(child.itertext()).strip()
+    return ""
+
+
+def article_link(element: ET.Element) -> str:
+    for child in list(element):
+        if child.tag.rsplit("}", 1)[-1].lower() != "link":
+            continue
+        href = child.attrib.get("href")
+        if href:
+            return href.strip()
+        if child.text:
+            return child.text.strip()
+    return child_text(element, ("guid", "id"))
+
+
+def parse_feed(payload: bytes, source: dict) -> list[dict]:
+    root = ET.fromstring(payload)
+    records = [element for element in root.iter() if element.tag.rsplit("}", 1)[-1].lower() in {"item", "entry"}]
+    output: list[dict] = []
+    seen: set[str] = set()
+    for record in records:
+        title = re.sub(r"\s+", " ", child_text(record, ("title",)))
+        raw_link = article_link(record)
+        if not title or not raw_link:
+            continue
+        href = urllib.parse.urljoin(source["url"], raw_link)
+        parsed = urllib.parse.urlparse(href)
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in source["domains"]:
+            continue
+        if href in seen:
+            continue
+        seen.add(href)
+        output.append({"title": title, "url": href})
+        if len(output) == 5:
+            break
+    return output
+
+
+def fetch_source(source: dict) -> list[dict]:
+    failures: list[str] = []
+    for feed_url in discover_feed_urls(source):
+        try:
+            parsed = parse_feed(request(feed_url), source)
+            if parsed:
+                print(f"Loaded {len(parsed)} headlines for {source['name']} from {feed_url}")
+                return parsed
+            failures.append(f"{feed_url}: no entries")
+        except (urllib.error.URLError, TimeoutError, ET.ParseError, ValueError) as exc:
+            failures.append(f"{feed_url}: {exc}")
+    raise RuntimeError(f"No usable feed for {source['name']}: {'; '.join(failures[-4:])}")
+
+
+def main() -> None:
+    previous = {}
+    if OUTPUT.exists():
+        try:
+            old_data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            previous = {source.get("id"): source for source in old_data.get("sources", [])}
+        except (OSError, json.JSONDecodeError, AttributeError):
+            previous = {}
+
+    result_sources = []
+    failures = []
+    for source in SOURCES:
+        prior = previous.get(source["id"], {})
+        try:
+            items = fetch_source(source)
+        except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
+            print(f"Feed refresh failed for {source['name']}: {exc}")
+            failures.append(source["id"])
+            items = prior.get("items", [])[:5]
+        result_sources.append({
+            "id": source["id"],
+            "name": source["name"],
+            "url": source["url"],
+            "items": items,
+        })
+
+    if failures and not any(source["items"] for source in result_sources):
+        raise RuntimeError("All headline feeds failed and no cached headlines are available")
+
+    document = {
+        "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "sources": result_sources,
+    }
+    OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

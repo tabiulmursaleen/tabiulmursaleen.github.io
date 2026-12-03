@@ -12,11 +12,14 @@ let current = 0;
 
 function showSlide(index){
 
-    slides.forEach(slide => slide.classList.remove("active"));
-    dots.forEach(dot => dot.classList.remove("active"));
-
-    slides[index].classList.add("active");
-    dots[index].classList.add("active");
+    if (!slides.length) return;
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === current));
+    dots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("active", dotIndex === current);
+        if (dotIndex === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+    });
 
 }
 

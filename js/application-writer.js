@@ -29,18 +29,12 @@ function banglaDateThenWeekday(value) {
   const weekday = new Intl.DateTimeFormat("bn-BD", { weekday: "long" }).format(date);
   return `${banglaDate(value)}, ${weekday}`;
 }
-function countLeaveWorkingDays(start, end) {
+function countLeaveCalendarDays(start, end) {
   const [startYear, startMonth, startDay] = start.split("-").map(Number);
   const [endYear, endMonth, endDay] = end.split("-").map(Number);
   const cursor = new Date(Date.UTC(startYear, startMonth - 1, startDay));
   const lastDay = Date.UTC(endYear, endMonth - 1, endDay);
-  let count = 0;
-  while (cursor.getTime() <= lastDay) {
-    const weekday = cursor.getUTCDay();
-    if (weekday !== 5 && weekday !== 6) count++;
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
-  }
-  return count;
+  return Math.floor((lastDay - cursor.getTime()) / 86400000) + 1;
 }
 function syncCalendarDateDisplays() {
   document.querySelectorAll('input.site-calendar-native[type="date"]').forEach((field) => {
@@ -178,9 +172,35 @@ $("multipleLeaveDays").addEventListener("change", (event) => {
   $("leaveRangeStart").required = multiple;
   $("leaveEnd").required = multiple;
   if (!multiple) { $("leaveRangeStart").value = ""; $("leaveEnd").value = ""; }
+  syncLeaveDateMinimums();
 });
 $("leaveRangeStart").min = localIso(today);
-$("leaveRangeStart").addEventListener("change", (event) => { $("leaveEnd").min = event.target.value || localIso(today); });
+$("leaveRangeStart").addEventListener("change", syncLeaveDateMinimums);
+$("leaveStart").addEventListener("change", syncLeaveDateMinimums);
+$("leaveEnd").addEventListener("change", syncLeaveDateMinimums);
+const usedLeaveApproval = $("usedLeaveApproval");
+const advanceLeaveApplication = $("advanceLeaveApplication");
+function syncLeaveDateMinimums() {
+  const boundary = localIso(new Date());
+  const usedLeave = usedLeaveApproval.checked;
+  const fields = [$("leaveStart"), $("leaveRangeStart"), $("leaveEnd")];
+  fields.forEach((field) => {
+    field.removeAttribute("min");
+    field.removeAttribute("max");
+    if (usedLeave) field.max = boundary;
+    else field.min = boundary;
+    if (field.value && (usedLeave ? field.value > boundary : field.value < boundary)) field.value = "";
+  });
+  const rangeStart = $("leaveRangeStart").value;
+  if (rangeStart) $("leaveEnd").min = usedLeave ? rangeStart : (rangeStart > boundary ? rangeStart : boundary);
+}
+[usedLeaveApproval, advanceLeaveApplication].forEach((checkbox) => checkbox.addEventListener("change", () => {
+  const otherCheckbox = checkbox === usedLeaveApproval ? advanceLeaveApplication : usedLeaveApproval;
+  if (checkbox.checked) otherCheckbox.checked = false;
+  else if (!otherCheckbox.checked) checkbox.checked = true;
+  syncLeaveDateMinimums();
+}));
+syncLeaveDateMinimums();
 
 $("buildLeaveApplication").addEventListener("click", () => {
   preview.classList.remove("other-application-preview");
@@ -188,18 +208,29 @@ $("buildLeaveApplication").addEventListener("click", () => {
   const multiple = $("multipleLeaveDays").checked;
   const start = multiple ? $("leaveRangeStart").value : $("leaveStart").value;
   const end = multiple ? $("leaveEnd").value : start;
+  const leaveReason = $("leaveReason").value;
   const person = (window.casualLeavePeople || []).find((item) => item.id === peopleSelect.value);
-  if (!formDate || !person || !start || (multiple && !end)) {
-    alert("আবেদনের তারিখ, শিক্ষক/কর্মচারী এবং ছুটির তারিখ নির্বাচন করুন।");
+  if (!formDate || !person || !start || (multiple && !end) || !leaveReason) {
+    alert("আবেদনের তারিখ, শিক্ষক/কর্মচারী, ছুটির কারণ এবং ছুটির তারিখ নির্বাচন করুন।");
     return;
   }
   if (end < start) { alert("ছুটির শেষ তারিখ শুরুর তারিখের আগে হতে পারবে না।"); return; }
+  const usedLeave = usedLeaveApproval.checked;
+  const boundary = localIso(new Date());
+  if (usedLeave ? (start > boundary || end > boundary) : (start < boundary || end < boundary)) {
+    alert(usedLeave ? "ভোগকৃত ছুটির তারিখ আজ বা তার আগের হতে হবে।" : "অগ্রিম ছুটির তারিখ আজ বা তার পরের হতে হবে।");
+    return;
+  }
   const startDateText = banglaDateThenWeekday(start);
   const endDateText = banglaDateThenWeekday(end);
-  const rangeSentence = multiple
-    ? `আগামী ${startDateText} থেকে ${endDateText} পর্যন্ত প্রতিষ্ঠানে উপস্থিত থাকতে পারব না।`
-    : `আগামী ${startDateText}-এ প্রতিষ্ঠানে উপস্থিত থাকতে পারব না।`;
-  const dayCount = countLeaveWorkingDays(start, end);
+  const rangeSentence = usedLeave
+    ? (multiple
+      ? `${leaveReason} আগামী ${startDateText} থেকে ${endDateText} পর্যন্ত আমি প্রতিষ্ঠানে উপস্থিত থাকতে পারিনি।`
+      : `${leaveReason} আগামী ${startDateText}-এ আমি প্রতিষ্ঠানে উপস্থিত থাকতে পারিনি।`)
+    : (multiple
+      ? `${leaveReason} আগামী ${startDateText} থেকে ${endDateText} পর্যন্ত আমার ছুটির প্রয়োজন।`
+      : `${leaveReason} আগামী ${startDateText}-এ আমার ছুটির প্রয়োজন।`);
+  const dayCount = countLeaveCalendarDays(start, end);
   const leaveDuration = multiple ? `উক্ত ${new Intl.NumberFormat("bn-BD").format(dayCount)} দিনের` : "উক্ত দিনের";
   const designation = person.designation || person.role || "";
   const subject = person.personType === "teacher" ? String(person.subject || person.subjectName || "").trim() : "";
@@ -210,7 +241,7 @@ $("buildLeaveApplication").addEventListener("click", () => {
     <div class="recipient">বরাবর<br>${escapeHtml(receiver)}<br>তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ<br>টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা।</div>
     <p class="letter-title">বিষয়: নৈমিত্তিক ছুটির আবেদন।</p>
     <p class="letter-title salutation">জনাব,</p>
-    <p class="letter-body">যথাযথ সম্মান প্রদর্শনপূর্বক বিনীত নিবেদন এই যে, আমি <strong>${escapeHtml(person.name)}</strong>, আপনার প্রতিষ্ঠানে ${escapeHtml(designationWithSubject ? `${designationWithSubject} হিসেবে` : "কর্মচারী হিসেবে")} কর্মরত আছি। আমি ব্যক্তিগত কারণে ${rangeSentence}</p>
+    <p class="letter-body">যথাযথ সম্মান প্রদর্শনপূর্বক বিনীত নিবেদন এই যে, আমি <strong>${escapeHtml(person.name)}</strong>, আপনার প্রতিষ্ঠানে ${escapeHtml(designationWithSubject ? `${designationWithSubject} হিসেবে` : "কর্মচারী হিসেবে")} কর্মরত আছি। ${rangeSentence}</p>
     <p class="letter-body">অতএব, মহোদয়ের নিকট বিনীত প্রার্থনা, আমাকে ${leaveDuration} জন্য নৈমিত্তিক ছুটি প্রদান করে বাধিত করবেন।</p>
     <div class="signoff"><p class="signoff-intro">বিনীত নিবেদক</p><div class="signature-line"></div><p>${escapeHtml(person.name)}</p><p>${escapeHtml(designationWithSubject)}</p><p>মোবাইল: ${escapeHtml(banglaDigits(person.phone || ""))}</p><p>তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</p><p>টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা।</p></div>`;
   preview.hidden = false;
@@ -458,6 +489,7 @@ $("printLeaveApplication").addEventListener("click", async () => {
 });
 window.addEventListener("afterprint", () => document.body.classList.remove("application-printing"));
 const applicationDraftKey = "tmn-application-writer-draft-v1";
+const leaveTypeDefaultKey = "tmn-leave-type-default-used-v1";
 const applicationDraftControls = Array.from(writer.querySelectorAll("#casualLeaveEditor input, #casualLeaveEditor select, #casualLeaveEditor textarea, #otherApplicationPanel input, #otherApplicationPanel select, #otherApplicationPanel textarea"));
 function saveApplicationDraft() {
   try {
@@ -475,7 +507,18 @@ function restoreApplicationDraft() {
   let draft;
   try { draft = JSON.parse(localStorage.getItem(applicationDraftKey) || "null"); }
   catch { return; }
-  if (!draft || !draft.fields) return;
+  let applyNewLeaveDefault = false;
+  try { applyNewLeaveDefault = localStorage.getItem(leaveTypeDefaultKey) !== "1"; } catch { /* Use the page default. */ }
+  if (!draft || !draft.fields) {
+    if (applyNewLeaveDefault) {
+      try { localStorage.setItem(leaveTypeDefaultKey, "1"); } catch { /* The page default is already selected. */ }
+    }
+    return;
+  }
+  if (applyNewLeaveDefault) {
+    draft.fields.usedLeaveApproval = true;
+    draft.fields.advanceLeaveApplication = false;
+  }
   const activeTypeButton = document.querySelector(`[data-application-type="${draft.activeType === "other" ? "other" : "casual"}"]`);
   activeTypeButton?.click();
   applicationDraftControls.forEach((field) => {
@@ -489,6 +532,9 @@ function restoreApplicationDraft() {
     field.dispatchEvent(new Event("input", { bubbles: true }));
     field.dispatchEvent(new Event("change", { bubbles: true }));
   });
+  if (applyNewLeaveDefault) {
+    try { localStorage.setItem(leaveTypeDefaultKey, "1"); } catch { /* Keep the default for the current page. */ }
+  }
 }
 restoreApplicationDraft();
 syncCalendarDateDisplays();

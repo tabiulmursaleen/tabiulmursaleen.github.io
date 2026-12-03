@@ -1,0 +1,43 @@
+name: Refresh homepage news headlines
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "news-headlines.json"
+      - "scripts/update-homepage-news.py"
+      - ".github/workflows/update-homepage-news.yml"
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch latest headlines
+        run: python scripts/update-homepage-news.py
+
+      - name: Publish updated headline cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news-headlines.json
+          if git diff --cached --quiet; then
+            echo "No headline changes to publish."
+            exit 0
+          fi
+          git commit -m "Refresh homepage news headlines"
+          git push

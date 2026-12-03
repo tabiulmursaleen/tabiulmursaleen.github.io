@@ -1,0 +1,8 @@
+{
+  "updatedAt": null,
+  "sources": [
+    { "id": "daily-campus", "name": "দ্য ডেইলি ক্যাম্পাস", "url": "https://thedailycampus.com/", "items": [] },
+    { "id": "dainik-shiksha", "name": "দৈনিক শিক্ষা", "url": "https://www.dainikshiksha.com/", "items": [] },
+    { "id": "shiksha-barta", "name": "শিক্ষাবার্তা", "url": "https://shikshabarta.com/", "items": [] }
+  ]
+}

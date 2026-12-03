@@ -4671,3 +4671,34 @@ a.trade-card{
         background: linear-gradient(135deg, #3b719e, #285780);
     }
 }
+
+/* Home feature: clean image slider with latest news headlines */
+.home-feature-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:22px;align-items:stretch;width:min(1200px,calc(100% - 36px));margin:22px auto 28px}
+.home-feature-layout .hero-slider{width:100%;height:clamp(330px,34vw,440px);overflow:hidden;border-radius:12px;background:#fff}
+.home-feature-layout .slides,.home-feature-layout .slide{width:100%;height:100%}
+.home-feature-layout .slide{display:grid;place-items:center;opacity:0;transition:opacity .65s ease}
+.home-feature-layout .slide.active{opacity:1}
+.home-feature-layout .slide-main{position:relative;inset:auto;display:block;width:100%;height:100%;object-fit:contain;z-index:1;filter:none;transform:none}
+.home-feature-layout .dots{bottom:10px;gap:8px;padding:6px 10px;border:1px solid #dce5ec;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(24,61,99,.12)}
+.home-feature-layout .dot{width:10px;height:10px;padding:0;border:1px solid #8094a8;background:#d7e0e8}
+.home-feature-layout .dot.active{border-color:#183d63;background:#183d63;transform:scale(1.18)}
+.home-feature-layout .dot:focus-visible{outline:2px solid #c79b42;outline-offset:3px}
+.home-headlines{display:flex;min-width:0;height:clamp(330px,34vw,440px);flex-direction:column;overflow:hidden;border:1px solid #d4e0e9;border-radius:12px;background:linear-gradient(160deg,#fff 0%,#f5f8fb 100%);box-shadow:0 5px 18px rgba(24,61,99,.09)}
+.home-headlines-heading{display:flex;align-items:center;gap:10px;padding:14px 17px;border-bottom:2px solid #d1ad62;background:linear-gradient(110deg,#183d63,#285780);color:#fff}
+.home-headlines-heading>span{font-size:20px}
+.home-headlines-heading h2{margin:0;color:inherit;font-size:19px;line-height:1.35}
+.home-headlines-content{min-height:0;overflow:auto;padding:7px 14px 12px;scrollbar-color:#b9c8d5 transparent;scrollbar-width:thin}
+.home-news-source{padding:7px 0 5px}
+.home-news-source+.home-news-source{border-top:1px solid #dce5ec}
+.home-news-source-title{display:flex;align-items:center;gap:8px;margin:0 0 3px;color:#183d63;font-size:15px;font-weight:700;line-height:1.4}
+.home-news-source-title::before{content:"";width:4px;height:16px;border-radius:4px;background:#c79b42}
+.home-news-list{margin:0;padding:0;list-style:none}
+.home-news-item{position:relative;padding:5px 0 5px 16px;border-bottom:1px dashed #e1e8ee}
+.home-news-item:last-child{border-bottom:0}
+.home-news-item::before{position:absolute;top:13px;left:2px;width:6px;height:6px;border-radius:50%;background:#c79b42;content:""}
+.home-news-item a{display:block;color:#2f4f6e;font-size:14px;font-weight:600;line-height:1.45;text-decoration:none}
+.home-news-item a:hover,.home-news-item a:focus-visible{color:#183d63;text-decoration:underline;text-underline-offset:2px}
+.home-headlines-loading,.home-headlines-empty{margin:0;padding:12px 3px;color:#65778a;font-size:14px;line-height:1.5}
+@media(max-width:900px){.home-feature-layout{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:14px;width:min(calc(100% - 28px),1200px)}.home-feature-layout .hero-slider,.home-headlines{height:360px}.home-headlines-heading{padding:12px 13px}.home-headlines-content{padding:6px 11px 10px}.home-news-item a{font-size:13px}}
+@media(max-width:680px){.home-feature-layout{grid-template-columns:minmax(0,1fr);gap:12px;width:calc(100% - 24px);margin:14px auto 22px}.home-feature-layout .hero-slider{height:auto;aspect-ratio:16/9;min-height:200px;max-height:300px;border-radius:10px}.home-headlines{height:auto;max-height:620px;border-radius:10px}.home-headlines-heading{padding:10px 12px}.home-headlines-heading h2{font-size:17px}.home-headlines-content{padding:5px 12px 9px}.home-news-source{padding:7px 0 4px}.home-news-source-title{font-size:14px}.home-news-item{padding:5px 0 5px 15px}.home-news-item a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.home-feature-layout .slide{transition:none}.home-feature-layout .dot{transition:none}}

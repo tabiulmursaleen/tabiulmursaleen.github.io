@@ -13,7 +13,7 @@
 <meta name="description"
 content="তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজের অফিসিয়াল ওয়েবসাইট">
 
-<link rel="stylesheet" href="css/style.css?v=20261030-home-hero1">
+<link rel="stylesheet" href="css/style.css?v=20261203-home-slider-news">
 
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
@@ -138,80 +138,65 @@ content="তাবিউল মুরসালীন নগর কারিগ�
         </div>
     </div>
 </section>
-<!-- ========= Hero Slider ========= -->
-
-<section class="hero-slider">
+<!-- ========= Hero Slider and Live Headlines ========= -->
+<section class="home-feature-layout" aria-label="প্রতিষ্ঠানের ছবি ও সর্বশেষ সংবাদ">
+<section class="hero-slider" aria-label="প্রতিষ্ঠানের ছবি">
 
     <div class="slides">
 
         <div class="slide active">
 
-    <img class="slide-bg" src="images/slider/slide1.jpg" alt="">
-
-    <img class="slide-main" src="images/slider/slide1.jpg" alt="">
+    <img class="slide-main" src="images/slider/slide1.jpg" alt="প্রতিষ্ঠানের কার্যক্রম">
 
 </div>
 
         <div class="slide">
 
-    <img class="slide-bg" src="images/slider/slide2.jpg" alt="">
-
-    <img class="slide-main" src="images/slider/slide2.jpg" alt="">
+    <img class="slide-main" src="images/slider/slide2.jpg" alt="প্রতিষ্ঠানের কার্যক্রম" loading="lazy">
 
 </div>
 
         <div class="slide">
 
-    <img class="slide-bg" src="images/slider/slide3.jpg" alt="">
-
-    <img class="slide-main" src="images/slider/slide3.jpg" alt="">
+    <img class="slide-main" src="images/slider/slide3.jpg" alt="প্রতিষ্ঠানের কার্যক্রম" loading="lazy">
 
 </div>
 
         <div class="slide">
 
-    <img class="slide-bg" src="images/slider/slide4.jpg" alt="">
-
-    <img class="slide-main" src="images/slider/slide4.jpg" alt="">
+    <img class="slide-main" src="images/slider/slide4.jpg" alt="প্রতিষ্ঠানের কার্যক্রম" loading="lazy">
 
 </div>
 
         <div class="slide">
 
-    <img class="slide-bg" src="images/slider/slide5.jpg" alt="">
-
-    <img class="slide-main" src="images/slider/slide5.jpg" alt="">
+    <img class="slide-main" src="images/slider/slide5.jpg" alt="প্রতিষ্ঠানের কার্যক্রম" loading="lazy">
 
 </div>
 
         <div class="slide">
 
-    <img class="slide-bg" src="images/slider/slide6.jpg" alt="">
-
-    <img class="slide-main" src="images/slider/slide6.jpg" alt="">
+    <img class="slide-main" src="images/slider/slide6.jpg" alt="প্রতিষ্ঠানের কার্যক্রম" loading="lazy">
 
 </div>
 
     </div>
-
-    <!-- Previous -->
-    <button class="prev">&#10094;</button>
-
-    <!-- Next -->
-    <button class="next">&#10095;</button>
 
     <!-- Dots -->
-    <div class="dots">
-
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-
+    <div class="dots" aria-label="ছবি নির্বাচন">
+        <button class="dot active" type="button" aria-label="১ নম্বর ছবি দেখান" aria-current="true"></button>
+        <button class="dot" type="button" aria-label="২ নম্বর ছবি দেখান"></button>
+        <button class="dot" type="button" aria-label="৩ নম্বর ছবি দেখান"></button>
+        <button class="dot" type="button" aria-label="৪ নম্বর ছবি দেখান"></button>
+        <button class="dot" type="button" aria-label="৫ নম্বর ছবি দেখান"></button>
+        <button class="dot" type="button" aria-label="৬ নম্বর ছবি দেখান"></button>
     </div>
 
+</section>
+<aside class="home-headlines" aria-labelledby="homeHeadlinesTitle">
+    <header class="home-headlines-heading"><span aria-hidden="true">📰</span><h2 id="homeHeadlinesTitle">সর্বশেষ সংবাদ শিরোনাম</h2></header>
+    <div id="homeHeadlinesContent" class="home-headlines-content" aria-live="polite"><p class="home-headlines-loading">সর্বশেষ শিরোনাম লোড হচ্ছে…</p></div>
+</aside>
 </section>
 
 <!-- ========= Principal Message ========= -->
@@ -566,7 +551,8 @@ content="তাবিউল মুরসালীন নগর কারিগ�
 </footer>
 <script src="js/teachers-data.js?v=20261023-private-dob1"></script>
 <script src="js/home-teachers.js?v=20261020-1"></script>
-<script src="js/script.js?v=20261025-mobile-menu-flow20"></script>
+<script src="js/script.js?v=20261203-slider-dots"></script>
+<script src="js/homepage-news.js?v=20261203-live-headlines1"></script>
 <script type="module" src="js/public-community.js?v=20261022-gallery-order1"></script>
 <script type="module" src="js/public-notices.js"></script>
 </body>
