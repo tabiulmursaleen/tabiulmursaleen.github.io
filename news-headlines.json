@@ -5,13 +5,55 @@
       "id": "daily-campus",
       "name": "দ্য ডেইলি ক্যাম্পাস",
       "url": "https://thedailycampus.com/",
-      "items": []
+      "items": [
+        {
+          "title": "পাঠ্যবইয়ে প্রথমবারের মতো ৫ শাসনামল, মুক্তিযুদ্ধে জিয়াউর রহমানের কৃতিত্ব ফিরেছে",
+          "url": "https://thedailycampus.com/education-ministry/285323"
+        },
+        {
+          "title": "রাজনৈতিক পরিচয়ে শিক্ষক-শিক্ষার্থীদের ওপর সহিংসতা ও বঞ্চনার ঘটনায় উদ্বেগ জাতিসংঘের",
+          "url": "https://thedailycampus.com/education-medium/285343"
+        },
+        {
+          "title": "পদত্যাগ করেছেন পিএসসির সদস্য মো. আনোয়ারুল ইসলাম",
+          "url": "https://thedailycampus.com/psc/285322"
+        },
+        {
+          "title": "শিক্ষাপ্রতিষ্ঠান প্রতিষ্ঠায়ও পূর্ব পাকিস্তানের প্রতি বৈষম্য",
+          "url": "https://thedailycampus.com/education-movement/285341"
+        },
+        {
+          "title": "সহকারী প্রধান শিক্ষক হলেন ২১২ শিক্ষক, তালিকা দেখুন এখানে",
+          "url": "https://thedailycampus.com/career/285367"
+        }
+      ]
     },
     {
       "id": "dainik-shiksha",
       "name": "দৈনিক শিক্ষা",
       "url": "https://www.dainikshiksha.com/",
-      "items": []
+      "items": [
+        {
+          "title": "শিক্ষাপ্রতিষ্ঠানে কালেমা তাইয়্যেবা প্রদর্শনের কারিগরি বিবরণ দেখুন",
+          "url": "https://www.dainikshiksha.com/bn/news/see-the-technical-specifications-for-displaying-the-kalima-tayyibah-in-educational-institutions-392374"
+        },
+        {
+          "title": "হাইস্কুলের সহকারী প্রধানের দায়িত্ব পেলেন ২১২ শিক্ষক, মানতে হবে ৮ শর্ত",
+          "url": "https://www.dainikshiksha.com/bn/news/212-teachers-appointed-as-assistant-headmasters-of-high-schools-must-comply-with-8-conditions-392369"
+        },
+        {
+          "title": "সব শিক্ষাপ্রতিষ্ঠানে বিজয় দিবস উদযাপনে নির্দেশনা, ফিরছে কুচকাওয়াজ",
+          "url": "https://www.dainikshiksha.com/bn/news/directives-issued-for-victory-day-celebrations-in-all-educational-institutions-parades-to-return-392351"
+        },
+        {
+          "title": "মাদ্রাসা শিক্ষকদের নভেম্বরের বেতন যেদিন",
+          "url": "https://www.dainikshiksha.com/bn/news/the-day-madrasa-teachers-will-receive-their-november-salaries-392316"
+        },
+        {
+          "title": "শিক্ষার্থীদের অনুপস্থিতিতে প্রতিষ্ঠানপ্রধানের বিরুদ্ধে ব্যবস্থা নেয়ার পক্ষে ৫০ শতাংশ",
+          "url": "https://www.dainikshiksha.com/bn/news/50-percent-are-in-favor-of-taking-action-against-the-head-of-an-institution-in-the-event-of-student-absenteeism-392357"
+        }
+      ]
     },
     {
       "id": "shiksha-barta",

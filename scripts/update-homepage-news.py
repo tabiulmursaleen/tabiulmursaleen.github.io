@@ -29,6 +29,7 @@ SOURCES = [
         "name": "দৈনিক শিক্ষা",
         "url": "https://www.dainikshiksha.com/",
         "domains": {"dainikshiksha.com", "www.dainikshiksha.com"},
+        "homepage_article_path": ("bn", "news"),
         "fallback_feeds": ["/feed/", "/feed", "/?feed=rss2", "/rss/", "/rss.xml", "/atom.xml"],
     },
     {
@@ -154,7 +155,7 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
     parser = ArticleLinkParser()
     parser.feed(payload.decode("utf-8", errors="replace"))
     ignored_path_parts = {
-        "about", "author", "category", "contact", "login", "page", "privacy",
+        "about", "author", "category", "contact", "login", "page", "privacy", "section",
         "search", "tag", "terms", "video", "photo", "gallery", "archive",
     }
     output: list[dict] = []
@@ -170,6 +171,15 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
         parts = [part.lower() for part in parsed.path.split("/") if part]
         if len(parts) < 2 or any(part in ignored_path_parts for part in parts):
             continue
+        # Daily Campus articles use /<category>/<numeric-article-id>; a section
+        # landing page such as /section/technical/114 must never become a headline.
+        if source["id"] == "daily-campus" and not parts[-1].isdigit():
+            continue
+        expected_path = source.get("homepage_article_path")
+        if expected_path and tuple(parts[:len(expected_path)]) != expected_path:
+            continue
+        if source["id"] == "dainik-shiksha" and not re.search(r"-\d+$", parts[-1]):
+            continue
         if href in seen:
             continue
         seen.add(href)
@@ -181,6 +191,26 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
 
 def fetch_source(source: dict) -> list[dict]:
     failures: list[str] = []
+    # The Daily Campus homepage is the requested source; its generic RSS may
+    # point to a section/category feed, so prefer the homepage's lead stories.
+    if source["id"] == "daily-campus":
+        try:
+            headlines = parse_homepage(request(source["url"]), source)
+            if headlines:
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
+                return headlines
+            failures.append("homepage: no article links found")
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            failures.append(f"homepage: {exc}")
+    if source["id"] == "dainik-shiksha":
+        try:
+            headlines = parse_homepage(request(source["url"]), source)
+            if headlines:
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
+                return headlines
+            failures.append("homepage: no article links found")
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            failures.append(f"homepage: {exc}")
     for feed_url in discover_feed_urls(source):
         try:
             parsed = parse_feed(request(feed_url), source)
