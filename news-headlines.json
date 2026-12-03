@@ -1,16 +1,11 @@
 {
-  "updatedAt": "2026-12-03T17:14:55+00:00",
+  "updatedAt": "2026-12-03T18:05:41+00:00",
   "sources": [
     {
       "id": "daily-campus",
       "name": "দ্য ডেইলি ক্যাম্পাস",
       "url": "https://thedailycampus.com/",
       "items": [
-        {
-<<<<<<< HEAD
-          "title": "পাঠ্যবইয়ে প্রথমবারের মতো ৫ শাসনামল, মুক্তিযুদ্ধে জিয়াউর রহমানের কৃতিত্ব ফিরেছে",
-          "url": "https://thedailycampus.com/education-ministry/285323"
-        },
         {
           "title": "রাজনৈতিক পরিচয়ে শিক্ষক-শিক্ষার্থীদের ওপর সহিংসতা ও বঞ্চনার ঘটনায় উদ্বেগ জাতিসংঘের",
           "url": "https://thedailycampus.com/education-medium/285343"
@@ -26,26 +21,10 @@
         {
           "title": "সহকারী প্রধান শিক্ষক হলেন ২১২ শিক্ষক, তালিকা দেখুন এখানে",
           "url": "https://thedailycampus.com/career/285367"
-=======
-          "title": "উপানুষ্ঠানিক",
-          "url": "https://thedailycampus.com/section/nonformal/116"
         },
         {
-          "title": "ইংরেজি মাধ্যম",
-          "url": "https://thedailycampus.com/section/english-medium/117"
-        },
-        {
-          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/universities/2"
-        },
-        {
-          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
-          "url": "https://thedailycampus.com/section/engineering-university/3"
-        },
-        {
-          "title": "সরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/public-university/4"
->>>>>>> f6b16e860eadc6f5631f4b57684f4cf0e0c9ae01
+          "title": "পাঠ্যবইয়ে প্রথমবারের মতো ৫ শাসনামল, মুক্তিযুদ্ধে জিয়াউর রহমানের কৃতিত্ব ফিরেছে",
+          "url": "https://thedailycampus.com/education-ministry/285323"
         }
       ]
     },
@@ -53,28 +32,7 @@
       "id": "dainik-shiksha",
       "name": "দৈনিক শিক্ষা",
       "url": "https://www.dainikshiksha.com/",
-      "items": [
-        {
-          "title": "শিক্ষাপ্রতিষ্ঠানে কালেমা তাইয়্যেবা প্রদর্শনের কারিগরি বিবরণ দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/see-the-technical-specifications-for-displaying-the-kalima-tayyibah-in-educational-institutions-392374"
-        },
-        {
-          "title": "হাইস্কুলের সহকারী প্রধানের দায়িত্ব পেলেন ২১২ শিক্ষক, মানতে হবে ৮ শর্ত",
-          "url": "https://www.dainikshiksha.com/bn/news/212-teachers-appointed-as-assistant-headmasters-of-high-schools-must-comply-with-8-conditions-392369"
-        },
-        {
-          "title": "সব শিক্ষাপ্রতিষ্ঠানে বিজয় দিবস উদযাপনে নির্দেশনা, ফিরছে কুচকাওয়াজ",
-          "url": "https://www.dainikshiksha.com/bn/news/directives-issued-for-victory-day-celebrations-in-all-educational-institutions-parades-to-return-392351"
-        },
-        {
-          "title": "মাদ্রাসা শিক্ষকদের নভেম্বরের বেতন যেদিন",
-          "url": "https://www.dainikshiksha.com/bn/news/the-day-madrasa-teachers-will-receive-their-november-salaries-392316"
-        },
-        {
-          "title": "শিক্ষার্থীদের অনুপস্থিতিতে প্রতিষ্ঠানপ্রধানের বিরুদ্ধে ব্যবস্থা নেয়ার পক্ষে ৫০ শতাংশ",
-          "url": "https://www.dainikshiksha.com/bn/news/50-percent-are-in-favor-of-taking-action-against-the-head-of-an-institution-in-the-event-of-student-absenteeism-392357"
-        }
-      ]
+      "items": []
     },
     {
       "id": "shiksha-barta",
@@ -82,24 +40,24 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
+          "title": "ভুয়া প্রতিবন্ধী সার্টিফিকেটে শিক্ষকের চাকরি, ফেরত দিতে হবে ১১ বছরের বেতন-ভাতা",
+          "url": "https://shikshabarta.com/242616/"
+        },
+        {
+          "title": "মেডিকেল ভর্তি: ৫ কলেজের কার্যক্রম স্থগিত, কয়েকটির আসন কমলো",
+          "url": "https://shikshabarta.com/242615/"
+        },
+        {
+          "title": "৯ম গ্রেড পেলেন ১৬০ শিক্ষক, দেখুন তালিকা",
+          "url": "https://shikshabarta.com/242614/"
+        },
+        {
+          "title": "সরকারি মাধ্যমিকের ২০৭ শিক্ষক পেলেন সহকারী প্রধানের দায়িত্ব",
+          "url": "https://shikshabarta.com/242613/"
+        },
+        {
           "title": "পাঠ্যবই এক মাস আগেই পৌঁছেছে উপজেলায় ২৪ ডিসেম্বর বিতরণ উৎসব",
           "url": "https://shikshabarta.com/242612/"
-        },
-        {
-          "title": "গাংনীতে মাদরাসা সুপার ও সহকারী ঢাকা থেকে ডিবি পুলিশের হাতে আটক",
-          "url": "https://shikshabarta.com/242608/"
-        },
-        {
-          "title": "মাউশি রাজশাহীর ডিডি ও জেলা শিক্ষা কর্মকর্তা স্ট্যান্ড রিলিজ",
-          "url": "https://shikshabarta.com/242606/"
-        },
-        {
-          "title": "২০২৭ সালের হজ নিবন্ধন শুরু, যেভাবে করতে হবে আবেদন",
-          "url": "https://shikshabarta.com/242605/"
-        },
-        {
-          "title": "এমপিওভুক্ত শিক্ষকদের সামাজিক যোগাযোগ মাধ্যম ব্যবহার বিধি নিষেধ যুক্ত করার প্রস্তাব",
-          "url": "https://shikshabarta.com/242604/"
         }
       ]
     }
