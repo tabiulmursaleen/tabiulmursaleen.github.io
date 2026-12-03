@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:06:39+00:00",
+  "updatedAt": "2026-12-03T17:14:55+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,7 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+<<<<<<< HEAD
           "title": "পাঠ্যবইয়ে প্রথমবারের মতো ৫ শাসনামল, মুক্তিযুদ্ধে জিয়াউর রহমানের কৃতিত্ব ফিরেছে",
           "url": "https://thedailycampus.com/education-ministry/285323"
         },
@@ -25,6 +26,26 @@
         {
           "title": "সহকারী প্রধান শিক্ষক হলেন ২১২ শিক্ষক, তালিকা দেখুন এখানে",
           "url": "https://thedailycampus.com/career/285367"
+=======
+          "title": "উপানুষ্ঠানিক",
+          "url": "https://thedailycampus.com/section/nonformal/116"
+        },
+        {
+          "title": "ইংরেজি মাধ্যম",
+          "url": "https://thedailycampus.com/section/english-medium/117"
+        },
+        {
+          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/universities/2"
+        },
+        {
+          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
+          "url": "https://thedailycampus.com/section/engineering-university/3"
+        },
+        {
+          "title": "সরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/public-university/4"
+>>>>>>> f6b16e860eadc6f5631f4b57684f4cf0e0c9ae01
         }
       ]
     },
