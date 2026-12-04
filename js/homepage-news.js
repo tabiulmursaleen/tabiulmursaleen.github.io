@@ -90,6 +90,17 @@
     }
   }
 
+  function formatPublishedAt(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return raw;
+    return new Intl.DateTimeFormat("bn-BD", {
+      timeZone: "Asia/Dhaka", day: "2-digit", month: "long", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: true
+    }).format(parsed);
+  }
+
   function render(data) {
     const dataSources = Array.isArray(data?.sources) ? data.sources : [];
     const groups = fallbackSources.map((fallback) => {
@@ -121,6 +132,14 @@
         link.textContent = title;
         link.title = title;
         row.append(link);
+        const publishedAt = formatPublishedAt(item.publishedAt);
+        if (publishedAt) {
+          const time = document.createElement("time");
+          time.className = "home-news-published";
+          time.textContent = `প্রকাশকাল: ${publishedAt}`;
+          if (!Number.isNaN(new Date(item.publishedAt).getTime())) time.dateTime = new Date(item.publishedAt).toISOString();
+          row.append(time);
+        }
         list.append(row);
       });
       if (list.children.length) section.append(list);
@@ -157,5 +176,5 @@
   window.setInterval(updateLocalDateTime, 30 * 1000);
   window.setInterval(rotateDateCard, 3 * 1000);
   loadHeadlines();
-  window.setInterval(loadHeadlines, 15 * 60 * 1000);
+  window.setInterval(loadHeadlines, 5 * 60 * 1000);
 })();

@@ -85,6 +85,156 @@ class ArticleLinkParser(HTMLParser):
             self._text = []
 
 
+class DailyCampusLeadParser(HTMLParser):
+    """Read the first article link inside section.mt-3's first .col-12."""
+
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[str] = []
+        self.section_depth: int | None = None
+        self.column_depth: int | None = None
+        self.first_column_found = False
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        depth = len(self.stack) + 1
+        values = {key.lower(): value or "" for key, value in attrs}
+        classes = set(values.get("class", "").lower().split())
+        if self.section_depth is None and tag == "section" and "mt-3" in classes:
+            self.section_depth = depth
+        elif self.section_depth is not None and not self.first_column_found and tag == "div" and "col-12" in classes:
+            self.column_depth = depth
+            self.first_column_found = True
+
+        if self.column_depth is not None and tag == "a":
+            self._href = values.get("href") or None
+            self._text = []
+        if tag not in self.VOID_TAGS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None and self.column_depth is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag == "a" and self._href:
+            title = re.sub(r"\s+", " ", " ".join(self._text)).strip()
+            if title:
+                self.links.append((self._href, title))
+            self._href = None
+            self._text = []
+
+        match_index = next((index for index in range(len(self.stack) - 1, -1, -1) if self.stack[index] == tag), None)
+        if match_index is None:
+            return
+        depth = match_index + 1
+        del self.stack[match_index:]
+        if depth == self.column_depth:
+            self.column_depth = None
+        if depth == self.section_depth:
+            self.section_depth = None
+
+
+class PublishedTimeParser(HTMLParser):
+    """Find the article's own publication time from metadata or visible date text."""
+
+    MONTHS = (
+        "জানুয়ারি|জানুয়ারি|ফেব্রুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর|"
+        "January|February|March|April|May|June|July|August|September|October|November|December"
+    )
+    DATE_TEXT = re.compile(
+        rf"(?<!\d)(?:(?:[0-9০-৯]{{1,2}})\s+(?:{MONTHS})\s+[0-9০-৯]{{4}}|"
+        rf"(?:{MONTHS})\s+[0-9০-৯]{{1,2}},?\s+[0-9০-৯]{{4}})[,]?\s+"
+        rf"(?:[0-9০-৯]{{1,2}}):[0-9০-৯]{{2}}\s*(?:AM|PM|am|pm|পূর্বাহ্ণ|অপরাহ্ণ)?",
+        re.IGNORECASE,
+    )
+    META_KEYS = {
+        "article:published_time", "datepublished", "parsely-pub-date", "pubdate",
+        "publication_date", "publish-date", "dc.date.issued",
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.values: list[str] = []
+        self.visible_text: list[str] = []
+        self.in_time = False
+        self.time_text: list[str] = []
+        self.in_script = False
+        self.script_text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {key.lower(): value or "" for key, value in attrs}
+        if tag.lower() == "meta":
+            key = (values.get("property") or values.get("name") or values.get("itemprop") or "").lower()
+            content = values.get("content", "").strip()
+            if key in self.META_KEYS and content:
+                self.values.append(content)
+        elif tag.lower() == "time":
+            self.in_time = True
+            self.time_text = []
+            if values.get("datetime"):
+                self.values.append(values["datetime"].strip())
+        elif tag.lower() == "script" and values.get("type", "").split(";")[0].strip().lower() == "application/ld+json":
+            self.in_script = True
+            self.script_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self.in_time:
+            self.time_text.append(data)
+        if self.in_script:
+            self.script_text.append(data)
+        elif data.strip():
+            self.visible_text.append(data.strip())
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "time" and self.in_time:
+            value = re.sub(r"\s+", " ", " ".join(self.time_text)).strip()
+            if value:
+                self.values.append(value)
+            self.in_time = False
+        if tag.lower() == "script" and self.in_script:
+            try:
+                structured = json.loads("".join(self.script_text))
+                self.values.extend(self._json_dates(structured))
+            except (json.JSONDecodeError, TypeError):
+                pass
+            self.in_script = False
+
+    @classmethod
+    def _json_dates(cls, value) -> list[str]:
+        found: list[str] = []
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key.lower() in {"datepublished", "datecreated"} and isinstance(item, str):
+                    found.append(item.strip())
+                else:
+                    found.extend(cls._json_dates(item))
+        elif isinstance(value, list):
+            for item in value:
+                found.extend(cls._json_dates(item))
+        return found
+
+    def publication_time(self) -> str | None:
+        for value in self.values:
+            if re.search(r"[0-9০-৯]{1,2}:[0-9০-৯]{2}", value):
+                return value
+        visible = re.sub(r"\s+", " ", " ".join(self.visible_text))
+        match = self.DATE_TEXT.search(visible)
+        if match:
+            return match.group(0).strip()
+        return next((value for value in self.values if value), None)
+
+
 def request(url: str) -> bytes:
     req = urllib.request.Request(
         url,
@@ -145,7 +295,11 @@ def parse_feed(payload: bytes, source: dict) -> list[dict]:
         if href in seen:
             continue
         seen.add(href)
-        output.append({"title": title, "url": href})
+        item = {"title": title, "url": href}
+        published_at = child_text(record, ("pubdate", "published", "updated", "issued"))
+        if published_at:
+            item["publishedAt"] = published_at
+        output.append(item)
         if len(output) == 5:
             break
     return output
@@ -186,6 +340,50 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
         output.append({"title": title, "url": href})
         if len(output) == 5:
             break
+    return output
+
+
+def parse_daily_campus_lead(payload: bytes, source: dict) -> list[dict]:
+    parser = DailyCampusLeadParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    for raw_link, title in parser.links:
+        href = urllib.parse.urljoin(source["url"], raw_link)
+        parsed = urllib.parse.urlparse(href)
+        if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
+            continue
+        parts = [part.lower() for part in parsed.path.split("/") if part]
+        if len(parts) < 2 or not parts[-1].isdigit():
+            continue
+        href = parsed._replace(scheme="https").geturl()
+        return [{"title": title, "url": href}]
+    return []
+
+
+def article_publication_time(payload: bytes) -> str | None:
+    parser = PublishedTimeParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    return parser.publication_time()
+
+
+def add_publication_times(items: list[dict], previous_items: list[dict]) -> list[dict]:
+    previous_times = {
+        item.get("url"): item.get("publishedAt")
+        for item in previous_items
+        if item.get("url") and item.get("publishedAt")
+    }
+    output = []
+    for item in items:
+        enriched = dict(item)
+        if not enriched.get("publishedAt"):
+            enriched["publishedAt"] = previous_times.get(enriched.get("url"))
+        if not enriched.get("publishedAt") and enriched.get("url"):
+            try:
+                enriched["publishedAt"] = article_publication_time(request(enriched["url"]))
+            except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+                print(f"Could not read publication time for {enriched['url']}: {exc}")
+        if not enriched.get("publishedAt"):
+            enriched.pop("publishedAt", None)
+        output.append(enriched)
     return output
 
 
@@ -268,7 +466,11 @@ def fetch_source(source: dict) -> list[dict]:
     # point to a section/category feed, so prefer the homepage's lead stories.
     if source["id"] == "daily-campus":
         try:
-            headlines = parse_homepage(request(source["url"]), source)
+            homepage = request(source["url"])
+            featured = parse_daily_campus_lead(homepage, source)
+            remaining = parse_homepage(homepage, source)
+            featured_urls = {item["url"] for item in featured}
+            headlines = (featured + [item for item in remaining if item["url"] not in featured_urls])[:5]
             if headlines:
                 print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
                 return headlines
@@ -320,11 +522,11 @@ def main() -> None:
     for source in SOURCES:
         prior = previous.get(source["id"], {})
         try:
-            items = fetch_source(source)
+            items = add_publication_times(fetch_source(source), prior.get("items", []))
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
             print(f"Feed refresh failed for {source['name']}: {exc}")
             failures.append(source["id"])
-            items = prior.get("items", [])[:5]
+            items = add_publication_times(prior.get("items", [])[:5], prior.get("items", []))
         result_sources.append({
             "id": source["id"],
             "name": source["name"],
