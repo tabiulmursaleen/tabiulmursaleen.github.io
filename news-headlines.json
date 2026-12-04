@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:11:05+00:00",
+  "updatedAt": "2026-12-04T15:46:32+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,19 +7,76 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "১৩ বছর ধরে নিখোঁজ জবি ছাত্রদল নেতা, মেলেনি লাশও— ছেলের পাঞ্জাবি বুকে নিয়ে ঘুমান মা",
-          "url": "https://thedailycampus.com/public-university/285429",
-          "publishedAt": "2026-12-04T15:43:41+06:00"
+          "title": "শনিবার টানা ৯ ঘণ্টা বিদ্যুৎ থাকবে না ৪ জেলার যেসব এলাকায়",
+          "url": "https://thedailycampus.com/cities-villages/285491",
+          "publishedAt": "2026-12-04T21:43:21+06:00"
         },
         {
-          "title": "শিক্ষক নিয়োগে অগ্রাধিকার, শূন্যপদ পূরণ ও সুষম পদায়নের তাগিদ জাতিসংঘের",
-          "url": "https://thedailycampus.com/educational-institute-job/285454",
-          "publishedAt": "2026-12-04T17:46:42+06:00"
+          "title": "ইউজিসিকে বৃদ্ধাঙ্গুলি দেখাল ইসলামি আরবি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/public-university/285488",
+          "publishedAt": "2026-12-04T21:07:25+06:00"
         },
         {
-          "title": "১৭ বছরের রেকর্ড ভেঙে ডিসেম্বরেই শিক্ষার্থীদের হাতে পাঠ্যবই",
-          "url": "https://thedailycampus.com/education-ministry/285433",
-          "publishedAt": "2026-12-04T16:10:40+06:00"
+          "title": "বাকি তিনজনকে ‘আটক করে নিয়ে গেছে’ কেএনএফ—অসমর্থিত সূত্রে জানাল বিজিবি",
+          "url": "https://thedailycampus.com/crime-and-discipline/285486",
+          "publishedAt": "2026-12-04T20:58:27+06:00"
+        },
+        {
+          "title": "বিশ্বের প্রথম বেগুনি স্বর্ণ মুদ্রা চালু করল সৌদি আরব",
+          "url": "https://thedailycampus.com/world-news/285485",
+          "publishedAt": "2026-12-04T20:43:55+06:00"
+        },
+        {
+          "title": "নিহত সেনাসদস্য ফিরোজকে শেষ বিদায় জানাতে কান্নায় ভেঙে পড়লেন স্বজনেরা",
+          "url": "https://thedailycampus.com/cities-villages/285484",
+          "publishedAt": "2026-12-04T20:39:04+06:00"
+        }
+      ],
+      "candidates": [
+        {
+          "title": "শনিবার টানা ৯ ঘণ্টা বিদ্যুৎ থাকবে না ৪ জেলার যেসব এলাকায়",
+          "url": "https://thedailycampus.com/cities-villages/285491",
+          "publishedAt": "2026-12-04T21:43:21+06:00"
+        },
+        {
+          "title": "ইউজিসিকে বৃদ্ধাঙ্গুলি দেখাল ইসলামি আরবি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/public-university/285488",
+          "publishedAt": "2026-12-04T21:07:25+06:00"
+        },
+        {
+          "title": "বাকি তিনজনকে ‘আটক করে নিয়ে গেছে’ কেএনএফ—অসমর্থিত সূত্রে জানাল বিজিবি",
+          "url": "https://thedailycampus.com/crime-and-discipline/285486",
+          "publishedAt": "2026-12-04T20:58:27+06:00"
+        },
+        {
+          "title": "বিশ্বের প্রথম বেগুনি স্বর্ণ মুদ্রা চালু করল সৌদি আরব",
+          "url": "https://thedailycampus.com/world-news/285485",
+          "publishedAt": "2026-12-04T20:43:55+06:00"
+        },
+        {
+          "title": "নিহত সেনাসদস্য ফিরোজকে শেষ বিদায় জানাতে কান্নায় ভেঙে পড়লেন স্বজনেরা",
+          "url": "https://thedailycampus.com/cities-villages/285484",
+          "publishedAt": "2026-12-04T20:39:04+06:00"
+        },
+        {
+          "title": "বান্দরবানে সেনা-বিজিবি সদস্য হত্যা, শ্রীলঙ্কার অভিজ্ঞতা থেকে শিক্ষা নেওয়ার সময় এখনই",
+          "url": "https://thedailycampus.com/column/285483",
+          "publishedAt": "2026-12-04T20:33:29+06:00"
+        },
+        {
+          "title": "ঢাবির ‘পাহাড় থেকে সেনা প্রত্যাহার’ দেয়াল লিখনে কালি",
+          "url": "https://thedailycampus.com/universities/285481",
+          "publishedAt": "2026-12-04T20:19:04+06:00"
+        },
+        {
+          "title": "‘টাকা পাঠিয়েছি, বাচ্চাদের দুধ কিনো’—শেষ ফোনালাপে স্ত্রীকে বিজিবি সদস্য রাজন",
+          "url": "https://thedailycampus.com/cities-villages/285479",
+          "publishedAt": "2026-12-04T20:12:49+06:00"
+        },
+        {
+          "title": "হঠাৎ করে বুকে ব্যথা, না ফেরার দেশে জগন্নাথ বিশ্ববিদ্যালয়ের সোলায়মান",
+          "url": "https://thedailycampus.com/public-university/285471",
+          "publishedAt": "2026-12-04T19:29:49+06:00"
         },
         {
           "title": "এক মাসে হামলা, জিম্মি ও আইনি হয়রানির শিকার ৪২ জন",
@@ -27,9 +84,29 @@
           "publishedAt": "2026-12-04T17:47:21+06:00"
         },
         {
+          "title": "শিক্ষক নিয়োগে অগ্রাধিকার, শূন্যপদ পূরণ ও সুষম পদায়নের তাগিদ জাতিসংঘের",
+          "url": "https://thedailycampus.com/educational-institute-job/285454",
+          "publishedAt": "2026-12-04T17:46:42+06:00"
+        },
+        {
           "title": "ঢাকা বিশ্ববিদ্যালয়ে ভর্তিযুদ্ধ শুরু আগামীকাল",
           "url": "https://thedailycampus.com/admission-updates/285447",
           "publishedAt": "2026-12-04T17:08:31+06:00"
+        },
+        {
+          "title": "১৭ বছরের রেকর্ড ভেঙে ডিসেম্বরেই শিক্ষার্থীদের হাতে পাঠ্যবই",
+          "url": "https://thedailycampus.com/education-ministry/285433",
+          "publishedAt": "2026-12-04T16:10:40+06:00"
+        },
+        {
+          "title": "১৩ বছর ধরে নিখোঁজ জবি ছাত্রদল নেতা, মেলেনি লাশও— ছেলের পাঞ্জাবি বুকে নিয়ে ঘুমান মা",
+          "url": "https://thedailycampus.com/public-university/285429",
+          "publishedAt": "2026-12-04T15:43:41+06:00"
+        },
+        {
+          "title": "শনিবার দীর্ঘ সময় বিদ্যুৎ থাকবে না যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/285473",
+          "publishedAt": "০৪ ডিসেম্বর ২০২৬, ০৭:৪৫ PM"
         }
       ]
     },
@@ -39,9 +116,56 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
-          "title": "কোন বিশ্ববিদ্যালয়ে কবে ভর্তি পরীক্ষা, একনজরে দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/check-out-the-admission-test-schedules-for-various-universities-at-a-glance-392418",
-          "publishedAt": "2026-12-04T15:41:24+06:00"
+          "title": "গোপালগঞ্জ জেলার জুনিয়র বৃত্তি পরীক্ষার কেন্দ্র পরিবর্তন",
+          "url": "https://www.dainikshiksha.com/bn/news/change-of-examination-centres-for-the-junior-scholarship-examination-in-gopalganj-district-392448",
+          "publishedAt": "2026-12-04T19:48:59+06:00"
+        },
+        {
+          "title": "অবসরপ্রাপ্ত শিক্ষকদের নিয়ে টিচার্স পুল গঠনের পক্ষে ৫৫ শতাংশ",
+          "url": "https://www.dainikshiksha.com/bn/news/55-in-favour-of-forming-a-teachers-pool-comprising-retired-teachers-392445",
+          "publishedAt": "2026-12-04T19:14:21+06:00"
+        },
+        {
+          "title": "শিক্ষার্থীদের যৌ/ন নির্যা/তনের অভিযোগে মাদ্রাসার শিক্ষক-কর্মচারীকে শোকজ",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392441",
+          "publishedAt": "2026-12-04T18:14:14+06:00"
+        },
+        {
+          "title": "এবার ডিজিটাল হাজিরা বাধ্যতামূলক উপানুষ্ঠানিক শিক্ষা ব্যুরোতে",
+          "url": "https://www.dainikshiksha.com/bn/news/digital-attendance-now-mandatory-at-the-bureau-of-non-formal-education-392438",
+          "publishedAt": "2026-12-04T17:36:53+06:00"
+        },
+        {
+          "title": "ঢাবির ভর্তিযুদ্ধ শুরু কাল, স্বপ্নপূরণের লড়াইয়ে ভর্তিচ্ছুকরা",
+          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435",
+          "publishedAt": "2026-12-04T17:28:21+06:00"
+        }
+      ],
+      "candidates": [
+        {
+          "title": "গোপালগঞ্জ জেলার জুনিয়র বৃত্তি পরীক্ষার কেন্দ্র পরিবর্তন",
+          "url": "https://www.dainikshiksha.com/bn/news/change-of-examination-centres-for-the-junior-scholarship-examination-in-gopalganj-district-392448",
+          "publishedAt": "2026-12-04T19:48:59+06:00"
+        },
+        {
+          "title": "অবসরপ্রাপ্ত শিক্ষকদের নিয়ে টিচার্স পুল গঠনের পক্ষে ৫৫ শতাংশ",
+          "url": "https://www.dainikshiksha.com/bn/news/55-in-favour-of-forming-a-teachers-pool-comprising-retired-teachers-392445",
+          "publishedAt": "2026-12-04T19:14:21+06:00"
+        },
+        {
+          "title": "শিক্ষার্থীদের যৌ/ন নির্যা/তনের অভিযোগে মাদ্রাসার শিক্ষক-কর্মচারীকে শোকজ",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392441",
+          "publishedAt": "2026-12-04T18:14:14+06:00"
+        },
+        {
+          "title": "এবার ডিজিটাল হাজিরা বাধ্যতামূলক উপানুষ্ঠানিক শিক্ষা ব্যুরোতে",
+          "url": "https://www.dainikshiksha.com/bn/news/digital-attendance-now-mandatory-at-the-bureau-of-non-formal-education-392438",
+          "publishedAt": "2026-12-04T17:36:53+06:00"
+        },
+        {
+          "title": "ঢাবির ভর্তিযুদ্ধ শুরু কাল, স্বপ্নপূরণের লড়াইয়ে ভর্তিচ্ছুকরা",
+          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435",
+          "publishedAt": "2026-12-04T17:28:21+06:00"
         },
         {
           "title": "‘বার্ষিক পরীক্ষার ফল প্রকাশের দিনই নতুন বই পাবেন শিক্ষার্থীরা’",
@@ -49,14 +173,44 @@
           "publishedAt": "2026-12-04T16:52:19+06:00"
         },
         {
+          "title": "প্রতিবন্ধীদের মানসম্মত শিক্ষা ও কর্মসংস্থান নিশ্চিত করা রাষ্ট্রের দায়িত্ব: রিজভী",
+          "url": "https://www.dainikshiksha.com/bn/news/ensuring-quality-education-and-employment-for-persons-with-disabilities-is-the-states-responsibility-rizvi-392420",
+          "publishedAt": "2026-12-04T15:53:48+06:00"
+        },
+        {
+          "title": "দুই মাসের বেতন বকেয়া, চুয়েট থেকে আনসার প্রত্যাহারের ঘোষণা",
+          "url": "https://www.dainikshiksha.com/bn/news/two-months-salary-arrears-ansar-announces-withdrawal-from-cuet-392419",
+          "publishedAt": "2026-12-04T15:43:16+06:00"
+        },
+        {
+          "title": "কোন বিশ্ববিদ্যালয়ে কবে ভর্তি পরীক্ষা, একনজরে দেখুন",
+          "url": "https://www.dainikshiksha.com/bn/news/check-out-the-admission-test-schedules-for-various-universities-at-a-glance-392418",
+          "publishedAt": "2026-12-04T15:41:24+06:00"
+        },
+        {
+          "title": "আর কত দিন সংঘাতের রাজনীতি চলবে, সংলাপের তাগিদ রাষ্ট্রপতির",
+          "url": "https://www.dainikshiksha.com/bn/news/political-dialogue-should-take-place-to-move-the-country-forward-president-392415",
+          "publishedAt": "2026-12-04T14:31:06+06:00"
+        },
+        {
+          "title": "চাকরির আশ্বাসে মাদ্রাসায় নিয়ে ধ/র্ষণ, দুই শিক্ষকের বিরুদ্ধে মা/মলা",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392405",
+          "publishedAt": "2026-12-04T13:24:31+06:00"
+        },
+        {
+          "title": "মেডিক্যাল ভর্তি পরীক্ষায় আবেদন প্রায় ৯০ হাজার",
+          "url": "https://www.dainikshiksha.com/bn/news/medical-admission-test-nearly-90000-applicants-392403",
+          "publishedAt": "2026-12-04T13:07:34+06:00"
+        },
+        {
           "title": "ওয়াজ মাহফিলে পদদলিত হয়ে মাদ্রাসাছাত্রসহ নিহত ২",
           "url": "https://www.dainikshiksha.com/bn/news/id-392402",
           "publishedAt": "2026-12-04T12:56:43+06:00"
         },
         {
-          "title": "ঢাবির ভর্তিযুদ্ধ শুরু কাল, স্বপ্নপূরণের লড়াইয়ে ভর্তিচ্ছুকরা",
-          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435",
-          "publishedAt": "2026-12-04T17:28:21+06:00"
+          "title": "৫ ডিসেম্বর সারাদেশে ছাত্রদলের বিক্ষোভ মি/ছিল",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392401",
+          "publishedAt": "2026-12-04T12:40:09+06:00"
         },
         {
           "title": "বাবা-মায়ের এনআইডি না থাকলেও উপবৃত্তির আবেদন করতে পারবেন শিক্ষার্থীরা",
@@ -70,6 +224,38 @@
       "name": "শিক্ষাবার্তা",
       "url": "https://shikshabarta.com/",
       "items": [
+        {
+          "title": "৭ কর্মসূচিতে অংশ নিতে শনিবার বগুড়া ও গাইবান্ধায় যাচ্ছেন প্রধানমন্ত্রী",
+          "url": "https://shikshabarta.com/242629/",
+          "publishedAt": "Fri, 04 Dec 2026 12:28:15 +0000"
+        },
+        {
+          "title": "ডিসেম্বর ঘিরে দেশের সব শিক্ষাপ্রতিষ্ঠানে জরুরি নির্দেশনা",
+          "url": "https://shikshabarta.com/242622/",
+          "publishedAt": "Fri, 04 Dec 2026 06:36:01 +0000"
+        },
+        {
+          "title": "ভুয়া প্রতিবন্ধী সার্টিফিকেটে শিক্ষকের চাকরি, ফেরত দিতে হবে ১১ বছরের বেতন-ভাতা",
+          "url": "https://shikshabarta.com/242616/",
+          "publishedAt": "Thu, 03 Dec 2026 17:35:15 +0000"
+        },
+        {
+          "title": "মেডিকেল ভর্তি: ৫ কলেজের কার্যক্রম স্থগিত, কয়েকটির আসন কমলো",
+          "url": "https://shikshabarta.com/242615/",
+          "publishedAt": "Thu, 03 Dec 2026 17:29:49 +0000"
+        },
+        {
+          "title": "৯ম গ্রেড পেলেন ১৬০ শিক্ষক, দেখুন তালিকা",
+          "url": "https://shikshabarta.com/242614/",
+          "publishedAt": "Thu, 03 Dec 2026 17:26:52 +0000"
+        }
+      ],
+      "candidates": [
+        {
+          "title": "৭ কর্মসূচিতে অংশ নিতে শনিবার বগুড়া ও গাইবান্ধায় যাচ্ছেন প্রধানমন্ত্রী",
+          "url": "https://shikshabarta.com/242629/",
+          "publishedAt": "Fri, 04 Dec 2026 12:28:15 +0000"
+        },
         {
           "title": "ডিসেম্বর ঘিরে দেশের সব শিক্ষাপ্রতিষ্ঠানে জরুরি নির্দেশনা",
           "url": "https://shikshabarta.com/242622/",
@@ -94,6 +280,26 @@
           "title": "সরকারি মাধ্যমিকের ২০৭ শিক্ষক পেলেন সহকারী প্রধানের দায়িত্ব",
           "url": "https://shikshabarta.com/242613/",
           "publishedAt": "Thu, 03 Dec 2026 17:21:45 +0000"
+        },
+        {
+          "title": "পাঠ্যবই এক মাস আগেই পৌঁছেছে উপজেলায় ২৪ ডিসেম্বর বিতরণ উৎসব",
+          "url": "https://shikshabarta.com/242612/",
+          "publishedAt": "Thu, 03 Dec 2026 09:20:29 +0000"
+        },
+        {
+          "title": "গাংনীতে মাদরাসা সুপার ও সহকারী ঢাকা থেকে ডিবি পুলিশের হাতে আটক",
+          "url": "https://shikshabarta.com/242608/",
+          "publishedAt": "Thu, 03 Dec 2026 09:15:46 +0000"
+        },
+        {
+          "title": "মাউশি রাজশাহীর ডিডি ও জেলা শিক্ষা কর্মকর্তা স্ট্যান্ড রিলিজ",
+          "url": "https://shikshabarta.com/242606/",
+          "publishedAt": "Thu, 03 Dec 2026 09:02:30 +0000"
+        },
+        {
+          "title": "২০২৭ সালের হজ নিবন্ধন শুরু, যেভাবে করতে হবে আবেদন",
+          "url": "https://shikshabarta.com/242605/",
+          "publishedAt": "Thu, 03 Dec 2026 06:56:25 +0000"
         }
       ]
     }
