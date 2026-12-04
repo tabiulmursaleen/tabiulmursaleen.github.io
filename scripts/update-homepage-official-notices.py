@@ -245,7 +245,11 @@ def main() -> None:
     failures: list[str] = []
     for source in SOURCES:
         try:
-            notices.extend(scrape_source(source))
+            source_notices = scrape_source(source)
+            if source_notices:
+                notices.extend(source_notices)
+            else:
+                print(f"Warning: no dated notice rows parsed for {source['id']}.")
         except Exception as error:
             failures.append(f"{source['id']}: {error}")
 
@@ -260,14 +264,10 @@ def main() -> None:
         for failure in failures:
             print(f"Warning: {failure}")
         return
-    if any(item["date"] == TODAY.isoformat() for item in notices):
-        selected_date = TODAY.isoformat()
-        notices = [item for item in notices if item["date"] == selected_date]
-    elif notices:
-        selected_date = max(item["date"] for item in notices)
-        notices = [item for item in notices if item["date"] == selected_date]
-    else:
-        selected_date = TODAY.isoformat()
+    # Each source chooses its own newest available date (today when present,
+    # otherwise that source's latest published date). Keep both sources in the
+    # combined list even when their newest dates differ.
+    selected_date = max((item["date"] for item in notices), default=TODAY.isoformat())
 
     if previous.get("date") == selected_date and previous.get("notices") == notices:
         print(f"No notice changes for {selected_date}.")

@@ -35,7 +35,9 @@
         const row = document.createElement("tr");
         const sourceCell = document.createElement("td");
         sourceCell.className = `official-notice-source official-notice-source-${notice.sourceId}`;
-        sourceCell.textContent = notice.source;
+        sourceCell.textContent = notice.sourceId === "techedu"
+          ? "অধিদপ্তর"
+          : notice.sourceId === "bteb" ? "বোর্ড" : notice.source;
 
         const titleCell = document.createElement("td");
         titleCell.className = "official-notice-title";
@@ -52,7 +54,12 @@
 
         const filesCell = document.createElement("td");
         filesCell.className = "official-notice-files";
-        (notice.files || []).forEach((file) => filesCell.appendChild(makeFileIcon(file)));
+        const attachments = Array.isArray(notice.files) ? notice.files.filter((file) => file?.url) : [];
+        if (attachments.length) {
+          attachments.forEach((file) => filesCell.appendChild(makeFileIcon(file)));
+        } else if (notice.noticeUrl) {
+          filesCell.appendChild(makeFileIcon({ url: notice.noticeUrl, name: "নোটিশের সংযুক্ত ফাইল দেখুন" }));
+        }
         row.append(sourceCell, titleCell, dateCell, filesCell);
         tableBody.appendChild(row);
       });

@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - "notices-today.json"
       - "scripts/update-homepage-official-notices.py"
       - ".github/workflows/update-homepage-official-notices.yml"
   schedule:
