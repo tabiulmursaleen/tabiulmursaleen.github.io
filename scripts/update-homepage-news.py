@@ -279,6 +279,18 @@ def article_link(element: ET.Element) -> str:
     return child_text(element, ("guid", "id"))
 
 
+def is_daily_campus_story(url: str) -> bool:
+    """Exclude Daily Campus section/category URLs from headline candidates."""
+    parsed = urllib.parse.urlparse(url)
+    parts = [part.lower() for part in parsed.path.split("/") if part]
+    return (
+        (parsed.hostname or "").lower() in SOURCES[0]["domains"]
+        and len(parts) >= 2
+        and parts[0] != "section"
+        and parts[-1].isdigit()
+    )
+
+
 def parse_feed(payload: bytes, source: dict) -> list[dict]:
     root = ET.fromstring(payload)
     records = [element for element in root.iter() if element.tag.rsplit("}", 1)[-1].lower() in {"item", "entry"}]
@@ -294,6 +306,8 @@ def parse_feed(payload: bytes, source: dict) -> list[dict]:
         if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
             continue
         href = parsed._replace(scheme="https").geturl()
+        if source["id"] == "daily-campus" and not is_daily_campus_story(href):
+            continue
         if href in seen:
             continue
         seen.add(href)
@@ -575,6 +589,8 @@ def main() -> None:
     for source in SOURCES:
         prior = previous.get(source["id"], {})
         previous_candidates = prior.get("candidates") or prior.get("items", [])
+        if source["id"] == "daily-campus":
+            previous_candidates = [item for item in previous_candidates if is_daily_campus_story(str(item.get("url", "")))]
         try:
             candidates = add_publication_times(fetch_source(source), previous_candidates)
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.

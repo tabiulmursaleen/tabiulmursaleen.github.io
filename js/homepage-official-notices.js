@@ -3,7 +3,8 @@
   const moreButton = document.getElementById("showMoreOfficialNotices");
   if (!tableBody) return;
 
-  const HOME_PAGE_SIZE = 10;
+  const HOME_SOURCE_LIMIT = 5;
+  const HOME_SOURCES = ["techedu", "bteb"];
   const sourceDetails = {
     techedu: { label: "কারিগরি শিক্ষা অধিদপ্তর", logo: "https://dter.teletalk.com.bd/images/dter_logo.png" },
     bteb: { label: "কারিগরি শিক্ষা বোর্ড", logo: "https://bteb.teletalk.com.bd/images/bteb_logo.jpg" }
@@ -24,7 +25,12 @@
 
   function render() {
     tableBody.replaceChildren();
-    const currentItems = notices.slice(0, HOME_PAGE_SIZE);
+    const currentItems = HOME_SOURCES
+      .flatMap((sourceId) => notices
+        .filter((notice) => notice.sourceId === sourceId)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+        .slice(0, HOME_SOURCE_LIMIT))
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     if (!currentItems.length) {
       const row = document.createElement("tr");
       const cell = document.createElement("td");

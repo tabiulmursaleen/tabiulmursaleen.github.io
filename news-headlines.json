@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:57:15+00:00",
+  "updatedAt": "2026-12-04T23:05:08+06:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,86 +7,56 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "উপানুষ্ঠানিক",
-          "url": "https://thedailycampus.com/section/nonformal/116"
+          "title": "ডিএনসিসি কাপের উদ্বোধনে বেলুন বিস্ফোরণ, দুর্ঘটনার কবলে প্রশাসকসহ অতিথিরা",
+          "url": "https://thedailycampus.com/football/285400",
+          "publishedAt": "2026-12-04T11:15:00+06:00"
         },
         {
-          "title": "ইংরেজি মাধ্যম",
-          "url": "https://thedailycampus.com/section/english-medium/117"
+          "title": "শীতে রোগ প্রতিরোধ ও কোষ্ঠকাঠিন্য এড়াতে তালিকায় রাখুন ৫ খাবার",
+          "url": "https://thedailycampus.com/tips-tutorial/285399",
+          "publishedAt": "2026-12-04T11:11:00+06:00"
         },
         {
-          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/universities/2"
+          "title": "নবম পে স্কেল: বেতন ৮ম গ্রেডে, ভাতা ১১তম গ্রেডে কেন?",
+          "url": "https://thedailycampus.com/government/285398",
+          "publishedAt": "2026-12-04T10:50:00+06:00"
         },
         {
-          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
-          "url": "https://thedailycampus.com/section/engineering-university/3"
+          "title": "বান্দরবানে নিখোঁজ চার বিজিবি সদস্যের ৩ জনের মরদেহ উদ্ধার",
+          "url": "https://thedailycampus.com/crime-and-discipline/285397",
+          "publishedAt": "2026-12-04T10:44:00+06:00"
         },
         {
-          "title": "সরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/public-university/4"
+          "title": "৭ম-২০তম গ্রেডে কর্মকর্তা-কর্মচারী নিয়োগ দিচ্ছে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/educational-institute-job/285396",
+          "publishedAt": "2026-12-04T10:32:00+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "উপানুষ্ঠানিক",
-          "url": "https://thedailycampus.com/section/nonformal/116"
+          "title": "ডিএনসিসি কাপের উদ্বোধনে বেলুন বিস্ফোরণ, দুর্ঘটনার কবলে প্রশাসকসহ অতিথিরা",
+          "url": "https://thedailycampus.com/football/285400",
+          "publishedAt": "2026-12-04T11:15:00+06:00"
         },
         {
-          "title": "ইংরেজি মাধ্যম",
-          "url": "https://thedailycampus.com/section/english-medium/117"
+          "title": "শীতে রোগ প্রতিরোধ ও কোষ্ঠকাঠিন্য এড়াতে তালিকায় রাখুন ৫ খাবার",
+          "url": "https://thedailycampus.com/tips-tutorial/285399",
+          "publishedAt": "2026-12-04T11:11:00+06:00"
         },
         {
-          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/universities/2"
+          "title": "নবম পে স্কেল: বেতন ৮ম গ্রেডে, ভাতা ১১তম গ্রেডে কেন?",
+          "url": "https://thedailycampus.com/government/285398",
+          "publishedAt": "2026-12-04T10:50:00+06:00"
         },
         {
-          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
-          "url": "https://thedailycampus.com/section/engineering-university/3"
+          "title": "বান্দরবানে নিখোঁজ চার বিজিবি সদস্যের ৩ জনের মরদেহ উদ্ধার",
+          "url": "https://thedailycampus.com/crime-and-discipline/285397",
+          "publishedAt": "2026-12-04T10:44:00+06:00"
         },
         {
-          "title": "সরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/public-university/4"
-        },
-        {
-          "title": "বেসরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/private-university/5"
-        },
-        {
-          "title": "কৃষি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/agri-university/118"
-        },
-        {
-          "title": "আন্তর্জাতিক বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/international-university/174"
-        },
-        {
-          "title": "শিক্ষা প্রশাসন",
-          "url": "https://thedailycampus.com/section/education-administration/73"
-        },
-        {
-          "title": "শিক্ষা মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/section/education-ministry/85"
-        },
-        {
-          "title": "প্রাথমিক ও গণশিক্ষা",
-          "url": "https://thedailycampus.com/section/primary-mass-education/86"
-        },
-        {
-          "title": "শিক্ষা বোর্ড",
-          "url": "https://thedailycampus.com/section/education-board/120"
-        },
-        {
-          "title": "ভর্তি পরীক্ষা",
-          "url": "https://thedailycampus.com/section/admission-test/110"
-        },
-        {
-          "title": "⁠অনুসন্ধান ও বিশ্লেষণ",
-          "url": "https://thedailycampus.com/section/admission-indepth-and-insights/165"
-        },
-        {
-          "title": "প্রশ্ন সমাধান",
-          "url": "https://thedailycampus.com/section/admission-questions-solutions/166"
+          "title": "৭ম-২০তম গ্রেডে কর্মকর্তা-কর্মচারী নিয়োগ দিচ্ছে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/educational-institute-job/285396",
+          "publishedAt": "2026-12-04T10:32:00+06:00"
         }
       ]
     },
