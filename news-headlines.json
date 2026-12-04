@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "updatedAt": "2026-12-04T15:57:15+00:00",
+=======
+  "updatedAt": "2026-12-04T17:07:45+00:00",
+>>>>>>> e62aa0da7435caccaf493f307e2f1b9781d3bff6
   "sources": [
     {
       "id": "daily-campus",
@@ -7,56 +11,86 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "ডিএনসিসি কাপের উদ্বোধনে বেলুন বিস্ফোরণ, দুর্ঘটনার কবলে প্রশাসকসহ অতিথিরা",
-          "url": "https://thedailycampus.com/football/285400",
-          "publishedAt": "2026-12-04T11:15:00+06:00"
+          "title": "উপানুষ্ঠানিক",
+          "url": "https://thedailycampus.com/section/nonformal/116"
         },
         {
-          "title": "শীতে রোগ প্রতিরোধ ও কোষ্ঠকাঠিন্য এড়াতে তালিকায় রাখুন ৫ খাবার",
-          "url": "https://thedailycampus.com/tips-tutorial/285399",
-          "publishedAt": "2026-12-04T11:11:00+06:00"
+          "title": "ইংরেজি মাধ্যম",
+          "url": "https://thedailycampus.com/section/english-medium/117"
         },
         {
-          "title": "নবম পে স্কেল: বেতন ৮ম গ্রেডে, ভাতা ১১তম গ্রেডে কেন?",
-          "url": "https://thedailycampus.com/government/285398",
-          "publishedAt": "2026-12-04T10:50:00+06:00"
+          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/universities/2"
         },
         {
-          "title": "বান্দরবানে নিখোঁজ চার বিজিবি সদস্যের ৩ জনের মরদেহ উদ্ধার",
-          "url": "https://thedailycampus.com/crime-and-discipline/285397",
-          "publishedAt": "2026-12-04T10:44:00+06:00"
+          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
+          "url": "https://thedailycampus.com/section/engineering-university/3"
         },
         {
-          "title": "৭ম-২০তম গ্রেডে কর্মকর্তা-কর্মচারী নিয়োগ দিচ্ছে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/educational-institute-job/285396",
-          "publishedAt": "2026-12-04T10:32:00+06:00"
+          "title": "সরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/public-university/4"
         }
       ],
       "candidates": [
         {
-          "title": "ডিএনসিসি কাপের উদ্বোধনে বেলুন বিস্ফোরণ, দুর্ঘটনার কবলে প্রশাসকসহ অতিথিরা",
-          "url": "https://thedailycampus.com/football/285400",
-          "publishedAt": "2026-12-04T11:15:00+06:00"
+          "title": "উপানুষ্ঠানিক",
+          "url": "https://thedailycampus.com/section/nonformal/116"
         },
         {
-          "title": "শীতে রোগ প্রতিরোধ ও কোষ্ঠকাঠিন্য এড়াতে তালিকায় রাখুন ৫ খাবার",
-          "url": "https://thedailycampus.com/tips-tutorial/285399",
-          "publishedAt": "2026-12-04T11:11:00+06:00"
+          "title": "ইংরেজি মাধ্যম",
+          "url": "https://thedailycampus.com/section/english-medium/117"
         },
         {
-          "title": "নবম পে স্কেল: বেতন ৮ম গ্রেডে, ভাতা ১১তম গ্রেডে কেন?",
-          "url": "https://thedailycampus.com/government/285398",
-          "publishedAt": "2026-12-04T10:50:00+06:00"
+          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/universities/2"
         },
         {
-          "title": "বান্দরবানে নিখোঁজ চার বিজিবি সদস্যের ৩ জনের মরদেহ উদ্ধার",
-          "url": "https://thedailycampus.com/crime-and-discipline/285397",
-          "publishedAt": "2026-12-04T10:44:00+06:00"
+          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
+          "url": "https://thedailycampus.com/section/engineering-university/3"
         },
         {
-          "title": "৭ম-২০তম গ্রেডে কর্মকর্তা-কর্মচারী নিয়োগ দিচ্ছে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/educational-institute-job/285396",
-          "publishedAt": "2026-12-04T10:32:00+06:00"
+          "title": "সরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/public-university/4"
+        },
+        {
+          "title": "বেসরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/private-university/5"
+        },
+        {
+          "title": "কৃষি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/agri-university/118"
+        },
+        {
+          "title": "আন্তর্জাতিক বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/international-university/174"
+        },
+        {
+          "title": "শিক্ষা প্রশাসন",
+          "url": "https://thedailycampus.com/section/education-administration/73"
+        },
+        {
+          "title": "শিক্ষা মন্ত্রণালয়",
+          "url": "https://thedailycampus.com/section/education-ministry/85"
+        },
+        {
+          "title": "প্রাথমিক ও গণশিক্ষা",
+          "url": "https://thedailycampus.com/section/primary-mass-education/86"
+        },
+        {
+          "title": "শিক্ষা বোর্ড",
+          "url": "https://thedailycampus.com/section/education-board/120"
+        },
+        {
+          "title": "ভর্তি পরীক্ষা",
+          "url": "https://thedailycampus.com/section/admission-test/110"
+        },
+        {
+          "title": "⁠অনুসন্ধান ও বিশ্লেষণ",
+          "url": "https://thedailycampus.com/section/admission-indepth-and-insights/165"
+        },
+        {
+          "title": "প্রশ্ন সমাধান",
+          "url": "https://thedailycampus.com/section/admission-questions-solutions/166"
         }
       ]
     },
@@ -66,33 +100,58 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
-          "title": "গোপালগঞ্জ জেলার জুনিয়র বৃত্তি পরীক্ষার কেন্দ্র পরিবর্তন",
-          "url": "https://www.dainikshiksha.com/bn/news/change-of-examination-centres-for-the-junior-scholarship-examination-in-gopalganj-district-392448",
-          "publishedAt": "2026-12-04T19:48:59+06:00"
+          "title": "বেফাকের ৫০তম কেন্দ্রীয় পরীক্ষার রুটিন দেখুন",
+          "url": "https://www.dainikshiksha.com/bn/news/view-the-routine-for-wifaqs-50th-central-examination-392463",
+          "publishedAt": "2026-12-04T22:48:14+06:00"
         },
         {
-          "title": "অবসরপ্রাপ্ত শিক্ষকদের নিয়ে টিচার্স পুল গঠনের পক্ষে ৫৫ শতাংশ",
-          "url": "https://www.dainikshiksha.com/bn/news/55-in-favour-of-forming-a-teachers-pool-comprising-retired-teachers-392445",
-          "publishedAt": "2026-12-04T19:14:21+06:00"
+          "title": "বান্দরবানে হা/মলায় জড়িত স/ন্ত্রাসীদের বিরুদ্ধে অভিযান চলছে: আইএসপিআর",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392462",
+          "publishedAt": "2026-12-04T22:05:47+06:00"
         },
         {
-          "title": "শিক্ষার্থীদের যৌ/ন নির্যা/তনের অভিযোগে মাদ্রাসার শিক্ষক-কর্মচারীকে শোকজ",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392441",
-          "publishedAt": "2026-12-04T18:14:14+06:00"
+          "title": "চাঁদার টাকা নিয়ে দ্বন্দ্ব, ধর্ষণে অভিযুক্ত বরখাস্ত মাদ্রাসা শিক্ষক সরোয়ারের ফেসবুক গ্রুপ নজরদারিতে",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392461",
+          "publishedAt": "2026-12-04T21:33:22+06:00"
         },
         {
-          "title": "এবার ডিজিটাল হাজিরা বাধ্যতামূলক উপানুষ্ঠানিক শিক্ষা ব্যুরোতে",
-          "url": "https://www.dainikshiksha.com/bn/news/digital-attendance-now-mandatory-at-the-bureau-of-non-formal-education-392438",
-          "publishedAt": "2026-12-04T17:36:53+06:00"
+          "title": "তিন বিয়ের তথ্য গোপন করে তরুণীকে চতুর্থ বিয়ে, মামলায় পলাতক মাদ্রাসাশিক্ষক",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392460",
+          "publishedAt": "2026-12-04T21:25:55+06:00"
         },
         {
-          "title": "ঢাবির ভর্তিযুদ্ধ শুরু কাল, স্বপ্নপূরণের লড়াইয়ে ভর্তিচ্ছুকরা",
-          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435",
-          "publishedAt": "2026-12-04T17:28:21+06:00"
+          "title": "প্রাথমিক বিদ্যালয়ের অবিতরিত পাঠ্যবই কেজি দরে বিক্রির অভিযোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/allegations-of-selling-undistributed-primary-school-textbooks-by-weight-392459",
+          "publishedAt": "2026-12-04T21:18:43+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "বেফাকের ৫০তম কেন্দ্রীয় পরীক্ষার রুটিন দেখুন",
+          "url": "https://www.dainikshiksha.com/bn/news/view-the-routine-for-wifaqs-50th-central-examination-392463",
+          "publishedAt": "2026-12-04T22:48:14+06:00"
+        },
+        {
+          "title": "বান্দরবানে হা/মলায় জড়িত স/ন্ত্রাসীদের বিরুদ্ধে অভিযান চলছে: আইএসপিআর",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392462",
+          "publishedAt": "2026-12-04T22:05:47+06:00"
+        },
+        {
+          "title": "চাঁদার টাকা নিয়ে দ্বন্দ্ব, ধর্ষণে অভিযুক্ত বরখাস্ত মাদ্রাসা শিক্ষক সরোয়ারের ফেসবুক গ্রুপ নজরদারিতে",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392461",
+          "publishedAt": "2026-12-04T21:33:22+06:00"
+        },
+        {
+          "title": "তিন বিয়ের তথ্য গোপন করে তরুণীকে চতুর্থ বিয়ে, মামলায় পলাতক মাদ্রাসাশিক্ষক",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392460",
+          "publishedAt": "2026-12-04T21:25:55+06:00"
+        },
+        {
+          "title": "প্রাথমিক বিদ্যালয়ের অবিতরিত পাঠ্যবই কেজি দরে বিক্রির অভিযোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/allegations-of-selling-undistributed-primary-school-textbooks-by-weight-392459",
+          "publishedAt": "2026-12-04T21:18:43+06:00"
+        },
+        {
           "title": "গোপালগঞ্জ জেলার জুনিয়র বৃত্তি পরীক্ষার কেন্দ্র পরিবর্তন",
           "url": "https://www.dainikshiksha.com/bn/news/change-of-examination-centres-for-the-junior-scholarship-examination-in-gopalganj-district-392448",
           "publishedAt": "2026-12-04T19:48:59+06:00"
@@ -111,11 +170,6 @@
           "title": "এবার ডিজিটাল হাজিরা বাধ্যতামূলক উপানুষ্ঠানিক শিক্ষা ব্যুরোতে",
           "url": "https://www.dainikshiksha.com/bn/news/digital-attendance-now-mandatory-at-the-bureau-of-non-formal-education-392438",
           "publishedAt": "2026-12-04T17:36:53+06:00"
-        },
-        {
-          "title": "ঢাবির ভর্তিযুদ্ধ শুরু কাল, স্বপ্নপূরণের লড়াইয়ে ভর্তিচ্ছুকরা",
-          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435",
-          "publishedAt": "2026-12-04T17:28:21+06:00"
         },
         {
           "title": "‘বার্ষিক পরীক্ষার ফল প্রকাশের দিনই নতুন বই পাবেন শিক্ষার্থীরা’",
@@ -128,11 +182,6 @@
           "publishedAt": "2026-12-04T15:53:48+06:00"
         },
         {
-          "title": "দুই মাসের বেতন বকেয়া, চুয়েট থেকে আনসার প্রত্যাহারের ঘোষণা",
-          "url": "https://www.dainikshiksha.com/bn/news/two-months-salary-arrears-ansar-announces-withdrawal-from-cuet-392419",
-          "publishedAt": "2026-12-04T15:43:16+06:00"
-        },
-        {
           "title": "কোন বিশ্ববিদ্যালয়ে কবে ভর্তি পরীক্ষা, একনজরে দেখুন",
           "url": "https://www.dainikshiksha.com/bn/news/check-out-the-admission-test-schedules-for-various-universities-at-a-glance-392418",
           "publishedAt": "2026-12-04T15:41:24+06:00"
@@ -143,24 +192,9 @@
           "publishedAt": "2026-12-04T14:31:06+06:00"
         },
         {
-          "title": "চাকরির আশ্বাসে মাদ্রাসায় নিয়ে ধ/র্ষণ, দুই শিক্ষকের বিরুদ্ধে মা/মলা",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392405",
-          "publishedAt": "2026-12-04T13:24:31+06:00"
-        },
-        {
-          "title": "মেডিক্যাল ভর্তি পরীক্ষায় আবেদন প্রায় ৯০ হাজার",
-          "url": "https://www.dainikshiksha.com/bn/news/medical-admission-test-nearly-90000-applicants-392403",
-          "publishedAt": "2026-12-04T13:07:34+06:00"
-        },
-        {
           "title": "ওয়াজ মাহফিলে পদদলিত হয়ে মাদ্রাসাছাত্রসহ নিহত ২",
           "url": "https://www.dainikshiksha.com/bn/news/id-392402",
           "publishedAt": "2026-12-04T12:56:43+06:00"
-        },
-        {
-          "title": "৫ ডিসেম্বর সারাদেশে ছাত্রদলের বিক্ষোভ মি/ছিল",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392401",
-          "publishedAt": "2026-12-04T12:40:09+06:00"
         },
         {
           "title": "বাবা-মায়ের এনআইডি না থাকলেও উপবৃত্তির আবেদন করতে পারবেন শিক্ষার্থীরা",
