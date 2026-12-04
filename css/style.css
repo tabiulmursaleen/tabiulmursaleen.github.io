@@ -3981,6 +3981,10 @@ a.trade-card{
 .home-today-notices-table .official-notice-source{width:64px;text-align:center}
 .home-today-notices-table .official-notice-source-logo{display:block;width:auto;height:auto;max-width:44px;max-height:42px;margin:0 auto;object-fit:contain}
 @media(max-width:768px){.home-today-notices-table .official-notice-source{min-width:38px;width:auto!important}.home-today-notices-table .official-notice-source-logo{max-width:34px;max-height:30px;margin:0}}
+
+/* Keep the source/title/date/file labels visible while notice rows are scrolled. */
+.home-today-notices-table thead th{position:sticky;top:0;z-index:4;background:#183d63!important;box-shadow:0 2px 4px rgba(16,42,66,.16)}
+@media(max-width:768px){.home-today-notices-table thead{display:block!important;position:sticky;top:0;z-index:6;background:#183d63;box-shadow:0 2px 5px rgba(16,42,66,.2)}.home-today-notices-table thead tr{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:4px;padding:0;border:0;border-radius:0;background:#183d63!important}.home-today-notices-table thead th{display:block;position:static;padding:6px 5px!important;border:0!important;background:#183d63!important;color:#fff!important;text-align:center!important;font-size:0!important;line-height:1.25;white-space:nowrap}.home-today-notices-table thead th:first-child::after{content:"উৎস ও শিরোনাম";font-size:11px}.home-today-notices-table thead th:nth-child(2),.home-today-notices-table thead th:last-child{display:none}.home-today-notices-table thead th:nth-child(3){width:88px;padding-left:0!important;padding-right:0!important}.home-today-notices-table thead th:nth-child(3)::after{content:"তারিখ ও ফাইল";font-size:11px}}
 .notice-table td{border-color:#e0e6ed!important}
 .notice-table tbody tr:nth-child(even){background:#f5f7fa!important}
 .notice-table tbody tr:hover{background:#eef3f8!important}
