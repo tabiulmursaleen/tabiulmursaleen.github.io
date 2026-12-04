@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:46:32+00:00",
+  "updatedAt": "2026-12-04T15:57:15+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,106 +7,86 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "শনিবার টানা ৯ ঘণ্টা বিদ্যুৎ থাকবে না ৪ জেলার যেসব এলাকায়",
-          "url": "https://thedailycampus.com/cities-villages/285491",
-          "publishedAt": "2026-12-04T21:43:21+06:00"
+          "title": "উপানুষ্ঠানিক",
+          "url": "https://thedailycampus.com/section/nonformal/116"
         },
         {
-          "title": "ইউজিসিকে বৃদ্ধাঙ্গুলি দেখাল ইসলামি আরবি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/public-university/285488",
-          "publishedAt": "2026-12-04T21:07:25+06:00"
+          "title": "ইংরেজি মাধ্যম",
+          "url": "https://thedailycampus.com/section/english-medium/117"
         },
         {
-          "title": "বাকি তিনজনকে ‘আটক করে নিয়ে গেছে’ কেএনএফ—অসমর্থিত সূত্রে জানাল বিজিবি",
-          "url": "https://thedailycampus.com/crime-and-discipline/285486",
-          "publishedAt": "2026-12-04T20:58:27+06:00"
+          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/universities/2"
         },
         {
-          "title": "বিশ্বের প্রথম বেগুনি স্বর্ণ মুদ্রা চালু করল সৌদি আরব",
-          "url": "https://thedailycampus.com/world-news/285485",
-          "publishedAt": "2026-12-04T20:43:55+06:00"
+          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
+          "url": "https://thedailycampus.com/section/engineering-university/3"
         },
         {
-          "title": "নিহত সেনাসদস্য ফিরোজকে শেষ বিদায় জানাতে কান্নায় ভেঙে পড়লেন স্বজনেরা",
-          "url": "https://thedailycampus.com/cities-villages/285484",
-          "publishedAt": "2026-12-04T20:39:04+06:00"
+          "title": "সরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/public-university/4"
         }
       ],
       "candidates": [
         {
-          "title": "শনিবার টানা ৯ ঘণ্টা বিদ্যুৎ থাকবে না ৪ জেলার যেসব এলাকায়",
-          "url": "https://thedailycampus.com/cities-villages/285491",
-          "publishedAt": "2026-12-04T21:43:21+06:00"
+          "title": "উপানুষ্ঠানিক",
+          "url": "https://thedailycampus.com/section/nonformal/116"
         },
         {
-          "title": "ইউজিসিকে বৃদ্ধাঙ্গুলি দেখাল ইসলামি আরবি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/public-university/285488",
-          "publishedAt": "2026-12-04T21:07:25+06:00"
+          "title": "ইংরেজি মাধ্যম",
+          "url": "https://thedailycampus.com/section/english-medium/117"
         },
         {
-          "title": "বাকি তিনজনকে ‘আটক করে নিয়ে গেছে’ কেএনএফ—অসমর্থিত সূত্রে জানাল বিজিবি",
-          "url": "https://thedailycampus.com/crime-and-discipline/285486",
-          "publishedAt": "2026-12-04T20:58:27+06:00"
+          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/universities/2"
         },
         {
-          "title": "বিশ্বের প্রথম বেগুনি স্বর্ণ মুদ্রা চালু করল সৌদি আরব",
-          "url": "https://thedailycampus.com/world-news/285485",
-          "publishedAt": "2026-12-04T20:43:55+06:00"
+          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
+          "url": "https://thedailycampus.com/section/engineering-university/3"
         },
         {
-          "title": "নিহত সেনাসদস্য ফিরোজকে শেষ বিদায় জানাতে কান্নায় ভেঙে পড়লেন স্বজনেরা",
-          "url": "https://thedailycampus.com/cities-villages/285484",
-          "publishedAt": "2026-12-04T20:39:04+06:00"
+          "title": "সরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/public-university/4"
         },
         {
-          "title": "বান্দরবানে সেনা-বিজিবি সদস্য হত্যা, শ্রীলঙ্কার অভিজ্ঞতা থেকে শিক্ষা নেওয়ার সময় এখনই",
-          "url": "https://thedailycampus.com/column/285483",
-          "publishedAt": "2026-12-04T20:33:29+06:00"
+          "title": "বেসরকারি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/private-university/5"
         },
         {
-          "title": "ঢাবির ‘পাহাড় থেকে সেনা প্রত্যাহার’ দেয়াল লিখনে কালি",
-          "url": "https://thedailycampus.com/universities/285481",
-          "publishedAt": "2026-12-04T20:19:04+06:00"
+          "title": "কৃষি বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/agri-university/118"
         },
         {
-          "title": "‘টাকা পাঠিয়েছি, বাচ্চাদের দুধ কিনো’—শেষ ফোনালাপে স্ত্রীকে বিজিবি সদস্য রাজন",
-          "url": "https://thedailycampus.com/cities-villages/285479",
-          "publishedAt": "2026-12-04T20:12:49+06:00"
+          "title": "আন্তর্জাতিক বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/section/international-university/174"
         },
         {
-          "title": "হঠাৎ করে বুকে ব্যথা, না ফেরার দেশে জগন্নাথ বিশ্ববিদ্যালয়ের সোলায়মান",
-          "url": "https://thedailycampus.com/public-university/285471",
-          "publishedAt": "2026-12-04T19:29:49+06:00"
+          "title": "শিক্ষা প্রশাসন",
+          "url": "https://thedailycampus.com/section/education-administration/73"
         },
         {
-          "title": "এক মাসে হামলা, জিম্মি ও আইনি হয়রানির শিকার ৪২ জন",
-          "url": "https://thedailycampus.com/country-others/285455",
-          "publishedAt": "2026-12-04T17:47:21+06:00"
+          "title": "শিক্ষা মন্ত্রণালয়",
+          "url": "https://thedailycampus.com/section/education-ministry/85"
         },
         {
-          "title": "শিক্ষক নিয়োগে অগ্রাধিকার, শূন্যপদ পূরণ ও সুষম পদায়নের তাগিদ জাতিসংঘের",
-          "url": "https://thedailycampus.com/educational-institute-job/285454",
-          "publishedAt": "2026-12-04T17:46:42+06:00"
+          "title": "প্রাথমিক ও গণশিক্ষা",
+          "url": "https://thedailycampus.com/section/primary-mass-education/86"
         },
         {
-          "title": "ঢাকা বিশ্ববিদ্যালয়ে ভর্তিযুদ্ধ শুরু আগামীকাল",
-          "url": "https://thedailycampus.com/admission-updates/285447",
-          "publishedAt": "2026-12-04T17:08:31+06:00"
+          "title": "শিক্ষা বোর্ড",
+          "url": "https://thedailycampus.com/section/education-board/120"
         },
         {
-          "title": "১৭ বছরের রেকর্ড ভেঙে ডিসেম্বরেই শিক্ষার্থীদের হাতে পাঠ্যবই",
-          "url": "https://thedailycampus.com/education-ministry/285433",
-          "publishedAt": "2026-12-04T16:10:40+06:00"
+          "title": "ভর্তি পরীক্ষা",
+          "url": "https://thedailycampus.com/section/admission-test/110"
         },
         {
-          "title": "১৩ বছর ধরে নিখোঁজ জবি ছাত্রদল নেতা, মেলেনি লাশও— ছেলের পাঞ্জাবি বুকে নিয়ে ঘুমান মা",
-          "url": "https://thedailycampus.com/public-university/285429",
-          "publishedAt": "2026-12-04T15:43:41+06:00"
+          "title": "⁠অনুসন্ধান ও বিশ্লেষণ",
+          "url": "https://thedailycampus.com/section/admission-indepth-and-insights/165"
         },
         {
-          "title": "শনিবার দীর্ঘ সময় বিদ্যুৎ থাকবে না যেসব এলাকায়",
-          "url": "https://thedailycampus.com/water-and-energy/285473",
-          "publishedAt": "০৪ ডিসেম্বর ২০২৬, ০৭:৪৫ PM"
+          "title": "প্রশ্ন সমাধান",
+          "url": "https://thedailycampus.com/section/admission-questions-solutions/166"
         }
       ]
     },
