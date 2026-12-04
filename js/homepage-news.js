@@ -5,20 +5,38 @@
   function animateHeadlinesTitle() {
     const title = document.getElementById("homeHeadlinesTitle");
     if (!title || title.dataset.animated === "true") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const text = title.textContent || "";
     const segments = typeof Intl.Segmenter === "function"
       ? Array.from(new Intl.Segmenter("bn", { granularity: "grapheme" }).segment(text), (part) => part.segment)
       : Array.from(text);
-    const fragment = document.createDocumentFragment();
-    segments.forEach((segment, index) => {
-      const letter = document.createElement("span");
-      letter.className = "home-heading-letter";
-      letter.style.setProperty("--letter-index", index);
-      letter.textContent = segment;
-      fragment.append(letter);
-    });
-    title.replaceChildren(fragment);
     title.dataset.animated = "true";
+
+    const staggerMs = 55;
+    const entranceMs = 780;
+    const holdMs = 1450;
+    const fadeMs = 520;
+    const pauseMs = 220;
+    const entranceWaveMs = entranceMs + Math.max(0, segments.length - 1) * staggerMs;
+
+    function playCycle() {
+      const fragment = document.createDocumentFragment();
+      segments.forEach((segment, index) => {
+        const letter = document.createElement("span");
+        letter.className = "home-heading-letter";
+        letter.style.setProperty("--letter-index", index);
+        letter.textContent = segment;
+        fragment.append(letter);
+      });
+      title.replaceChildren(fragment);
+      title.classList.remove("is-fading");
+      window.setTimeout(() => {
+        title.classList.add("is-fading");
+        window.setTimeout(playCycle, fadeMs + pauseMs);
+      }, entranceWaveMs + holdMs);
+    }
+
+    playCycle();
   }
 
   animateHeadlinesTitle();
@@ -122,12 +140,28 @@
     }).format(parsed);
   }
 
+  function publicationTimestamp(item) {
+    const timestamp = Date.parse(String(item?.publishedAt || ""));
+    return Number.isFinite(timestamp) ? timestamp : Number.NEGATIVE_INFINITY;
+  }
+
   function render(data) {
     const dataSources = Array.isArray(data?.sources) ? data.sources : [];
     const groups = fallbackSources.map((fallback) => {
       const found = dataSources.find((source) => source.id === fallback.id) || {};
-      const items = Array.isArray(found.items) ? found.items.slice(0, 5) : [];
+      const items = Array.isArray(found.items)
+        ? found.items.slice().sort((left, right) => {
+            const leftTime = publicationTimestamp(left);
+            const rightTime = publicationTimestamp(right);
+            return leftTime === rightTime ? 0 : rightTime > leftTime ? 1 : -1;
+          }).slice(0, 5)
+        : [];
       return { ...fallback, items };
+    });
+    groups.sort((left, right) => {
+      const leftTime = publicationTimestamp(left.items[0]);
+      const rightTime = publicationTimestamp(right.items[0]);
+      return leftTime === rightTime ? 0 : rightTime > leftTime ? 1 : -1;
     });
     const fragment = document.createDocumentFragment();
     let totalItems = 0;
