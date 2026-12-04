@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+from email.utils import parsedate_to_datetime
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -300,7 +301,7 @@ def parse_feed(payload: bytes, source: dict) -> list[dict]:
         if published_at:
             item["publishedAt"] = published_at
         output.append(item)
-        if len(output) == 5:
+        if len(output) == 15:
             break
     return output
 
@@ -338,7 +339,7 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
             continue
         seen.add(href)
         output.append({"title": title, "url": href})
-        if len(output) == 5:
+        if len(output) == 15:
             break
     return output
 
@@ -384,7 +385,25 @@ def add_publication_times(items: list[dict], previous_items: list[dict]) -> list
         if not enriched.get("publishedAt"):
             enriched.pop("publishedAt", None)
         output.append(enriched)
-    return output
+
+    def timestamp(item: dict) -> float:
+        value = str(item.get("publishedAt") or "").strip()
+        if not value:
+            return float("-inf")
+        value = value.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789"))
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            try:
+                parsed = parsedate_to_datetime(value)
+            except (TypeError, ValueError, OverflowError):
+                return float("-inf")
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.timestamp()
+
+    output.sort(key=timestamp, reverse=True)
+    return output[:15]
 
 
 def parse_embedded_json_parse(page: str, marker: str) -> dict:
@@ -455,7 +474,7 @@ def parse_dainik_shiksha_homepage(payload: bytes, source: dict) -> list[dict]:
                 continue
             seen.add(href)
             output.append({"title": title, "url": href})
-            if len(output) == 5:
+            if len(output) == 15:
                 return output
     return output
 
@@ -470,7 +489,7 @@ def fetch_source(source: dict) -> list[dict]:
             featured = parse_daily_campus_lead(homepage, source)
             remaining = parse_homepage(homepage, source)
             featured_urls = {item["url"] for item in featured}
-            headlines = (featured + [item for item in remaining if item["url"] not in featured_urls])[:5]
+            headlines = (featured + [item for item in remaining if item["url"] not in featured_urls])[:15]
             if headlines:
                 print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
                 return headlines
@@ -521,17 +540,19 @@ def main() -> None:
     failures = []
     for source in SOURCES:
         prior = previous.get(source["id"], {})
+        previous_candidates = prior.get("candidates") or prior.get("items", [])
         try:
-            items = add_publication_times(fetch_source(source), prior.get("items", []))
+            candidates = add_publication_times(fetch_source(source), previous_candidates)
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
             print(f"Feed refresh failed for {source['name']}: {exc}")
             failures.append(source["id"])
-            items = add_publication_times(prior.get("items", [])[:5], prior.get("items", []))
+            candidates = add_publication_times(previous_candidates[:15], previous_candidates)
         result_sources.append({
             "id": source["id"],
             "name": source["name"],
             "url": source["url"],
-            "items": items,
+            "items": candidates[:5],
+            "candidates": candidates,
         })
 
     if failures and not any(source["items"] for source in result_sources):
