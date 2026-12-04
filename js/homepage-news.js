@@ -161,11 +161,6 @@
         : [];
       return { ...fallback, items };
     });
-    groups.sort((left, right) => {
-      const leftTime = publicationTimestamp(left.items[0]);
-      const rightTime = publicationTimestamp(right.items[0]);
-      return leftTime === rightTime ? 0 : rightTime > leftTime ? 1 : -1;
-    });
     const fragment = document.createDocumentFragment();
     let totalItems = 0;
 

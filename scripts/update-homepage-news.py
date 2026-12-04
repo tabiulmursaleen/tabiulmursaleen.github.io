@@ -240,7 +240,12 @@ class PublishedTimeParser(HTMLParser):
 def request(url: str) -> bytes:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": USER_AGENT, "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html;q=0.9"},
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html;q=0.9",
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            "Pragma": "no-cache",
+        },
     )
     with urllib.request.urlopen(req, timeout=25) as response:
         return response.read(5_000_000)
