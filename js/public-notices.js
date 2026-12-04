@@ -29,8 +29,6 @@ function showLatestNoticeMessage(message) {
 }
 
 async function loadLatestNotices() {
-  if (!noticesContainer) return;
-
   try {
     const noticesQuery = query(
       collection(db, "notices"),
@@ -39,7 +37,7 @@ async function loadLatestNotices() {
 
     const snapshot = await getDocs(noticesQuery);
 
-    noticesContainer.replaceChildren();
+    noticesContainer?.replaceChildren();
     tickerTrack?.replaceChildren();
 
     if (snapshot.empty) {
@@ -101,7 +99,7 @@ async function loadLatestNotices() {
       }
 
       row.append(dateCell, titleCell, actionCell);
-      noticesContainer.appendChild(row);
+      noticesContainer?.appendChild(row);
       if (tickerTrack) {
         const tickerItem = document.createElement("li");
         const tickerLink = document.createElement("a");
@@ -132,7 +130,7 @@ async function loadLatestNotices() {
   } catch (error) {
     console.error("নোটিশ লোড করতে সমস্যা:", error);
 
-    noticesContainer.replaceChildren();
+    noticesContainer?.replaceChildren();
     tickerTrack?.replaceChildren();
 
     showLatestNoticeMessage("নোটিশ লোড করা যায়নি।");

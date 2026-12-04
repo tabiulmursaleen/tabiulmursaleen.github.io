@@ -9,17 +9,27 @@ const next = document.querySelector(".next");
 const prev = document.querySelector(".prev");
 
 let current = 0;
+let slideCleanupTimer = null;
 
 function showSlide(index){
 
     if (!slides.length) return;
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === current));
+    const nextIndex = (index + slides.length) % slides.length;
+    const previousSlide = slides[current];
+    const upcomingSlide = slides[nextIndex];
+    if (slideCleanupTimer) window.clearTimeout(slideCleanupTimer);
+    slides.forEach(slide => slide.classList.remove("active", "leaving"));
+    if (previousSlide && previousSlide !== upcomingSlide) previousSlide.classList.add("leaving");
+    upcomingSlide.classList.add("active");
+    current = nextIndex;
     dots.forEach((dot, dotIndex) => {
         dot.classList.toggle("active", dotIndex === current);
         if (dotIndex === current) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
     });
+    if (previousSlide && previousSlide !== upcomingSlide) {
+        slideCleanupTimer = window.setTimeout(() => previousSlide.classList.remove("leaving"), 760);
+    }
 
 }
 
@@ -85,31 +95,11 @@ document.querySelectorAll(".logo-area").forEach(area => {
 });
 
 function nextSlide(){
-
-    current++;
-
-    if(current >= slides.length){
-
-        current = 0;
-
-    }
-
-    showSlide(current);
-
+    showSlide(current + 1);
 }
 
 function prevSlide(){
-
-    current--;
-
-    if(current < 0){
-
-        current = slides.length - 1;
-
-    }
-
-    showSlide(current);
-
+    showSlide(current - 1);
 }
 
 next?.addEventListener("click", ()=>{

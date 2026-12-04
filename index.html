@@ -13,7 +13,7 @@
 <meta name="description"
 content="তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজের অফিসিয়াল ওয়েবসাইট">
 
-<link rel="stylesheet" href="css/style.css?v=20261204-notice-ribbon-gap">
+<link rel="stylesheet" href="css/style.css?v=20261204-today-official-notices">
 
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
@@ -182,15 +182,12 @@ content="তাবিউল মুরসালীন নগর কারিগ�
 
     </div>
 
-    <!-- Dots -->
-    <div class="dots" aria-label="ছবি নির্বাচন">
-        <button class="dot active" type="button" aria-label="১ নম্বর ছবি দেখান" aria-current="true"></button>
-        <button class="dot" type="button" aria-label="২ নম্বর ছবি দেখান"></button>
-        <button class="dot" type="button" aria-label="৩ নম্বর ছবি দেখান"></button>
-        <button class="dot" type="button" aria-label="৪ নম্বর ছবি দেখান"></button>
-        <button class="dot" type="button" aria-label="৫ নম্বর ছবি দেখান"></button>
-        <button class="dot" type="button" aria-label="৬ নম্বর ছবি দেখান"></button>
-    </div>
+    <button class="prev crystal-arrow" type="button" aria-label="আগের ছবি দেখুন">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <button class="next crystal-arrow" type="button" aria-label="পরের ছবি দেখুন">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
 
 </section>
 <aside class="home-headlines" aria-labelledby="homeHeadlinesTitle">
@@ -259,22 +256,23 @@ content="তাবিউল মুরসালীন নগর কারিগ�
             <!-- Latest Notice -->
 
             <div class="notice-panel">
-                <h2 class="section-title">📢 সর্বশেষ নোটিশ</h2>
-                <div class="notice-table-wrapper home-notice-table-wrapper">
-                    <table class="notice-table home-notice-table">
+                <h2 class="section-title">অধিদপ্তর ও বোর্ডের সর্বশেষ নোটিশঃ</h2>
+                <div class="notice-table-wrapper home-today-notices-wrapper">
+                    <table class="notice-table home-today-notices-table">
                         <thead>
                             <tr>
-                                <th>তারিখ</th>
+                                <th>উৎস</th>
                                 <th>শিরোনাম</th>
-                                <th>দেখুন</th>
+                                <th>তারিখ</th>
+                                <th>ফাইল</th>
                             </tr>
                         </thead>
-                        <tbody id="latestNotices">
-                            <tr><td colspan="3" class="notice-table-status">নোটিশ লোড হচ্ছে...</td></tr>
+                        <tbody id="todayOfficialNotices">
+                            <tr><td colspan="4" class="notice-table-status">আজকের নোটিশ লোড হচ্ছে...</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <a href="notice.html" class="notice-link">সকল নোটিশ দেখুন →</a>
+                <button id="showMoreOfficialNotices" class="home-today-notices-more" type="button" hidden>আরও দেখুন</button>
             </div>
         </div>
 
@@ -563,10 +561,11 @@ content="তাবিউল মুরসালীন নগর কারিগ�
 </footer>
 <script src="js/teachers-data.js?v=20261023-private-dob1"></script>
 <script src="js/home-teachers.js?v=20261020-1"></script>
-<script src="js/script.js?v=20261203-slider-dots"></script>
-<script src="js/homepage-news.js?v=20261204-notice-ribbon-gap"></script>
+<script src="js/script.js?v=20261204-crystal-slider-overlap"></script>
+<script src="js/homepage-news.js?v=20261204-crystal-slider-slide"></script>
 <script type="module" src="js/public-community.js?v=20261022-gallery-order1"></script>
-<script type="module" src="js/public-notices.js"></script>
+<script type="module" src="js/public-notices.js?v=20261204-today-official-notices"></script>
+<script src="js/homepage-official-notices.js?v=20261204-today-official-notices"></script>
 </body>
 
 </html>

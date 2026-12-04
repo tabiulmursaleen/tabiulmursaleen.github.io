@@ -1,0 +1,46 @@
+name: Refresh homepage official notices
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/update-homepage-official-notices.py"
+      - ".github/workflows/update-homepage-official-notices.yml"
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: homepage-news-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch today's official notices
+        run: python scripts/update-homepage-official-notices.py
+
+      - name: Publish updated notice cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notices-today.json
+          if git diff --cached --quiet; then
+            echo "No notice changes to publish."
+            exit 0
+          fi
+          git commit -m "Refresh homepage official notices"
+          git push
