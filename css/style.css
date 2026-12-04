@@ -3901,13 +3901,14 @@ a.trade-card{
 .notice-panel .home-notice-table-wrapper{margin:0;border-color:#dce3ec}
 .notice-panel .home-notice-table{margin:0}
 .notice-panel{--official-notice-font-size:14px}
-.notice-panel .section-title{font-size:var(--official-notice-font-size)!important;font-weight:400!important}
+.notice-panel .section-title{font-size:24px!important;font-weight:700!important}
 .home-today-notices-wrapper{max-height:620px;overflow:auto;margin:0;border-color:#dce3ec;border-radius:9px}
 .home-today-notices-table{width:100%;min-width:510px;margin:0;table-layout:fixed}
 .home-today-notices-table th:first-child,.home-today-notices-table td:first-child{width:112px}
 .home-today-notices-table th:nth-child(3),.home-today-notices-table td:nth-child(3){width:88px}
 .home-today-notices-table th:last-child,.home-today-notices-table td:last-child{width:66px;text-align:center}
-.home-today-notices-table th,.home-today-notices-table td{font-size:var(--official-notice-font-size)!important;font-weight:400!important}
+.home-today-notices-table th{font-size:16px!important;font-weight:700!important}
+.home-today-notices-table td{font-size:var(--official-notice-font-size)!important;font-weight:400!important}
 .home-today-notices-table .notice-table-status{font-size:var(--official-notice-font-size)!important;font-weight:400!important}
 .home-today-notices-table td{padding:7px 8px;vertical-align:middle}
 .official-notice-source{font-size:var(--official-notice-font-size)!important;font-weight:400!important;line-height:1.35;color:#244e76}
