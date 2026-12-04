@@ -3,9 +3,8 @@
   const moreButton = document.getElementById("showMoreOfficialNotices");
   if (!tableBody) return;
 
-  const PAGE_SIZE = 10;
+  const HOME_PAGE_SIZE = 10;
   let notices = [];
-  let visibleCount = PAGE_SIZE;
 
   function makeFileIcon(file) {
     const link = document.createElement("a");
@@ -21,7 +20,7 @@
 
   function render() {
     tableBody.replaceChildren();
-    const currentItems = notices.slice(0, visibleCount);
+    const currentItems = notices.slice(0, HOME_PAGE_SIZE);
     if (!currentItems.length) {
       const row = document.createElement("tr");
       const cell = document.createElement("td");
@@ -35,9 +34,12 @@
         const row = document.createElement("tr");
         const sourceCell = document.createElement("td");
         sourceCell.className = `official-notice-source official-notice-source-${notice.sourceId}`;
-        sourceCell.textContent = notice.sourceId === "techedu"
+        const sourceLabel = document.createElement("span");
+        sourceLabel.className = "official-notice-source-label";
+        sourceLabel.textContent = notice.sourceId === "techedu"
           ? "অধিদপ্তর"
           : notice.sourceId === "bteb" ? "বোর্ড" : notice.source;
+        sourceCell.appendChild(sourceLabel);
 
         const titleCell = document.createElement("td");
         titleCell.className = "official-notice-title";
@@ -57,23 +59,16 @@
         const attachments = Array.isArray(notice.files) ? notice.files.filter((file) => file?.url) : [];
         if (attachments.length) {
           attachments.forEach((file) => filesCell.appendChild(makeFileIcon(file)));
-        } else if (notice.noticeUrl) {
-          filesCell.appendChild(makeFileIcon({ url: notice.noticeUrl, name: "নোটিশের সংযুক্ত ফাইল দেখুন" }));
         }
         row.append(sourceCell, titleCell, dateCell, filesCell);
         tableBody.appendChild(row);
       });
     }
 
-    if (moreButton) moreButton.hidden = visibleCount >= notices.length;
+    if (moreButton) moreButton.hidden = notices.length === 0;
   }
 
-  moreButton?.addEventListener("click", () => {
-    visibleCount += PAGE_SIZE;
-    render();
-  });
-
-  fetch("notices-today.json", { cache: "no-store" })
+  fetch(`notices-today.json?v=${Date.now()}`, { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();

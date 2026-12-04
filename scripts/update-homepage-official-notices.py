@@ -8,15 +8,15 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "notices-today.json"
 USER_AGENT = "TMN-School-Notice-Reader/1.0 (+https://tabiulmursaleen.github.io/)"
-TODAY = datetime.now(ZoneInfo("Asia/Dhaka")).date()
+DHAKA = timezone(timedelta(hours=6))
+TODAY = datetime.now(DHAKA).date()
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 EN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 SOURCES = [
@@ -30,7 +30,7 @@ SOURCES = [
         "id": "bteb",
         "name": "কারিগরি শিক্ষা বোর্ড",
         "url": "https://bteb.gov.bd/pages/notices",
-        "attachment_cells": {2, 3},
+        "attachment_cells": {2},
     },
 ]
 
@@ -79,7 +79,13 @@ class LinkParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() == "a":
             values = {key.lower(): value or "" for key, value in attrs}
-            self.anchor = {"url": values.get("href", ""), "text": values.get("title", ""), "rel": values.get("rel", "")}
+            self.anchor = {
+                "url": values.get("href", ""),
+                "text": values.get("title", ""),
+                "rel": values.get("rel", ""),
+                "label": values.get("aria-label", ""),
+                "class": values.get("class", ""),
+            }
             self.links.append(self.anchor)
 
     def handle_data(self, data: str) -> None:
@@ -129,32 +135,18 @@ def title_from_row(cells: list[dict]) -> tuple[str, str]:
     title_cell = cells[1]
     title = clean(" ".join(title_cell["text"]))
     url = ""
-    for link in title_cell["links"]:
+    # On the government notice tables, the title is plain text and the actual
+    # detail link is in the final "কার্যকলাপ / দেখুন" column. Older markup put
+    # the link on the title itself, so support both layouts.
+    action_links = [link for link in cells[-1]["links"] if "দেখুন" in clean(" ".join(link.get("text", [])))]
+    links = list(title_cell["links"]) + action_links
+    if not links:
+        links = [link for cell in cells[2:] for link in cell["links"]]
+    for link in links:
         if link.get("href"):
             url = link["href"]
             break
     return title, url
-
-
-def attachment_from_detail(detail_url: str) -> list[dict[str, str]]:
-    if not detail_url:
-        return []
-    try:
-        parser = LinkParser()
-        parser.feed(fetch(detail_url))
-    except (urllib.error.URLError, TimeoutError, ValueError):
-        return []
-
-    files: list[dict[str, str]] = []
-    for link in parser.links:
-        url = absolute(detail_url, link.get("url", ""))
-        text = clean(link.get("text", ""))
-        path = urllib.parse.urlparse(url).path.lower()
-        is_file = bool(re.search(r"\.(pdf|docx?|xlsx?|pptx?|zip|jpg|jpeg|png)(?:$|\?)", path))
-        is_download = any(word in text.lower() for word in ("ডাউনলোড", "download", "ফাইল", "file"))
-        if url and (is_file or is_download):
-            files.append({"url": url, "name": text or Path(urllib.parse.unquote(path)).name or "ফাইল খুলুন"})
-    return files
 
 
 def parse_rows(source: dict, html: str) -> list[dict]:
@@ -201,20 +193,40 @@ def parse_rows(source: dict, html: str) -> list[dict]:
 def next_page_url(html: str, base_url: str, seen: set[str]) -> str:
     parser = LinkParser()
     parser.feed(html)
+    candidates: list[tuple[int, str]] = []
     for link in parser.links:
-        text = clean(link.get("text", "")).lower()
+        text = clean(" ".join((link.get("text", ""), link.get("label", ""), link.get("class", "")))).lower()
         rel = link.get("rel", "").lower().split()
         url = absolute(base_url, link.get("url", ""))
-        if url and url not in seen and ("next" in rel or "পরবর্তী" in text or text.startswith("next")):
+        if url and url not in seen and ("next" in rel or "পরবর্তী" in text or "next" in text):
             return url
+
+        if not url or url in seen:
+            continue
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        page_value = next((values[0] for key, values in query.items()
+                           if key.lower() in {"page", "p", "pageno", "page_no", "page_number", "pageindex"}
+                           and values and values[0].isdigit()), None)
+        if page_value is None:
+            continue
+        current_query = urllib.parse.parse_qs(urllib.parse.urlparse(base_url).query)
+        current_value = next((values[0] for key, values in current_query.items()
+                              if key.lower() in {"page", "p", "pageno", "page_no", "page_number", "pageindex"}
+                              and values and values[0].isdigit()), "1")
+        page_number = int(page_value)
+        if page_number > int(current_value):
+            candidates.append((page_number, url))
+    if candidates:
+        return min(candidates)[1]
     return ""
 
 
 def scrape_source(source: dict) -> list[dict]:
     page_url = source["url"]
     seen = {page_url}
-    collected: list[dict] = []
-    target_date: date | None = None
+    candidates: list[dict] = []
+    discovered_dates: set[str] = set()
+    selected_dates: list[str] = []
 
     for _ in range(20):
         html = fetch(page_url)
@@ -222,10 +234,10 @@ def scrape_source(source: dict) -> list[dict]:
         dates = [date.fromisoformat(item["date"]) for item in rows]
         if not dates:
             break
-        if target_date is None:
-            target_date = TODAY if TODAY in dates else max(dates)
-        collected.extend(item for item in rows if item["date"] == target_date.isoformat())
-        if min(dates) < target_date:
+        candidates.extend(rows)
+        discovered_dates.update(item["date"] for item in rows)
+        selected_dates = sorted(discovered_dates, reverse=True)[:2]
+        if len(selected_dates) == 2 and min(dates).isoformat() < selected_dates[-1]:
             break
         following = next_page_url(html, page_url, seen)
         if not following:
@@ -233,11 +245,10 @@ def scrape_source(source: dict) -> list[dict]:
         page_url = following
         seen.add(page_url)
 
-    for item in collected:
-        for file in attachment_from_detail(item["noticeUrl"]):
-            if all(existing["url"] != file["url"] for existing in item["files"]):
-                item["files"].append(file)
-    return collected
+    selected = set(selected_dates)
+    if len(selected_dates) < 2:
+        print(f"Warning: found only {len(selected_dates)} publication date(s) for {source['id']}; pagination may not have been followed.")
+    return [item for item in candidates if item["date"] in selected]
 
 
 def main() -> None:
@@ -264,9 +275,7 @@ def main() -> None:
         for failure in failures:
             print(f"Warning: {failure}")
         return
-    # Each source chooses its own newest available date (today when present,
-    # otherwise that source's latest published date). Keep both sources in the
-    # combined list even when their newest dates differ.
+    # Keep every notice from each source's two most recent available dates.
     selected_date = max((item["date"] for item in notices), default=TODAY.isoformat())
 
     if previous.get("date") == selected_date and previous.get("notices") == notices:
@@ -275,7 +284,7 @@ def main() -> None:
 
     payload = {
         "date": selected_date,
-        "updatedAt": datetime.now(ZoneInfo("Asia/Dhaka")).isoformat(timespec="seconds"),
+        "updatedAt": datetime.now(DHAKA).isoformat(timespec="seconds"),
         "notices": notices,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

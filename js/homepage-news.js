@@ -134,10 +134,13 @@
     if (!raw) return "";
     const parsed = new Date(raw);
     if (Number.isNaN(parsed.getTime())) return raw;
-    return new Intl.DateTimeFormat("bn-BD", {
-      timeZone: "Asia/Dhaka", day: "2-digit", month: "long", year: "numeric",
-      hour: "2-digit", minute: "2-digit", hour12: true
+    const date = new Intl.DateTimeFormat("bn-BD", {
+      timeZone: "Asia/Dhaka", day: "2-digit", month: "long", year: "numeric"
     }).format(parsed);
+    const time = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hour12: true
+    }).format(parsed).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+    return `${date}\n${time}`;
   }
 
   function publicationTimestamp(item) {
