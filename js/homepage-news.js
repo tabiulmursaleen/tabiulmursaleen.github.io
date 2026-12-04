@@ -2,6 +2,27 @@
   const target = document.getElementById("homeHeadlinesContent");
   if (!target) return;
 
+  function animateHeadlinesTitle() {
+    const title = document.getElementById("homeHeadlinesTitle");
+    if (!title || title.dataset.animated === "true") return;
+    const text = title.textContent || "";
+    const segments = typeof Intl.Segmenter === "function"
+      ? Array.from(new Intl.Segmenter("bn", { granularity: "grapheme" }).segment(text), (part) => part.segment)
+      : Array.from(text);
+    const fragment = document.createDocumentFragment();
+    segments.forEach((segment, index) => {
+      const letter = document.createElement("span");
+      letter.className = "home-heading-letter";
+      letter.style.setProperty("--letter-index", index);
+      letter.textContent = segment;
+      fragment.append(letter);
+    });
+    title.replaceChildren(fragment);
+    title.dataset.animated = "true";
+  }
+
+  animateHeadlinesTitle();
+
   const dateCard = document.getElementById("homeDateCard");
   const dateCardFront = document.getElementById("homeDateCardFront");
   const dateCardBack = document.getElementById("homeDateCardBack");
@@ -76,9 +97,9 @@
   }
 
   const fallbackSources = [
-    { id: "daily-campus", name: "দ্য ডেইলি ক্যাম্পাস", url: "https://thedailycampus.com/" },
-    { id: "dainik-shiksha", name: "দৈনিক শিক্ষা", url: "https://www.dainikshiksha.com/" },
-    { id: "shiksha-barta", name: "শিক্ষাবার্তা", url: "https://shikshabarta.com/" }
+    { id: "daily-campus", name: "দ্য ডেইলি ক্যাম্পাসের খবর", url: "https://thedailycampus.com/" },
+    { id: "dainik-shiksha", name: "দৈনিক শিক্ষার খবর", url: "https://www.dainikshiksha.com/" },
+    { id: "shiksha-barta", name: "শিক্ষাবার্তার খবর", url: "https://shikshabarta.com/" }
   ];
 
   function safeArticleUrl(value, homepage) {
@@ -113,10 +134,14 @@
 
     groups.forEach((source) => {
       const section = document.createElement("section");
-      section.className = "home-news-source";
+      section.className = `home-news-source home-news-source--${source.id}`;
 
       if (!source.items.length) return;
       totalItems += source.items.length;
+      const sourceTitle = document.createElement("h3");
+      sourceTitle.className = "home-news-source-title";
+      sourceTitle.textContent = source.name;
+      section.append(sourceTitle);
       const list = document.createElement("ol");
       list.className = "home-news-list";
       source.items.forEach((item) => {
@@ -136,7 +161,7 @@
         if (publishedAt) {
           const time = document.createElement("time");
           time.className = "home-news-published";
-          time.textContent = `প্রকাশকাল: ${publishedAt}`;
+          time.textContent = publishedAt;
           if (!Number.isNaN(new Date(item.publishedAt).getTime())) time.dateTime = new Date(item.publishedAt).toISOString();
           row.append(time);
         }

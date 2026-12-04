@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T11:46:08+00:00",
+  "updatedAt": "2026-12-04T12:11:05+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -8,23 +8,28 @@
       "items": [
         {
           "title": "১৩ বছর ধরে নিখোঁজ জবি ছাত্রদল নেতা, মেলেনি লাশও— ছেলের পাঞ্জাবি বুকে নিয়ে ঘুমান মা",
-          "url": "https://thedailycampus.com/public-university/285429"
+          "url": "https://thedailycampus.com/public-university/285429",
+          "publishedAt": "2026-12-04T15:43:41+06:00"
+        },
+        {
+          "title": "শিক্ষক নিয়োগে অগ্রাধিকার, শূন্যপদ পূরণ ও সুষম পদায়নের তাগিদ জাতিসংঘের",
+          "url": "https://thedailycampus.com/educational-institute-job/285454",
+          "publishedAt": "2026-12-04T17:46:42+06:00"
         },
         {
           "title": "১৭ বছরের রেকর্ড ভেঙে ডিসেম্বরেই শিক্ষার্থীদের হাতে পাঠ্যবই",
-          "url": "https://thedailycampus.com/education-ministry/285433"
+          "url": "https://thedailycampus.com/education-ministry/285433",
+          "publishedAt": "2026-12-04T16:10:40+06:00"
         },
         {
-          "title": "৫০তম বিসিএসের ফল কবে, জানাল পিএসসি",
-          "url": "https://thedailycampus.com/psc/285423"
-        },
-        {
-          "title": "দ্বিতীয় থেকে নবম শ্রেণি পর্যন্ত বিকেএসপিতে ভর্তি, বিজ্ঞপ্তি প্রকাশ",
-          "url": "https://thedailycampus.com/education-medium/285443"
+          "title": "এক মাসে হামলা, জিম্মি ও আইনি হয়রানির শিকার ৪২ জন",
+          "url": "https://thedailycampus.com/country-others/285455",
+          "publishedAt": "2026-12-04T17:47:21+06:00"
         },
         {
           "title": "ঢাকা বিশ্ববিদ্যালয়ে ভর্তিযুদ্ধ শুরু আগামীকাল",
-          "url": "https://thedailycampus.com/admission-updates/285447"
+          "url": "https://thedailycampus.com/admission-updates/285447",
+          "publishedAt": "2026-12-04T17:08:31+06:00"
         }
       ]
     },
@@ -35,23 +40,28 @@
       "items": [
         {
           "title": "কোন বিশ্ববিদ্যালয়ে কবে ভর্তি পরীক্ষা, একনজরে দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/check-out-the-admission-test-schedules-for-various-universities-at-a-glance-392418"
+          "url": "https://www.dainikshiksha.com/bn/news/check-out-the-admission-test-schedules-for-various-universities-at-a-glance-392418",
+          "publishedAt": "2026-12-04T15:41:24+06:00"
         },
         {
           "title": "‘বার্ষিক পরীক্ষার ফল প্রকাশের দিনই নতুন বই পাবেন শিক্ষার্থীরা’",
-          "url": "https://www.dainikshiksha.com/bn/news/students-will-receive-their-new-books-on-the-very-day-the-annual-examination-results-are-published-392428"
+          "url": "https://www.dainikshiksha.com/bn/news/students-will-receive-their-new-books-on-the-very-day-the-annual-examination-results-are-published-392428",
+          "publishedAt": "2026-12-04T16:52:19+06:00"
         },
         {
           "title": "ওয়াজ মাহফিলে পদদলিত হয়ে মাদ্রাসাছাত্রসহ নিহত ২",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392402"
+          "url": "https://www.dainikshiksha.com/bn/news/id-392402",
+          "publishedAt": "2026-12-04T12:56:43+06:00"
         },
         {
           "title": "ঢাবির ভর্তিযুদ্ধ শুরু কাল, স্বপ্নপূরণের লড়াইয়ে ভর্তিচ্ছুকরা",
-          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435"
+          "url": "https://www.dainikshiksha.com/bn/news/du-admission-war-begins-tomorrow-aspirants-in-the-fight-to-fulfill-their-dreams-392435",
+          "publishedAt": "2026-12-04T17:28:21+06:00"
         },
         {
           "title": "বাবা-মায়ের এনআইডি না থাকলেও উপবৃত্তির আবেদন করতে পারবেন শিক্ষার্থীরা",
-          "url": "https://www.dainikshiksha.com/bn/news/students-can-apply-for-a-stipend-even-if-their-parents-do-not-have-an-nid-392393"
+          "url": "https://www.dainikshiksha.com/bn/news/students-can-apply-for-a-stipend-even-if-their-parents-do-not-have-an-nid-392393",
+          "publishedAt": "2026-12-04T10:50:28+06:00"
         }
       ]
     },
@@ -62,23 +72,28 @@
       "items": [
         {
           "title": "ডিসেম্বর ঘিরে দেশের সব শিক্ষাপ্রতিষ্ঠানে জরুরি নির্দেশনা",
-          "url": "https://shikshabarta.com/242622/"
+          "url": "https://shikshabarta.com/242622/",
+          "publishedAt": "Fri, 04 Dec 2026 06:36:01 +0000"
         },
         {
           "title": "ভুয়া প্রতিবন্ধী সার্টিফিকেটে শিক্ষকের চাকরি, ফেরত দিতে হবে ১১ বছরের বেতন-ভাতা",
-          "url": "https://shikshabarta.com/242616/"
+          "url": "https://shikshabarta.com/242616/",
+          "publishedAt": "Thu, 03 Dec 2026 17:35:15 +0000"
         },
         {
           "title": "মেডিকেল ভর্তি: ৫ কলেজের কার্যক্রম স্থগিত, কয়েকটির আসন কমলো",
-          "url": "https://shikshabarta.com/242615/"
+          "url": "https://shikshabarta.com/242615/",
+          "publishedAt": "Thu, 03 Dec 2026 17:29:49 +0000"
         },
         {
           "title": "৯ম গ্রেড পেলেন ১৬০ শিক্ষক, দেখুন তালিকা",
-          "url": "https://shikshabarta.com/242614/"
+          "url": "https://shikshabarta.com/242614/",
+          "publishedAt": "Thu, 03 Dec 2026 17:26:52 +0000"
         },
         {
           "title": "সরকারি মাধ্যমিকের ২০৭ শিক্ষক পেলেন সহকারী প্রধানের দায়িত্ব",
-          "url": "https://shikshabarta.com/242613/"
+          "url": "https://shikshabarta.com/242613/",
+          "publishedAt": "Thu, 03 Dec 2026 17:21:45 +0000"
         }
       ]
     }
