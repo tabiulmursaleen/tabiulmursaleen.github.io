@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "date": "2026-12-03",
   "updatedAt": "2026-12-04T00:00:00+06:00",
   "notices": [
@@ -129,4 +130,9 @@
       "files": [{"url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/698101c1-b7c6-4d35-966a-8c7fda4dbc28.pdf", "name": "ফাইল ১"}]
     }
   ]
+=======
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-04T19:32:31+06:00",
+  "notices": []
+>>>>>>> 9baec4376e606e10eaa15cbcb77424d5226af8d4
 }
