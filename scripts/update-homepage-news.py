@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the three public RSS feeds used by the homepage headline panel."""
+"""Refresh the homepage's three education-news headline sources."""
 
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ SOURCES = [
         "id": "daily-campus",
         "name": "দ্য ডেইলি ক্যাম্পাস",
         "url": "https://thedailycampus.com/",
+        "latest_url": "https://thedailycampus.com/latest",
         "domains": {"thedailycampus.com", "www.thedailycampus.com", "english.thedailycampus.com"},
         "fallback_feeds": ["/feed", "/feed/", "/rss", "/rss.xml", "/rss/"],
     },
@@ -360,6 +361,34 @@ def parse_daily_campus_lead(payload: bytes, source: dict) -> list[dict]:
     return []
 
 
+def parse_daily_campus_latest(payload: bytes, source: dict) -> list[dict]:
+    """Read article links in order from The Daily Campus' latest-news page."""
+    parser = ArticleLinkParser()
+    parser.feed(payload.decode("utf-8", errors="replace"))
+    output: list[dict] = []
+    seen: set[str] = set()
+    for raw_link, title in parser.links:
+        title = re.sub(r"\s+", " ", title).strip()
+        if len(title) < 12:
+            continue
+        href = urllib.parse.urljoin(source["url"], raw_link)
+        parsed = urllib.parse.urlparse(href)
+        if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
+            continue
+        parts = [part for part in parsed.path.split("/") if part]
+        # A real story has a numeric story ID at the end; this excludes category links.
+        if len(parts) < 2 or not parts[-1].isdigit():
+            continue
+        href = parsed._replace(scheme="https", query="", fragment="").geturl()
+        if href in seen:
+            continue
+        seen.add(href)
+        output.append({"title": title, "url": href})
+        if len(output) == 15:
+            break
+    return output
+
+
 def article_publication_time(payload: bytes) -> str | None:
     parser = PublishedTimeParser()
     parser.feed(payload.decode("utf-8", errors="replace"))
@@ -481,28 +510,33 @@ def parse_dainik_shiksha_homepage(payload: bytes, source: dict) -> list[dict]:
 
 def fetch_source(source: dict) -> list[dict]:
     failures: list[str] = []
-    # The Daily Campus homepage is the requested source; its generic RSS may
-    # point to a section/category feed, so prefer the homepage's lead stories.
+    # Use the publishers' live latest lists before any generic feeds. The old
+    # homepage featured blocks can remain unchanged while new stories are added.
     if source["id"] == "daily-campus":
         try:
-            homepage = request(source["url"])
-            featured = parse_daily_campus_lead(homepage, source)
-            remaining = parse_homepage(homepage, source)
-            featured_urls = {item["url"] for item in featured}
-            headlines = (featured + [item for item in remaining if item["url"] not in featured_urls])[:15]
+            headlines = parse_daily_campus_latest(request(source["latest_url"]), source)
             if headlines:
-                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from latest page")
                 return headlines
-            failures.append("homepage: no article links found")
+            failures.append("latest page: no article links found")
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-            failures.append(f"homepage: {exc}")
+            failures.append(f"latest page: {exc}")
     if source["id"] == "dainik-shiksha":
         try:
-            headlines = parse_dainik_shiksha_homepage(request(source["url"]), source)
+            homepage = request(source["url"])
+            # The live ticker is rendered as article links near the top of the
+            # homepage. Parse real /bn/news/<story-id> links in page order;
+            # the embedded lead blocks are featured stories and can be stale.
+            headlines = parse_homepage(homepage, source)
             if headlines:
-                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage ticker links")
                 return headlines
-            failures.append("homepage: no embedded article records found")
+            # Keep the embedded homepage payload as a fallback if markup changes.
+            headlines = parse_dainik_shiksha_homepage(homepage, source)
+            if headlines:
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from embedded homepage data")
+                return headlines
+            failures.append("homepage: no article links found")
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             failures.append(f"homepage: {exc}")
     for feed_url in discover_feed_urls(source):
