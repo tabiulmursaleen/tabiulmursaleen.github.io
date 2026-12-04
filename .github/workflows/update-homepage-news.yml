@@ -9,11 +9,15 @@ on:
       - "scripts/update-homepage-news.py"
       - ".github/workflows/update-homepage-news.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: homepage-news-refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:

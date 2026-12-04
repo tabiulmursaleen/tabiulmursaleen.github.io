@@ -189,6 +189,79 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
     return output
 
 
+def parse_embedded_json_parse(page: str, marker: str) -> dict:
+    """Decode a JSON string embedded in a JavaScript JSON.parse('...') call."""
+    marker_at = page.find(marker)
+    if marker_at < 0:
+        raise ValueError("embedded JSON.parse payload was not found")
+
+    index = marker_at + len(marker)
+    decoded: list[str] = []
+    escapes = {"b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t", "v": "\v", "0": "\0"}
+    while index < len(page):
+        char = page[index]
+        index += 1
+        if char == "'":
+            return json.loads("".join(decoded))
+        if char != "\\":
+            decoded.append(char)
+            continue
+        if index >= len(page):
+            break
+        escaped = page[index]
+        index += 1
+        if escaped == "u" and index + 4 <= len(page):
+            decoded.append(chr(int(page[index:index + 4], 16)))
+            index += 4
+        elif escaped == "x" and index + 2 <= len(page):
+            decoded.append(chr(int(page[index:index + 2], 16)))
+            index += 2
+        elif escaped in "\r\n":
+            if escaped == "\r" and index < len(page) and page[index] == "\n":
+                index += 1
+        else:
+            decoded.append(escapes.get(escaped, escaped))
+    raise ValueError("embedded JSON.parse payload was not terminated")
+
+
+def parse_dainik_shiksha_homepage(payload: bytes, source: dict) -> list[dict]:
+    """Read the homepage's window.page data; its stories are not server-rendered as anchors."""
+    page = payload.decode("utf-8", errors="replace")
+    data = parse_embedded_json_parse(page, "window.page = JSON.parse('")
+    output: list[dict] = []
+    seen: set[str] = set()
+    lead_keys = sorted(
+        (key for key in data if re.fullmatch(r"lead\d+", key)),
+        key=lambda key: int(key[4:]),
+    )
+    for key in lead_keys:
+        records = data.get(key)
+        if not isinstance(records, list):
+            continue
+        for record in records:
+            if not isinstance(record, dict):
+                continue
+            title = re.sub(r"\s+", " ", str(record.get("title") or "")).strip()
+            raw_link = str(record.get("url") or "").strip()
+            if len(title) < 12 or not raw_link:
+                continue
+            href = urllib.parse.urljoin(source["url"], raw_link)
+            parsed = urllib.parse.urlparse(href)
+            if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
+                continue
+            parts = [part.lower() for part in parsed.path.split("/") if part]
+            if len(parts) < 3 or tuple(parts[:2]) != ("bn", "news") or not re.search(r"-\d+$", parts[-1]):
+                continue
+            href = parsed._replace(scheme="https").geturl()
+            if href in seen:
+                continue
+            seen.add(href)
+            output.append({"title": title, "url": href})
+            if len(output) == 5:
+                return output
+    return output
+
+
 def fetch_source(source: dict) -> list[dict]:
     failures: list[str] = []
     # The Daily Campus homepage is the requested source; its generic RSS may
@@ -204,11 +277,11 @@ def fetch_source(source: dict) -> list[dict]:
             failures.append(f"homepage: {exc}")
     if source["id"] == "dainik-shiksha":
         try:
-            headlines = parse_homepage(request(source["url"]), source)
+            headlines = parse_dainik_shiksha_homepage(request(source["url"]), source)
             if headlines:
                 print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage")
                 return headlines
-            failures.append("homepage: no article links found")
+            failures.append("homepage: no embedded article records found")
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             failures.append(f"homepage: {exc}")
     for feed_url in discover_feed_urls(source):
@@ -233,12 +306,14 @@ def fetch_source(source: dict) -> list[dict]:
 
 def main() -> None:
     previous = {}
+    previous_document = {}
     if OUTPUT.exists():
         try:
-            old_data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-            previous = {source.get("id"): source for source in old_data.get("sources", [])}
+            previous_document = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            previous = {source.get("id"): source for source in previous_document.get("sources", [])}
         except (OSError, json.JSONDecodeError, AttributeError):
             previous = {}
+            previous_document = {}
 
     result_sources = []
     failures = []
@@ -260,8 +335,10 @@ def main() -> None:
     if failures and not any(source["items"] for source in result_sources):
         raise RuntimeError("All headline feeds failed and no cached headlines are available")
 
+    unchanged = result_sources == previous_document.get("sources")
+    previous_updated_at = previous_document.get("updatedAt")
     document = {
-        "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "updatedAt": previous_updated_at if unchanged and previous_updated_at else datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sources": result_sources,
     }
     OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
