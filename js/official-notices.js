@@ -3,8 +3,16 @@
   if (!host) return;
 
   const sources = [
-    { id: "techedu", title: "কারিগরি শিক্ষা অধিদপ্তর" },
-    { id: "bteb", title: "কারিগরি শিক্ষা বোর্ড" }
+    {
+      id: "techedu",
+      title: "কারিগরি শিক্ষা অধিদপ্তর",
+      logo: "https://dter.teletalk.com.bd/images/dter_logo.png"
+    },
+    {
+      id: "bteb",
+      title: "কারিগরি শিক্ষা বোর্ড",
+      logo: "https://bteb.teletalk.com.bd/images/bteb_logo.jpg"
+    }
   ];
 
   function fileLink(file) {
@@ -22,9 +30,19 @@
   function renderSource(source, notices) {
     const section = document.createElement("section");
     section.className = `official-archive-source official-archive-source-${source.id}`;
+    const heading = document.createElement("div");
+    heading.className = "official-archive-source-heading";
     const title = document.createElement("h3");
     title.textContent = source.title;
-    section.appendChild(title);
+    const logo = document.createElement("img");
+    logo.className = "official-archive-source-logo";
+    logo.src = source.logo;
+    logo.alt = `${source.title} লোগো`;
+    logo.loading = "lazy";
+    logo.decoding = "async";
+    logo.addEventListener("error", () => logo.remove(), { once: true });
+    heading.append(title, logo);
+    section.appendChild(heading);
 
     const valid = notices.filter((item) => item.sourceId === source.id && item.date && item.title);
     const dates = [...new Set(valid.map((item) => item.date))].sort((a, b) => b.localeCompare(a)).slice(0, 2);

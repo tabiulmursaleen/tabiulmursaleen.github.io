@@ -3956,9 +3956,13 @@ a.trade-card{
 .official-archive-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .official-archive-source{min-width:0;padding:18px;background:#fff;border:1px solid #dce3ec;border-top:4px solid #285780;border-radius:10px;box-shadow:0 5px 18px rgba(24,61,99,.07)}
 .official-archive-source-bteb{border-top-color:#c49a43}
-.official-archive-source h3{margin:0 0 14px;color:#183d63;font-size:20px;line-height:1.4}
+.official-archive-source-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;margin:0 0 14px}
+.official-archive-source-heading h3{flex:1;margin:0;color:#183d63;font-size:20px;line-height:1.4}
+.official-archive-source-heading h3{display:inline-flex;flex:0 1 auto;align-items:center;min-width:0;min-height:38px;box-sizing:border-box;padding:7px 12px;border:1px solid #c9d9e8;border-radius:9px;background:linear-gradient(135deg,#edf5fc,#f8fbfe);color:#1e4e77;font-size:18px;font-weight:700;line-height:1.35}
+.official-archive-source-bteb .official-archive-source-heading h3{border-color:#e8d7ae;background:linear-gradient(135deg,#fbf5e6,#fffdf8);color:#76571c}
+.official-archive-source-logo{display:block;flex:0 0 auto;width:auto;height:auto;max-width:82px;max-height:58px;object-fit:contain}
 .official-archive-date-group+.official-archive-date-group{margin-top:15px;padding-top:13px;border-top:1px solid #e5eaf0}
-.official-archive-date-group h4{margin:0 0 8px;color:#6b5831;font-size:15px;font-weight:700}
+.official-archive-date-group h4{display:table;width:max-content;max-width:100%;box-sizing:border-box;margin:0 0 8px;padding:5px 12px;border:1px solid #dec37f;border-radius:999px;background:linear-gradient(135deg,#fff8e7,#f5e8c5);color:#6d5116;font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 2px 5px rgba(108,81,22,.08)}
 .official-archive-list{margin:0;padding:0;list-style:none}
 .official-archive-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #edf0f4}
 .official-archive-list li:first-child{border-top:0}
@@ -3971,7 +3975,12 @@ a.trade-card{
 .official-archive-status{margin:0;padding:18px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:#596a7d;text-align:center}
 .official-archive-back{display:inline-block;margin-top:22px;color:#183d63;font-weight:600;text-decoration:none}
 .official-archive-back:hover{text-decoration:underline}
-@media(max-width:760px){.official-archive-section{padding:20px 0 32px}.official-archive-sources{grid-template-columns:1fr;gap:14px}.official-archive-source{padding:14px}.official-archive-source h3{font-size:18px}.official-archive-list li{gap:7px;padding:9px 0}.official-archive-title{font-size:15px}.official-archive-date-group h4{font-size:14px}}
+@media(max-width:760px){.official-archive-section{padding:20px 0 32px}.official-archive-sources{grid-template-columns:1fr;gap:14px}.official-archive-source{padding:14px}.official-archive-source-heading{min-height:46px;gap:10px;margin-bottom:10px}.official-archive-source-heading h3{min-height:34px;padding:6px 9px;font-size:16px}.official-archive-source-logo{max-width:64px;max-height:46px}.official-archive-list li{gap:7px;padding:9px 0}.official-archive-title{font-size:15px}.official-archive-date-group h4{padding:4px 10px;font-size:13px}}
+
+/* Show source marks in the homepage notice table instead of source names. */
+.home-today-notices-table .official-notice-source{width:64px;text-align:center}
+.home-today-notices-table .official-notice-source-logo{display:block;width:auto;height:auto;max-width:44px;max-height:42px;margin:0 auto;object-fit:contain}
+@media(max-width:768px){.home-today-notices-table .official-notice-source{min-width:38px;width:auto!important}.home-today-notices-table .official-notice-source-logo{max-width:34px;max-height:30px;margin:0}}
 .notice-table td{border-color:#e0e6ed!important}
 .notice-table tbody tr:nth-child(even){background:#f5f7fa!important}
 .notice-table tbody tr:hover{background:#eef3f8!important}

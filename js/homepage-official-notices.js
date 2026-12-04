@@ -4,6 +4,10 @@
   if (!tableBody) return;
 
   const HOME_PAGE_SIZE = 10;
+  const sourceDetails = {
+    techedu: { label: "কারিগরি শিক্ষা অধিদপ্তর", logo: "https://dter.teletalk.com.bd/images/dter_logo.png" },
+    bteb: { label: "কারিগরি শিক্ষা বোর্ড", logo: "https://bteb.teletalk.com.bd/images/bteb_logo.jpg" }
+  };
   let notices = [];
 
   function makeFileIcon(file) {
@@ -34,12 +38,25 @@
         const row = document.createElement("tr");
         const sourceCell = document.createElement("td");
         sourceCell.className = `official-notice-source official-notice-source-${notice.sourceId}`;
-        const sourceLabel = document.createElement("span");
-        sourceLabel.className = "official-notice-source-label";
-        sourceLabel.textContent = notice.sourceId === "techedu"
-          ? "অধিদপ্তর"
-          : notice.sourceId === "bteb" ? "বোর্ড" : notice.source;
-        sourceCell.appendChild(sourceLabel);
+        const source = sourceDetails[notice.sourceId];
+        if (source) {
+          const sourceLogo = document.createElement("img");
+          sourceLogo.className = "official-notice-source-logo";
+          sourceLogo.src = source.logo;
+          sourceLogo.alt = source.label;
+          sourceLogo.title = source.label;
+          sourceLogo.loading = "lazy";
+          sourceLogo.decoding = "async";
+          sourceLogo.addEventListener("error", () => {
+            const fallback = document.createElement("span");
+            fallback.className = "official-notice-source-label";
+            fallback.textContent = source.label;
+            sourceLogo.replaceWith(fallback);
+          }, { once: true });
+          sourceCell.appendChild(sourceLogo);
+        } else {
+          sourceCell.textContent = notice.source || "";
+        }
 
         const titleCell = document.createElement("td");
         titleCell.className = "official-notice-title";
