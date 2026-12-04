@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T18:17:04+00:00",
+  "updatedAt": "2026-12-04T09:10:11+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,24 +7,24 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "রাজনৈতিক পরিচয়ে শিক্ষক-শিক্ষার্থীদের ওপর সহিংসতা ও বঞ্চনার ঘটনায় উদ্বেগ জাতিসংঘের",
-          "url": "https://thedailycampus.com/education-medium/285343"
+          "title": "দুই কোটি টাকা ব্যয়ে নির্মিত দুর্যোগ ব্যবস্থাপনা তথ্যকেন্দ্র এখন কর্মীদের আবাসস্থল",
+          "url": "https://thedailycampus.com/national/285391"
         },
         {
-          "title": "পদত্যাগ করেছেন পিএসসির সদস্য মো. আনোয়ারুল ইসলাম",
-          "url": "https://thedailycampus.com/psc/285322"
+          "title": "রয়টার্সের ব্যুরোপ্রধানের ৯ প্রতিবেদনের সবই হাসিনাকে ঘিরে",
+          "url": "https://thedailycampus.com/politics/285371"
         },
         {
-          "title": "শিক্ষাপ্রতিষ্ঠান প্রতিষ্ঠায়ও পূর্ব পাকিস্তানের প্রতি বৈষম্য",
-          "url": "https://thedailycampus.com/education-movement/285341"
+          "title": "মূল বইয়ে জোর, কঠিন প্রশ্নে ধৈর্য—বুয়েটে অষ্টম হওয়ার গল্প শোনালেন ফাহিম",
+          "url": "https://thedailycampus.com/interview/285406"
         },
         {
-          "title": "সহকারী প্রধান শিক্ষক হলেন ২১২ শিক্ষক, তালিকা দেখুন এখানে",
-          "url": "https://thedailycampus.com/career/285367"
+          "title": "‘ইশ! একটু ভালো করে পড়লে...’ সেই আক্ষেপ থেকেই জাবিতে ফেরদৌস",
+          "url": "https://thedailycampus.com/interview/285424"
         },
         {
-          "title": "পাঠ্যবইয়ে প্রথমবারের মতো ৫ শাসনামল, মুক্তিযুদ্ধে জিয়াউর রহমানের কৃতিত্ব ফিরেছে",
-          "url": "https://thedailycampus.com/education-ministry/285323"
+          "title": "৫০তম বিসিএসের ফল কবে, জানাল পিএসসি",
+          "url": "https://thedailycampus.com/psc/285423"
         }
       ]
     },
@@ -61,6 +61,10 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
+          "title": "ডিসেম্বর ঘিরে দেশের সব শিক্ষাপ্রতিষ্ঠানে জরুরি নির্দেশনা",
+          "url": "https://shikshabarta.com/242622/"
+        },
+        {
           "title": "ভুয়া প্রতিবন্ধী সার্টিফিকেটে শিক্ষকের চাকরি, ফেরত দিতে হবে ১১ বছরের বেতন-ভাতা",
           "url": "https://shikshabarta.com/242616/"
         },
@@ -75,10 +79,6 @@
         {
           "title": "সরকারি মাধ্যমিকের ২০৭ শিক্ষক পেলেন সহকারী প্রধানের দায়িত্ব",
           "url": "https://shikshabarta.com/242613/"
-        },
-        {
-          "title": "পাঠ্যবই এক মাস আগেই পৌঁছেছে উপজেলায় ২৪ ডিসেম্বর বিতরণ উৎসব",
-          "url": "https://shikshabarta.com/242612/"
         }
       ]
     }
