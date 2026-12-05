@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "news-headlines.json"
 USER_AGENT = "TMN-School-Homepage-News/1.0 (+https://tabiulmursaleen.github.io/)"
 DAILY_CAMPUS_HEADLINE_LIMIT = 19
+DAILY_CAMPUS_CANDIDATE_LIMIT = 50
 DAINIK_SHIKSHA_HEADLINE_LIMIT = 12
 OTHER_SOURCE_CANDIDATE_LIMIT = 15
 
@@ -391,7 +392,7 @@ def parse_daily_campus_lead(payload: bytes, source: dict) -> list[dict]:
 
 
 def parse_daily_campus_latest(payload: bytes, source: dict) -> list[dict]:
-    """Read the first 19 real article links in order from the Daily Campus page."""
+    """Collect homepage article candidates before selecting the 19 newest stories."""
     parser = ArticleLinkParser()
     parser.feed(payload.decode("utf-8", errors="replace"))
     output: list[dict] = []
@@ -412,7 +413,7 @@ def parse_daily_campus_latest(payload: bytes, source: dict) -> list[dict]:
             continue
         seen.add(href)
         output.append({"title": title, "url": href})
-        if len(output) == DAILY_CAMPUS_HEADLINE_LIMIT:
+        if len(output) == DAILY_CAMPUS_CANDIDATE_LIMIT:
             break
     return output
 
@@ -628,7 +629,7 @@ def main() -> None:
                 fetch_source(source),
                 previous_candidates,
                 limit=limit,
-                preserve_order=source["id"] in {"daily-campus", "dainik-shiksha"},
+                preserve_order=False,
             )
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
             print(f"Feed refresh failed for {source['name']}: {exc}")
