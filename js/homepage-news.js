@@ -169,10 +169,9 @@
       const validItems = Array.isArray(found.items)
         ? found.items.filter((item) => isHeadlineArticle(fallback.id, item?.url)).slice()
         : [];
-      const items = fallback.id === "daily-campus"
-        ? validItems.slice(0, 19)
-        : fallback.id === "dainik-shiksha"
-          ? validItems.slice(0, 12)
+      const newsLimit = fallback.id === "daily-campus" ? 19 : fallback.id === "dainik-shiksha" ? 12 : 5;
+      const items = ["daily-campus", "dainik-shiksha"].includes(fallback.id)
+        ? validItems.sort((left, right) => publicationTimestamp(right) - publicationTimestamp(left)).slice(0, newsLimit)
         : validItems.sort((left, right) => {
             const leftTime = publicationTimestamp(left);
             const rightTime = publicationTimestamp(right);

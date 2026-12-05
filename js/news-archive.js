@@ -75,7 +75,7 @@
         seen.add(item.url);
         return true;
       })
-      .sort((a, b) => ["daily-campus", "dainik-shiksha"].includes(source.id) ? 0 : timestamp(b) - timestamp(a))
+      .sort((a, b) => timestamp(b) - timestamp(a))
       .slice(0, source.id === "daily-campus" ? 19 : source.id === "dainik-shiksha" ? 12 : 15);
 
     if (!items.length) {
