@@ -2,45 +2,6 @@
   const target = document.getElementById("homeHeadlinesContent");
   if (!target) return;
 
-  function animateHeadlinesTitle() {
-    const title = document.getElementById("homeHeadlinesTitle");
-    if (!title || title.dataset.animated === "true") return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const text = title.textContent || "";
-    const segments = typeof Intl.Segmenter === "function"
-      ? Array.from(new Intl.Segmenter("bn", { granularity: "grapheme" }).segment(text), (part) => part.segment)
-      : Array.from(text);
-    title.dataset.animated = "true";
-
-    const staggerMs = 55;
-    const entranceMs = 780;
-    const holdMs = 1450;
-    const fadeMs = 520;
-    const pauseMs = 220;
-    const entranceWaveMs = entranceMs + Math.max(0, segments.length - 1) * staggerMs;
-
-    function playCycle() {
-      const fragment = document.createDocumentFragment();
-      segments.forEach((segment, index) => {
-        const letter = document.createElement("span");
-        letter.className = "home-heading-letter";
-        letter.style.setProperty("--letter-index", index);
-        letter.textContent = segment;
-        fragment.append(letter);
-      });
-      title.replaceChildren(fragment);
-      title.classList.remove("is-fading");
-      window.setTimeout(() => {
-        title.classList.add("is-fading");
-        window.setTimeout(playCycle, fadeMs + pauseMs);
-      }, entranceWaveMs + holdMs);
-    }
-
-    playCycle();
-  }
-
-  animateHeadlinesTitle();
-
   const dateCard = document.getElementById("homeDateCard");
   const dateCardFront = document.getElementById("homeDateCardFront");
   const dateCardBack = document.getElementById("homeDateCardBack");
