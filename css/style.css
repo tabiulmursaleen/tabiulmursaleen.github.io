@@ -4876,18 +4876,19 @@ a.trade-card{
 .news-archive-source--dainik-shiksha h3{border-color:#80601f;background:linear-gradient(135deg,#80601f,#b28b3c)}
 .news-archive-source--shiksha-barta h3{border-color:#17633f;background:linear-gradient(135deg,#17633f,#2c8a5c)}
 .news-archive-list{margin:0;padding:0;list-style:none;counter-reset:archive-news}
-.news-archive-list li{position:relative;counter-increment:archive-news;margin:0 0 6px;padding:8px 8px 8px 34px;border:1px solid #e4ebf2;border-radius:8px;background:rgba(255,255,255,.88)}
+.news-archive-list li{position:relative;display:flow-root;counter-increment:archive-news;margin:0 0 6px;padding:8px 8px 8px 34px;border:1px solid #e4ebf2;border-radius:8px;background:rgba(255,255,255,.88)}
 .news-archive-list li::before{position:absolute;top:9px;left:8px;display:grid;width:19px;height:19px;place-items:center;border-radius:50%;background:#e4eef7;color:#234e74;font-size:11px;font-weight:700;content:counter(archive-news)}
 .news-archive-source--dainik-shiksha .news-archive-list li::before{background:#f4ead0;color:#74571b}
 .news-archive-source--shiksha-barta .news-archive-list li::before{background:#e0efe6;color:#256445}
 .news-archive-list a{display:block;color:#263f58;font-size:14px;font-weight:600;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
 .news-archive-list a:hover{color:#135787;text-decoration:underline;text-underline-offset:2px}
-.news-archive-time{display:block;margin-top:4px;color:#3f5267;font-size:11px;font-weight:500;line-height:1.35}
+.news-archive-list a{display:inline}
+.news-archive-time{float:right;margin:0 0 0 8px;color:#3f5267;font-size:11px;font-weight:600;line-height:1.45;text-align:right;white-space:nowrap}
 .news-archive-empty-source,.news-archive-status{margin:0;padding:13px 10px;border:1px solid #e1e9f0;border-radius:8px;background:#fff;color:#637489;font-size:13px;text-align:center}
 .news-archive-back{display:inline-block;margin-top:18px;padding:8px 13px;border:1px solid #ccd9e5;border-radius:8px;background:#fff;color:#244d72;font-weight:600;text-decoration:none}
 .news-archive-back:hover{background:#edf5fb;text-decoration:none}
 @media(max-width:900px){.news-archive-sources{grid-template-columns:repeat(2,minmax(0,1fr))}.news-archive-source:last-child{grid-column:1/-1}}
-@media(max-width:620px){.news-archive-section{min-height:0;padding:16px 0 25px}.news-archive-heading{margin-bottom:13px;padding:0 8px}.news-archive-heading h2{margin-bottom:4px;padding:6px 12px;font-size:20px}.news-archive-heading p{font-size:12px}.news-archive-sources{grid-template-columns:minmax(0,1fr);gap:10px}.news-archive-source:last-child{grid-column:auto}.news-archive-source{padding:0 10px 9px;border-radius:11px}.news-archive-source::before{height:3px;margin:0 -10px 8px}.news-archive-source h3{margin-bottom:7px;padding:5px 8px;font-size:14px}.news-archive-list li{margin-bottom:5px;padding:7px 8px 7px 32px}.news-archive-list li::before{top:8px;left:7px}.news-archive-list a{font-size:14px}.news-archive-time{font-size:11px}.news-archive-back{margin-top:13px;padding:7px 10px;font-size:13px}}
+@media(max-width:620px){.news-archive-section{min-height:0;padding:16px 0 25px}.news-archive-heading{margin-bottom:13px;padding:0 8px}.news-archive-heading h2{margin-bottom:4px;padding:6px 12px;font-size:20px}.news-archive-heading p{font-size:12px}.news-archive-sources{grid-template-columns:minmax(0,1fr);gap:10px}.news-archive-source:last-child{grid-column:auto}.news-archive-source{padding:0 10px 9px;border-radius:11px}.news-archive-source::before{height:3px;margin:0 -10px 8px}.news-archive-source h3{margin-bottom:7px;padding:5px 8px;font-size:14px}.news-archive-list li{margin-bottom:5px;padding:7px 8px 7px 32px}.news-archive-list li::before{top:8px;left:7px}.news-archive-list a{font-size:14px}.news-archive-time{font-size:10px}.news-archive-back{margin-top:13px;padding:7px 10px;font-size:13px}}
 
 /* Refined home news card: preserve the slider, live headlines and rotating date. */
 .home-headlines{border:1px solid #c5d5e3;border-radius:16px;background:linear-gradient(155deg,#fff 0%,#f8fafc 60%,#f4f7fa 100%);box-shadow:0 10px 28px rgba(20,53,82,.13),inset 0 0 0 1px rgba(255,255,255,.85)}
@@ -4909,3 +4910,14 @@ a.trade-card{
 .home-news-more:hover{border-color:#8faec7;background:linear-gradient(135deg,#f8fbff,#dcebf6)}
 @media(max-width:900px){.home-headlines-heading{min-height:58px}.home-headlines-content{padding:8px 10px 10px}}
 @media(max-width:680px){.home-headlines{border-radius:13px;box-shadow:0 7px 18px rgba(20,53,82,.11)}.home-headlines-heading{min-height:54px;padding:9px 10px;border-bottom-width:2px}.home-headlines-content{padding:7px 9px 9px}.home-news-source{padding:7px 8px 5px 10px}.home-news-source::before{top:7px;bottom:7px;width:3px}.home-news-item{padding-top:6px;padding-bottom:6px}}
+.home-news-source-title{min-height:36px;box-sizing:border-box;padding:3px 10px;border-color:#b7cde0;border-radius:8px;background:#fff;box-shadow:0 2px 6px rgba(24,61,99,.08);color:#284b6a}
+.home-news-source--dainik-shiksha .home-news-source-title{border-color:#ddc78f;background:#fffdf8;color:#6c531e}
+.home-news-source--shiksha-barta .home-news-source-title{border-color:#bdd9c8;background:#fbfefc;color:#286348}
+.home-news-source-logo{display:block;width:auto;height:auto;max-width:150px;max-height:30px;object-fit:contain}
+.home-news-source-title span{font-size:13px;font-weight:700;line-height:1.3}
+.news-archive-source h3{display:flex;min-height:46px;align-items:center;justify-content:center;padding:6px 10px;border-color:#c8d9e7;border-radius:9px;background:#fff;color:#254967;box-shadow:0 2px 6px rgba(24,61,99,.07)}
+.news-archive-source--dainik-shiksha h3{border-color:#e0cc9a;background:#fffdf8;color:#6c531e}
+.news-archive-source--shiksha-barta h3{border-color:#c3dccb;background:#fbfefc;color:#286348}
+.news-archive-source-logo{display:block;width:auto;height:auto;max-width:170px;max-height:34px;object-fit:contain}
+.news-archive-source h3 span{font-size:15px;font-weight:700}
+@media(max-width:620px){.home-news-source-title{min-height:33px;padding:3px 9px}.home-news-source-logo{max-width:138px;max-height:27px}.news-archive-source h3{min-height:40px;padding:5px 8px}.news-archive-source-logo{max-width:155px;max-height:30px}}

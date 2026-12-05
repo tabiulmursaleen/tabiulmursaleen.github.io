@@ -7,7 +7,7 @@
   const HOME_SOURCES = ["techedu", "bteb"];
   const sourceDetails = {
     techedu: { label: "কারিগরি শিক্ষা অধিদপ্তর", logo: "https://dter.teletalk.com.bd/images/dter_logo.png" },
-    bteb: { label: "কারিগরি শিক্ষা বোর্ড", logo: "https://bteb.teletalk.com.bd/images/bteb_logo.jpg" }
+    bteb: { label: "কারিগরি শিক্ষা বোর্ড", logo: "https://btebesheba.gov.bd/btebapp/r/portal/files/static/v20/bteb_logo.jpg" }
   };
   let notices = [];
 

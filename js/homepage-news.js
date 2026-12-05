@@ -115,9 +115,9 @@
   }
 
   const fallbackSources = [
-    { id: "daily-campus", name: "দ্য ডেইলি ক্যাম্পাসের খবর", url: "https://thedailycampus.com/" },
-    { id: "dainik-shiksha", name: "দৈনিক শিক্ষার খবর", url: "https://www.dainikshiksha.com/" },
-    { id: "shiksha-barta", name: "শিক্ষাবার্তার খবর", url: "https://shikshabarta.com/" }
+    { id: "daily-campus", name: "দ্য ডেইলি ক্যাম্পাসের খবর", url: "https://thedailycampus.com/", logo: "https://files.thedailycampus.com/images/logo.svg" },
+    { id: "dainik-shiksha", name: "দৈনিক শিক্ষার খবর", url: "https://www.dainikshiksha.com/", logo: "https://www.dainikshiksha.com/assets/img/header-logo.png" },
+    { id: "shiksha-barta", name: "শিক্ষাবার্তার খবর", url: "https://shikshabarta.com/", logo: "https://shikshabarta.com/wp-content/uploads/2024/10/shikshabarta-logo.jpg" }
   ];
 
   function safeArticleUrl(value, homepage) {
@@ -186,7 +186,19 @@
       totalItems += source.items.length;
       const sourceTitle = document.createElement("h3");
       sourceTitle.className = "home-news-source-title";
-      sourceTitle.textContent = source.name;
+      const logo = document.createElement("img");
+      logo.className = "home-news-source-logo";
+      logo.src = source.logo;
+      logo.alt = source.name;
+      logo.title = source.name;
+      logo.loading = "lazy";
+      logo.decoding = "async";
+      logo.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.textContent = source.name;
+        sourceTitle.replaceChildren(fallback);
+      }, { once: true });
+      sourceTitle.append(logo);
       section.append(sourceTitle);
       const list = document.createElement("ol");
       list.className = "home-news-list";

@@ -11,7 +11,7 @@
     {
       id: "bteb",
       title: "কারিগরি শিক্ষা বোর্ড",
-      logo: "https://bteb.teletalk.com.bd/images/bteb_logo.jpg"
+      logo: "https://btebesheba.gov.bd/btebapp/r/portal/files/static/v20/bteb_logo.jpg"
     }
   ];
 

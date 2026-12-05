@@ -3,9 +3,9 @@
   if (!host) return;
 
   const sources = [
-    { id: "daily-campus", title: "দ্য ডেইলি ক্যাম্পাস", homepage: "https://thedailycampus.com/" },
-    { id: "dainik-shiksha", title: "দৈনিক শিক্ষা", homepage: "https://www.dainikshiksha.com/" },
-    { id: "shiksha-barta", title: "শিক্ষাবার্তা", homepage: "https://shikshabarta.com/" }
+    { id: "daily-campus", title: "দ্য ডেইলি ক্যাম্পাস", homepage: "https://thedailycampus.com/", logo: "https://files.thedailycampus.com/images/logo.svg" },
+    { id: "dainik-shiksha", title: "দৈনিক শিক্ষা", homepage: "https://www.dainikshiksha.com/", logo: "https://www.dainikshiksha.com/assets/img/header-logo.png" },
+    { id: "shiksha-barta", title: "শিক্ষাবার্তা", homepage: "https://shikshabarta.com/", logo: "https://shikshabarta.com/wp-content/uploads/2024/10/shikshabarta-logo.jpg" }
   ];
 
   function isArticle(sourceId, rawUrl) {
@@ -48,7 +48,20 @@
     const section = document.createElement("section");
     section.className = `news-archive-source news-archive-source--${source.id}`;
     const heading = document.createElement("h3");
-    heading.textContent = source.title;
+    heading.setAttribute("aria-label", source.title);
+    const logo = document.createElement("img");
+    logo.className = "news-archive-source-logo";
+    logo.src = source.logo;
+    logo.alt = source.title;
+    logo.title = source.title;
+    logo.loading = "lazy";
+    logo.decoding = "async";
+    logo.addEventListener("error", () => {
+      const fallback = document.createElement("span");
+      fallback.textContent = source.title;
+      heading.replaceChildren(fallback);
+    }, { once: true });
+    heading.append(logo);
     section.append(heading);
 
     const candidates = Array.isArray(dataSource?.candidates) && dataSource.candidates.length
