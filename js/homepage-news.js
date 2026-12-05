@@ -171,6 +171,8 @@
         : [];
       const items = fallback.id === "daily-campus"
         ? validItems.slice(0, 19)
+        : fallback.id === "dainik-shiksha"
+          ? validItems.slice(0, 12)
         : validItems.sort((left, right) => {
             const leftTime = publicationTimestamp(left);
             const rightTime = publicationTimestamp(right);

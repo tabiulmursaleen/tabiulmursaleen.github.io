@@ -18,7 +18,16 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "news-headlines.json"
 USER_AGENT = "TMN-School-Homepage-News/1.0 (+https://tabiulmursaleen.github.io/)"
 DAILY_CAMPUS_HEADLINE_LIMIT = 19
+DAINIK_SHIKSHA_HEADLINE_LIMIT = 12
 OTHER_SOURCE_CANDIDATE_LIMIT = 15
+
+
+def source_headline_limit(source_id: str) -> int:
+    if source_id == "daily-campus":
+        return DAILY_CAMPUS_HEADLINE_LIMIT
+    if source_id == "dainik-shiksha":
+        return DAINIK_SHIKSHA_HEADLINE_LIMIT
+    return OTHER_SOURCE_CANDIDATE_LIMIT
 SOURCES = [
     {
         "id": "daily-campus",
@@ -323,7 +332,7 @@ def parse_feed(payload: bytes, source: dict) -> list[dict]:
         if published_at:
             item["publishedAt"] = published_at
         output.append(item)
-        if len(output) == (DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT):
+        if len(output) == source_headline_limit(source["id"]):
             break
     return output
 
@@ -361,7 +370,7 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
             continue
         seen.add(href)
         output.append({"title": title, "url": href})
-        if len(output) == (DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT):
+        if len(output) == source_headline_limit(source["id"]):
             break
     return output
 
@@ -528,7 +537,7 @@ def parse_dainik_shiksha_homepage(payload: bytes, source: dict) -> list[dict]:
                 continue
             seen.add(href)
             output.append({"title": title, "url": href})
-            if len(output) == 15:
+            if len(output) == DAINIK_SHIKSHA_HEADLINE_LIMIT:
                 return output
     return output
 
@@ -557,17 +566,17 @@ def fetch_source(source: dict) -> list[dict]:
     if source["id"] == "dainik-shiksha":
         try:
             homepage = request(source["url"])
-            # The live ticker is rendered as article links near the top of the
-            # homepage. Parse real /bn/news/<story-id> links in page order;
-            # the embedded lead blocks are featured stories and can be stale.
-            headlines = parse_homepage(homepage, source)
-            if headlines:
-                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage ticker links")
-                return headlines
-            # Keep the embedded homepage payload as a fallback if markup changes.
+            # The homepage's lead blocks mirror the 12 stories between the
+            # moving headline strip and the Opinion Poll; Amader Barta is a
+            # portal link, not a story, and is excluded by the article filter.
             headlines = parse_dainik_shiksha_homepage(homepage, source)
             if headlines:
-                print(f"Loaded {len(headlines)} headlines for {source['name']} from embedded homepage data")
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage lead stories")
+                return headlines
+            # Fall back to article links if the embedded homepage data changes.
+            headlines = parse_homepage(homepage, source)
+            if headlines:
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage links")
                 return headlines
             failures.append("homepage: no article links found")
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
@@ -614,28 +623,28 @@ def main() -> None:
                 if is_daily_campus_story(str(item.get("url", "")))
             ][:DAILY_CAMPUS_HEADLINE_LIMIT]
         try:
-            limit = DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT
+            limit = source_headline_limit(source["id"])
             candidates = add_publication_times(
                 fetch_source(source),
                 previous_candidates,
                 limit=limit,
-                preserve_order=source["id"] == "daily-campus",
+                preserve_order=source["id"] in {"daily-campus", "dainik-shiksha"},
             )
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
             print(f"Feed refresh failed for {source['name']}: {exc}")
             failures.append(source["id"])
-            limit = DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT
+            limit = source_headline_limit(source["id"])
             candidates = add_publication_times(
                 previous_candidates[:limit],
                 previous_candidates,
                 limit=limit,
-                preserve_order=source["id"] == "daily-campus",
+                preserve_order=source["id"] in {"daily-campus", "dainik-shiksha"},
             )
         result_sources.append({
             "id": source["id"],
             "name": source["name"],
             "url": source["url"],
-            "items": candidates[:DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else 5],
+            "items": candidates[:limit if source["id"] in {"daily-campus", "dainik-shiksha"} else 5],
             "candidates": candidates,
         })
 
