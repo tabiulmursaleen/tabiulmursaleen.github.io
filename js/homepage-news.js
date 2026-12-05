@@ -129,6 +129,20 @@
     }
   }
 
+  function isHeadlineArticle(sourceId, value) {
+    if (sourceId !== "daily-campus") return true;
+    try {
+      const url = new URL(value);
+      const parts = url.pathname.split("/").filter(Boolean);
+      return url.hostname.toLowerCase() === "thedailycampus.com"
+        && parts.length >= 2
+        && parts[0].toLowerCase() !== "section"
+        && /^\d+$/.test(parts[parts.length - 1]);
+    } catch {
+      return false;
+    }
+  }
+
   function formatPublishedAt(value) {
     const raw = String(value || "").trim();
     if (!raw) return "";
@@ -153,7 +167,7 @@
     const groups = fallbackSources.map((fallback) => {
       const found = dataSources.find((source) => source.id === fallback.id) || {};
       const items = Array.isArray(found.items)
-        ? found.items.slice().sort((left, right) => {
+        ? found.items.filter((item) => isHeadlineArticle(fallback.id, item?.url)).slice().sort((left, right) => {
             const leftTime = publicationTimestamp(left);
             const rightTime = publicationTimestamp(right);
             return leftTime === rightTime ? 0 : rightTime > leftTime ? 1 : -1;
@@ -209,6 +223,12 @@
       message.className = "home-headlines-empty";
       message.textContent = "এই মুহূর্তে শিরোনাম পাওয়া যাচ্ছে না। পরে আবার দেখুন।";
       target.append(message);
+    } else {
+      const more = document.createElement("a");
+      more.className = "home-news-more";
+      more.href = "news.html";
+      more.textContent = "আরও সংবাদ দেখুন →";
+      target.append(more);
     }
   }
 

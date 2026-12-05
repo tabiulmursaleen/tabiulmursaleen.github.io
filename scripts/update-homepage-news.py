@@ -372,10 +372,9 @@ def parse_daily_campus_lead(payload: bytes, source: dict) -> list[dict]:
         parsed = urllib.parse.urlparse(href)
         if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
             continue
-        parts = [part.lower() for part in parsed.path.split("/") if part]
-        if len(parts) < 2 or not parts[-1].isdigit():
-            continue
         href = parsed._replace(scheme="https").geturl()
+        if not is_daily_campus_story(href):
+            continue
         return [{"title": title, "url": href}]
     return []
 
@@ -394,11 +393,10 @@ def parse_daily_campus_latest(payload: bytes, source: dict) -> list[dict]:
         parsed = urllib.parse.urlparse(href)
         if parsed.scheme not in {"http", "https"} or (parsed.hostname or "").lower() not in source["domains"]:
             continue
-        parts = [part for part in parsed.path.split("/") if part]
-        # A real story has a numeric story ID at the end; this excludes category links.
-        if len(parts) < 2 or not parts[-1].isdigit():
-            continue
         href = parsed._replace(scheme="https", query="", fragment="").geturl()
+        # Section URLs also end in numeric IDs (for example /section/nonformal/116).
+        if not is_daily_campus_story(href):
+            continue
         if href in seen:
             continue
         seen.add(href)

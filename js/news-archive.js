@@ -1,0 +1,118 @@
+(() => {
+  const host = document.getElementById("newsArchive");
+  if (!host) return;
+
+  const sources = [
+    { id: "daily-campus", title: "দ্য ডেইলি ক্যাম্পাস", homepage: "https://thedailycampus.com/" },
+    { id: "dainik-shiksha", title: "দৈনিক শিক্ষা", homepage: "https://www.dainikshiksha.com/" },
+    { id: "shiksha-barta", title: "শিক্ষাবার্তা", homepage: "https://shikshabarta.com/" }
+  ];
+
+  function isArticle(sourceId, rawUrl) {
+    try {
+      const url = new URL(rawUrl);
+      const parts = url.pathname.split("/").filter(Boolean);
+      if (sourceId === "daily-campus") {
+        return url.hostname.toLowerCase() === "thedailycampus.com"
+          && parts.length >= 2
+          && parts[0].toLowerCase() !== "section"
+          && /^\d+$/.test(parts[parts.length - 1]);
+      }
+      if (sourceId === "dainik-shiksha") return /-\d+$/.test(parts.at(-1) || "");
+      if (sourceId === "shiksha-barta") return /^\d+$/.test(parts.at(-1) || "");
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  function timestamp(item) {
+    const value = Date.parse(String(item?.publishedAt || ""));
+    return Number.isFinite(value) ? value : Number.NEGATIVE_INFINITY;
+  }
+
+  function dateLabel(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    const day = new Intl.DateTimeFormat("bn-BD", {
+      timeZone: "Asia/Dhaka", day: "2-digit", month: "long", year: "numeric"
+    }).format(date);
+    const time = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hour12: true
+    }).format(date).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+    return `${day} · ${time}`;
+  }
+
+  function renderSource(source, dataSource) {
+    const section = document.createElement("section");
+    section.className = `news-archive-source news-archive-source--${source.id}`;
+    const heading = document.createElement("h3");
+    heading.textContent = source.title;
+    section.append(heading);
+
+    const candidates = Array.isArray(dataSource?.candidates) && dataSource.candidates.length
+      ? dataSource.candidates
+      : Array.isArray(dataSource?.items) ? dataSource.items : [];
+    const seen = new Set();
+    const items = candidates
+      .filter((item) => item?.title && isArticle(source.id, item.url))
+      .filter((item) => {
+        if (seen.has(item.url)) return false;
+        seen.add(item.url);
+        return true;
+      })
+      .sort((a, b) => timestamp(b) - timestamp(a))
+      .slice(0, 15);
+
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "news-archive-empty-source";
+      empty.textContent = "এই উৎসের শিরোনাম আপডেট হলে এখানে দেখা যাবে।";
+      section.append(empty);
+      return section;
+    }
+
+    const list = document.createElement("ol");
+    list.className = "news-archive-list";
+    items.forEach((item) => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = String(item.title).trim();
+      const time = document.createElement("time");
+      time.className = "news-archive-time";
+      time.textContent = dateLabel(item.publishedAt);
+      if (item.publishedAt && !Number.isNaN(new Date(item.publishedAt).getTime())) {
+        time.dateTime = new Date(item.publishedAt).toISOString();
+      }
+      row.append(link);
+      if (time.textContent) row.append(time);
+      list.append(row);
+    });
+    section.append(list);
+    return section;
+  }
+
+  fetch(`news-headlines.json?t=${Date.now()}`, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      const dataSources = Array.isArray(data?.sources) ? data.sources : [];
+      host.replaceChildren(...sources.map((source) => {
+        const found = dataSources.find((item) => item.id === source.id);
+        return renderSource(source, found);
+      }));
+    })
+    .catch((error) => {
+      console.error("সংবাদ শিরোনাম লোড হয়নি:", error);
+      const message = document.createElement("p");
+      message.className = "news-archive-status";
+      message.textContent = "সংবাদ শিরোনাম এখন লোড করা যাচ্ছে না। পরে আবার দেখুন।";
+      host.replaceChildren(message);
+    });
+})();
