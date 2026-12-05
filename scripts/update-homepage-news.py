@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "news-headlines.json"
 USER_AGENT = "TMN-School-Homepage-News/1.0 (+https://tabiulmursaleen.github.io/)"
+DAILY_CAMPUS_HEADLINE_LIMIT = 19
+OTHER_SOURCE_CANDIDATE_LIMIT = 15
 SOURCES = [
     {
         "id": "daily-campus",
@@ -321,7 +323,7 @@ def parse_feed(payload: bytes, source: dict) -> list[dict]:
         if published_at:
             item["publishedAt"] = published_at
         output.append(item)
-        if len(output) == 15:
+        if len(output) == (DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT):
             break
     return output
 
@@ -359,7 +361,7 @@ def parse_homepage(payload: bytes, source: dict) -> list[dict]:
             continue
         seen.add(href)
         output.append({"title": title, "url": href})
-        if len(output) == 15:
+        if len(output) == (DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT):
             break
     return output
 
@@ -380,7 +382,7 @@ def parse_daily_campus_lead(payload: bytes, source: dict) -> list[dict]:
 
 
 def parse_daily_campus_latest(payload: bytes, source: dict) -> list[dict]:
-    """Read article links in order from The Daily Campus' latest-news page."""
+    """Read the first 19 real article links in order from the Daily Campus page."""
     parser = ArticleLinkParser()
     parser.feed(payload.decode("utf-8", errors="replace"))
     output: list[dict] = []
@@ -401,7 +403,7 @@ def parse_daily_campus_latest(payload: bytes, source: dict) -> list[dict]:
             continue
         seen.add(href)
         output.append({"title": title, "url": href})
-        if len(output) == 15:
+        if len(output) == DAILY_CAMPUS_HEADLINE_LIMIT:
             break
     return output
 
@@ -412,7 +414,12 @@ def article_publication_time(payload: bytes) -> str | None:
     return parser.publication_time()
 
 
-def add_publication_times(items: list[dict], previous_items: list[dict]) -> list[dict]:
+def add_publication_times(
+    items: list[dict],
+    previous_items: list[dict],
+    limit: int = OTHER_SOURCE_CANDIDATE_LIMIT,
+    preserve_order: bool = False,
+) -> list[dict]:
     previous_times = {
         item.get("url"): item.get("publishedAt")
         for item in previous_items
@@ -448,8 +455,9 @@ def add_publication_times(items: list[dict], previous_items: list[dict]) -> list
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.timestamp()
 
-    output.sort(key=timestamp, reverse=True)
-    return output[:15]
+    if not preserve_order:
+        output.sort(key=timestamp, reverse=True)
+    return output[:limit]
 
 
 def parse_embedded_json_parse(page: str, marker: str) -> dict:
@@ -527,13 +535,21 @@ def parse_dainik_shiksha_homepage(payload: bytes, source: dict) -> list[dict]:
 
 def fetch_source(source: dict) -> list[dict]:
     failures: list[str] = []
-    # Use the publishers' live latest lists before any generic feeds. The old
-    # homepage featured blocks can remain unchanged while new stories are added.
+    # Daily Campus' first page block contains the 19 links above its Admission Test
+    # section. Keep its published order and use /latest only if the homepage fails.
     if source["id"] == "daily-campus":
+        try:
+            headlines = parse_daily_campus_latest(request(source["url"]), source)
+            if headlines:
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage top stories")
+                return headlines
+            failures.append("homepage top stories: no article links found")
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            failures.append(f"homepage: {exc}")
         try:
             headlines = parse_daily_campus_latest(request(source["latest_url"]), source)
             if headlines:
-                print(f"Loaded {len(headlines)} headlines for {source['name']} from latest page")
+                print(f"Loaded {len(headlines)} headlines for {source['name']} from latest page fallback")
                 return headlines
             failures.append("latest page: no article links found")
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
@@ -593,18 +609,33 @@ def main() -> None:
         prior = previous.get(source["id"], {})
         previous_candidates = prior.get("candidates") or prior.get("items", [])
         if source["id"] == "daily-campus":
-            previous_candidates = [item for item in previous_candidates if is_daily_campus_story(str(item.get("url", "")))]
+            previous_candidates = [
+                item for item in previous_candidates
+                if is_daily_campus_story(str(item.get("url", "")))
+            ][:DAILY_CAMPUS_HEADLINE_LIMIT]
         try:
-            candidates = add_publication_times(fetch_source(source), previous_candidates)
+            limit = DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT
+            candidates = add_publication_times(
+                fetch_source(source),
+                previous_candidates,
+                limit=limit,
+                preserve_order=source["id"] == "daily-campus",
+            )
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
             print(f"Feed refresh failed for {source['name']}: {exc}")
             failures.append(source["id"])
-            candidates = add_publication_times(previous_candidates[:15], previous_candidates)
+            limit = DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else OTHER_SOURCE_CANDIDATE_LIMIT
+            candidates = add_publication_times(
+                previous_candidates[:limit],
+                previous_candidates,
+                limit=limit,
+                preserve_order=source["id"] == "daily-campus",
+            )
         result_sources.append({
             "id": source["id"],
             "name": source["name"],
             "url": source["url"],
-            "items": candidates[:5],
+            "items": candidates[:DAILY_CAMPUS_HEADLINE_LIMIT if source["id"] == "daily-campus" else 5],
             "candidates": candidates,
         })
 

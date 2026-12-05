@@ -166,13 +166,16 @@
     const dataSources = Array.isArray(data?.sources) ? data.sources : [];
     const groups = fallbackSources.map((fallback) => {
       const found = dataSources.find((source) => source.id === fallback.id) || {};
-      const items = Array.isArray(found.items)
-        ? found.items.filter((item) => isHeadlineArticle(fallback.id, item?.url)).slice().sort((left, right) => {
+      const validItems = Array.isArray(found.items)
+        ? found.items.filter((item) => isHeadlineArticle(fallback.id, item?.url)).slice()
+        : [];
+      const items = fallback.id === "daily-campus"
+        ? validItems.slice(0, 19)
+        : validItems.sort((left, right) => {
             const leftTime = publicationTimestamp(left);
             const rightTime = publicationTimestamp(right);
             return leftTime === rightTime ? 0 : rightTime > leftTime ? 1 : -1;
-          }).slice(0, 5)
-        : [];
+          }).slice(0, 5);
       return { ...fallback, items };
     });
     const fragment = document.createDocumentFragment();

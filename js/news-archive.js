@@ -75,8 +75,8 @@
         seen.add(item.url);
         return true;
       })
-      .sort((a, b) => timestamp(b) - timestamp(a))
-      .slice(0, 15);
+      .sort((a, b) => source.id === "daily-campus" ? 0 : timestamp(b) - timestamp(a))
+      .slice(0, source.id === "daily-campus" ? 19 : 15);
 
     if (!items.length) {
       const empty = document.createElement("p");
