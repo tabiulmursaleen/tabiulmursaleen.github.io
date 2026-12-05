@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T12:32:18+00:00",
+  "updatedAt": "2026-12-05T13:43:32+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,86 +7,24 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "রেফারি ‘রোনালদোর বন্ধু’, সিদ্ধান্ত নিয়ে বিতর্ক তুঙ্গে",
-          "url": "https://thedailycampus.com/football/285626",
-          "publishedAt": "2026-12-05T18:21:50+06:00"
+          "title": "শিক্ষকদের পে-স্কেলের পৃথক আদেশ জারির খবর ফেসবুকে, যা বলছে মন্ত্রণালয়",
+          "url": "https://thedailycampus.com/education-ministry/285613",
+          "publishedAt": "2026-12-05T17:40:04+06:00"
         },
         {
-          "title": "সেনা-বিজিবি সদস্য হত্যার প্রতিবাদে ঢাবিতে ছাত্রশক্তির বিক্ষোভ-গায়েবানা জানাজা",
-          "url": "https://thedailycampus.com/universities/285625",
-          "publishedAt": "2026-12-05T18:18:10+06:00"
+          "title": "‘রাজনৈতিক আনুকূল্য লাভের আশায় বিশ্ববিদ্যালয়ের শিক্ষক-কর্মকর্তারা সাক্ষাৎ করতে চান’",
+          "url": "https://thedailycampus.com/engineering-university/285632",
+          "publishedAt": "2026-12-05T19:04:00+06:00"
         },
         {
-          "title": "বদলির দাবিতে অনশন: নারী শিক্ষকদের দেখতে প্রেস ক্লাবে সামান্তা শারমিন",
-          "url": "https://thedailycampus.com/teacher-politics/285624",
-          "publishedAt": "2026-12-05T18:17:35+06:00"
+          "title": "যখনই সম্ভব তখনই বিদ্যুৎ-জ্বালানি তেলের দাম কমানো হবে: প্রধানমন্ত্রী",
+          "url": "https://thedailycampus.com/government/285607",
+          "publishedAt": "2026-12-05T17:17:32+06:00"
         },
         {
-          "title": "একদিনে হামে আরও ৫ জনের মৃত্যু, মোট প্রাণহানি ১৪১৪",
-          "url": "https://thedailycampus.com/healthcare/285623",
-          "publishedAt": "2026-12-05T18:16:56+06:00"
-        },
-        {
-          "title": "এক জালেই ধরা পড়ল ৬৫টি লাল কোরাল, বিক্রি যত টাকায়",
-          "url": "https://thedailycampus.com/cities-villages/285622",
-          "publishedAt": "2026-12-05T18:15:41+06:00"
-        }
-      ],
-      "candidates": [
-        {
-          "title": "রেফারি ‘রোনালদোর বন্ধু’, সিদ্ধান্ত নিয়ে বিতর্ক তুঙ্গে",
-          "url": "https://thedailycampus.com/football/285626",
-          "publishedAt": "2026-12-05T18:21:50+06:00"
-        },
-        {
-          "title": "সেনা-বিজিবি সদস্য হত্যার প্রতিবাদে ঢাবিতে ছাত্রশক্তির বিক্ষোভ-গায়েবানা জানাজা",
-          "url": "https://thedailycampus.com/universities/285625",
-          "publishedAt": "2026-12-05T18:18:10+06:00"
-        },
-        {
-          "title": "বদলির দাবিতে অনশন: নারী শিক্ষকদের দেখতে প্রেস ক্লাবে সামান্তা শারমিন",
-          "url": "https://thedailycampus.com/teacher-politics/285624",
-          "publishedAt": "2026-12-05T18:17:35+06:00"
-        },
-        {
-          "title": "একদিনে হামে আরও ৫ জনের মৃত্যু, মোট প্রাণহানি ১৪১৪",
-          "url": "https://thedailycampus.com/healthcare/285623",
-          "publishedAt": "2026-12-05T18:16:56+06:00"
-        },
-        {
-          "title": "এক জালেই ধরা পড়ল ৬৫টি লাল কোরাল, বিক্রি যত টাকায়",
-          "url": "https://thedailycampus.com/cities-villages/285622",
-          "publishedAt": "2026-12-05T18:15:41+06:00"
-        },
-        {
-          "title": "গাঁজা সেবনে হতে পারে অণ্ডকোষের ক্যান্সার: বিশ্ব স্বাস্থ্য সংস্থা",
-          "url": "https://thedailycampus.com/health-tips/285621",
-          "publishedAt": "2026-12-05T18:11:52+06:00"
-        },
-        {
-          "title": "‘দিল্লি খুনি ও পলাতক ফ্যাসিস্টদের সেরা আশ্রয়স্থল হয়ে উঠেছে’—নাছির উদ্দীন নাছির",
-          "url": "https://thedailycampus.com/universities/285620",
-          "publishedAt": "2026-12-05T18:04:08+06:00"
-        },
-        {
-          "title": "প্রতিবন্ধী শিশুদের টিকা ও প্রাথমিক শিক্ষায় বড় পরিবর্তন আসছে",
-          "url": "https://thedailycampus.com/healthcare/285619",
-          "publishedAt": "2026-12-05T17:57:30+06:00"
-        },
-        {
-          "title": "১,০০০ গোল নিয়ে রোনালদো, ‘কোনো বাড়তি চাপ না’",
-          "url": "https://thedailycampus.com/football/285618",
-          "publishedAt": "2026-12-05T17:47:06+06:00"
-        },
-        {
-          "title": "কেএনএফকে শুভকামনা জানিয়ে পোস্ট, চাকমা যুবক আটক",
-          "url": "https://thedailycampus.com/crime-and-discipline/285617",
-          "publishedAt": "2026-12-05T17:46:19+06:00"
-        },
-        {
-          "title": "‘ভেবেছিলাম জন্মদিনের শুভেচ্ছা পাবো, সকালে উঠে দেখলাম স্বামীর মরদেহ’",
-          "url": "https://thedailycampus.com/crime-and-discipline/285616",
-          "publishedAt": "2026-12-05T17:45:59+06:00"
+          "title": "সংযুক্ত ইবতেদায়ী শিক্ষকদের ১০ম ও ১৩ গ্রেডসহ ৬ দাবি",
+          "url": "https://thedailycampus.com/teacher-politics/285637",
+          "publishedAt": "2026-12-05T19:30:33+06:00"
         },
         {
           "title": "বনানী বিদ্যানিকেতন স্কুলে বই বিতরণ কার্যক্রম উদ্বোধন করতে পারেন প্রধানমন্ত্রী",
@@ -94,19 +32,171 @@
           "publishedAt": "2026-12-05T17:41:05+06:00"
         },
         {
-          "title": "শিক্ষকদের পে-স্কেলের পৃথক আদেশ জারির খবর ফেসবুক, যা বলছে মন্ত্রণালয়",
+          "title": "সিমন্সকে বিদায় করে ট্রটকে দায়িত্ব দিচ্ছে বিসিবি, বেতন কত?",
+          "url": "https://thedailycampus.com/cricket/285639",
+          "publishedAt": "2026-12-05T19:39:00+06:00"
+        },
+        {
+          "title": "ইংরেজি সহজ, গণিত-অ্যানালিটিক্যাল চ্যালেঞ্জিং ছিল ঢাবির আইবিএ ভর্তি পরীক্ষায়",
+          "url": "https://thedailycampus.com/admission-updates/285580",
+          "publishedAt": "2026-12-05T14:09:06+06:00"
+        },
+        {
+          "title": "সেনা-বিজিবি সদস্য হত্যার প্রতিবাদে ঢাবিতে ছাত্রশক্তির বিক্ষোভ-গায়েবানা জানাজা",
+          "url": "https://thedailycampus.com/universities/285625",
+          "publishedAt": "2026-12-05T18:18:10+06:00"
+        },
+        {
+          "title": "মফস্বল থেকে মূলধারার সাংবাদিকতা, আসছে ‘হাতের মুঠোয় মাল্টিমিডিয়া সাংবাদিকতা’ বই",
+          "url": "https://thedailycampus.com/book-library/285640",
+          "publishedAt": "2026-12-05T19:39:51+06:00"
+        },
+        {
+          "title": "২০২৭ সালের এসএসসির কেন্দ্র তালিকা প্রকাশ",
+          "url": "https://thedailycampus.com/academic-exam/285628",
+          "publishedAt": "2026-12-05T18:35:49+06:00"
+        },
+        {
+          "title": "রেফারি ‘রোনালদোর বন্ধু’, সিদ্ধান্ত নিয়ে বিতর্ক তুঙ্গে",
+          "url": "https://thedailycampus.com/football/285626",
+          "publishedAt": "2026-12-05T18:21:50+06:00"
+        },
+        {
+          "title": "জুলাই হত্যাকাণ্ডের বিচার না হওয়া পর্যন্ত আওয়ামী লীগের সঙ্গে রিকনসিলিয়েশনের সুযোগ নেই",
+          "url": "https://thedailycampus.com/politics/285636",
+          "publishedAt": "2026-12-05T19:26:48+06:00"
+        },
+        {
+          "title": "শৈশবেই ক্রীড়াচর্চার বীজ বুনতে চতুর্থ শ্রেণিতে নতুন বই ‘খেলাধুলা’",
+          "url": "https://thedailycampus.com/primary-mass-education/282832",
+          "publishedAt": "2026-11-19T10:40:36+06:00"
+        },
+        {
+          "title": "ঠাকুরগাঁওয়ে ৩ ঠিকানায় গিয়েও পেলেন না কলেজ দুটি, অন্য স্থানে গিয়ে যা দেখলেন ভিসি",
+          "url": "https://thedailycampus.com/college/285630",
+          "publishedAt": "2026-12-05T18:48:12+06:00"
+        },
+        {
+          "title": "১,০০০ গোল নিয়ে রোনালদো, ‘কোনো বাড়তি চাপ না’",
+          "url": "https://thedailycampus.com/football/285618",
+          "publishedAt": "2026-12-05T17:47:06+06:00"
+        },
+        {
+          "title": "পাকিস্তানে তামা-সোনার খনিতে সশস্ত্র হামলা, নিহত ৫",
+          "url": "https://thedailycampus.com/world-news/285634",
+          "publishedAt": "2026-12-05T19:23:55+06:00"
+        },
+        {
+          "title": "কামালপুর যুদ্ধে মুক্তিযোদ্ধাদের সাহসিকতা ও আত্মত্যাগ জাতির গর্বের বিষয়",
+          "url": "https://thedailycampus.com/government/285638",
+          "publishedAt": "2026-12-05T19:37:16+06:00"
+        },
+        {
+          "title": "ভাইরাল করার মানসিকতার কারণে সংবাদমাধ্যম গ্রহণযোগ্যতা হারাচ্ছে: শিক্ষামন্ত্রী",
+          "url": "https://thedailycampus.com/education-ministry/285609",
+          "publishedAt": "2026-12-05T17:24:39+06:00"
+        },
+        {
+          "title": "ঐক্যবদ্ধ বাংলাদেশ গড়তে গণভোটের রায় বাস্তবায়ন করতে হবে",
+          "url": "https://thedailycampus.com/politics/285633",
+          "publishedAt": "2026-12-05T19:19:20+06:00"
+        }
+      ],
+      "candidates": [
+        {
+          "title": "শিক্ষকদের পে-স্কেলের পৃথক আদেশ জারির খবর ফেসবুকে, যা বলছে মন্ত্রণালয়",
           "url": "https://thedailycampus.com/education-ministry/285613",
           "publishedAt": "2026-12-05T17:40:04+06:00"
         },
         {
-          "title": "জবির ইতিহাস বিভাগের অ্যালামনাই অ্যাসোসিয়েশনের আহ্বায়ক কমিটি গঠন",
-          "url": "https://thedailycampus.com/public-university/285612",
-          "publishedAt": "2026-12-05T17:39:35+06:00"
+          "title": "‘রাজনৈতিক আনুকূল্য লাভের আশায় বিশ্ববিদ্যালয়ের শিক্ষক-কর্মকর্তারা সাক্ষাৎ করতে চান’",
+          "url": "https://thedailycampus.com/engineering-university/285632",
+          "publishedAt": "2026-12-05T19:04:00+06:00"
         },
         {
-          "title": "ছুটি শেষে কর্মস্থলে ফেরা হলো না তরুণ দম্পতির, সড়কেই ঝরল প্রাণ",
-          "url": "https://thedailycampus.com/cities-villages/285611",
-          "publishedAt": "2026-12-05T17:30:15+06:00"
+          "title": "যখনই সম্ভব তখনই বিদ্যুৎ-জ্বালানি তেলের দাম কমানো হবে: প্রধানমন্ত্রী",
+          "url": "https://thedailycampus.com/government/285607",
+          "publishedAt": "2026-12-05T17:17:32+06:00"
+        },
+        {
+          "title": "সংযুক্ত ইবতেদায়ী শিক্ষকদের ১০ম ও ১৩ গ্রেডসহ ৬ দাবি",
+          "url": "https://thedailycampus.com/teacher-politics/285637",
+          "publishedAt": "2026-12-05T19:30:33+06:00"
+        },
+        {
+          "title": "বনানী বিদ্যানিকেতন স্কুলে বই বিতরণ কার্যক্রম উদ্বোধন করতে পারেন প্রধানমন্ত্রী",
+          "url": "https://thedailycampus.com/national/285615",
+          "publishedAt": "2026-12-05T17:41:05+06:00"
+        },
+        {
+          "title": "সিমন্সকে বিদায় করে ট্রটকে দায়িত্ব দিচ্ছে বিসিবি, বেতন কত?",
+          "url": "https://thedailycampus.com/cricket/285639",
+          "publishedAt": "2026-12-05T19:39:00+06:00"
+        },
+        {
+          "title": "ইংরেজি সহজ, গণিত-অ্যানালিটিক্যাল চ্যালেঞ্জিং ছিল ঢাবির আইবিএ ভর্তি পরীক্ষায়",
+          "url": "https://thedailycampus.com/admission-updates/285580",
+          "publishedAt": "2026-12-05T14:09:06+06:00"
+        },
+        {
+          "title": "সেনা-বিজিবি সদস্য হত্যার প্রতিবাদে ঢাবিতে ছাত্রশক্তির বিক্ষোভ-গায়েবানা জানাজা",
+          "url": "https://thedailycampus.com/universities/285625",
+          "publishedAt": "2026-12-05T18:18:10+06:00"
+        },
+        {
+          "title": "মফস্বল থেকে মূলধারার সাংবাদিকতা, আসছে ‘হাতের মুঠোয় মাল্টিমিডিয়া সাংবাদিকতা’ বই",
+          "url": "https://thedailycampus.com/book-library/285640",
+          "publishedAt": "2026-12-05T19:39:51+06:00"
+        },
+        {
+          "title": "২০২৭ সালের এসএসসির কেন্দ্র তালিকা প্রকাশ",
+          "url": "https://thedailycampus.com/academic-exam/285628",
+          "publishedAt": "2026-12-05T18:35:49+06:00"
+        },
+        {
+          "title": "রেফারি ‘রোনালদোর বন্ধু’, সিদ্ধান্ত নিয়ে বিতর্ক তুঙ্গে",
+          "url": "https://thedailycampus.com/football/285626",
+          "publishedAt": "2026-12-05T18:21:50+06:00"
+        },
+        {
+          "title": "জুলাই হত্যাকাণ্ডের বিচার না হওয়া পর্যন্ত আওয়ামী লীগের সঙ্গে রিকনসিলিয়েশনের সুযোগ নেই",
+          "url": "https://thedailycampus.com/politics/285636",
+          "publishedAt": "2026-12-05T19:26:48+06:00"
+        },
+        {
+          "title": "শৈশবেই ক্রীড়াচর্চার বীজ বুনতে চতুর্থ শ্রেণিতে নতুন বই ‘খেলাধুলা’",
+          "url": "https://thedailycampus.com/primary-mass-education/282832",
+          "publishedAt": "2026-11-19T10:40:36+06:00"
+        },
+        {
+          "title": "ঠাকুরগাঁওয়ে ৩ ঠিকানায় গিয়েও পেলেন না কলেজ দুটি, অন্য স্থানে গিয়ে যা দেখলেন ভিসি",
+          "url": "https://thedailycampus.com/college/285630",
+          "publishedAt": "2026-12-05T18:48:12+06:00"
+        },
+        {
+          "title": "১,০০০ গোল নিয়ে রোনালদো, ‘কোনো বাড়তি চাপ না’",
+          "url": "https://thedailycampus.com/football/285618",
+          "publishedAt": "2026-12-05T17:47:06+06:00"
+        },
+        {
+          "title": "পাকিস্তানে তামা-সোনার খনিতে সশস্ত্র হামলা, নিহত ৫",
+          "url": "https://thedailycampus.com/world-news/285634",
+          "publishedAt": "2026-12-05T19:23:55+06:00"
+        },
+        {
+          "title": "কামালপুর যুদ্ধে মুক্তিযোদ্ধাদের সাহসিকতা ও আত্মত্যাগ জাতির গর্বের বিষয়",
+          "url": "https://thedailycampus.com/government/285638",
+          "publishedAt": "2026-12-05T19:37:16+06:00"
+        },
+        {
+          "title": "ভাইরাল করার মানসিকতার কারণে সংবাদমাধ্যম গ্রহণযোগ্যতা হারাচ্ছে: শিক্ষামন্ত্রী",
+          "url": "https://thedailycampus.com/education-ministry/285609",
+          "publishedAt": "2026-12-05T17:24:39+06:00"
+        },
+        {
+          "title": "ঐক্যবদ্ধ বাংলাদেশ গড়তে গণভোটের রায় বাস্তবায়ন করতে হবে",
+          "url": "https://thedailycampus.com/politics/285633",
+          "publishedAt": "2026-12-05T19:19:20+06:00"
         }
       ]
     },
@@ -116,32 +206,57 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
-          "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকায় আপত্তি থাকলে জানানোর নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/directive-to-raise-objections-regarding-the-ssc-examination-centre-list-392530",
-          "publishedAt": "2026-12-05T17:32:27+06:00"
+          "title": "দুই কলেজের অধিভুক্তি বাতিলের হুঁশিয়ারি, অধ্যক্ষ-সভাপতি পরিবর্তনের নির্দেশ ভিসির",
+          "url": "https://www.dainikshiksha.com/bn/news/vc-warns-of-cancelling-affiliation-for-two-colleges-orders-replacement-of-principals-and-presidents-392543",
+          "publishedAt": "2026-12-05T19:22:23+06:00"
         },
         {
-          "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকা দেখুন এখানে",
-          "url": "https://www.dainikshiksha.com/bn/news/view-the-ssc-exam-center-list-here-392528",
-          "publishedAt": "2026-12-05T17:23:47+06:00"
+          "title": "আগামী পাঁচ বছরে প্রতিটি শিক্ষার্থীকে স্কুলড্রেস দেওয়ার ব্যবস্থা করা হবে",
+          "url": "https://www.dainikshiksha.com/bn/news/arrangements-will-be-made-to-provide-a-school-uniform-to-every-student-over-the-next-five-years-392542",
+          "publishedAt": "2026-12-05T19:17:05+06:00"
         },
         {
-          "title": "২৪ ডিসেম্বর নতুন পাঠ্যবই বিতরণ কার্যক্রম উদ্বোধন করবেন প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-will-inaugurate-the-distribution-of-new-books-on-december-24-392526",
-          "publishedAt": "2026-12-05T17:11:47+06:00"
+          "title": "রাজনৈতিক পরিচয়ে চাকরি নয়, নিয়োগে মেধাই হবে মাপকাঠি: প্রতিমন্ত্রী অমিত",
+          "url": "https://www.dainikshiksha.com/bn/news/jobs-will-not-be-based-on-political-affiliation-merit-will-be-the-criterion-for-recruitment-state-minister-amit-392541",
+          "publishedAt": "2026-12-05T19:04:33+06:00"
         },
         {
-          "title": "জিলা স্কুলে কোচিং বাণিজ্য, ভবন ভাড়া দেওয়ার অভিযোগ প্রধান শিক্ষকের বিরুদ্ধে",
-          "url": "https://www.dainikshiksha.com/bn/news/headmaster-of-zila-school-accused-of-running-a-coaching-business-and-renting-out-school-premises-392522",
-          "publishedAt": "2026-12-05T17:00:11+06:00"
+          "title": "ইউএনওর তদন্তে প্রমাণিত দৈনিক শিক্ষায় প্রকাশিত শিক্ষক সরোয়ারের বিরুদ্ধে ধর্ষণ অভিযোগের সত্যতা",
+          "url": "https://www.dainikshiksha.com/bn/news/uno-probe-finds-madrassah-teacher-sarwar-guilty-in-female-student-rape-392525",
+          "publishedAt": "2026-12-05T18:33:28+06:00"
         },
         {
-          "title": "কেএনএফের স/ন্ত্রা/সী কর্মকাণ্ড বরদাশত করা হবে না: প্রতিরক্ষা উপদেষ্টা",
-          "url": "https://www.dainikshiksha.com/bn/news/knfs-terrorist-activities-will-not-be-tolerated-defense-advisor-392520",
-          "publishedAt": "2026-12-05T16:32:33+06:00"
+          "title": "পুলিশ ও প্রশাসন ক্যাডারে ফ্যাসিবাদ কায়েমে জড়িতদের চিহ্নিত করে বিচারের দাবি নাছিরের",
+          "url": "https://www.dainikshiksha.com/bn/news/nasir-demands-the-identification-and-prosecution-of-those-involved-in-establishing-fascism-within-the-police-and-administrative-cadres-392536",
+          "publishedAt": "2026-12-05T18:28:19+06:00"
         }
       ],
       "candidates": [
+        {
+          "title": "দুই কলেজের অধিভুক্তি বাতিলের হুঁশিয়ারি, অধ্যক্ষ-সভাপতি পরিবর্তনের নির্দেশ ভিসির",
+          "url": "https://www.dainikshiksha.com/bn/news/vc-warns-of-cancelling-affiliation-for-two-colleges-orders-replacement-of-principals-and-presidents-392543",
+          "publishedAt": "2026-12-05T19:22:23+06:00"
+        },
+        {
+          "title": "আগামী পাঁচ বছরে প্রতিটি শিক্ষার্থীকে স্কুলড্রেস দেওয়ার ব্যবস্থা করা হবে",
+          "url": "https://www.dainikshiksha.com/bn/news/arrangements-will-be-made-to-provide-a-school-uniform-to-every-student-over-the-next-five-years-392542",
+          "publishedAt": "2026-12-05T19:17:05+06:00"
+        },
+        {
+          "title": "রাজনৈতিক পরিচয়ে চাকরি নয়, নিয়োগে মেধাই হবে মাপকাঠি: প্রতিমন্ত্রী অমিত",
+          "url": "https://www.dainikshiksha.com/bn/news/jobs-will-not-be-based-on-political-affiliation-merit-will-be-the-criterion-for-recruitment-state-minister-amit-392541",
+          "publishedAt": "2026-12-05T19:04:33+06:00"
+        },
+        {
+          "title": "ইউএনওর তদন্তে প্রমাণিত দৈনিক শিক্ষায় প্রকাশিত শিক্ষক সরোয়ারের বিরুদ্ধে ধর্ষণ অভিযোগের সত্যতা",
+          "url": "https://www.dainikshiksha.com/bn/news/uno-probe-finds-madrassah-teacher-sarwar-guilty-in-female-student-rape-392525",
+          "publishedAt": "2026-12-05T18:33:28+06:00"
+        },
+        {
+          "title": "পুলিশ ও প্রশাসন ক্যাডারে ফ্যাসিবাদ কায়েমে জড়িতদের চিহ্নিত করে বিচারের দাবি নাছিরের",
+          "url": "https://www.dainikshiksha.com/bn/news/nasir-demands-the-identification-and-prosecution-of-those-involved-in-establishing-fascism-within-the-police-and-administrative-cadres-392536",
+          "publishedAt": "2026-12-05T18:28:19+06:00"
+        },
         {
           "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকায় আপত্তি থাকলে জানানোর নির্দেশ",
           "url": "https://www.dainikshiksha.com/bn/news/directive-to-raise-objections-regarding-the-ssc-examination-centre-list-392530",
@@ -178,29 +293,9 @@
           "publishedAt": "2026-12-05T15:52:33+06:00"
         },
         {
-          "title": "শিক্ষার সুষ্ঠু পরিবেশ নিশ্চিত করতে হবে: প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/a-conducive-environment-for-education-must-be-ensured-prime-minister-392512",
-          "publishedAt": "2026-12-05T15:31:26+06:00"
-        },
-        {
-          "title": "জাতীয় বিশ্ববিদ্যালয়ের ১৩তম আঞ্চলিক কেন্দ্রের উদ্বোধন ঠাকুরগাঁওয়ে",
-          "url": "https://www.dainikshiksha.com/bn/news/inauguration-of-the-13th-regional-centre-of-the-national-university-in-thakurgaon-392508",
-          "publishedAt": "2026-12-05T15:26:47+06:00"
-        },
-        {
-          "title": "প্রধানমন্ত্রীকে পেয়ে উচ্ছ্বসিত শিক্ষার্থীরা",
-          "url": "https://www.dainikshiksha.com/bn/news/students-thrilled-to-meet-the-prime-minister-392501",
-          "publishedAt": "2026-12-05T14:30:12+06:00"
-        },
-        {
           "title": "শিক্ষায় জিডিপির বরাদ্দ কমিয়ে নিম্নমানের প্রজন্ম তৈরি করেছিল আওয়ামী লীগ: অধ্যাপক মামুন",
           "url": "https://www.dainikshiksha.com/bn/news/awami-league-created-a-low-quality-generation-by-reducing-gdp-allocation-for-education-professor-mamun-392499",
           "publishedAt": "2026-12-05T14:15:22+06:00"
-        },
-        {
-          "title": "বিগত ১৭ বছরে হয়নি, এবার নতুন বছর শুরুর আগেই বই ছাপা সম্পন্ন হয়েছে: প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/unlike-in-the-past-17-years-the-printing-of-books-has-been-completed-this-time-even-before-the-start-of-the-new-year-392498",
-          "publishedAt": "2026-12-05T14:13:05+06:00"
         },
         {
           "title": "নবম পে স্কেলে বেতন বৈষম্য কমাতে সরকারি চাকরিজীবীদের নতুন প্রস্তাব",
@@ -211,11 +306,6 @@
           "title": "এইচএসসি সাপ্লিমেন্টারির আইসিটি পরীক্ষার প্রশ্ন দেখুন",
           "url": "https://www.dainikshiksha.com/bn/news/view-the-questions-for-the-hsc-supplementary-ict-exam-392491",
           "publishedAt": "2026-12-05T12:50:52+06:00"
-        },
-        {
-          "title": "চাঁদার টাকা নিয়ে দ্বন্দ্ব, ধর্ষণে অভিযুক্ত বরখাস্ত মাদ্রাসা শিক্ষক সরোয়ারের ফেসবুক গ্রুপ নজরদারিতে",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392461",
-          "publishedAt": "2026-12-04T21:33:22+06:00"
         }
       ]
     },
