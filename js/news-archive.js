@@ -35,15 +35,29 @@
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return String(value);
-    const day = new Intl.DateTimeFormat("bn-BD", {
-      timeZone: "Asia/Dhaka", day: "2-digit", month: "long", year: "numeric"
-    }).format(date);
+    const zone = "Asia/Dhaka";
+    const getDayParts = (value) => new Intl.DateTimeFormat("en-CA", {
+      timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(value).reduce((result, part) => {
+      if (part.type !== "literal") result[part.type] = Number(part.value);
+      return result;
+    }, {});
+    const publishedParts = getDayParts(date);
+    const todayParts = getDayParts(new Date());
+    const dayNumber = (parts) => Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000;
+    const difference = dayNumber(todayParts) - dayNumber(publishedParts);
+    const day = difference === 0
+      ? "আজ"
+      : difference === 1
+        ? "গতকাল"
+        : new Intl.DateTimeFormat("bn-BD", {
+            timeZone: zone, day: "2-digit", month: "long"
+          }).format(date);
     const time = new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hour12: true
+      timeZone: zone, hour: "2-digit", minute: "2-digit", hour12: true
     }).format(date).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
     return `${day} · ${time}`;
   }
-
   function renderSource(source, dataSource) {
     const section = document.createElement("section");
     section.className = `news-archive-source news-archive-source--${source.id}`;

@@ -4880,12 +4880,12 @@ a.trade-card{
 .news-archive-list a{display:block;color:#263f58;font-size:14px;font-weight:600;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
 .news-archive-list a:hover{color:#135787;text-decoration:underline;text-underline-offset:2px}
 .news-archive-list a{display:inline}
-.news-archive-time{float:right;margin:0 0 0 8px;color:#3f5267;font-size:11px;font-weight:600;line-height:1.45;text-align:right;white-space:nowrap}
+.news-archive-time{float:right;position:relative;top:2px;margin:0 0 0 8px;color:#68798a;font-size:14px;font-weight:600;line-height:1.45;text-align:right;white-space:nowrap}
 .news-archive-empty-source,.news-archive-status{margin:0;padding:13px 10px;border:1px solid #e1e9f0;border-radius:8px;background:#fff;color:#637489;font-size:13px;text-align:center}
 .news-archive-back{display:inline-block;margin-top:18px;padding:8px 13px;border:1px solid #ccd9e5;border-radius:8px;background:#fff;color:#244d72;font-weight:600;text-decoration:none}
 .news-archive-back:hover{background:#edf5fb;text-decoration:none}
 @media(max-width:900px){.news-archive-sources{grid-template-columns:repeat(2,minmax(0,1fr))}.news-archive-source:last-child{grid-column:1/-1}}
-@media(max-width:620px){.news-archive-section{min-height:0;padding:16px 0 25px}.news-archive-heading{margin-bottom:13px;padding:0 8px}.news-archive-heading h2{margin-bottom:4px;padding:6px 12px;font-size:20px}.news-archive-heading p{font-size:12px}.news-archive-sources{grid-template-columns:minmax(0,1fr);gap:10px}.news-archive-source:last-child{grid-column:auto}.news-archive-source{padding:0 10px 9px;border-radius:11px}.news-archive-source::before{height:3px;margin:0 -10px 8px}.news-archive-source h3{margin-bottom:7px;padding:5px 8px;font-size:14px}.news-archive-list li{margin-bottom:5px;padding:7px 8px 7px 32px}.news-archive-list li::before{top:8px;left:7px}.news-archive-list a{font-size:14px}.news-archive-time{font-size:10px}.news-archive-back{margin-top:13px;padding:7px 10px;font-size:13px}}
+@media(max-width:620px){.news-archive-section{min-height:0;padding:16px 0 25px}.news-archive-heading{margin-bottom:13px;padding:0 8px}.news-archive-heading h2{margin-bottom:4px;padding:6px 12px;font-size:20px}.news-archive-heading p{font-size:12px}.news-archive-sources{grid-template-columns:minmax(0,1fr);gap:10px}.news-archive-source:last-child{grid-column:auto}.news-archive-source{padding:0 10px 9px;border-radius:11px}.news-archive-source::before{height:3px;margin:0 -10px 8px}.news-archive-source h3{margin-bottom:7px;padding:5px 8px;font-size:14px}.news-archive-list li{margin-bottom:5px;padding:7px 8px 7px 32px}.news-archive-list li::before{top:8px;left:7px}.news-archive-list a{font-size:13px}.news-archive-time{font-size:13px}.news-archive-back{margin-top:13px;padding:7px 10px;font-size:13px}}
 
 /* Refined home news card: preserve the slider, live headlines and rotating date. */
 .home-headlines{border:1px solid #c5d5e3;border-radius:16px;background:linear-gradient(155deg,#fff 0%,#f8fafc 60%,#f4f7fa 100%);box-shadow:0 10px 28px rgba(20,53,82,.13),inset 0 0 0 1px rgba(255,255,255,.85)}
@@ -4923,3 +4923,35 @@ a.trade-card{
 @media(max-width:680px){.home-feature-layout>.home-news-more{grid-column:1;margin:0 auto 0}}
 .home-news-published{align-self:center;margin-top:0}
 @media(max-width:680px){.home-headlines-heading{flex-wrap:nowrap;align-items:center;gap:6px;padding:8px}.home-headlines-heading h2{flex:1 1 0;min-width:0;overflow:hidden;font-size:clamp(15px,4.2vw,18px);line-height:1.2;white-space:nowrap}.home-date-card{flex:0 1 47%;width:auto;max-width:47%;min-width:0;height:34px}.home-date-card-face{padding:4px}.home-date-card-value{font-size:clamp(12px,4vw,15px);white-space:nowrap}}
+/* News archive redesign: full-width source desks with readable columns. */
+.news-archive-section{min-height:55vh;padding:30px 0 44px;background:linear-gradient(180deg,#e9f1f8 0,#f5f8fb 260px,#f5f8fb 100%)}
+.news-archive-heading{margin:0 auto 24px;padding:0 0 0 15px;border-left:4px solid #c39a45;text-align:left}
+.news-archive-heading h2{display:block;width:max-content;max-width:100%;margin:0 0 5px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#153d62;font-size:clamp(24px,3vw,34px);line-height:1.2}
+.news-archive-heading p{margin:0;color:#63778b;font-size:14px}
+.news-archive-sources{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.news-archive-source{min-width:0;overflow:hidden;padding:0 22px 17px;border:1px solid #d8e2eb;border-top:4px solid #244f76;border-radius:13px;background:#fff;box-shadow:0 8px 24px rgba(25,55,82,.07)}
+.news-archive-source::before{display:none}
+.news-archive-source--dainik-shiksha{border-color:#e6deca;border-top-color:#b48b36;background:#fffefa}
+.news-archive-source--shiksha-barta{border-color:#d8e5dd;border-top-color:#38805b;background:#fcfefc}
+.news-archive-source h3{display:flex;min-height:64px;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;padding:9px 0;border:0;border-bottom:1px solid #e6edf3;border-radius:0;background:transparent;box-shadow:none;color:#284b6a;text-align:left}
+.news-archive-source--dainik-shiksha h3,.news-archive-source--shiksha-barta h3{border-color:transparent;border-bottom:1px solid #ece6d8;background:transparent}
+.news-archive-source--shiksha-barta h3{border-bottom-color:#e2ece5}
+.news-archive-source h3::after{flex:0 0 auto;padding:5px 10px;border:1px solid #d5e1eb;border-radius:999px;background:#f3f7fa;color:#526c82;font-size:12px;font-weight:600;content:"সর্বশেষ শিরোনাম"}
+.news-archive-source--dainik-shiksha h3::after{border-color:#eadcb9;background:#faf4e5;color:#826523}
+.news-archive-source--shiksha-barta h3::after{border-color:#d4e5d9;background:#edf6f0;color:#3b7453}
+.news-archive-source-logo{max-width:190px;max-height:40px;object-fit:contain;object-position:left center}
+.news-archive-list{columns:2;column-gap:34px;margin:7px 0 0;padding:0;list-style:none;counter-reset:archive-news}
+.news-archive-list li{position:relative;display:flow-root;break-inside:avoid;counter-increment:archive-news;margin:0;padding:12px 7px 12px 37px;border:0;border-bottom:1px solid #e8edf2;border-radius:0;background:transparent}
+.news-archive-source--dainik-shiksha .news-archive-list li,.news-archive-source--shiksha-barta .news-archive-list li{background:transparent}
+.news-archive-list li::before{top:13px;left:1px;width:23px;height:23px;background:#eaf1f7;color:#284f72;font-size:12px}
+.news-archive-source--dainik-shiksha .news-archive-list li::before{background:#f5edda;color:#816624}
+.news-archive-source--shiksha-barta .news-archive-list li::before{background:#e8f2eb;color:#397252}
+.news-archive-list a{color:#223d55;font-size:15px;font-weight:600;line-height:1.55}
+.news-archive-time{top:2px;color:#758394;font-size:14px;font-weight:500}
+.news-archive-back{margin-top:20px;padding:9px 15px;border-color:#c8d8e6;border-radius:8px;background:#fff;color:#244d72;box-shadow:0 2px 7px rgba(27,58,86,.06)}
+.news-archive-back:hover{background:#eaf2f8}
+@media(max-width:900px){.news-archive-source{padding-right:17px;padding-left:17px}.news-archive-list{column-gap:22px}}
+@media(max-width:620px){.news-archive-section{padding:19px 0 30px;background:linear-gradient(180deg,#edf3f8 0,#f7f9fb 190px)}.news-archive-heading{margin-bottom:16px;padding-left:11px}.news-archive-heading h2{font-size:24px}.news-archive-heading p{font-size:12px}.news-archive-sources{gap:12px}.news-archive-source{padding:0 12px 10px;border-radius:11px}.news-archive-source h3{min-height:52px;padding:7px 0}.news-archive-source h3::after{padding:4px 7px;font-size:10px}.news-archive-source-logo{max-width:155px;max-height:32px}.news-archive-list{columns:1;column-gap:0;margin-top:4px}.news-archive-list li{padding:10px 3px 10px 34px}.news-archive-list li::before{top:11px;left:0;width:21px;height:21px}.news-archive-list a{font-size:13px;line-height:1.5}.news-archive-time{font-size:13px}.news-archive-back{margin-top:15px}}
+@media(max-width:680px){.home-feature-layout{margin-bottom:0}.principal{padding-top:6mm}}
+@media(min-width:681px){.home-headlines-heading h2{font-size:21px}}
+@media(max-width:680px){.home-headlines-heading h2{font-size:clamp(16px,4.5vw,19px)}}
