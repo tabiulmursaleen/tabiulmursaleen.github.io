@@ -148,11 +148,30 @@
     if (!raw) return "";
     const parsed = new Date(raw);
     if (Number.isNaN(parsed.getTime())) return raw;
-    const date = new Intl.DateTimeFormat("bn-BD", {
-      timeZone: "Asia/Dhaka", day: "2-digit", month: "long", year: "numeric"
-    }).format(parsed);
+    const zone = "Asia/Dhaka";
+    const dateParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(parsed).reduce((result, part) => {
+      if (part.type !== "literal") result[part.type] = Number(part.value);
+      return result;
+    }, {});
+    const todayParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date()).reduce((result, part) => {
+      if (part.type !== "literal") result[part.type] = Number(part.value);
+      return result;
+    }, {});
+    const dayNumber = (parts) => Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000;
+    const dayDifference = dayNumber(todayParts) - dayNumber(dateParts);
+    const date = dayDifference === 0
+      ? "আজ"
+      : dayDifference === 1
+        ? "গতকাল"
+        : new Intl.DateTimeFormat("bn-BD", {
+            timeZone: zone, day: "2-digit", month: "long"
+          }).format(parsed);
     const time = new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hour12: true
+      timeZone: zone, hour: "2-digit", minute: "2-digit", hour12: true
     }).format(parsed).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
     return `${date}\n${time}`;
   }
@@ -163,13 +182,15 @@
   }
 
   function render(data) {
+    const oldMore = target.closest(".home-headlines")?.nextElementSibling;
+    if (oldMore?.classList.contains("home-news-more")) oldMore.remove();
     const dataSources = Array.isArray(data?.sources) ? data.sources : [];
     const groups = fallbackSources.map((fallback) => {
       const found = dataSources.find((source) => source.id === fallback.id) || {};
       const validItems = Array.isArray(found.items)
         ? found.items.filter((item) => isHeadlineArticle(fallback.id, item?.url)).slice()
         : [];
-      const newsLimit = fallback.id === "daily-campus" ? 19 : fallback.id === "dainik-shiksha" ? 12 : 5;
+      const newsLimit = 5;
       const items = ["daily-campus", "dainik-shiksha"].includes(fallback.id)
         ? validItems.sort((left, right) => publicationTimestamp(right) - publicationTimestamp(left)).slice(0, newsLimit)
         : validItems.sort((left, right) => {
@@ -244,7 +265,7 @@
       more.className = "home-news-more";
       more.href = "news.html";
       more.textContent = "আরও সংবাদ দেখুন →";
-      target.append(more);
+      target.closest(".home-headlines").after(more);
     }
   }
 
