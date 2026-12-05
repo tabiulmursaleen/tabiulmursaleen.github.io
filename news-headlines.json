@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:07:26+00:00",
+  "updatedAt": "2026-12-05T12:32:18+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,86 +7,106 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "উপানুষ্ঠানিক",
-          "url": "https://thedailycampus.com/section/nonformal/116"
+          "title": "রেফারি ‘রোনালদোর বন্ধু’, সিদ্ধান্ত নিয়ে বিতর্ক তুঙ্গে",
+          "url": "https://thedailycampus.com/football/285626",
+          "publishedAt": "2026-12-05T18:21:50+06:00"
         },
         {
-          "title": "ইংরেজি মাধ্যম",
-          "url": "https://thedailycampus.com/section/english-medium/117"
+          "title": "সেনা-বিজিবি সদস্য হত্যার প্রতিবাদে ঢাবিতে ছাত্রশক্তির বিক্ষোভ-গায়েবানা জানাজা",
+          "url": "https://thedailycampus.com/universities/285625",
+          "publishedAt": "2026-12-05T18:18:10+06:00"
         },
         {
-          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/universities/2"
+          "title": "বদলির দাবিতে অনশন: নারী শিক্ষকদের দেখতে প্রেস ক্লাবে সামান্তা শারমিন",
+          "url": "https://thedailycampus.com/teacher-politics/285624",
+          "publishedAt": "2026-12-05T18:17:35+06:00"
         },
         {
-          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
-          "url": "https://thedailycampus.com/section/engineering-university/3"
+          "title": "একদিনে হামে আরও ৫ জনের মৃত্যু, মোট প্রাণহানি ১৪১৪",
+          "url": "https://thedailycampus.com/healthcare/285623",
+          "publishedAt": "2026-12-05T18:16:56+06:00"
         },
         {
-          "title": "সরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/public-university/4"
+          "title": "এক জালেই ধরা পড়ল ৬৫টি লাল কোরাল, বিক্রি যত টাকায়",
+          "url": "https://thedailycampus.com/cities-villages/285622",
+          "publishedAt": "2026-12-05T18:15:41+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "উপানুষ্ঠানিক",
-          "url": "https://thedailycampus.com/section/nonformal/116"
+          "title": "রেফারি ‘রোনালদোর বন্ধু’, সিদ্ধান্ত নিয়ে বিতর্ক তুঙ্গে",
+          "url": "https://thedailycampus.com/football/285626",
+          "publishedAt": "2026-12-05T18:21:50+06:00"
         },
         {
-          "title": "ইংরেজি মাধ্যম",
-          "url": "https://thedailycampus.com/section/english-medium/117"
+          "title": "সেনা-বিজিবি সদস্য হত্যার প্রতিবাদে ঢাবিতে ছাত্রশক্তির বিক্ষোভ-গায়েবানা জানাজা",
+          "url": "https://thedailycampus.com/universities/285625",
+          "publishedAt": "2026-12-05T18:18:10+06:00"
         },
         {
-          "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/universities/2"
+          "title": "বদলির দাবিতে অনশন: নারী শিক্ষকদের দেখতে প্রেস ক্লাবে সামান্তা শারমিন",
+          "url": "https://thedailycampus.com/teacher-politics/285624",
+          "publishedAt": "2026-12-05T18:17:35+06:00"
         },
         {
-          "title": "প্রকৌশল ও বিজ্ঞান-প্রযুক্তি",
-          "url": "https://thedailycampus.com/section/engineering-university/3"
+          "title": "একদিনে হামে আরও ৫ জনের মৃত্যু, মোট প্রাণহানি ১৪১৪",
+          "url": "https://thedailycampus.com/healthcare/285623",
+          "publishedAt": "2026-12-05T18:16:56+06:00"
         },
         {
-          "title": "সরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/public-university/4"
+          "title": "এক জালেই ধরা পড়ল ৬৫টি লাল কোরাল, বিক্রি যত টাকায়",
+          "url": "https://thedailycampus.com/cities-villages/285622",
+          "publishedAt": "2026-12-05T18:15:41+06:00"
         },
         {
-          "title": "বেসরকারি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/private-university/5"
+          "title": "গাঁজা সেবনে হতে পারে অণ্ডকোষের ক্যান্সার: বিশ্ব স্বাস্থ্য সংস্থা",
+          "url": "https://thedailycampus.com/health-tips/285621",
+          "publishedAt": "2026-12-05T18:11:52+06:00"
         },
         {
-          "title": "কৃষি বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/agri-university/118"
+          "title": "‘দিল্লি খুনি ও পলাতক ফ্যাসিস্টদের সেরা আশ্রয়স্থল হয়ে উঠেছে’—নাছির উদ্দীন নাছির",
+          "url": "https://thedailycampus.com/universities/285620",
+          "publishedAt": "2026-12-05T18:04:08+06:00"
         },
         {
-          "title": "আন্তর্জাতিক বিশ্ববিদ্যালয়",
-          "url": "https://thedailycampus.com/section/international-university/174"
+          "title": "প্রতিবন্ধী শিশুদের টিকা ও প্রাথমিক শিক্ষায় বড় পরিবর্তন আসছে",
+          "url": "https://thedailycampus.com/healthcare/285619",
+          "publishedAt": "2026-12-05T17:57:30+06:00"
         },
         {
-          "title": "শিক্ষা প্রশাসন",
-          "url": "https://thedailycampus.com/section/education-administration/73"
+          "title": "১,০০০ গোল নিয়ে রোনালদো, ‘কোনো বাড়তি চাপ না’",
+          "url": "https://thedailycampus.com/football/285618",
+          "publishedAt": "2026-12-05T17:47:06+06:00"
         },
         {
-          "title": "শিক্ষা মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/section/education-ministry/85"
+          "title": "কেএনএফকে শুভকামনা জানিয়ে পোস্ট, চাকমা যুবক আটক",
+          "url": "https://thedailycampus.com/crime-and-discipline/285617",
+          "publishedAt": "2026-12-05T17:46:19+06:00"
         },
         {
-          "title": "প্রাথমিক ও গণশিক্ষা",
-          "url": "https://thedailycampus.com/section/primary-mass-education/86"
+          "title": "‘ভেবেছিলাম জন্মদিনের শুভেচ্ছা পাবো, সকালে উঠে দেখলাম স্বামীর মরদেহ’",
+          "url": "https://thedailycampus.com/crime-and-discipline/285616",
+          "publishedAt": "2026-12-05T17:45:59+06:00"
         },
         {
-          "title": "শিক্ষা বোর্ড",
-          "url": "https://thedailycampus.com/section/education-board/120"
+          "title": "বনানী বিদ্যানিকেতন স্কুলে বই বিতরণ কার্যক্রম উদ্বোধন করতে পারেন প্রধানমন্ত্রী",
+          "url": "https://thedailycampus.com/national/285615",
+          "publishedAt": "2026-12-05T17:41:05+06:00"
         },
         {
-          "title": "ভর্তি পরীক্ষা",
-          "url": "https://thedailycampus.com/section/admission-test/110"
+          "title": "শিক্ষকদের পে-স্কেলের পৃথক আদেশ জারির খবর ফেসবুক, যা বলছে মন্ত্রণালয়",
+          "url": "https://thedailycampus.com/education-ministry/285613",
+          "publishedAt": "2026-12-05T17:40:04+06:00"
         },
         {
-          "title": "⁠অনুসন্ধান ও বিশ্লেষণ",
-          "url": "https://thedailycampus.com/section/admission-indepth-and-insights/165"
+          "title": "জবির ইতিহাস বিভাগের অ্যালামনাই অ্যাসোসিয়েশনের আহ্বায়ক কমিটি গঠন",
+          "url": "https://thedailycampus.com/public-university/285612",
+          "publishedAt": "2026-12-05T17:39:35+06:00"
         },
         {
-          "title": "প্রশ্ন সমাধান",
-          "url": "https://thedailycampus.com/section/admission-questions-solutions/166"
+          "title": "ছুটি শেষে কর্মস্থলে ফেরা হলো না তরুণ দম্পতির, সড়কেই ঝরল প্রাণ",
+          "url": "https://thedailycampus.com/cities-villages/285611",
+          "publishedAt": "2026-12-05T17:30:15+06:00"
         }
       ]
     },
@@ -96,6 +116,21 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকায় আপত্তি থাকলে জানানোর নির্দেশ",
+          "url": "https://www.dainikshiksha.com/bn/news/directive-to-raise-objections-regarding-the-ssc-examination-centre-list-392530",
+          "publishedAt": "2026-12-05T17:32:27+06:00"
+        },
+        {
+          "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকা দেখুন এখানে",
+          "url": "https://www.dainikshiksha.com/bn/news/view-the-ssc-exam-center-list-here-392528",
+          "publishedAt": "2026-12-05T17:23:47+06:00"
+        },
+        {
+          "title": "২৪ ডিসেম্বর নতুন পাঠ্যবই বিতরণ কার্যক্রম উদ্বোধন করবেন প্রধানমন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-will-inaugurate-the-distribution-of-new-books-on-december-24-392526",
+          "publishedAt": "2026-12-05T17:11:47+06:00"
+        },
+        {
           "title": "জিলা স্কুলে কোচিং বাণিজ্য, ভবন ভাড়া দেওয়ার অভিযোগ প্রধান শিক্ষকের বিরুদ্ধে",
           "url": "https://www.dainikshiksha.com/bn/news/headmaster-of-zila-school-accused-of-running-a-coaching-business-and-renting-out-school-premises-392522",
           "publishedAt": "2026-12-05T17:00:11+06:00"
@@ -104,25 +139,25 @@
           "title": "কেএনএফের স/ন্ত্রা/সী কর্মকাণ্ড বরদাশত করা হবে না: প্রতিরক্ষা উপদেষ্টা",
           "url": "https://www.dainikshiksha.com/bn/news/knfs-terrorist-activities-will-not-be-tolerated-defense-advisor-392520",
           "publishedAt": "2026-12-05T16:32:33+06:00"
-        },
-        {
-          "title": "ক্যাম্পাসে নৈরাজ্য সহ্য করবে না ছাত্রদল, হুঁ/শি/য়ারি রাকিবের",
-          "url": "https://www.dainikshiksha.com/bn/news/jatiyatabadi-chhatra-dal-will-not-tolerate-anarchy-on-campus-warns-rakib-392515",
-          "publishedAt": "2026-12-05T15:58:23+06:00"
-        },
-        {
-          "title": "গুচ্ছ ভর্তি পরীক্ষার তারিখ চূড়ান্ত, আবেদন শুরু ৯ ডিসেম্বর",
-          "url": "https://www.dainikshiksha.com/bn/news/dates-for-the-cluster-admission-test-finalized-applications-begin-december-9-392514",
-          "publishedAt": "2026-12-05T15:52:33+06:00"
-        },
-        {
-          "title": "জবি ছাত্রদলের বি/ক্ষোভ মি/ছিল, নেতৃত্বে সভাপতি রাকিব",
-          "url": "https://www.dainikshiksha.com/bn/news/protest-march-392511",
-          "publishedAt": "2026-12-05T15:32:28+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকায় আপত্তি থাকলে জানানোর নির্দেশ",
+          "url": "https://www.dainikshiksha.com/bn/news/directive-to-raise-objections-regarding-the-ssc-examination-centre-list-392530",
+          "publishedAt": "2026-12-05T17:32:27+06:00"
+        },
+        {
+          "title": "এসএসসি পরীক্ষার কেন্দ্র তালিকা দেখুন এখানে",
+          "url": "https://www.dainikshiksha.com/bn/news/view-the-ssc-exam-center-list-here-392528",
+          "publishedAt": "2026-12-05T17:23:47+06:00"
+        },
+        {
+          "title": "২৪ ডিসেম্বর নতুন পাঠ্যবই বিতরণ কার্যক্রম উদ্বোধন করবেন প্রধানমন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-will-inaugurate-the-distribution-of-new-books-on-december-24-392526",
+          "publishedAt": "2026-12-05T17:11:47+06:00"
+        },
+        {
           "title": "জিলা স্কুলে কোচিং বাণিজ্য, ভবন ভাড়া দেওয়ার অভিযোগ প্রধান শিক্ষকের বিরুদ্ধে",
           "url": "https://www.dainikshiksha.com/bn/news/headmaster-of-zila-school-accused-of-running-a-coaching-business-and-renting-out-school-premises-392522",
           "publishedAt": "2026-12-05T17:00:11+06:00"
@@ -141,11 +176,6 @@
           "title": "গুচ্ছ ভর্তি পরীক্ষার তারিখ চূড়ান্ত, আবেদন শুরু ৯ ডিসেম্বর",
           "url": "https://www.dainikshiksha.com/bn/news/dates-for-the-cluster-admission-test-finalized-applications-begin-december-9-392514",
           "publishedAt": "2026-12-05T15:52:33+06:00"
-        },
-        {
-          "title": "জবি ছাত্রদলের বি/ক্ষোভ মি/ছিল, নেতৃত্বে সভাপতি রাকিব",
-          "url": "https://www.dainikshiksha.com/bn/news/protest-march-392511",
-          "publishedAt": "2026-12-05T15:32:28+06:00"
         },
         {
           "title": "শিক্ষার সুষ্ঠু পরিবেশ নিশ্চিত করতে হবে: প্রধানমন্ত্রী",
@@ -181,16 +211,6 @@
           "title": "এইচএসসি সাপ্লিমেন্টারির আইসিটি পরীক্ষার প্রশ্ন দেখুন",
           "url": "https://www.dainikshiksha.com/bn/news/view-the-questions-for-the-hsc-supplementary-ict-exam-392491",
           "publishedAt": "2026-12-05T12:50:52+06:00"
-        },
-        {
-          "title": "এবার গোপালগঞ্জের ইবতেদায়ি ও দাখিল বৃত্তি পরীক্ষার কেন্দ্র অন্য জেলায় স্থানান্তর",
-          "url": "https://www.dainikshiksha.com/bn/news/ebtedayi-and-dakhil-scholarship-examination-center-in-golapganj-has-been-shifted-to-another-district-392489",
-          "publishedAt": "2026-12-05T12:29:51+06:00"
-        },
-        {
-          "title": "পিএইচডি ছাড়াই ঢাবির ১৮ শিক্ষক অধ্যাপক, উচ্চতর ডিগ্রি নেই ১৮ শতাংশের",
-          "url": "https://www.dainikshiksha.com/bn/news/18-du-teachers-are-professors-despite-lacking-a-phd-18-percent-hold-no-advanced-degree-392470",
-          "publishedAt": "2026-12-05T08:38:17+06:00"
         },
         {
           "title": "চাঁদার টাকা নিয়ে দ্বন্দ্ব, ধর্ষণে অভিযুক্ত বরখাস্ত মাদ্রাসা শিক্ষক সরোয়ারের ফেসবুক গ্রুপ নজরদারিতে",
