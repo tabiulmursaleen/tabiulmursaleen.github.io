@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:16:35+00:00",
+  "updatedAt": "2026-12-05T02:24:05+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -96,6 +96,16 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "মাদ্রাসায় জাতীয় সংগীত বিকৃত করে পরিবেশনের ভাইরাল ভিডিয়ো নিয়ে তোলপাড়",
+          "url": "https://www.dainikshiksha.com/bn/news/uproar-over-a-viral-video-showing-a-distorted-rendition-of-the-national-anthem-at-a-madrasa-392466",
+          "publishedAt": "2026-12-05T07:39:04+06:00"
+        },
+        {
+          "title": "দেশের টাকায় তৈরি মেধাবীরা বিদেশে, কাজে লাগানোর সুযোগ কোথায়- প্রশ্ন অধ্যাপক মামুনের",
+          "url": "https://www.dainikshiksha.com/bn/news/talented-individuals-nurtured-at-the-nations-expense-end-up-abroad-where-is-the-opportunity-to-put-their-skills-to-use-asks-professor-mamun-392465",
+          "publishedAt": "2026-12-05T07:24:19+06:00"
+        },
+        {
           "title": "বেফাকের ৫০তম কেন্দ্রীয় পরীক্ষার রুটিন দেখুন",
           "url": "https://www.dainikshiksha.com/bn/news/view-the-routine-for-wifaqs-50th-central-examination-392463",
           "publishedAt": "2026-12-04T22:48:14+06:00"
@@ -109,19 +119,19 @@
           "title": "চাঁদার টাকা নিয়ে দ্বন্দ্ব, ধর্ষণে অভিযুক্ত বরখাস্ত মাদ্রাসা শিক্ষক সরোয়ারের ফেসবুক গ্রুপ নজরদারিতে",
           "url": "https://www.dainikshiksha.com/bn/news/id-392461",
           "publishedAt": "2026-12-04T21:33:22+06:00"
-        },
-        {
-          "title": "তিন বিয়ের তথ্য গোপন করে তরুণীকে চতুর্থ বিয়ে, মামলায় পলাতক মাদ্রাসাশিক্ষক",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392460",
-          "publishedAt": "2026-12-04T21:25:55+06:00"
-        },
-        {
-          "title": "প্রাথমিক বিদ্যালয়ের অবিতরিত পাঠ্যবই কেজি দরে বিক্রির অভিযোগ",
-          "url": "https://www.dainikshiksha.com/bn/news/allegations-of-selling-undistributed-primary-school-textbooks-by-weight-392459",
-          "publishedAt": "2026-12-04T21:18:43+06:00"
         }
       ],
       "candidates": [
+        {
+          "title": "মাদ্রাসায় জাতীয় সংগীত বিকৃত করে পরিবেশনের ভাইরাল ভিডিয়ো নিয়ে তোলপাড়",
+          "url": "https://www.dainikshiksha.com/bn/news/uproar-over-a-viral-video-showing-a-distorted-rendition-of-the-national-anthem-at-a-madrasa-392466",
+          "publishedAt": "2026-12-05T07:39:04+06:00"
+        },
+        {
+          "title": "দেশের টাকায় তৈরি মেধাবীরা বিদেশে, কাজে লাগানোর সুযোগ কোথায়- প্রশ্ন অধ্যাপক মামুনের",
+          "url": "https://www.dainikshiksha.com/bn/news/talented-individuals-nurtured-at-the-nations-expense-end-up-abroad-where-is-the-opportunity-to-put-their-skills-to-use-asks-professor-mamun-392465",
+          "publishedAt": "2026-12-05T07:24:19+06:00"
+        },
         {
           "title": "বেফাকের ৫০তম কেন্দ্রীয় পরীক্ষার রুটিন দেখুন",
           "url": "https://www.dainikshiksha.com/bn/news/view-the-routine-for-wifaqs-50th-central-examination-392463",
@@ -158,11 +168,6 @@
           "publishedAt": "2026-12-04T19:14:21+06:00"
         },
         {
-          "title": "শিক্ষার্থীদের যৌ/ন নির্যা/তনের অভিযোগে মাদ্রাসার শিক্ষক-কর্মচারীকে শোকজ",
-          "url": "https://www.dainikshiksha.com/bn/news/id-392441",
-          "publishedAt": "2026-12-04T18:14:14+06:00"
-        },
-        {
           "title": "এবার ডিজিটাল হাজিরা বাধ্যতামূলক উপানুষ্ঠানিক শিক্ষা ব্যুরোতে",
           "url": "https://www.dainikshiksha.com/bn/news/digital-attendance-now-mandatory-at-the-bureau-of-non-formal-education-392438",
           "publishedAt": "2026-12-04T17:36:53+06:00"
@@ -191,11 +196,6 @@
           "title": "ওয়াজ মাহফিলে পদদলিত হয়ে মাদ্রাসাছাত্রসহ নিহত ২",
           "url": "https://www.dainikshiksha.com/bn/news/id-392402",
           "publishedAt": "2026-12-04T12:56:43+06:00"
-        },
-        {
-          "title": "বাবা-মায়ের এনআইডি না থাকলেও উপবৃত্তির আবেদন করতে পারবেন শিক্ষার্থীরা",
-          "url": "https://www.dainikshiksha.com/bn/news/students-can-apply-for-a-stipend-even-if-their-parents-do-not-have-an-nid-392393",
-          "publishedAt": "2026-12-04T10:50:28+06:00"
         }
       ]
     },
@@ -205,6 +205,21 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
+          "title": "গোপালগঞ্জের জুনিয়র বৃত্তি পরীক্ষার সব কেন্দ্র অন্য জেলায় স্থানান্তর",
+          "url": "https://shikshabarta.com/242634/",
+          "publishedAt": "Sat, 05 Dec 2026 01:46:19 +0000"
+        },
+        {
+          "title": "শিক্ষাবর্ষ শুরুর আগেই উপজেলায় পৌঁছেছে ৩১ কোটি পাঠ্যবই",
+          "url": "https://shikshabarta.com/242633/",
+          "publishedAt": "Sat, 05 Dec 2026 01:41:52 +0000"
+        },
+        {
+          "title": "২০২৮ সাল থেকে শিক্ষাক্রমে ব্যাপক পরিবর্তনের উদ্যোগ নিয়েছে সরকার",
+          "url": "https://shikshabarta.com/242632/",
+          "publishedAt": "Sat, 05 Dec 2026 01:34:41 +0000"
+        },
+        {
           "title": "৭ কর্মসূচিতে অংশ নিতে শনিবার বগুড়া ও গাইবান্ধায় যাচ্ছেন প্রধানমন্ত্রী",
           "url": "https://shikshabarta.com/242629/",
           "publishedAt": "Fri, 04 Dec 2026 12:28:15 +0000"
@@ -213,24 +228,24 @@
           "title": "ডিসেম্বর ঘিরে দেশের সব শিক্ষাপ্রতিষ্ঠানে জরুরি নির্দেশনা",
           "url": "https://shikshabarta.com/242622/",
           "publishedAt": "Fri, 04 Dec 2026 06:36:01 +0000"
-        },
-        {
-          "title": "ভুয়া প্রতিবন্ধী সার্টিফিকেটে শিক্ষকের চাকরি, ফেরত দিতে হবে ১১ বছরের বেতন-ভাতা",
-          "url": "https://shikshabarta.com/242616/",
-          "publishedAt": "Thu, 03 Dec 2026 17:35:15 +0000"
-        },
-        {
-          "title": "মেডিকেল ভর্তি: ৫ কলেজের কার্যক্রম স্থগিত, কয়েকটির আসন কমলো",
-          "url": "https://shikshabarta.com/242615/",
-          "publishedAt": "Thu, 03 Dec 2026 17:29:49 +0000"
-        },
-        {
-          "title": "৯ম গ্রেড পেলেন ১৬০ শিক্ষক, দেখুন তালিকা",
-          "url": "https://shikshabarta.com/242614/",
-          "publishedAt": "Thu, 03 Dec 2026 17:26:52 +0000"
         }
       ],
       "candidates": [
+        {
+          "title": "গোপালগঞ্জের জুনিয়র বৃত্তি পরীক্ষার সব কেন্দ্র অন্য জেলায় স্থানান্তর",
+          "url": "https://shikshabarta.com/242634/",
+          "publishedAt": "Sat, 05 Dec 2026 01:46:19 +0000"
+        },
+        {
+          "title": "শিক্ষাবর্ষ শুরুর আগেই উপজেলায় পৌঁছেছে ৩১ কোটি পাঠ্যবই",
+          "url": "https://shikshabarta.com/242633/",
+          "publishedAt": "Sat, 05 Dec 2026 01:41:52 +0000"
+        },
+        {
+          "title": "২০২৮ সাল থেকে শিক্ষাক্রমে ব্যাপক পরিবর্তনের উদ্যোগ নিয়েছে সরকার",
+          "url": "https://shikshabarta.com/242632/",
+          "publishedAt": "Sat, 05 Dec 2026 01:34:41 +0000"
+        },
         {
           "title": "৭ কর্মসূচিতে অংশ নিতে শনিবার বগুড়া ও গাইবান্ধায় যাচ্ছেন প্রধানমন্ত্রী",
           "url": "https://shikshabarta.com/242629/",
@@ -265,21 +280,6 @@
           "title": "পাঠ্যবই এক মাস আগেই পৌঁছেছে উপজেলায় ২৪ ডিসেম্বর বিতরণ উৎসব",
           "url": "https://shikshabarta.com/242612/",
           "publishedAt": "Thu, 03 Dec 2026 09:20:29 +0000"
-        },
-        {
-          "title": "গাংনীতে মাদরাসা সুপার ও সহকারী ঢাকা থেকে ডিবি পুলিশের হাতে আটক",
-          "url": "https://shikshabarta.com/242608/",
-          "publishedAt": "Thu, 03 Dec 2026 09:15:46 +0000"
-        },
-        {
-          "title": "মাউশি রাজশাহীর ডিডি ও জেলা শিক্ষা কর্মকর্তা স্ট্যান্ড রিলিজ",
-          "url": "https://shikshabarta.com/242606/",
-          "publishedAt": "Thu, 03 Dec 2026 09:02:30 +0000"
-        },
-        {
-          "title": "২০২৭ সালের হজ নিবন্ধন শুরু, যেভাবে করতে হবে আবেদন",
-          "url": "https://shikshabarta.com/242605/",
-          "publishedAt": "Thu, 03 Dec 2026 06:56:25 +0000"
         }
       ]
     }
