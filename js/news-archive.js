@@ -70,12 +70,20 @@
     logo.title = source.title;
     logo.loading = "lazy";
     logo.decoding = "async";
+    const logoLink = document.createElement("a");
+    logoLink.className = "news-archive-source-logo-link";
+    logoLink.href = source.homepage;
+    logoLink.target = "_blank";
+    logoLink.rel = "noopener noreferrer";
+    logoLink.setAttribute("aria-label", `${source.title} হোম পেজ`);
+    logoLink.title = `${source.title} হোম পেজ`;
     logo.addEventListener("error", () => {
       const fallback = document.createElement("span");
       fallback.textContent = source.title;
-      heading.replaceChildren(fallback);
+      logoLink.replaceChildren(fallback);
     }, { once: true });
-    heading.append(logo);
+    logoLink.append(logo);
+    heading.append(logoLink);
     section.append(heading);
 
     const candidates = Array.isArray(dataSource?.candidates) && dataSource.candidates.length

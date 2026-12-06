@@ -36,7 +36,7 @@ function showSlide(index){
 // News-site logos under the footer contact links.
 (() => {
     const newsSites = [
-        { name: "The Daily Campus", url: "https://thedailycampus.com/section/technical/114", domain: "thedailycampus.com" },
+        { name: "The Daily Campus", url: "https://thedailycampus.com/", domain: "thedailycampus.com" },
         { name: "Dainik Shiksha", url: "https://www.dainikshiksha.com/", domain: "dainikshiksha.com" },
         { name: "Shiksha Barta", url: "https://shikshabarta.com/", domain: "shikshabarta.com" },
         { name: "Daily Amardesh", url: "https://dailyamardesh.com/", domain: "dailyamardesh.com" },

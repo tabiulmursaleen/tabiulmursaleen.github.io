@@ -52,6 +52,8 @@ const feeStudentList = document.getElementById("feeStudentList");
 const feeSelectionCount = document.getElementById("feeSelectionCount");
 const resultSubjectRows = document.getElementById("resultSubjectRows");
 const resultMatrix = document.getElementById("resultMatrix");
+const resultHomepageCardEnabled = document.getElementById("resultHomepageCardEnabled");
+const resultHomepageCardMessage = document.getElementById("resultHomepageCardMessage");
 
 let currentAdmin = null;
 let students = [];
@@ -3434,6 +3436,49 @@ resultForm.addEventListener("submit", async (event) => {
   }
 });
 
+async function loadHomepageResultCardSetting() {
+  if (!resultHomepageCardEnabled) return;
+  try {
+    const setting = await getDoc(doc(db, "publicHomepageSettings", "btebResultCard"));
+    resultHomepageCardEnabled.checked = setting.exists() && setting.data().enabled === true;
+    resultHomepageCardMessage.textContent = resultHomepageCardEnabled.checked
+      ? "হোম পেজে BTEB ফলাফল কার্ডটি প্রকাশিত আছে।"
+      : "হোম পেজে আগের ছবি স্লাইড চলছে।";
+  } catch (error) {
+    console.error("হোম ফলাফল কার্ড সেটিং লোড হয়নি:", error);
+    resultHomepageCardMessage.textContent = "সেটিং লোড হয়নি। Firestore access rules পরীক্ষা করুন।";
+    resultHomepageCardMessage.classList.add("error");
+  } finally {
+    resultHomepageCardEnabled.disabled = false;
+  }
+}
+
+resultHomepageCardEnabled?.addEventListener("change", async () => {
+  if (!currentAdmin) return;
+  const requestedState = resultHomepageCardEnabled.checked;
+  resultHomepageCardEnabled.disabled = true;
+  resultHomepageCardMessage.classList.remove("error");
+  resultHomepageCardMessage.textContent = "হোম স্লাইডের কার্ড সেটিং সংরক্ষণ হচ্ছে...";
+  try {
+    await setDoc(doc(db, "publicHomepageSettings", "btebResultCard"), {
+      enabled: requestedState,
+      url: "https://result.bteb.gov.bd/result-search",
+      updatedAt: serverTimestamp(),
+      updatedBy: currentAdmin.uid
+    }, { merge: true });
+    resultHomepageCardMessage.textContent = requestedState
+      ? "হোম স্লাইডে BTEB ফলাফল কার্ড প্রকাশ হয়েছে।"
+      : "BTEB ফলাফল কার্ড সরানো হয়েছে; আগের ছবি স্লাইড ফিরে এসেছে।";
+  } catch (error) {
+    console.error("হোম ফলাফল কার্ড সেটিং সংরক্ষণ হয়নি:", error);
+    resultHomepageCardEnabled.checked = !requestedState;
+    resultHomepageCardMessage.textContent = "সেটিং সংরক্ষণ হয়নি। Firestore access rules প্রকাশিত আছে কি না দেখুন।";
+    resultHomepageCardMessage.classList.add("error");
+  } finally {
+    resultHomepageCardEnabled.disabled = false;
+  }
+});
+
 async function loadResults() {
   const [snapshot, draftsSnapshot, teacherDraftSnapshot] = await Promise.all([
     getDocs(collection(db, resultsCollection)),
@@ -3598,6 +3643,7 @@ onAuthStateChanged(auth, async (user) => {
       message(messageId, `${sectionName} তথ্য লোড হয়নি। Firebase error: ${errorCode}`, true);
     }
   });
+  await loadHomepageResultCardSetting();
 });
 
 document.addEventListener("dashboard-language-change", () => {

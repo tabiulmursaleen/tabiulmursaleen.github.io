@@ -179,12 +179,19 @@
       logo.title = source.name;
       logo.loading = "lazy";
       logo.decoding = "async";
+      const logoLink = document.createElement("a");
+      logoLink.href = source.url;
+      logoLink.target = "_blank";
+      logoLink.rel = "noopener noreferrer";
+      logoLink.setAttribute("aria-label", `${source.name} হোম পেজ`);
+      logoLink.title = `${source.name} হোম পেজ`;
       logo.addEventListener("error", () => {
         const fallback = document.createElement("span");
         fallback.textContent = source.name;
-        sourceTitle.replaceChildren(fallback);
+        logoLink.replaceChildren(fallback);
       }, { once: true });
-      sourceTitle.append(logo);
+      logoLink.append(logo);
+      sourceTitle.append(logoLink);
       section.append(sourceTitle);
       const list = document.createElement("ol");
       list.className = "home-news-list";
