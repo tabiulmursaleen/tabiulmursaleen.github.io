@@ -9,7 +9,9 @@ on:
       - "scripts/update-homepage-news.py"
       - ".github/workflows/update-homepage-news.yml"
   schedule:
-    - cron: "11,26,41,56 * * * *"
+    # GitHub's scheduled events can be delayed or dropped. Retry every five
+    # minutes so a missed event does not leave the homepage stale for hours.
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
