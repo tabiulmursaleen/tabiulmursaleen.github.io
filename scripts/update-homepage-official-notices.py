@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -102,11 +104,32 @@ def clean(value: str) -> str:
 
 
 def fetch(url: str) -> str:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*;q=0.8"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        body = response.read()
-        charset = response.headers.get_content_charset() or "utf-8"
-        return body.decode(charset, errors="replace")
+    """Fetch a fresh page, retrying transient source/network failures."""
+    parsed = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    query.append(("_tmn_refresh", str(int(time.time()))))
+    fresh_url = urllib.parse.urlunsplit(parsed._replace(query=urllib.parse.urlencode(query)))
+    last_error: Exception | None = None
+    for attempt in range(3):
+        request = urllib.request.Request(
+            fresh_url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,*/*;q=0.8",
+                "Cache-Control": "no-cache",
+                "Pragma": "no-cache",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                body = response.read()
+                charset = response.headers.get_content_charset() or "utf-8"
+                return body.decode(charset, errors="replace")
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            last_error = error
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"failed to fetch {url} after 3 attempts: {last_error}")
 
 
 def parse_date(value: str) -> date | None:
@@ -246,51 +269,78 @@ def scrape_source(source: dict) -> list[dict]:
         seen.add(page_url)
 
     selected = set(selected_dates)
+    parsed = [item for item in candidates if item["date"] in selected]
+    if not parsed:
+        raise RuntimeError("no dated notice rows with titles and links were parsed; source markup may have changed")
     if len(selected_dates) < 2:
         print(f"Warning: found only {len(selected_dates)} publication date(s) for {source['id']}; pagination may not have been followed.")
-    return [item for item in candidates if item["date"] in selected]
+    return parsed
 
 
 def main() -> None:
-    notices: list[dict] = []
+    notices_by_source: dict[str, list[dict]] = {}
     failures: list[str] = []
-    for source in SOURCES:
-        try:
-            source_notices = scrape_source(source)
-            if source_notices:
-                notices.extend(source_notices)
-            else:
-                print(f"Warning: no dated notice rows parsed for {source['id']}.")
-        except Exception as error:
-            failures.append(f"{source['id']}: {error}")
-
     previous: dict = {}
     if OUTPUT.exists():
         try:
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             previous = {}
-    if len(failures) == len(SOURCES):
-        print("Both notice sources failed; keeping the last successful cache.")
-        for failure in failures:
-            print(f"Warning: {failure}")
-        return
-    # Keep every notice from each source's two most recent available dates.
-    selected_date = max((item["date"] for item in notices), default=TODAY.isoformat())
+    if not isinstance(previous, dict):
+        previous = {}
+    previous_notices = previous.get("notices", [])
+    if not isinstance(previous_notices, list):
+        previous_notices = []
 
-    if previous.get("date") == selected_date and previous.get("notices") == notices:
-        print(f"No notice changes for {selected_date}.")
-        return
+    for source in SOURCES:
+        try:
+            source_notices = scrape_source(source)
+            notices_by_source[source["id"]] = source_notices
+            latest = max(item["date"] for item in source_notices)
+            latest_title = next(item["title"] for item in source_notices if item["date"] == latest)
+            print(f"OK {source['name']}: {len(source_notices)} notices; latest {latest}: {latest_title}")
+        except Exception as error:
+            failures.append(f"{source['id']}: {error}")
+            notices_by_source[source["id"]] = [
+                item for item in previous_notices
+                if isinstance(item, dict) and item.get("sourceId") == source["id"]
+            ]
+            print(f"FAILED {source['name']}: {error}; retaining {len(notices_by_source[source['id']])} cached notices")
+
+    notices = [item for source in SOURCES for item in notices_by_source.get(source["id"], [])]
+    notices.sort(key=lambda item: (item.get("date", ""), item.get("title", "")), reverse=True)
+    selected_date = max((item["date"] for item in notices), default=TODAY.isoformat())
 
     payload = {
         "date": selected_date,
         "updatedAt": datetime.now(DHAKA).isoformat(timespec="seconds"),
         "notices": notices,
     }
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(notices)} notices for {selected_date}.")
-    for failure in failures:
-        print(f"Warning: {failure}")
+    changed = previous.get("date") != selected_date or previous.get("notices") != notices
+    if changed:
+        OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Published cache prepared: {len(notices)} notices across {len(SOURCES)} sources; latest date {selected_date}.")
+    else:
+        print(f"No notice content changes; cache remains at {previous.get('updatedAt', 'unknown')}.")
+
+    summary = "\n".join([
+        "## সরকারি নোটিশ আপডেট",
+        f"পরীক্ষার সময়: {datetime.now(DHAK).isoformat(timespec='seconds')}",
+        *[
+            f"- {source['name']}: {len(notices_by_source.get(source['id'], []))}টি; "
+            + ("ব্যর্থ — পুরোনো তথ্য রাখা হয়েছে" if any(item.startswith(source['id'] + ':') for item in failures) else "সফল")
+            for source in SOURCES
+        ],
+        f"প্রকাশযোগ্য ক্যাশ: {'পরিবর্তিত' if changed else 'অপরিবর্তিত'}",
+    ]) + "\n"
+    print(summary)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary_file:
+            summary_file.write(summary)
+
+    if failures:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
