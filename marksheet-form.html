@@ -19,15 +19,53 @@
     .subject-picker strong { display:block; margin-bottom:6px; color:var(--navy); }
     .subject-options { display:flex; flex-wrap:wrap; gap:5px 14px; }
     .subject-options label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+    .fullmarks-settings { width:100%; max-width:1120px; margin:0 auto 12px; padding:8px 12px; background:#fff; border:1px solid #d2dce5; border-radius:8px; }
+    .fullmarks-settings summary { color:var(--navy); font-weight:700; cursor:pointer; }
+    .fullmarks-options { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:7px; padding-top:9px; }
+    .fullmarks-options label { display:flex; align-items:center; justify-content:space-between; gap:5px; font-size:13px; }
+    .fullmarks-options input { width:55px; min-width:0; padding:3px 5px; border:1px solid #b8c6d3; border-radius:4px; text-align:center; font:inherit; }
+    .autosave-status { position:fixed; right:12px; bottom:12px; z-index:5; padding:5px 10px; border:1px solid #cad6e0; border-radius:999px; background:#fff; color:#34546f; font-size:13px; box-shadow:0 2px 8px #183d631a; }
+    .generated-results { width:100%; max-width:1120px; margin:16px auto 0; }
+    .generated-results h2 { margin:14px 0 8px; color:var(--navy); font-size:21px; }
+    .generated-result-card { margin:12px 0; }
+    .result-download-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:18px auto; }
+    .result-download-actions button { border:0; border-radius:7px; padding:10px 18px; background:var(--navy); color:#fff; font:inherit; font-size:16px; cursor:pointer; }
+    .result-download-actions button:disabled { opacity:.5; cursor:not-allowed; }
+    .generation-message { margin:10px auto; text-align:center; color:#7a4d12; }
+    .generated-results .result-institution-heading{text-align:center;border-bottom:1px solid #cbd2da;padding:0 0 12px;margin:0 0 14px}
+    .generated-results .result-institution-heading h1{margin:0;color:#183d63;font-size:23px;line-height:1.35;font-weight:800}
+    .generated-results .result-institution-heading p{margin:4px 0 0;color:#344256;font-size:14px;line-height:1.5}
+    .generated-results .public-result-card{margin-top:16px;padding:20px;background:#fff;border:1px solid #ded3b5;border-radius:10px;box-shadow:0 4px 15px rgba(38,53,75,.06)}
+    .generated-results .result-print-watermark,.generated-results .merit-print-watermark{display:none}
+    .generated-results .public-result-card h2{margin:14px 0 12px;padding:10px 12px;border-bottom:2px solid #d0aa4f;border-radius:6px;background:#edf3f8;color:#183d63;font-size:22px;line-height:1.4;text-align:center}
+    .generated-results .result-student-name{margin:0 0 7px;color:#183d63;font-size:20px;font-weight:800;line-height:1.4;text-align:center}
+    .generated-results .public-result-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 10px;margin:0 0 14px;color:#344256;text-align:center}
+    .generated-results .public-result-meta span{padding:3px 9px;border:1px solid #dce2e9;border-radius:999px;background:#f7f9fb}
+    .generated-results .result-merit-rank{width:max-content;max-width:100%;margin:0 auto 14px;padding:7px 18px;border:1px solid #c49a37;border-radius:999px;background:linear-gradient(120deg,#fff8df,#f1dfad);color:#183d63;font-weight:800;text-align:center}
+    .generated-results .public-result-table{width:100%;border-collapse:collapse}
+    .generated-results .public-result-table-wrap{max-width:100%;overflow-x:auto}
+    .generated-results .public-result-table th,.generated-results .public-result-table td,.generated-results .merit-table th,.generated-results .merit-table td{padding:8px;border:1px solid #dce2e9;text-align:center}
+    .generated-results .public-result-table th,.generated-results .merit-table th{background:#26354b;color:#fff}
+    .generated-results .public-result-total{margin:12px 0 0;text-align:right;font-weight:700;color:#183d63}
+    .generated-results .result-signatures{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:48px}
+    .generated-results .result-signatures div{width:210px;padding-top:7px;border-top:1px solid #333;text-align:center;color:#111}
+    .generated-results .merit-table{width:100%;border-collapse:collapse;background:#fff}
+    .generated-results .merit-table [data-column="rank"]{width:7%}.generated-results .merit-table [data-column="name"]{width:32%}.generated-results .merit-table [data-column="classRoll"]{width:10%}.generated-results .merit-table [data-column="trade"]{width:18%}.generated-results .merit-table [data-column="marks"]{width:17%}.generated-results .merit-table [data-column="percentage"]{width:16%}
+    .custom-subject-form { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+    .custom-subject-form input { flex:1 1 220px; min-width:0; height:34px; padding:5px 9px; border:1px solid #b8c6d3; border-radius:5px; color:var(--ink); font:inherit; }
+    .custom-subject-form button { border:0; border-radius:6px; padding:6px 13px; background:var(--navy); color:#fff; font:inherit; cursor:pointer; }
     .column-hidden { display:none !important; }
     .sheet { width:100%; max-width:1120px; min-height:790px; margin:auto; padding:22px 25px; background:#fff; box-shadow:0 5px 24px #183d6322; }
     .brand { position:relative; display:flex; align-items:center; justify-content:center; min-height:88px; border-bottom:2px solid var(--gold); padding:0 82px 10px; text-align:center; }
     .brand img { position:absolute; left:8px; top:0; width:72px; height:72px; object-fit:contain; }
     .brand h1 { margin:0; color:var(--navy); font-size:29px; line-height:1.25; }
     .brand p { margin:3px 0 0; color:#4a5d70; font-size:16px; }
-    .eiin { position:absolute; right:0; top:4px; padding:4px 9px; border:1px solid var(--gold); border-radius:14px; color:var(--navy); font-family:Arial,sans-serif; font-size:10px; font-weight:700; }
+    .eiin { position:absolute; right:0; top:16px; padding:4px 9px; border:1px solid var(--gold); border-radius:14px; color:var(--navy); font-family:Arial,sans-serif; font-size:10px; font-weight:700; }
     .exam-title { display:grid; justify-items:center; gap:2px; margin:10px 0 12px; text-align:center; }
     .exam-title .exam { color:var(--navy); font-size:19px; font-weight:700; }
+    .exam-blank { display:inline-block; width:46mm; height:.8em; margin-right:1mm; border-bottom:1px solid currentColor; vertical-align:baseline; }
+    .exam-blank[hidden] { display:none; }
+    .year-blank { width:10mm; margin:0; }
     .exam-title .marksheet { color:var(--ink); font-size:16px; font-weight:700; }
     [contenteditable="true"] { outline:none; }
     [contenteditable="true"]:focus { background:#fff9e9; box-shadow:0 0 0 1px #d7b565; }
@@ -35,7 +73,7 @@
     .table-wrap { overflow:auto; }
     table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px; }
     col.roll { width:4%; } col.name { width:20%; } col.trade { width:12%; }
-    col.small { width:2%; } col.drawing { width:4%; } col.computer { width:4%; }
+    col.small, col.drawing, col.computer, col.custom-subject-col { width:2%; }
     col.total { width:5%; } col.comment { width:7%; }
     th,td { border:1px solid var(--line); text-align:center; vertical-align:middle; padding:3px 2px; overflow-wrap:anywhere; }
     .score-types { display:grid; grid-template-columns:1fr 1fr; margin-top:3px; font-size:9px; }
@@ -47,6 +85,8 @@
     .split-score-fields input + input { border-left:1px solid var(--line); }
     .subject-dash { display:block; text-align:left; padding-left:2px; }
     thead th { height:38px; background:#eaf3fb; color:var(--navy); font-size:13px; font-weight:700; line-height:1.12; border-bottom:2px solid #b9cee0; }
+    thead th.vertical-subject-header { writing-mode:vertical-rl; text-orientation:mixed; white-space:nowrap; height:auto; min-height:0; padding:3px 2px; }
+    thead th.vertical-subject-header .rotated-subject-name { display:inline-block; transform:rotate(-180deg); transform-origin:center; }
     tbody td { height:37px; color:#273b50; }
     tbody tr:nth-child(even) td { background:#f7f9fb; }
     tbody td[contenteditable="true"]:focus { background:#fff7df; }
@@ -55,7 +95,7 @@
     @page { size:A4 landscape; margin:7mm; }
     @media print {
       body { padding:0; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      .toolbar, .subject-picker, .exam-picker { display:none !important; }
+      .toolbar, .subject-picker, .exam-picker, .fullmarks-settings, .generated-results, .autosave-status { display:none !important; }
       .sheet { width:100%; max-width:none; min-height:0; margin:0; padding:0; box-shadow:none; }
       .brand { min-height:24mm; padding-bottom:2mm; }
       .brand img { width:21mm; height:21mm; left:2mm; }
@@ -67,11 +107,46 @@
       .exam-title .marksheet { font-size:12pt; }
       table { font-size:8.5pt; }
       thead th { height:10mm; font-size:9pt; }
+      thead th.vertical-subject-header { height:auto; min-height:0; padding:1mm .5mm; white-space:nowrap; }
       tbody td { height:9mm; }
       th,td { padding:1mm .5mm; }
       .table-note { display:none; }
       [contenteditable="true"]:focus { background:transparent; box-shadow:none; }
       tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+    }
+    @page generated-single { size:A4 portrait; margin:8mm; }
+    @page generated-merit { size:A4 portrait; margin:5mm; }
+    @media print {
+      body.print-single-result,body.print-merit{margin:0!important;padding:0!important;background:#fff!important}
+      body.print-single-result{page:generated-single}
+      body.print-single-result>* ,body.print-merit>*{visibility:hidden!important}
+      body.print-single-result .generated-results,body.print-single-result .generated-results *,body.print-merit #marksheetMeritResults,body.print-merit #marksheetMeritResults *{visibility:visible!important}
+      body.print-single-result .generated-results{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+      body.print-merit .generated-results{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+      body.print-single-result .generated-results>h2,body.print-single-result #marksheetMeritResults,body.print-single-result #marksheetIndividualResults>h2,body.print-single-result .result-download-actions,body.print-merit .generated-results>h2,body.print-merit #marksheetIndividualResults,body.print-merit .result-download-actions{display:none!important}
+      body.print-single-result #marksheetIndividualResults{display:block!important}
+      body.print-single-result .generated-result-card{position:relative!important;isolation:isolate;margin:0!important;padding:3mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;break-after:page;page-break-after:always}
+      body.print-single-result .generated-result-card:last-child{break-after:auto;page-break-after:auto}
+      body.print-single-result .public-result-card.print-target{position:fixed!important;inset:0!important;width:100%!important;margin:0!important;padding:3mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+      body.print-single-result .public-result-card:not(.print-target){display:none!important}
+      body.print-all-single-results .public-result-card:not(.print-target){display:block!important}
+      body.print-all-single-results .result-print-button{display:none!important}
+      body.print-merit{page:generated-merit}
+      body.print-merit #marksheetMeritResults{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+      body.print-merit #marksheetMeritResults .public-result-card{margin:0!important;padding:2mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+      body.print-single-result .result-print-watermark,body.print-merit .merit-print-watermark{display:block!important;position:fixed!important;z-index:0;top:50%!important;left:50%!important;width:145mm!important;height:145mm!important;object-fit:contain;transform:translate(-50%,-50%)!important;opacity:.065;pointer-events:none}
+      body.print-single-result .generated-results .result-institution-heading,body.print-merit .generated-results .result-institution-heading{margin:0 0 2mm!important;text-align:center!important}
+      body.print-single-result .generated-results .result-institution-heading h1,body.print-merit .generated-results .result-institution-heading h1{font-size:16pt!important;color:#111!important;line-height:1.2!important}
+      body.print-single-result .generated-results .result-institution-heading p,body.print-merit .generated-results .result-institution-heading p{font-size:9pt!important;color:#111!important}
+      body.print-single-result .generated-results .public-result-card h2,body.print-merit .generated-results .public-result-card h2{margin:2mm 0 3mm!important;padding:1.5mm!important;border:1px solid #333!important;border-radius:0!important;background:#fff!important;color:#111!important;text-align:center!important;font-size:12pt!important}
+      body.print-single-result .generated-results .public-result-table,body.print-merit .generated-results .merit-table{width:100%!important;border-collapse:collapse!important}
+      body.print-single-result .generated-results .public-result-table th,body.print-single-result .generated-results .public-result-table td,body.print-merit .generated-results .merit-table th,body.print-merit .generated-results .merit-table td{padding:2mm 1mm!important;background:transparent!important;color:#111!important;font-size:9pt!important;line-height:1.2!important}
+      body.print-merit .generated-results .merit-table th,body.print-merit .generated-results .merit-table td{padding:.7mm .45mm!important;font-size:8pt!important;line-height:1.1!important}
+      body.print-single-result .generated-results .result-merit-rank,body.print-single-result .generated-results .public-result-meta span{border-color:#777!important;background:#fff!important;color:#111!important}
+      body.print-single-result .generated-results .public-result-total,body.print-single-result .generated-results .result-student-name,body.print-single-result .generated-results .public-result-meta,body.print-single-result .generated-results .result-signatures div{color:#111!important}
+      body.print-single-result .result-print-button,body.print-merit .merit-print-button{display:none!important}
+      body.print-single-result .generated-results .result-signatures{margin-top:16mm!important}
+      body.print-single-result .public-result-card.print-target> :not(.result-print-watermark),body.print-merit #marksheetMeritResults .public-result-card> :not(.merit-print-watermark){position:relative;z-index:1}
     }
   </style>
 </head>
@@ -84,6 +159,7 @@
   <section class="exam-picker" aria-label="পরীক্ষা, শ্রেণি ও সাল নির্বাচন">
     <label>পরীক্ষা
       <select id="examSelect">
+        <option value="" selected></option>
         <option>প্রাক নির্বাচনী</option><option>নির্বাচনী</option><option>বার্ষিক</option>
       </select>
     </label>
@@ -94,12 +170,16 @@
       </select>
     </label>
     <label>সাল
-      <select id="yearSelect"></select>
+      <select id="yearSelect"><option value="" selected></option></select>
     </label>
   </section>
   <section class="subject-picker" aria-labelledby="subjectPickerTitle">
     <strong id="subjectPickerTitle">ছকে যে বিষয়/কলামগুলো রাখতে চান, সেগুলোতে টিক দিন:</strong>
     <div class="subject-options" id="subjectOptions"></div>
+    <form class="custom-subject-form" id="customSubjectForm">
+      <input id="customSubjectName" type="text" maxlength="60" placeholder="নতুন সাবজেক্টের নাম লিখুন" aria-label="নতুন সাবজেক্টের নাম">
+      <button type="submit">+ সাবজেক্ট যোগ করুন</button>
+    </form>
   </section>
   <main class="sheet">
     <header class="brand">
@@ -111,7 +191,7 @@
       <span class="eiin">EIIN No. 136065</span>
     </header>
     <section class="exam-title">
-      <div class="exam"><span id="selectedExam">প্রাক নির্বাচনী</span> পরীক্ষা&nbsp; <span id="selectedYear">২০২৬</span></div>
+      <div class="exam"><span id="selectedExam" hidden></span><span id="examBlank" class="exam-blank" aria-hidden="true"></span> পরীক্ষা <span id="yearCentury">২০</span><span id="yearBlank" class="exam-blank year-blank" aria-hidden="true"></span><span id="selectedYear" hidden></span></div>
       <div class="marksheet">নম্বরপত্র ( <span id="selectedClass">ষষ্ঠ</span> শ্রেণি )</div>
     </section>
     <div class="table-wrap">
@@ -125,24 +205,59 @@
     </div>
     <p class="table-note">শিরোনাম ও ঘরগুলোতে ক্লিক করে প্রয়োজনীয় তথ্য লিখুন। প্রিন্টের আগে চাইলে সারি যোগ বা বাদ দিতে পারবেন।</p>
   </main>
+  <details class="fullmarks-settings" id="fullMarksSettings">
+    <summary>বিষয়ভিত্তিক পূর্ণমান নির্ধারণ (ডিফল্ট ১০০)</summary>
+    <div class="fullmarks-options" id="fullMarksOptions"></div>
+  </details>
+  <div class="autosave-status" id="autosaveStatus" role="status">অটো-সেভ চালু</div>
+  <section class="generated-results" id="generatedResults">
+    <h2>একক ফলাফল</h2>
+    <div id="marksheetIndividualResults"></div>
+    <h2>চূড়ান্ত মেধাতালিকা</h2>
+    <div id="marksheetMeritResults"></div>
+    <p class="generation-message" id="generationMessage" hidden></p>
+    <div class="result-download-actions">
+      <button type="button" id="generateResults">ফলাফল তৈরি করুন</button>
+      <button type="button" id="downloadIndividualResults" disabled>একক ফলাফল PDF ডাউনলোড</button>
+      <button type="button" id="downloadFinalMerit" disabled>চূড়ান্ত মেধাতালিকা PDF ডাউনলোড</button>
+    </div>
+  </section>
+  <script type="module" src="js/result-renderer.js"></script>
   <script>
     const rows = document.getElementById('markRows');
     const examSelect = document.getElementById('examSelect');
     const classSelect = document.getElementById('classSelect');
     const yearSelect = document.getElementById('yearSelect');
     const bengaliDigits = value => String(value).replace(/\d/g, digit => '০১২৩৪৫৬৭৮৯'[digit]);
+    const selectedExam = document.getElementById('selectedExam');
+    const examBlank = document.getElementById('examBlank');
+    const yearCentury = document.getElementById('yearCentury');
+    const yearBlank = document.getElementById('yearBlank');
+    const selectedYear = document.getElementById('selectedYear');
     for (let year = 2026; year <= 2035; year++) {
       const option = document.createElement('option');
       option.value = year;
       option.textContent = bengaliDigits(year);
       yearSelect.append(option);
     }
+    const marksheetDraftKey = 'tmn-marksheet-draft-v2';
+    let savedDraft = null;
+    try { savedDraft = JSON.parse(localStorage.getItem(marksheetDraftKey) || 'null'); } catch { savedDraft = null; }
+    if (savedDraft?.exam) examSelect.value = savedDraft.exam;
+    if (savedDraft?.className && [...classSelect.options].some(option => option.value === savedDraft.className)) classSelect.value = savedDraft.className;
+    if (savedDraft?.year && [...yearSelect.options].some(option => option.value === String(savedDraft.year))) yearSelect.value = String(savedDraft.year);
     function updateExamHeading() {
-      document.getElementById('selectedExam').textContent = examSelect.value;
+      selectedExam.textContent = examSelect.value;
+      selectedExam.hidden = !examSelect.value;
+      examBlank.hidden = Boolean(examSelect.value);
       document.getElementById('selectedClass').textContent = classSelect.value;
-      document.getElementById('selectedYear').textContent = bengaliDigits(yearSelect.value);
+      const hasYear = Boolean(yearSelect.value);
+      yearCentury.hidden = hasYear;
+      yearBlank.hidden = hasYear;
+      selectedYear.textContent = hasYear ? bengaliDigits(yearSelect.value) : '';
+      selectedYear.hidden = !hasYear;
     }
-    [examSelect, yearSelect].forEach(select => select.addEventListener('change', updateExamHeading));
+    [examSelect, yearSelect].forEach(select => select.addEventListener('change', () => { updateExamHeading(); saveDraft(); }));
     const subjectOptions = document.getElementById('subjectOptions');
     const columns = [
       { indices: [3], label: 'ট্রেড' },
@@ -157,6 +272,20 @@
       { indices: [22], label: 'ই: ড্র:' }, { indices: [23], label: 'ক: অ্যা:' },
       { indices: [24], label: 'মোট নম্বর' }, { indices: [25], label: 'মন্তব্য' }
     ];
+    columns.forEach(column => { column.baseIndex = column.indices[0]; });
+    const subjectColumnIndexes = columns.filter(column => column.indices[0] >= 4 && column.indices[0] <= 23);
+    const fullMarksOptions = document.getElementById('fullMarksOptions');
+    const fullMarkInputs = new Map();
+    function addFullMarkInput(index, label, value = 100) {
+      const input = document.createElement('input'); input.type = 'number'; input.min = '1'; input.step = 'any'; input.value = String(value || 100);
+      input.setAttribute('aria-label', `${label} পূর্ণমান`);
+      const wrapper = document.createElement('label'); wrapper.append(document.createTextNode(label), input);
+      fullMarksOptions.append(wrapper); fullMarkInputs.set(index, input);
+      input.addEventListener('input', saveDraft);
+    }
+    subjectColumnIndexes.forEach(({ indices, label }) => {
+      addFullMarkInput(indices[0], label, savedDraft?.fullMarks?.[indices[0]] || 100);
+    });
     const splitScoreIndexes = [4, 5, 6, 7, 8, 9, 10, 15, 16, 17];
     function setColumnsVisible(indices, visible) {
       indices.forEach(index => {
@@ -167,9 +296,19 @@
     }
     function updateScoreFormat() {
       const splitScores = ['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(classSelect.value);
+      const verticalSubjects = ['নবম', 'দশম', 'একাদশ'].includes(classSelect.value);
+      document.querySelectorAll('.sheet thead th').forEach((header, index) => {
+        const columnIndex = index + 1;
+        const descriptor = columns.find(column => column.indices[0] === columnIndex);
+        const isSubject = Boolean(descriptor && (descriptor.custom || (descriptor.baseIndex >= 4 && descriptor.baseIndex <= 23)));
+        header.classList.toggle('vertical-subject-header', verticalSubjects && isSubject);
+        if (!verticalSubjects) {
+          const rotatedLabel = header.querySelector('.rotated-subject-name');
+          if (rotatedLabel) header.textContent = rotatedLabel.textContent;
+        }
+      });
       splitScoreIndexes.forEach(index => {
         const header = document.querySelector(`thead tr > :nth-child(${index})`);
-        const col = document.querySelector(`colgroup > col:nth-child(${index})`);
         if (header) {
           header.dataset.baseLabel ||= header.textContent.trim();
           if (splitScores) {
@@ -180,7 +319,6 @@
             header.textContent = header.dataset.baseLabel;
           }
         }
-        if (col) col.style.width = splitScores ? (index === 6 || index === 7 ? '4%' : '6%') : '';
         rows.querySelectorAll(`tr > :nth-child(${index})`).forEach(cell => {
           if (splitScores) {
             if (!cell.classList.contains('split-score-cell')) {
@@ -197,7 +335,7 @@
                 input.step = 'any';
                 input.value = cell.dataset[kind] || '';
                 input.setAttribute('aria-label', `${header.dataset.baseLabel} ${part === 0 ? 'লিখিত' : 'অব'} নম্বর`);
-                input.addEventListener('input', () => { cell.dataset[kind] = input.value; });
+                input.addEventListener('input', () => { cell.dataset[kind] = input.value; updateRowTotal(cell.closest('tr')); saveDraft(); });
                 fields.append(input);
               });
               cell.replaceChildren(fields);
@@ -209,17 +347,76 @@
           }
         });
       });
+      if (verticalSubjects) document.querySelectorAll('.sheet thead th').forEach((header, index) => {
+        const columnIndex = index + 1;
+        const descriptor = columns.find(column => column.indices[0] === columnIndex);
+        const isSubject = Boolean(descriptor && (descriptor.custom || (descriptor.baseIndex >= 4 && descriptor.baseIndex <= 23)));
+        if (isSubject && !header.querySelector('.rotated-subject-name')) {
+          const label = header.textContent.trim();
+          header.replaceChildren(Object.assign(document.createElement('span'), { className:'rotated-subject-name', textContent:label }));
+        }
+      });
     }
     const columnCheckboxes = [];
-    columns.forEach(({ indices, label }) => {
+    const customSubjectColumns = [];
+    const customSubjectStorageKey = 'tmn-marksheet-custom-subjects';
+    function addColumnOption({ indices, label, baseIndex }, custom = false) {
       const wrapper = document.createElement('label');
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
-      checkbox.checked = true;
+      checkbox.checked = !custom;
+      checkbox.dataset.customSubject = String(custom);
       checkbox.addEventListener('change', () => setColumnsVisible(indices, checkbox.checked));
       wrapper.append(checkbox, document.createTextNode(label));
       subjectOptions.append(wrapper);
-      columnCheckboxes.push({ indices, label, checkbox, wrapper });
+      columnCheckboxes.push({ indices, label, checkbox, wrapper, custom, baseIndex });
+      return checkbox;
+    }
+    columns.forEach(column => addColumnOption(column));
+    try { localStorage.removeItem(customSubjectStorageKey); } catch (error) { /* storage may be unavailable */ }
+    function addCustomSubject(name) {
+      const normalizedName = name.trim();
+      if (!normalizedName) return false;
+      const normalizedKey = normalizedName.toLocaleLowerCase('bn');
+      if (columns.some(column => column.label.toLocaleLowerCase('bn') === normalizedKey)) {
+        alert('এই সাবজেক্টটি তালিকায় আগে থেকেই আছে।');
+        return false;
+      }
+      const columnGroup = document.querySelector('.sheet colgroup');
+      const totalDescriptor = columns.find(column => column.baseIndex === 24);
+      const index = totalDescriptor.indices[0];
+      columns.forEach(column => { if (column.indices[0] >= index) column.indices[0] += 1; });
+      const col = document.createElement('col');
+      col.className = 'custom-subject-col';
+      columnGroup.insertBefore(col, columnGroup.children[index - 1]);
+
+      const header = document.createElement('th');
+      header.textContent = normalizedName;
+      const headerRow = document.querySelector('.sheet thead tr');
+      headerRow.insertBefore(header, headerRow.children[index - 1]);
+      rows.querySelectorAll('tr').forEach((row, rowIndex) => {
+        const cell = document.createElement('td');
+        cell.contentEditable = 'true';
+        cell.setAttribute('aria-label', `সারি ${rowIndex + 1}, ${normalizedName}`);
+        cell.classList.add('column-hidden');
+        row.insertBefore(cell, row.querySelector('[data-static-col="24"]'));
+      });
+
+      const descriptor = { indices: [index], label: normalizedName, custom:true };
+      addFullMarkInput(index, normalizedName, 100);
+      const checkbox = addColumnOption(descriptor, true);
+      columns.splice(columns.findIndex(column => column.baseIndex === 24), 0, descriptor);
+      columnCheckboxes.sort((a,b) => a.indices[0] - b.indices[0]);
+      subjectOptions.replaceChildren(...columnCheckboxes.map(item => item.wrapper));
+      customSubjectColumns.push({ label: normalizedName, checkbox });
+      setColumnsVisible(descriptor.indices, false);
+      updateScoreFormat();
+      return true;
+    }
+    document.getElementById('customSubjectForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const input = document.getElementById('customSubjectName');
+      if (addCustomSubject(input.value)) input.value = '';
     });
     function applyClassPreset() {
       const className = classSelect.value;
@@ -234,32 +431,207 @@
       } else {
         selectedLabels = new Set(columns.map(column => column.label));
       }
-      columnCheckboxes.forEach(({ indices, label, checkbox, wrapper }) => {
-        checkbox.checked = selectedLabels.has(label);
+      columnCheckboxes.forEach(({ indices, label, checkbox, wrapper, custom }) => {
+        if (!custom) checkbox.checked = selectedLabels.has(label);
         wrapper.lastChild.textContent = label;
         wrapper.hidden = false;
         setColumnsVisible(indices, checkbox.checked);
       });
       updateScoreFormat();
     }
-    classSelect.addEventListener("change", () => { updateExamHeading(); applyClassPreset(); });
+    classSelect.addEventListener("change", () => { updateExamHeading(); applyClassPreset(); saveDraft(); });
     applyClassPreset();
     function addRow() {
       const row = document.createElement('tr');
       for (let i = 0; i < 25; i++) {
         const cell = document.createElement('td');
         cell.contentEditable = 'true';
+        cell.dataset.staticCol = String(i + 1);
         cell.setAttribute('aria-label', `সারি ${rows.children.length + 1}, কলাম ${i + 1}`);
-        const column = columnCheckboxes.find(({ indices }) => indices.includes(i + 1));
+        const column = columnCheckboxes.find(item => item.baseIndex === i + 1);
         if (column && !column.checkbox.checked) cell.classList.add('column-hidden');
         row.append(cell);
       }
+      customSubjectColumns.forEach(({ label, checkbox }) => {
+        const cell = document.createElement('td');
+        cell.contentEditable = 'true';
+        cell.setAttribute('aria-label', `সারি ${rows.children.length + 1}, ${label}`);
+        if (!checkbox.checked) cell.classList.add('column-hidden');
+        row.insertBefore(cell, row.querySelector('[data-static-col="24"]'));
+      });
       rows.append(row);
       updateScoreFormat();
     }
-    for (let i = 0; i < 14; i++) addRow();
-    document.getElementById('addRow').addEventListener('click', addRow);
-    document.getElementById('removeRow').addEventListener('click', () => { if (rows.children.length > 1) rows.lastElementChild.remove(); });
+    const initialRowCount = Math.max(1, Math.min(500, savedDraft?.rows?.length || 14));
+    for (let i = 0; i < initialRowCount; i++) addRow();
+    if (Array.isArray(savedDraft?.rows)) savedDraft.rows.forEach((savedRow, rowIndex) => {
+      const row = rows.children[rowIndex];
+      if (!row) return;
+      savedRow.forEach((value, cellIndex) => {
+        const cell = row.children[cellIndex];
+        if (!cell) return;
+        if (value && typeof value === 'object') {
+          Object.entries(value).forEach(([key, part]) => { cell.dataset[key] = part ?? ''; });
+          cell.querySelectorAll('input').forEach((input, partIndex) => { input.value = cell.dataset[partIndex === 0 ? 'written' : 'objective'] || ''; });
+        } else cell.textContent = value || '';
+      });
+    });
+    if (Array.isArray(savedDraft?.visible)) columnCheckboxes.forEach(item => {
+      if (!item.custom) { item.checkbox.checked = savedDraft.visible.includes(item.label); setColumnsVisible(item.indices, item.checkbox.checked); }
+    });
+    updateExamHeading();
+    function saveDraft() {
+      try {
+        const data = {
+          exam: examSelect.value, className: classSelect.value, year: yearSelect.value,
+          visible: columnCheckboxes.filter(item => !item.custom && item.checkbox.checked).map(item => item.label),
+          fullMarks: Object.fromEntries([...fullMarkInputs].filter(([index]) => index <= 23).map(([index, input]) => [index, input.value])),
+          rows: [...rows.children].map(row => [...row.querySelectorAll('td[data-static-col]')].map(cell => cell.classList.contains('split-score-cell')
+            ? { written: cell.dataset.written || '', objective: cell.dataset.objective || '' }
+            : cell.textContent))
+        };
+        localStorage.setItem(marksheetDraftKey, JSON.stringify(data));
+        document.getElementById('autosaveStatus').textContent = 'অটো-সেভ হয়েছে';
+      } catch { document.getElementById('autosaveStatus').textContent = 'এই ব্রাউজারে সেভ করা যাচ্ছে না'; }
+    }
+    function markValue(cell) {
+      if (!cell) return 0;
+      if (cell.classList.contains('split-score-cell')) return Number(cell.dataset.written || 0) + Number(cell.dataset.objective || 0);
+      return Number(String(cell.textContent).trim().replace(/[০-৯]/g, digit => '0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(digit)]).replace(/[^\d.\-]/g, '')) || 0;
+    }
+    function updateRowTotal(row) {
+      if (!row) return;
+      const selectedMarks = columnCheckboxes.filter(item => item.checkbox.checked && (item.custom || (item.indices[0] >= 4 && item.indices[0] <= 23)));
+      const hasAnyMark = selectedMarks.some(item => {
+        const cell = row.children[item.indices[0] - 1];
+        return cell?.classList.contains('split-score-cell') ? Boolean(cell.dataset.written || cell.dataset.objective) : Boolean(cell?.textContent.trim());
+      });
+      const total = selectedMarks
+        .reduce((sum, item) => sum + markValue(row.children[item.indices[0] - 1]), 0);
+      const totalCell = row.querySelector('td[data-static-col="24"]');
+      if (totalCell) totalCell.textContent = hasAnyMark ? bengaliDigits(total) : '';
+    }
+    rows.addEventListener('input', event => {
+      const cell = event.target.closest('td');
+      if (cell) { updateRowTotal(cell.closest('tr')); saveDraft(); }
+    });
+    rows.addEventListener('blur', saveDraft, true);
+    subjectOptions.addEventListener('change', () => { rows.querySelectorAll('tr').forEach(updateRowTotal); saveDraft(); });
+    document.getElementById('addRow').addEventListener('click', () => { addRow(); saveDraft(); invalidateGeneratedResults(); });
+    document.getElementById('removeRow').addEventListener('click', () => { if (rows.children.length > 1) rows.lastElementChild.remove(); saveDraft(); invalidateGeneratedResults(); });
+    rows.querySelectorAll('tr').forEach(updateRowTotal);
+    saveDraft();
+
+    const individualResultsHost = document.getElementById('marksheetIndividualResults');
+    const meritResultsHost = document.getElementById('marksheetMeritResults');
+    const generationMessage = document.getElementById('generationMessage');
+    const individualPdfButton = document.getElementById('downloadIndividualResults');
+    const meritPdfButton = document.getElementById('downloadFinalMerit');
+    let generatedResults = [];
+    function invalidateGeneratedResults() {
+      if (!generatedResults.length) return;
+      individualPdfButton.disabled = meritPdfButton.disabled = true;
+      generationMessage.hidden = false;
+      generationMessage.textContent = 'নম্বরপত্রে পরিবর্তন হয়েছে। PDF নেওয়ার আগে আবার “ফলাফল তৈরি করুন” চাপুন।';
+    }
+    rows.addEventListener('input', invalidateGeneratedResults);
+    [examSelect, classSelect, yearSelect].forEach(select => select.addEventListener('change', invalidateGeneratedResults));
+    subjectOptions.addEventListener('change', invalidateGeneratedResults);
+    fullMarkInputs.forEach(input => input.addEventListener('input', invalidateGeneratedResults));
+    function resultSubjectInfo(label, tradeName, catalog) {
+      const normalizedLabel = label.toLocaleLowerCase('bn').replace(/[–—-]/g, '-').replace(/\s+/g, ' ');
+      const paperNo = normalizedLabel.match(/([১-৪])$/)?.[1] || '';
+      const aliases = { 'এগ্রো বেসড ফুড':'এগ্রো বেইজড ফুড', 'এপারেল':'অ্যাপারেল', 'অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস':'অ্যাপারেল' };
+      const tradeKey = (aliases[tradeName] || tradeName).toLocaleLowerCase('bn');
+      const gradeCode = classSelect.value === 'নবম' ? '09' : classSelect.value === 'দশম' ? '10' : '';
+      const found = catalog.find(item => {
+        const name = item.name.toLocaleLowerCase('bn').replace(/[–—-]/g, '-').replace(/\s+/g, ' ');
+        if (label.startsWith('ট্রেড')) return Boolean(tradeKey) && name.includes(tradeKey) && name.endsWith(`-${paperNo}`);
+        if (label === 'ই: ড্র:') return name.includes('ইঞ্জিনিয়ারিং ড্রয়িং');
+        if (label === 'ক: অ্যা:') return name.includes('কম্পিউটার অ্যাপ্লিকেশন') && (!gradeCode || name.endsWith(gradeCode === '09' ? '-1' : '-2'));
+        if (label === 'বাওবি') return name.includes('বাংলাদেশ ও বিশ্বপরিচয়') && (!gradeCode || name.endsWith(gradeCode === '09' ? '-1' : '-2'));
+        if (label === 'ধর্ম') return name.includes('ধর্ম শিক্ষা') && (!gradeCode || name.endsWith(gradeCode === '09' ? '-1' : '-2'));
+        if (label === 'কৃষি') return name.includes('কৃষিশিক্ষা') && (!gradeCode || name.endsWith(gradeCode === '09' ? '-1' : '-2'));
+        if (label === 'গণিত') return name.includes('গণিত') && (!gradeCode || name.endsWith(gradeCode === '09' ? '-1' : '-2'));
+        if (label === 'বাংলা ১' || label === 'বাংলা ২') return name.includes('বাংলা') && name.endsWith(`-${label.slice(-1)}`);
+        if (label === 'ইংরেজি ১' || label === 'ইংরেজি ২') return name.includes('ইংরেজি') && name.endsWith(`-${label.slice(-1)}`);
+        if (label.startsWith('পদার্থ')) return name.includes('পদার্থবিজ্ঞান') && name.endsWith(`-${label.slice(-1)}`);
+        if (label.startsWith('রসায়ন')) return name.includes('রসায়ন') && name.endsWith(`-${label.slice(-1)}`);
+        return name.includes(normalizedLabel);
+      });
+      return { name: found?.name || label, code: found?.code || '' };
+    }
+    function collectMarksheetResults(catalog) {
+      const activeSubjects = columnCheckboxes.filter(item => item.checkbox.checked && (item.custom || (item.indices[0] >= 4 && item.indices[0] <= 23)) && [...rows.children].some(row => {
+        const cell = row.children[item.indices[0] - 1];
+        return cell?.classList.contains('split-score-cell') ? Boolean(cell.dataset.written || cell.dataset.objective) : Boolean(cell?.textContent.trim());
+      }));
+      return [...rows.children].map(row => {
+        const studentName = row.children[1]?.textContent.trim() || '';
+        if (!studentName) return null;
+        const trade = row.children[2]?.textContent.trim() || '';
+        const subjects = activeSubjects.map(({ indices, label }) => {
+          const cell = row.children[indices[0] - 1];
+          const entered = cell?.classList.contains('split-score-cell')
+            ? Number(cell.dataset.written || 0) + Number(cell.dataset.objective || 0)
+            : markValue(cell);
+          const info = resultSubjectInfo(label, trade, catalog);
+          const fullMarks = Number(fullMarkInputs.get(indices[0])?.value || 100);
+          return { ...info, theoryFullMarks:fullMarks, practicalFullMarks:0, theoryMarks:entered, practicalMarks:0, fullMarks, marks:entered, absent:false };
+        });
+        if (!subjects.length) return null;
+        const totalMarks = subjects.reduce((sum, subject) => sum + subject.marks, 0);
+        const fullMarks = subjects.reduce((sum, subject) => sum + subject.fullMarks, 0);
+        return {
+          studentName, studentCode:'', boardRoll:'', roll:row.children[0]?.textContent.trim() || '',
+          branch:['একাদশ','দ্বাদশ'].includes(classSelect.value) ? 'কলেজ' : 'স্কুল', className:classSelect.value,
+          trade, exam:examSelect.value || 'পরীক্ষা', year:Number(yearSelect.value), subjects,
+          totalMarks, fullMarks, percentage:fullMarks ? Math.round(totalMarks / fullMarks * 10000) / 100 : 0,
+          displayFields:{studentId:false,boardRoll:false,classRoll:true,trade:true,failSubjectCount:true,absentSubjectCount:true},
+          meritDisplayFields:{rank:true,name:true,studentId:false,boardRoll:false,classRoll:true,trade:true,marks:true,percentage:true,failSubjectCount:true,absentSubjectCount:true},
+          showPractical:false
+        };
+      }).filter(Boolean);
+    }
+    document.getElementById('generateResults').addEventListener('click', async () => {
+      saveDraft();
+      if (!examSelect.value || !yearSelect.value) {
+        generationMessage.hidden = false; generationMessage.textContent = 'ফলাফল তৈরির আগে পরীক্ষা ও সাল নির্বাচন করুন।'; return;
+      }
+      const renderer = window.TMNResultRenderer;
+      if (!renderer) { generationMessage.hidden = false; generationMessage.textContent = 'ফলাফল পেজের ডিজাইন লোড হয়নি। পেজটি আবার খুলে চেষ্টা করুন।'; return; }
+      try {
+        const { getAcademicSubjects } = await import('./js/academic-subjects.js');
+        generatedResults = collectMarksheetResults(getAcademicSubjects(classSelect.value));
+      } catch (error) {
+        console.error('ফলাফল তৈরি হয়নি:', error);
+        generationMessage.hidden = false; generationMessage.textContent = 'ফলাফল তৈরির ডিজাইন বা বিষয় তালিকা লোড হয়নি। পেজটি আবার খুলে চেষ্টা করুন।';
+        return;
+      }
+      individualResultsHost.replaceChildren(); meritResultsHost.replaceChildren();
+      if (!generatedResults.length) {
+        generationMessage.hidden = false; generationMessage.textContent = 'নাম ও অন্তত একটি বিষয়ের নম্বর দেওয়া সারি পাওয়া যায়নি।';
+        individualPdfButton.disabled = meritPdfButton.disabled = true; return;
+      }
+      generationMessage.hidden = true;
+      const ranked = [...generatedResults].sort((a,b) => b.totalMarks-a.totalMarks || b.percentage-a.percentage);
+      generatedResults.forEach(record => {
+        const rank = ranked.findIndex(item => item.totalMarks === record.totalMarks) + 1;
+        const card = renderer.renderResult(record, rank);
+        card.classList.add('generated-result-card');
+        const button = card.querySelector('.result-print-button');
+        if (button) button.textContent = 'এই শিক্ষার্থীর PDF ডাউনলোড';
+        individualResultsHost.append(card);
+      });
+      renderer.renderMeritList(generatedResults, meritResultsHost);
+      const meritPrintButton = meritResultsHost.querySelector('.merit-print-button');
+      if (meritPrintButton) meritPrintButton.textContent = 'মেধাতালিকা PDF ডাউনলোড';
+      individualPdfButton.disabled = meritPdfButton.disabled = false;
+    });
+    individualPdfButton.addEventListener('click', () => { document.body.classList.add('print-single-result','print-all-single-results'); window.print(); });
+    meritPdfButton.addEventListener('click', () => { document.body.classList.add('print-merit'); window.print(); });
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-single-result','print-all-single-results','print-merit'));
   </script>
 </body>
 </html>
+

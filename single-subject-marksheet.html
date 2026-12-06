@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বিষয়ভিত্তিক নম্বরপত্র | তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</title>
+  <style>
+    @font-face { font-family: Kalpurush; src: url("fonts/kalpurush.ttf") format("truetype"); font-display: swap; }
+    :root { --navy:#183d63; --blue:#285981; --gold:#c79b42; --ink:#172b40; --line:#8799aa; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:20px; background:#e9eef3; color:var(--ink); font-family:Kalpurush,Arial,sans-serif; }
+    .toolbar,.settings { width:min(1120px,100%); margin:0 auto 12px; }
+    .toolbar { display:flex; justify-content:center; gap:9px; }
+    button { border:0; border-radius:7px; padding:8px 16px; background:var(--navy); color:#fff; font:inherit; font-size:16px; cursor:pointer; }
+    button.secondary { background:#fff; color:var(--navy); border:1px solid #b8c6d3; }
+    .settings { display:flex; flex-wrap:wrap; align-items:end; justify-content:center; gap:9px 14px; padding:11px 14px; border:1px solid #d2dce5; border-radius:9px; background:#fff; }
+    .settings label { display:grid; gap:3px; color:var(--navy); font-weight:700; }
+    .settings input,.settings select { min-width:135px; height:34px; padding:5px 8px; border:1px solid #b8c6d3; border-radius:5px; background:#fff; color:var(--ink); font:inherit; text-align:center; }
+    .settings .subject-field input { min-width:230px; }
+    .sheet { width:min(1120px,100%); min-height:760px; margin:auto; padding:20px 24px; background:#fff; box-shadow:0 5px 24px #183d6322; }
+    .brand { position:relative; display:flex; align-items:center; justify-content:center; min-height:82px; padding:0 78px 9px; border-bottom:2px solid var(--gold); text-align:center; }
+    .brand img { position:absolute; left:5px; top:0; width:69px; height:69px; object-fit:contain; }
+    .brand h1 { margin:0; color:var(--navy); font-size:28px; line-height:1.2; }
+    .brand p { margin:3px 0 0; color:#4a5d70; font-size:16px; }
+    .eiin { position:absolute; right:0; top:16px; padding:4px 9px; border:1px solid var(--gold); border-radius:14px; background:#fffaf0; color:var(--navy); font:700 10px Arial,sans-serif; }
+    .title { margin:9px 0 10px; text-align:center; color:var(--navy); }
+    .title .exam { font-size:18px; font-weight:700; }
+    .exam-blank { display:inline-block; width:46mm; height:.8em; margin-right:1mm; border-bottom:1px solid currentColor; vertical-align:baseline; }
+    .exam-blank[hidden] { display:none; }
+    .year-blank { width:10mm; margin:0; }
+    .title h2 { margin:1px 0; font-size:19px; }
+    .examiner-info { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px 16px; margin:7px 0 9px; }
+    .examiner-item { display:flex; align-items:baseline; gap:4px; min-width:0; border-bottom:1px dotted #9baaba; padding:2px 3px; }
+    .examiner-item strong { flex:none; color:var(--navy); }
+    .examiner-item span { min-width:0; flex:1; overflow:hidden; text-align:center; }
+    .student-columns { display:grid; width:100%; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3mm; }
+    .table-wrap { min-width:0; }
+    table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px; }
+    col.serial { width:6%; } col.roll { width:24%; } col.mark-part { width:11.666%; }
+    th,td { border:1px solid var(--line); padding:3px 6px; text-align:center; vertical-align:middle; }
+    thead th { height:34px; background:#eaf3fb; color:var(--navy); font-size:15px; font-weight:700; border-bottom:2px solid #b9cee0; }
+    tbody tr { height:27px; }
+    tbody tr:nth-child(even) td { background:#f7f9fb; }
+    td input { display:block; width:100%; height:27px; border:0; outline:0; background:transparent; color:#172b40; text-align:center; font:inherit; }
+    td input:focus { background:#fff7df; }
+    td.mark-cell input { text-align:center; }
+    .table-note { margin:7px 0 0; color:#64778a; text-align:right; font-size:11px; }
+    @media(max-width:680px) {
+      body { padding:8px; }
+      .toolbar { flex-wrap:wrap; }
+      .settings { justify-content:stretch; gap:8px; padding:9px; }
+      .settings label { flex:1 1 42%; min-width:130px; }
+      .settings input,.settings select,.settings .subject-field input { width:100%; min-width:0; }
+      .sheet { min-height:0; padding:12px; }
+      .brand { min-height:70px; padding:0 42px 7px; }
+      .brand img { left:0; width:42px; height:48px; }
+      .brand h1 { font-size:18px; }
+      .brand p { font-size:12px; }
+      .eiin { top:auto; bottom:1px; font-size:8px; }
+      .title .exam { font-size:15px; }
+      .title h2 { font-size:17px; }
+      .examiner-info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 8px; font-size:12px; }
+      .student-columns { width:100%; overflow-x:auto; }
+      .table-wrap { min-width:440px; }
+    }
+    @page { size:A4 portrait; margin:7mm; }
+    @media print {
+      body { padding:0; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .toolbar,.settings,.table-note { display:none !important; }
+      .sheet { width:100%; max-width:none; min-height:0; margin:0; padding:0; box-shadow:none; }
+      .brand { min-height:23mm; padding-bottom:2mm; }
+      .brand img { width:20mm; height:20mm; left:2mm; }
+      .brand h1 { font-size:22pt; }
+      .brand p { font-size:11pt; }
+      .eiin { font-size:8pt; }
+      .title { margin:2mm 0 3mm; }
+      .title .exam { font-size:13pt; }
+      .title h2 { font-size:15pt; }
+      .examiner-info { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1mm 4mm; margin:2mm 0 2.5mm; font-size:9pt; }
+      .examiner-item { padding:0.5mm 1mm; }
+      .table-wrap { overflow:visible; }
+      table { font-size:8pt; }
+      thead { display:table-header-group; }
+      thead th { height:7mm; font-size:8.5pt; }
+      tbody tr { height:6mm; break-inside:avoid; page-break-inside:avoid; }
+      th,td { padding:0.7mm 0.8mm; }
+      td input { height:4.5mm; color:#111; font-size:8pt; }
+      td input::placeholder { color:transparent; }
+      tr,td,th { break-inside:avoid; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" aria-label="নম্বরপত্র নিয়ন্ত্রণ">
+    <button type="button" onclick="window.print()">প্রিন্ট / PDF</button>
+    <button class="secondary" type="button" id="addRow">+ শিক্ষার্থী যোগ</button>
+    <button class="secondary" type="button" id="removeRow">− শেষ শিক্ষার্থী বাদ</button>
+  </div>
+  <section class="settings" aria-label="পরীক্ষা ও নম্বরপত্রের তথ্য">
+    <label>পরীক্ষা
+      <select id="examSelect"><option value="" selected></option><option>অর্ধবার্ষিক</option><option>বার্ষিক</option><option>নির্বাচনী</option><option>প্রাক নির্বাচনী</option></select>
+    </label>
+    <label>সাল<select id="yearSelect"><option value="" selected></option></select></label>
+    <label>শ্রেণি
+      <select id="classSelect"><option value="" selected></option><option>ষষ্ঠ</option><option>সপ্তম</option><option>অষ্টম</option><option>নবম</option><option>দশম</option><option>একাদশ</option><option>দ্বাদশ</option></select>
+    </label>
+    <label class="subject-field">বিষয়ের নাম<input id="subjectInput" type="text" placeholder="বিষয়ের নাম লিখুন"></label>
+      <label>ট্রেড<input id="tradeInput" type="text" placeholder="ট্রেডের নাম"></label>
+    <label>পরীক্ষক নির্বাচন<select id="examinerSelect"><option value="">পরীক্ষক নির্বাচন করুন</option></select></label>
+    <label>পরীক্ষকের নাম<input id="examinerNameInput" type="text" placeholder="নাম লিখুন"></label>
+    <label>পদবী<input id="examinerTitleInput" type="text" placeholder="পদবী লিখুন"></label>
+    <label>মোবাইল নং<input id="examinerPhoneInput" type="tel" placeholder="মোবাইল নম্বর"></label>
+  </section>
+  <main class="sheet">
+    <header class="brand">
+      <img src="images/logo/logo-transparent.png" alt="প্রতিষ্ঠানের লোগো">
+      <div><h1>তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</h1><p>টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা</p></div>
+      <span class="eiin">EIIN No. 136065</span>
+    </header>
+    <section class="title">
+      <div class="exam"><span id="examName"></span><span id="examBlank" class="exam-blank" aria-hidden="true"></span> পরীক্ষা <span id="yearCentury">২০</span><span id="yearBlank" class="exam-blank year-blank" aria-hidden="true"></span><span id="yearHeading" hidden></span></div>
+      <h2>বিষয়ভিত্তিক নম্বরপত্র</h2>
+    </section>
+    <section class="examiner-info" aria-label="পরীক্ষক ও বিষয়ের তথ্য">
+      <div class="examiner-item"><strong>পরীক্ষকের নাম:</strong><span id="printedExaminerName">&nbsp;</span></div>
+      <div class="examiner-item"><strong>পদবী:</strong><span id="printedExaminerTitle">&nbsp;</span></div>
+      <div class="examiner-item"><strong>মোবাইল নং:</strong><span id="printedExaminerPhone">&nbsp;</span></div>
+      <div class="examiner-item"><strong>বিষয়:</strong><span id="selectedSubject">&nbsp;</span></div>
+      <div class="examiner-item"><strong>শ্রেণি:</strong><span id="selectedClass">&nbsp;</span></div>
+      <div class="examiner-item"><strong>ট্রেড:</strong><span id="selectedTrade">&nbsp;</span></div>
+    </section>
+    <div class="student-columns" aria-label="শিক্ষার্থীদের নম্বরছক">
+      <div class="table-wrap"><table aria-label="বাম পাশের শিক্ষার্থীদের নম্বরছক"><colgroup><col class="serial"><col class="roll"><col class="mark-part"><col class="mark-part"><col class="mark-part"><col class="mark-part"><col class="mark-part"><col class="mark-part"></colgroup><thead><tr><th rowspan="2">ক্রম</th><th rowspan="2">রোল</th><th colspan="2">লিখিত</th><th colspan="2">অবজেক্টিভ</th><th colspan="2">ব্যবহারিক</th></tr><tr><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th></tr></thead><tbody id="leftStudentRows"></tbody></table></div>
+      <div class="table-wrap"><table aria-label="ডান পাশের শিক্ষার্থীদের নম্বরছক"><colgroup><col class="serial"><col class="roll"><col class="mark-part"><col class="mark-part"><col class="mark-part"><col class="mark-part"><col class="mark-part"><col class="mark-part"></colgroup><thead><tr><th rowspan="2">ক্রম</th><th rowspan="2">রোল</th><th colspan="2">লিখিত</th><th colspan="2">অবজেক্টিভ</th><th colspan="2">ব্যবহারিক</th></tr><tr><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th><th>পূর্ণমান</th></tr></thead><tbody id="rightStudentRows"></tbody></table></div>
+    </div>
+    <p class="table-note">ঘরগুলোতে ক্লিক করে তথ্য লিখুন। প্রয়োজন অনুযায়ী শিক্ষার্থী যোগ বা বাদ দিয়ে প্রিন্ট করুন।</p>
+  </main>
+  <script src="js/teachers-data.js?v=20261206-examiner-directory"></script>
+  <script type="module">
+    const leftRows = document.getElementById('leftStudentRows');
+    const rightRows = document.getElementById('rightStudentRows');
+    const exam = document.getElementById('examSelect');
+    const klass = document.getElementById('classSelect');
+    const year = document.getElementById('yearSelect');
+    const subject = document.getElementById('subjectInput');
+    const trade = document.getElementById('tradeInput');
+    const examinerSelect = document.getElementById('examinerSelect');
+    const examinerName = document.getElementById('examinerNameInput');
+    const examinerTitle = document.getElementById('examinerTitleInput');
+    const examinerPhone = document.getElementById('examinerPhoneInput');
+    const bn = value => String(value).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    const thisYear = new Date().getFullYear();
+    const emptyYearOption = year.options[0];
+    emptyYearOption.textContent = '';
+    for (let y = thisYear; y <= thisYear + 3; y++) {
+      const option = document.createElement('option'); option.value = y; option.textContent = bn(y); year.append(option);
+    }
+    function syncHeading() {
+      document.getElementById('examName').textContent = exam.value;
+      document.getElementById('examBlank').hidden = Boolean(exam.value);
+      const hasYear = Boolean(year.value);
+      document.getElementById('yearCentury').hidden = hasYear;
+      document.getElementById('yearBlank').hidden = hasYear;
+      document.getElementById('yearHeading').textContent = hasYear ? bn(year.value) : '';
+      document.getElementById('yearHeading').hidden = !hasYear;
+      document.getElementById('selectedClass').textContent = klass.value || '\u00a0';
+      document.getElementById('selectedSubject').textContent = subject.value.trim() || '\u00a0';
+      document.getElementById('selectedTrade').textContent = trade.value.trim() || '\u00a0';
+      document.getElementById('printedExaminerName').textContent = examinerName.value.trim() || '\u00a0';
+      document.getElementById('printedExaminerTitle').textContent = examinerTitle.value.trim() || '\u00a0';
+      document.getElementById('printedExaminerPhone').textContent = examinerPhone.value.trim() || '\u00a0';
+    }
+    [exam, klass, year, subject, trade, examinerName, examinerTitle, examinerPhone].forEach(control => control.addEventListener('input', syncHeading));
+    [exam, klass, year].forEach(control => control.addEventListener('change', syncHeading));
+    const students = [];
+    let examinerPeople = (window.teachersData || []).map(person => ({ ...person }));
+    function fillExaminerOptions() {
+      const selectedId = examinerSelect.value;
+      examinerSelect.replaceChildren(new Option('পরীক্ষক নির্বাচন করুন', ''));
+      [...examinerPeople]
+        .filter(person => person.name)
+        .sort((a, b) => String(a.name).localeCompare(String(b.name), 'bn'))
+        .forEach(person => examinerSelect.add(new Option(`${person.name}${person.designation ? ` — ${person.designation}` : ''}`, person.id)));
+      if (examinerPeople.some(person => person.id === selectedId)) examinerSelect.value = selectedId;
+    }
+    examinerSelect.addEventListener('change', () => {
+      const person = examinerPeople.find(item => item.id === examinerSelect.value);
+      examinerName.value = person?.name || '';
+      examinerTitle.value = person?.designation || person?.role || '';
+      examinerPhone.value = person?.phone || '';
+      syncHeading();
+    });
+    fillExaminerOptions();
+    async function refreshExaminerDirectory() {
+      try {
+        const [{ collection, getDocs, query, where }, { db }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js'),
+          import('./js/firebase-config.js')
+        ]);
+        const snapshot = await getDocs(query(collection(db, 'directoryPeople'), where('published', '==', true)));
+        const merged = new Map(examinerPeople.map(person => [person.id, { ...person }]));
+        snapshot.docs.forEach(entry => {
+          const data = entry.data();
+          if (data.personType !== 'teacher') return;
+          const id = entry.id.split('__').slice(1).join('__') || data.id || entry.id;
+          if (data.deleted) { merged.delete(id); return; }
+          merged.set(id, { ...merged.get(id), ...data, id });
+        });
+        examinerPeople = [...merged.values()];
+        fillExaminerOptions();
+      } catch (error) {
+        console.warn('শিক্ষক তালিকার সর্বশেষ তথ্য লোড হয়নি; প্রকাশিত সাইটের শিক্ষক তালিকা ব্যবহার করা হচ্ছে।', error);
+      }
+    }
+    refreshExaminerDirectory();
+    const scoreFields = ['written', 'fullWritten', 'objective', 'fullObjective', 'practical', 'fullPractical'];
+    function addStudent() { students.push({}); renderStudents(); }
+    function renderStudents() {
+      leftRows.replaceChildren(); rightRows.replaceChildren();
+      const splitAt = Math.ceil(students.length / 2);
+      students.forEach((student, index) => {
+        const body = index < splitAt ? leftRows : rightRows;
+        const row = document.createElement('tr');
+        const serialCell = document.createElement('td'); serialCell.textContent = bn(index + 1); row.append(serialCell);
+        const rollCell = document.createElement('td');
+        const rollInput = document.createElement('input');
+        rollInput.type = 'text'; rollInput.inputMode = 'numeric'; rollInput.placeholder = 'রোল'; rollInput.value = student.roll || '';
+        rollInput.setAttribute('aria-label', `${bn(index + 1)} রোল`);
+        rollInput.addEventListener('input', () => { student.roll = rollInput.value; });
+        rollCell.append(rollInput); row.append(rollCell);
+        scoreFields.forEach((field, fieldIndex) => {
+          const cell = document.createElement('td');
+          const input = document.createElement('input');
+          input.type = 'number'; input.min = '0'; input.step = 'any';
+          input.placeholder = fieldIndex % 2 === 0 ? 'প্রাপ্ত' : 'পূর্ণ';
+          input.value = student[field] || '';
+          input.setAttribute('aria-label', `${bn(index + 1)} ${['লিখিত প্রাপ্ত নম্বর', 'লিখিত পূর্ণমান', 'অবঃ প্রাপ্ত নম্বর', 'অবঃ পূর্ণমান', 'ব্যঃ প্রাপ্ত নম্বর', 'ব্যঃ পূর্ণমান'][fieldIndex]}`);
+          input.addEventListener('input', () => { student[field] = input.value; });
+          cell.append(input); row.append(cell);
+        });
+        body.append(row);
+      });
+    }
+    for (let i = 0; i < 64; i++) students.push({});
+    renderStudents();
+    document.getElementById('addRow').addEventListener('click', addStudent);
+    document.getElementById('removeRow').addEventListener('click', () => { if (students.length > 1) { students.pop(); renderStudents(); } });
+    syncHeading();
+  </script>
+</body>
+</html>
