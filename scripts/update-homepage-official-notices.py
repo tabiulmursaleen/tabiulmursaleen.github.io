@@ -23,8 +23,8 @@ SOURCES = [
     {
         "id": "techedu",
         "name": "কারিগরি শিক্ষা অধিদপ্তর",
-        "url": "https://techedu.gov.bd/pages/go-ultimates",
-        "attachment_cells": {3},
+        "url": "https://techedu.gov.bd/pages/notices/",
+        "attachment_cells": {2},
     },
     {
         "id": "bteb",
