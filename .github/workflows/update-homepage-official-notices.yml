@@ -9,14 +9,15 @@ on:
       - "scripts/update-homepage-official-notices.py"
       - ".github/workflows/update-homepage-official-notices.yml"
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    # Retry often because GitHub may delay or drop scheduled events.
+    - cron: "3-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: homepage-news-refresh
+  group: homepage-official-notices-refresh
   cancel-in-progress: false
 
 jobs:
