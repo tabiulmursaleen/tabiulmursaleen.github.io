@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from email.utils import parsedate_to_datetime
 import urllib.error
@@ -13,6 +14,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+import time
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "news-headlines.json"
@@ -21,6 +23,11 @@ DAILY_CAMPUS_HEADLINE_LIMIT = 19
 DAILY_CAMPUS_CANDIDATE_LIMIT = 50
 DAINIK_SHIKSHA_HEADLINE_LIMIT = 12
 OTHER_SOURCE_CANDIDATE_LIMIT = 15
+MINIMUM_SOURCE_ITEMS = {
+    "daily-campus": DAILY_CAMPUS_HEADLINE_LIMIT,
+    "dainik-shiksha": DAINIK_SHIKSHA_HEADLINE_LIMIT,
+    "shiksha-barta": 5,
+}
 
 
 def source_headline_limit(source_id: str) -> int:
@@ -249,18 +256,36 @@ class PublishedTimeParser(HTMLParser):
         return next((value for value in self.values if value), None)
 
 
-def request(url: str) -> bytes:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html;q=0.9",
-            "Cache-Control": "no-cache, no-store, max-age=0",
-            "Pragma": "no-cache",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=25) as response:
-        return response.read(5_000_000)
+def request(url: str, attempts: int = 3, cache_bust: bool = False) -> bytes:
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        request_url = url
+        if cache_bust:
+            parsed_url = urllib.parse.urlparse(url)
+            query = urllib.parse.parse_qsl(parsed_url.query, keep_blank_values=True)
+            query = [(key, value) for key, value in query if key != "_tmn_refresh"]
+            query.append(("_tmn_refresh", str(int(time.time() * 1000))))
+            request_url = urllib.parse.urlunparse(parsed_url._replace(query=urllib.parse.urlencode(query)))
+        req = urllib.request.Request(
+            request_url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html;q=0.9",
+                "Cache-Control": "no-cache, no-store, max-age=0",
+                "Pragma": "no-cache",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as response:
+                return response.read(5_000_000)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt + 1 < attempts:
+                delay = 2 ** attempt
+                print(f"Request attempt {attempt + 1}/{attempts} failed for {url}: {exc}; retrying in {delay}s")
+                time.sleep(delay)
+    assert last_error is not None
+    raise last_error
 
 
 def discover_feed_urls(source: dict) -> list[str]:
@@ -549,7 +574,7 @@ def fetch_source(source: dict) -> list[dict]:
     # section. Keep its published order and use /latest only if the homepage fails.
     if source["id"] == "daily-campus":
         try:
-            headlines = parse_daily_campus_latest(request(source["url"]), source)
+            headlines = parse_daily_campus_latest(request(source["url"], cache_bust=True), source)
             if headlines:
                 print(f"Loaded {len(headlines)} headlines for {source['name']} from homepage top stories")
                 return headlines
@@ -557,7 +582,7 @@ def fetch_source(source: dict) -> list[dict]:
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             failures.append(f"homepage: {exc}")
         try:
-            headlines = parse_daily_campus_latest(request(source["latest_url"]), source)
+            headlines = parse_daily_campus_latest(request(source["latest_url"], cache_bust=True), source)
             if headlines:
                 print(f"Loaded {len(headlines)} headlines for {source['name']} from latest page fallback")
                 return headlines
@@ -566,7 +591,7 @@ def fetch_source(source: dict) -> list[dict]:
             failures.append(f"latest page: {exc}")
     if source["id"] == "dainik-shiksha":
         try:
-            homepage = request(source["url"])
+            homepage = request(source["url"], cache_bust=True)
             # The homepage's lead blocks mirror the 12 stories between the
             # moving headline strip and the Opinion Poll; Amader Barta is a
             # portal link, not a story, and is excluded by the article filter.
@@ -615,6 +640,7 @@ def main() -> None:
 
     result_sources = []
     failures = []
+    source_statuses: list[tuple[str, str, int, str, str]] = []
     for source in SOURCES:
         prior = previous.get(source["id"], {})
         previous_candidates = prior.get("candidates") or prior.get("items", [])
@@ -631,8 +657,20 @@ def main() -> None:
                 limit=limit,
                 preserve_order=False,
             )
+            minimum = MINIMUM_SOURCE_ITEMS[source["id"]]
+            if len(candidates) < minimum:
+                raise ValueError(
+                    f"only {len(candidates)} usable headlines were found; expected at least {minimum}"
+                )
+            newest = candidates[0] if candidates else {}
+            source_statuses.append((
+                source["name"], "হালনাগাদ", len(candidates),
+                str(newest.get("publishedAt") or "প্রকাশকাল পাওয়া যায়নি"),
+                str(newest.get("title") or "শিরোনাম পাওয়া যায়নি"),
+            ))
         except Exception as exc:  # Keep last good headlines if one publisher is temporarily unavailable.
-            print(f"Feed refresh failed for {source['name']}: {exc}")
+            error = f"{type(exc).__name__}: {exc}"
+            print(f"Feed refresh failed for {source['name']}: {error}")
             failures.append(source["id"])
             limit = source_headline_limit(source["id"])
             candidates = add_publication_times(
@@ -641,6 +679,11 @@ def main() -> None:
                 limit=limit,
                 preserve_order=source["id"] in {"daily-campus", "dainik-shiksha"},
             )
+            source_statuses.append((
+                source["name"], f"ব্যর্থ · পুরোনো কপি রাখা হয়েছে ({error})", len(candidates),
+                str((candidates[0] if candidates else {}).get("publishedAt") or "—"),
+                str((candidates[0] if candidates else {}).get("title") or "কোনো পুরোনো শিরোনাম নেই"),
+            ))
         result_sources.append({
             "id": source["id"],
             "name": source["name"],
@@ -649,9 +692,6 @@ def main() -> None:
             "candidates": candidates,
         })
 
-    if failures and not any(source["items"] for source in result_sources):
-        raise RuntimeError("All headline feeds failed and no cached headlines are available")
-
     unchanged = result_sources == previous_document.get("sources")
     previous_updated_at = previous_document.get("updatedAt")
     document = {
@@ -659,6 +699,33 @@ def main() -> None:
         "sources": result_sources,
     }
     OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    checked_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    summary_lines = [
+        "## নিউজ সংগ্রহের যাচাই",
+        "",
+        f"পরীক্ষার সময়: `{checked_at}`",
+        "",
+        "| উৎস | অবস্থা | পাওয়া শিরোনাম | সর্বশেষ প্রকাশকাল | সর্বশেষ শিরোনাম |",
+        "| --- | --- | ---: | --- | --- |",
+    ]
+    for name, status, count, published_at, title in source_statuses:
+        safe_status = status.replace("|", "\\|")
+        safe_title = title.replace("|", "\\|")
+        summary_lines.append(f"| {name} | {safe_status} | {count} | {published_at} | {safe_title} |")
+    summary_lines.extend(["", f"কনটেন্ট বদলেছে: {'না' if unchanged else 'হ্যাঁ'}"])
+    summary = "\n".join(summary_lines) + "\n"
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary_file:
+            summary_file.write(summary)
+    print(summary)
+
+    if failures:
+        raise SystemExit(
+            "Headline refresh incomplete for: " + ", ".join(failures)
+            + ". The last known good cache was retained for failed sources."
+        )
 
 
 if __name__ == "__main__":

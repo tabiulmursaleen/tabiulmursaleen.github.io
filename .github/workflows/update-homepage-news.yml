@@ -9,9 +9,8 @@ on:
       - "scripts/update-homepage-news.py"
       - ".github/workflows/update-homepage-news.yml"
   schedule:
-    # GitHub's scheduled events can be delayed or dropped. Retry every five
-    # minutes so a missed event does not leave the homepage stale for hours.
-    - cron: "2-59/5 * * * *"
+    # Stagger the 15-minute refresh away from the start of the hour.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,6 +23,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out site
         uses: actions/checkout@v4
@@ -34,16 +34,35 @@ jobs:
           python-version: "3.x"
 
       - name: Fetch latest headlines
+        id: fetch
+        continue-on-error: true
         run: python scripts/update-homepage-news.py
 
       - name: Publish updated headline cache
+        id: publish
+        if: always() && !cancelled()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add news-headlines.json
           if git diff --cached --quiet; then
-            echo "No headline changes to publish."
+            echo "No headline changes to publish. The fetch step summary contains the latest check and source status."
             exit 0
           fi
           git commit -m "Refresh homepage news headlines"
           git push
+
+      - name: Fail the run when any source was not refreshed
+        if: always()
+        env:
+          FETCH_OUTCOME: ${{ steps.fetch.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+        run: |
+          if [ "$FETCH_OUTCOME" != "success" ]; then
+            echo "At least one news source could not be refreshed. See the fetch step summary; the previous cache was preserved for failed sources." >&2
+            exit 1
+          fi
+          if [ "$PUBLISH_OUTCOME" != "success" ]; then
+            echo "The refreshed headline cache could not be published." >&2
+            exit 1
+          fi
