@@ -6,12 +6,16 @@
     {
       id: "techedu",
       title: "কারিগরি শিক্ষা অধিদপ্তর",
-      logo: "https://dter.teletalk.com.bd/images/dter_logo.png"
+      logo: "https://dter.teletalk.com.bd/images/dter_logo.png",
+      noticesUrl: "https://techedu.gov.bd/pages/go-ultimates",
+      homeUrl: "https://techedu.gov.bd/"
     },
     {
       id: "bteb",
       title: "কারিগরি শিক্ষা বোর্ড",
-      logo: "https://btebesheba.gov.bd/btebapp/r/portal/files/static/v20/bteb_logo.jpg"
+      logo: "https://btebesheba.gov.bd/btebapp/r/portal/files/static/v20/bteb_logo.jpg",
+      noticesUrl: "https://bteb.gov.bd/pages/notices/",
+      homeUrl: "https://bteb.gov.bd/"
     }
   ];
 
@@ -33,7 +37,16 @@
     const heading = document.createElement("div");
     heading.className = "official-archive-source-heading";
     const title = document.createElement("h3");
-    title.textContent = source.title;
+    if (source.noticesUrl) {
+      const titleLink = document.createElement("a");
+      titleLink.href = source.noticesUrl;
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener noreferrer";
+      titleLink.textContent = source.title;
+      title.appendChild(titleLink);
+    } else {
+      title.textContent = source.title;
+    }
     const logo = document.createElement("img");
     logo.className = "official-archive-source-logo";
     logo.src = source.logo;
@@ -41,7 +54,18 @@
     logo.loading = "lazy";
     logo.decoding = "async";
     logo.addEventListener("error", () => logo.remove(), { once: true });
-    heading.append(title, logo);
+    if (source.homeUrl) {
+      const logoLink = document.createElement("a");
+      logoLink.href = source.homeUrl;
+      logoLink.target = "_blank";
+      logoLink.rel = "noopener noreferrer";
+      logoLink.title = `${source.title} হোম পেজ`;
+      logoLink.setAttribute("aria-label", `${source.title} হোম পেজ`);
+      logoLink.appendChild(logo);
+      heading.append(title, logoLink);
+    } else {
+      heading.append(title, logo);
+    }
     section.appendChild(heading);
 
     const valid = notices.filter((item) => item.sourceId === source.id && item.date && item.title);

@@ -4,7 +4,9 @@
   if (!tableBody) return;
 
   const HOME_SOURCE_LIMIT = 5;
+  const MOBILE_HOME_TOTAL_LIMIT = 15;
   const HOME_SOURCES = ["techedu", "bteb"];
+  const mobileLayout = window.matchMedia("(max-width: 768px)");
   const sourceDetails = {
     techedu: { label: "কারিগরি শিক্ষা অধিদপ্তর", logo: "https://dter.teletalk.com.bd/images/dter_logo.png" },
     bteb: { label: "কারিগরি শিক্ষা বোর্ড", logo: "https://btebesheba.gov.bd/btebapp/r/portal/files/static/v20/bteb_logo.jpg" }
@@ -25,12 +27,17 @@
 
   function render() {
     tableBody.replaceChildren();
-    const currentItems = HOME_SOURCES
-      .flatMap((sourceId) => notices
-        .filter((notice) => notice.sourceId === sourceId)
+    const currentItems = mobileLayout.matches
+      ? notices
+        .filter((notice) => HOME_SOURCES.includes(notice.sourceId))
         .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
-        .slice(0, HOME_SOURCE_LIMIT))
-      .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        .slice(0, MOBILE_HOME_TOTAL_LIMIT)
+      : HOME_SOURCES
+        .flatMap((sourceId) => notices
+          .filter((notice) => notice.sourceId === sourceId)
+          .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+          .slice(0, HOME_SOURCE_LIMIT))
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     if (!currentItems.length) {
       const row = document.createElement("tr");
       const cell = document.createElement("td");
@@ -90,6 +97,8 @@
 
     if (moreButton) moreButton.hidden = notices.length === 0;
   }
+
+  mobileLayout.addEventListener("change", render);
 
   fetch(`notices-today.json?v=${Date.now()}`, { cache: "no-store" })
     .then((response) => {
