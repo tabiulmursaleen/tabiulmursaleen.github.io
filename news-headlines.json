@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T15:26:04+00:00",
+  "updatedAt": "2026-12-06T22:27:45+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,19 +7,89 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "জীবিত ছোট মাছ দেখলেই কিনে পদ্মা নদীতে ছেড়ে দেন বিসিএস ক্যাডার বারিক",
-          "url": "https://thedailycampus.com/national/285842",
-          "publishedAt": "2026-12-06T21:09:33+06:00"
+          "title": "চাঁদাবাজির সময় চবি ছাত্রদল নেতাকে পুলিশে দিল রাজশাহী মহানগর ছাত্রদল",
+          "url": "https://thedailycampus.com/higher-education/285869",
+          "publishedAt": "2026-12-07T02:29:30+06:00"
+        },
+        {
+          "title": "চবিতে বসেই চাকসু নেতা জানতে পারলেন তিনি রাজশাহীতে আটক",
+          "url": "https://thedailycampus.com/universities/285868",
+          "publishedAt": "2026-12-07T02:11:10+06:00"
+        },
+        {
+          "title": "কিশোরগঞ্জ-৩ উপনির্বাচন: বিএনপি প্রার্থী সুমনের মনোনয়ন জমা দেয়ার সময় উপস্থিত ওসি সোহেব খাঁন",
+          "url": "https://thedailycampus.com/politics/285867",
+          "publishedAt": "2026-12-07T01:38:13+06:00"
+        },
+        {
+          "title": "পুলিশের ওপর হামলা করে ছাত্রলীগ নেতাকে ছিনিয়ে নিল বিএনপির নেতাকর্মীরা",
+          "url": "https://thedailycampus.com/politics/285866",
+          "publishedAt": "2026-12-07T01:17:53+06:00"
+        },
+        {
+          "title": "‘সাংবাদিকরা এসব বলবে না, লিখবেও না’—নাথান বম ও পার্বত্য চট্টগ্রাম প্রসঙ্গে ঢাকা কলেজ উপাধ্যক্ষের ক্ষোভ",
+          "url": "https://thedailycampus.com/college/285865",
+          "publishedAt": "2026-12-07T01:01:11+06:00"
+        },
+        {
+          "title": "চুয়েটের ১২ কর্মচারী পদে জনবল নিয়োগের অনুমোদন দিল ইউজিসি",
+          "url": "https://thedailycampus.com/engineering-university/285864",
+          "publishedAt": "2026-12-06T23:51:12+06:00"
+        },
+        {
+          "title": "মাদক সেবনের অপরাধে স্কুলশিক্ষক ও সহযোগীর ৩ মাসের কারাদণ্ড",
+          "url": "https://thedailycampus.com/school/285863",
+          "publishedAt": "2026-12-06T23:43:08+06:00"
+        },
+        {
+          "title": "সীমান্তে হামলার পর মিয়ানমারে সিমেন্ট রপ্তানি বন্ধ, আটক ৫৩ ট্রাক",
+          "url": "https://thedailycampus.com/national/285862",
+          "publishedAt": "2026-12-06T23:36:32+06:00"
+        },
+        {
+          "title": "ক্যাম্পাসে প্রবেশ করেই জরুরি দুই ফাইলের অনুমোদন দিলেন চুয়েট উপাচার্য",
+          "url": "https://thedailycampus.com/engineering-university/285861",
+          "publishedAt": "2026-12-06T23:22:05+06:00"
+        },
+        {
+          "title": "নাশকতার অভিযোগে ছাত্রলীগ কর্মীকে পুলিশে দিল জবি ছাত্রদল",
+          "url": "https://thedailycampus.com/public-university/285860",
+          "publishedAt": "2026-12-06T23:13:35+06:00"
+        },
+        {
+          "title": "মহিপুরে ভেকু দিয়ে বসতঘর গুঁড়িয়ে দেওয়ার অভিযোগ, নারীসহ আহত ৪",
+          "url": "https://thedailycampus.com/cities-villages/285859",
+          "publishedAt": "2026-12-06T23:05:10+06:00"
+        },
+        {
+          "title": "কিন্ডারগার্টেনে শ্রেণি অনুযায়ী বই নির্ধারণ করতে সরকারি আদেশ জারি হবে: মীর শাহে আলম",
+          "url": "https://thedailycampus.com/school/285853",
+          "publishedAt": "2026-12-06T22:27:42+06:00"
+        },
+        {
+          "title": "শরিফুলের পর ছিটকে গেলেন ইয়াসিরও",
+          "url": "https://thedailycampus.com/cricket/285852",
+          "publishedAt": "2026-12-06T22:27:14+06:00"
+        },
+        {
+          "title": "স্কুলে ভর্তি পরীক্ষা নিয়ে জরুরি নির্দেশনা দিল মাউশি",
+          "url": "https://thedailycampus.com/dshe/285849",
+          "publishedAt": "2026-12-06T22:14:56+06:00"
+        },
+        {
+          "title": "দুুপুরে শিক্ষার্থীদের আন্দোলন স্থগিত ঘোষণা, সন্ধ্যায় নিজ কার্যালয়ে চুয়েট ভিসি",
+          "url": "https://thedailycampus.com/engineering-university/285845",
+          "publishedAt": "2026-12-06T21:39:22+06:00"
+        },
+        {
+          "title": "ফিক্সিংয়ের প্রমাণ পেয়েছে বাফুফে, সর্বোচ্চ শাস্তির সুপারিশ",
+          "url": "https://thedailycampus.com/football/285844",
+          "publishedAt": "2026-12-06T21:34:09+06:00"
         },
         {
           "title": "এমপক্স নিয়ে বিমানবন্দরে সতর্কতা জারির তথ্য সঠিক নয়: স্বাস্থ্য মন্ত্রণালয়",
           "url": "https://thedailycampus.com/healthcare/285841",
           "publishedAt": "2026-12-06T21:07:02+06:00"
-        },
-        {
-          "title": "বিপ্লব ও সংহতি দিবসের অনুষ্ঠানে ‘জয় বাংলা, জয় বঙ্গবন্ধু স্লোগান’, গ্রেফতার প্রধান শিক্ষক",
-          "url": "https://thedailycampus.com/cities-villages/285840",
-          "publishedAt": "2026-12-06T21:06:06+06:00"
         },
         {
           "title": "ভারতের সাবেক ব্যাটারকে কোচ হিসেবে নিয়োগ দিল বিসিবি",
@@ -30,93 +100,93 @@
           "title": "দ্বিতীয়বার অব্যাহতির পর বিএনপি নেতা বললেন— ‘জনপ্রিয়তা কাল হয়ে দাঁড়ায়’",
           "url": "https://thedailycampus.com/politics/285837",
           "publishedAt": "2026-12-06T20:43:38+06:00"
-        },
-        {
-          "title": "সাংহাইয়ের আন্তর্জাতিক ফোরামে উচ্চশিক্ষার ভাবনা তুলে ধরলেন ড. সবুর খান",
-          "url": "https://thedailycampus.com/private-university/285836",
-          "publishedAt": "2026-12-06T20:42:51+06:00"
-        },
-        {
-          "title": "সীমান্ত হত্যার প্রতিবাদে খুবিতে মোমবাতি প্রজ্বালন",
-          "url": "https://thedailycampus.com/public-university/285835",
-          "publishedAt": "2026-12-06T20:40:13+06:00"
-        },
-        {
-          "title": "ও-লেভেল ও এ-লেভেলের কৃতী শিক্ষার্থীদের সম্মাননা দিল আইইউবি",
-          "url": "https://thedailycampus.com/private-university/285834",
-          "publishedAt": "2026-12-06T20:35:22+06:00"
-        },
-        {
-          "title": "তারেক-জুবাইদার উদ্যোগে স্বাভাবিক জীবনে ফেরার স্বপ্ন রক্তনালির টিউমারে আক্রান্ত রাবেয়ার",
-          "url": "https://thedailycampus.com/government/285833",
-          "publishedAt": "2026-12-06T20:34:51+06:00"
-        },
-        {
-          "title": "আটক ৭ শিক্ষার্থীকে ছেড়ে দেওয়ার খবরে থামল শেকৃবি শিক্ষার্থীদের আন্দোলন",
-          "url": "https://thedailycampus.com/agri-university/285832",
-          "publishedAt": "2026-12-06T20:31:30+06:00"
-        },
-        {
-          "title": "বিইউএফটি’তে ১ম আন্তবিশ্ববিদ্যালয় সাংস্কৃতিক প্রতিযোগিতা ২০২৬",
-          "url": "https://thedailycampus.com/private-university/285831",
-          "publishedAt": "2026-12-06T20:20:01+06:00"
-        },
-        {
-          "title": "কোচিং থেকে ফেরার পথে দেওয়াল ধসে প্রাণ গেল এসএসসি পরীক্ষার্থীর",
-          "url": "https://thedailycampus.com/cities-villages/285829",
-          "publishedAt": "2026-12-06T20:19:28+06:00"
-        },
-        {
-          "title": "ঢাকায় ডিবির হাতে দুই আ.লীগ নেতা গ্রেপ্তার",
-          "url": "https://thedailycampus.com/national/285825",
-          "publishedAt": "2026-12-06T19:56:28+06:00"
-        },
-        {
-          "title": "তথ্য ও সম্প্রচার মন্ত্রণালয়ের ভারপ্রাপ্ত সচিব হলেন ড. আকনুর রহমান",
-          "url": "https://thedailycampus.com/government/285824",
-          "publishedAt": "2026-12-06T19:56:10+06:00"
-        },
-        {
-          "title": "পাঠ্যবইয়ে প্রথমবার যুক্ত হলো ব্রিটিশবিরোধী বিপ্লবী হাবিলদার রজব আলীর নাম",
-          "url": "https://thedailycampus.com/education-ministry/285823",
-          "publishedAt": "2026-12-06T19:55:43+06:00"
-        },
-        {
-          "title": "এনটিআরসিএর নিয়োগ বিজ্ঞপ্তিতে আবেদনের সুযোগ থাকছে ইনডেক্সধারীদেরও",
-          "url": "https://thedailycampus.com/ntrca/285822",
-          "publishedAt": "2026-12-06T19:50:39+06:00"
-        },
-        {
-          "title": "তিন বিশ্ববিদ্যালয় ভিসির পদত্যাগপত্র গ্রহণ শিক্ষা মন্ত্রণালয়ের",
-          "url": "https://thedailycampus.com/education-ministry/285820",
-          "publishedAt": "2026-12-06T19:32:12+06:00"
-        },
-        {
-          "title": "প্রতিদিন ৯ ঘণ্টার বাসযাত্রা, স্কুল ফাঁকি দিয়ে অনুশীলন—বল নাকি বই দ্বিধায় পড়াশোনাটা হয়নি সালাহর",
-          "url": "https://thedailycampus.com/football/285818",
-          "publishedAt": "2026-12-06T19:23:44+06:00"
-        },
-        {
-          "title": "এশিয়া কাপের দল ঘোষণা বাংলাদেশের",
-          "url": "https://thedailycampus.com/cricket/285817",
-          "publishedAt": "2026-12-06T19:16:58+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "জীবিত ছোট মাছ দেখলেই কিনে পদ্মা নদীতে ছেড়ে দেন বিসিএস ক্যাডার বারিক",
-          "url": "https://thedailycampus.com/national/285842",
-          "publishedAt": "2026-12-06T21:09:33+06:00"
+          "title": "চাঁদাবাজির সময় চবি ছাত্রদল নেতাকে পুলিশে দিল রাজশাহী মহানগর ছাত্রদল",
+          "url": "https://thedailycampus.com/higher-education/285869",
+          "publishedAt": "2026-12-07T02:29:30+06:00"
+        },
+        {
+          "title": "চবিতে বসেই চাকসু নেতা জানতে পারলেন তিনি রাজশাহীতে আটক",
+          "url": "https://thedailycampus.com/universities/285868",
+          "publishedAt": "2026-12-07T02:11:10+06:00"
+        },
+        {
+          "title": "কিশোরগঞ্জ-৩ উপনির্বাচন: বিএনপি প্রার্থী সুমনের মনোনয়ন জমা দেয়ার সময় উপস্থিত ওসি সোহেব খাঁন",
+          "url": "https://thedailycampus.com/politics/285867",
+          "publishedAt": "2026-12-07T01:38:13+06:00"
+        },
+        {
+          "title": "পুলিশের ওপর হামলা করে ছাত্রলীগ নেতাকে ছিনিয়ে নিল বিএনপির নেতাকর্মীরা",
+          "url": "https://thedailycampus.com/politics/285866",
+          "publishedAt": "2026-12-07T01:17:53+06:00"
+        },
+        {
+          "title": "‘সাংবাদিকরা এসব বলবে না, লিখবেও না’—নাথান বম ও পার্বত্য চট্টগ্রাম প্রসঙ্গে ঢাকা কলেজ উপাধ্যক্ষের ক্ষোভ",
+          "url": "https://thedailycampus.com/college/285865",
+          "publishedAt": "2026-12-07T01:01:11+06:00"
+        },
+        {
+          "title": "চুয়েটের ১২ কর্মচারী পদে জনবল নিয়োগের অনুমোদন দিল ইউজিসি",
+          "url": "https://thedailycampus.com/engineering-university/285864",
+          "publishedAt": "2026-12-06T23:51:12+06:00"
+        },
+        {
+          "title": "মাদক সেবনের অপরাধে স্কুলশিক্ষক ও সহযোগীর ৩ মাসের কারাদণ্ড",
+          "url": "https://thedailycampus.com/school/285863",
+          "publishedAt": "2026-12-06T23:43:08+06:00"
+        },
+        {
+          "title": "সীমান্তে হামলার পর মিয়ানমারে সিমেন্ট রপ্তানি বন্ধ, আটক ৫৩ ট্রাক",
+          "url": "https://thedailycampus.com/national/285862",
+          "publishedAt": "2026-12-06T23:36:32+06:00"
+        },
+        {
+          "title": "ক্যাম্পাসে প্রবেশ করেই জরুরি দুই ফাইলের অনুমোদন দিলেন চুয়েট উপাচার্য",
+          "url": "https://thedailycampus.com/engineering-university/285861",
+          "publishedAt": "2026-12-06T23:22:05+06:00"
+        },
+        {
+          "title": "নাশকতার অভিযোগে ছাত্রলীগ কর্মীকে পুলিশে দিল জবি ছাত্রদল",
+          "url": "https://thedailycampus.com/public-university/285860",
+          "publishedAt": "2026-12-06T23:13:35+06:00"
+        },
+        {
+          "title": "মহিপুরে ভেকু দিয়ে বসতঘর গুঁড়িয়ে দেওয়ার অভিযোগ, নারীসহ আহত ৪",
+          "url": "https://thedailycampus.com/cities-villages/285859",
+          "publishedAt": "2026-12-06T23:05:10+06:00"
+        },
+        {
+          "title": "কিন্ডারগার্টেনে শ্রেণি অনুযায়ী বই নির্ধারণ করতে সরকারি আদেশ জারি হবে: মীর শাহে আলম",
+          "url": "https://thedailycampus.com/school/285853",
+          "publishedAt": "2026-12-06T22:27:42+06:00"
+        },
+        {
+          "title": "শরিফুলের পর ছিটকে গেলেন ইয়াসিরও",
+          "url": "https://thedailycampus.com/cricket/285852",
+          "publishedAt": "2026-12-06T22:27:14+06:00"
+        },
+        {
+          "title": "স্কুলে ভর্তি পরীক্ষা নিয়ে জরুরি নির্দেশনা দিল মাউশি",
+          "url": "https://thedailycampus.com/dshe/285849",
+          "publishedAt": "2026-12-06T22:14:56+06:00"
+        },
+        {
+          "title": "দুুপুরে শিক্ষার্থীদের আন্দোলন স্থগিত ঘোষণা, সন্ধ্যায় নিজ কার্যালয়ে চুয়েট ভিসি",
+          "url": "https://thedailycampus.com/engineering-university/285845",
+          "publishedAt": "2026-12-06T21:39:22+06:00"
+        },
+        {
+          "title": "ফিক্সিংয়ের প্রমাণ পেয়েছে বাফুফে, সর্বোচ্চ শাস্তির সুপারিশ",
+          "url": "https://thedailycampus.com/football/285844",
+          "publishedAt": "2026-12-06T21:34:09+06:00"
         },
         {
           "title": "এমপক্স নিয়ে বিমানবন্দরে সতর্কতা জারির তথ্য সঠিক নয়: স্বাস্থ্য মন্ত্রণালয়",
           "url": "https://thedailycampus.com/healthcare/285841",
           "publishedAt": "2026-12-06T21:07:02+06:00"
-        },
-        {
-          "title": "বিপ্লব ও সংহতি দিবসের অনুষ্ঠানে ‘জয় বাংলা, জয় বঙ্গবন্ধু স্লোগান’, গ্রেফতার প্রধান শিক্ষক",
-          "url": "https://thedailycampus.com/cities-villages/285840",
-          "publishedAt": "2026-12-06T21:06:06+06:00"
         },
         {
           "title": "ভারতের সাবেক ব্যাটারকে কোচ হিসেবে নিয়োগ দিল বিসিবি",
@@ -127,76 +197,6 @@
           "title": "দ্বিতীয়বার অব্যাহতির পর বিএনপি নেতা বললেন— ‘জনপ্রিয়তা কাল হয়ে দাঁড়ায়’",
           "url": "https://thedailycampus.com/politics/285837",
           "publishedAt": "2026-12-06T20:43:38+06:00"
-        },
-        {
-          "title": "সাংহাইয়ের আন্তর্জাতিক ফোরামে উচ্চশিক্ষার ভাবনা তুলে ধরলেন ড. সবুর খান",
-          "url": "https://thedailycampus.com/private-university/285836",
-          "publishedAt": "2026-12-06T20:42:51+06:00"
-        },
-        {
-          "title": "সীমান্ত হত্যার প্রতিবাদে খুবিতে মোমবাতি প্রজ্বালন",
-          "url": "https://thedailycampus.com/public-university/285835",
-          "publishedAt": "2026-12-06T20:40:13+06:00"
-        },
-        {
-          "title": "ও-লেভেল ও এ-লেভেলের কৃতী শিক্ষার্থীদের সম্মাননা দিল আইইউবি",
-          "url": "https://thedailycampus.com/private-university/285834",
-          "publishedAt": "2026-12-06T20:35:22+06:00"
-        },
-        {
-          "title": "তারেক-জুবাইদার উদ্যোগে স্বাভাবিক জীবনে ফেরার স্বপ্ন রক্তনালির টিউমারে আক্রান্ত রাবেয়ার",
-          "url": "https://thedailycampus.com/government/285833",
-          "publishedAt": "2026-12-06T20:34:51+06:00"
-        },
-        {
-          "title": "আটক ৭ শিক্ষার্থীকে ছেড়ে দেওয়ার খবরে থামল শেকৃবি শিক্ষার্থীদের আন্দোলন",
-          "url": "https://thedailycampus.com/agri-university/285832",
-          "publishedAt": "2026-12-06T20:31:30+06:00"
-        },
-        {
-          "title": "বিইউএফটি’তে ১ম আন্তবিশ্ববিদ্যালয় সাংস্কৃতিক প্রতিযোগিতা ২০২৬",
-          "url": "https://thedailycampus.com/private-university/285831",
-          "publishedAt": "2026-12-06T20:20:01+06:00"
-        },
-        {
-          "title": "কোচিং থেকে ফেরার পথে দেওয়াল ধসে প্রাণ গেল এসএসসি পরীক্ষার্থীর",
-          "url": "https://thedailycampus.com/cities-villages/285829",
-          "publishedAt": "2026-12-06T20:19:28+06:00"
-        },
-        {
-          "title": "ঢাকায় ডিবির হাতে দুই আ.লীগ নেতা গ্রেপ্তার",
-          "url": "https://thedailycampus.com/national/285825",
-          "publishedAt": "2026-12-06T19:56:28+06:00"
-        },
-        {
-          "title": "তথ্য ও সম্প্রচার মন্ত্রণালয়ের ভারপ্রাপ্ত সচিব হলেন ড. আকনুর রহমান",
-          "url": "https://thedailycampus.com/government/285824",
-          "publishedAt": "2026-12-06T19:56:10+06:00"
-        },
-        {
-          "title": "পাঠ্যবইয়ে প্রথমবার যুক্ত হলো ব্রিটিশবিরোধী বিপ্লবী হাবিলদার রজব আলীর নাম",
-          "url": "https://thedailycampus.com/education-ministry/285823",
-          "publishedAt": "2026-12-06T19:55:43+06:00"
-        },
-        {
-          "title": "এনটিআরসিএর নিয়োগ বিজ্ঞপ্তিতে আবেদনের সুযোগ থাকছে ইনডেক্সধারীদেরও",
-          "url": "https://thedailycampus.com/ntrca/285822",
-          "publishedAt": "2026-12-06T19:50:39+06:00"
-        },
-        {
-          "title": "তিন বিশ্ববিদ্যালয় ভিসির পদত্যাগপত্র গ্রহণ শিক্ষা মন্ত্রণালয়ের",
-          "url": "https://thedailycampus.com/education-ministry/285820",
-          "publishedAt": "2026-12-06T19:32:12+06:00"
-        },
-        {
-          "title": "প্রতিদিন ৯ ঘণ্টার বাসযাত্রা, স্কুল ফাঁকি দিয়ে অনুশীলন—বল নাকি বই দ্বিধায় পড়াশোনাটা হয়নি সালাহর",
-          "url": "https://thedailycampus.com/football/285818",
-          "publishedAt": "2026-12-06T19:23:44+06:00"
-        },
-        {
-          "title": "এশিয়া কাপের দল ঘোষণা বাংলাদেশের",
-          "url": "https://thedailycampus.com/cricket/285817",
-          "publishedAt": "2026-12-06T19:16:58+06:00"
         }
       ]
     },
@@ -206,6 +206,21 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "শিক্ষাপ্রতিষ্ঠানে পরিচ্ছন্নতা কার্যক্রমে অবহেলা করলে জবাবদিহি",
+          "url": "https://www.dainikshiksha.com/bn/news/accountability-for-negligence-in-cleanliness-activities-in-educational-institutions-392695",
+          "publishedAt": "2026-12-06T23:38:58+06:00"
+        },
+        {
+          "title": "প্রশ্নফাঁস : বিসিএস ক্যাডার কর্মকর্তা গ্রেফতার",
+          "url": "https://www.dainikshiksha.com/bn/news/question-leak-bcs-cadre-official-arrested-392691",
+          "publishedAt": "2026-12-06T22:36:53+06:00"
+        },
+        {
+          "title": "ডিসি-ইউএনওর নেতৃত্বে উপানুষ্ঠানিক শিক্ষার কমিটি, নারী প্রতিনিধি রাখার নির্দেশ",
+          "url": "https://www.dainikshiksha.com/bn/news/non-formal-education-committee-led-by-dc-uno-instructed-to-have-female-representatives-392686",
+          "publishedAt": "2026-12-06T22:12:24+06:00"
+        },
+        {
           "title": "স্কুলে ভর্তি পরীক্ষা নিয়ে নতুন নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/school-admission-instructions-to-take-exams-on-the-same-day-in-the-same-upazila-or-district-392684",
           "publishedAt": "2026-12-06T21:12:01+06:00"
@@ -216,19 +231,9 @@
           "publishedAt": "2026-12-06T20:11:38+06:00"
         },
         {
-          "title": "মাদ্রাসার দাতা পরিবারকে হ/য়/রানি, অধ্যক্ষের বিরুদ্ধে জাল কাগজ তৈরির অভিযোগ",
-          "url": "https://www.dainikshiksha.com/bn/news/madrasa-donor-family-harassed-principal-accused-of-making-fake-documents-392665",
-          "publishedAt": "2026-12-06T19:40:28+06:00"
-        },
-        {
           "title": "বিশ্ববিদ্যালয়-মাদ্রাসায় একসঙ্গে পড়াশোনার তদারকির পক্ষে ৬৫ শতাংশ",
           "url": "https://www.dainikshiksha.com/bn/news/65-percent-in-favor-of-supervision-of-joint-studies-in-universities-and-madrasas-392663",
           "publishedAt": "2026-12-06T19:24:24+06:00"
-        },
-        {
-          "title": "কারিগরি শিক্ষাপ্রতিষ্ঠানের পদোন্নতিপ্রাপ্ত জনবলের যোগদানপত্র পাঠানোর নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/instructions-to-send-joining-letters-to-promoted-manpower-of-technical-educational-institutions-392659",
-          "publishedAt": "2026-12-06T19:03:12+06:00"
         },
         {
           "title": "NTRCAতে দেওয়া ১ থেকে ১২তমদের তালিকা, Part 4",
@@ -236,14 +241,14 @@
           "publishedAt": "2026-12-06T18:55:43+06:00"
         },
         {
-          "title": "এইচএসসি সাপ্লিমেন্টারির ইতিহাস ২য় পত্র পরীক্ষার প্রশ্ন দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/view-the-questions-for-the-hsc-supplementary-history-2nd-paper-examination-392655",
-          "publishedAt": "2026-12-06T18:41:38+06:00"
-        },
-        {
           "title": "প্রধান শিক্ষক ঘুষ চাইলে মিনিস্ট্রি অডিটরদের জানানোর বিজ্ঞপ্তি",
           "url": "https://www.dainikshiksha.com/bn/news/notice-to-inform-ministry-auditors-if-headmaster-asks-for-bribe-392649",
           "publishedAt": "2026-12-06T18:17:43+06:00"
+        },
+        {
+          "title": "দুই কলেজে ভর্তি বন্ধ করল জাতীয় বিশ্ববিদ্যালয়, শিক্ষকদের টিএমআইএস আইডি বাতিল",
+          "url": "https://www.dainikshiksha.com/bn/news/national-university-stops-admissions-to-two-colleges-cancels-teachers-tmis-ids-392638",
+          "publishedAt": "2026-12-06T17:11:27+06:00"
         },
         {
           "title": "উচ্চমাধ্যমিক পাসের আগেই ঝরে পড়ছে ৬২ শতাংশ শিক্ষার্থী: ইউনেসকো প্রতিবেদন",
@@ -251,23 +256,33 @@
           "publishedAt": "2026-12-06T17:00:08+06:00"
         },
         {
-          "title": "ইউজিসির সমঝোতায় আন্দোলন প্রত্যাহার চুয়েট শিক্ষার্থীদের: অধ্যাপক আব্দুল্লাহ আল মামুন",
-          "url": "https://www.dainikshiksha.com/bn/news/cuet-students-withdraw-protest-after-ugc-compromise-professor-abdullah-al-mamun-392634",
-          "publishedAt": "2026-12-06T16:56:14+06:00"
-        },
-        {
-          "title": "প্রশ্নফাঁস, ২০২ প্রাথমিক বিদ্যালয়ে পরীক্ষা স্থগিত",
-          "url": "https://www.dainikshiksha.com/bn/news/question-papers-for-202-primary-schools-leaked-392623",
-          "publishedAt": "2026-12-06T15:53:39+06:00"
-        },
-        {
           "title": "বিধি ভেঙে অতিরিক্ত শিক্ষার্থী ভর্তি, প্রতিষ্ঠানপ্রধানের বিরুদ্ধে শাস্তিমূলক ব্যবস্থা",
           "url": "https://www.dainikshiksha.com/bn/news/admitting-students-without-permission-disciplinary-action-to-be-taken-against-the-head-of-the-institution-392617",
           "publishedAt": "2026-12-06T15:12:56+06:00"
+        },
+        {
+          "title": "সব শিক্ষাপ্রতিষ্ঠান প্রধানকে বোর্ডের কড়া বার্তা",
+          "url": "https://www.dainikshiksha.com/bn/news/boards-strong-message-to-all-heads-of-educational-institutions-392586",
+          "publishedAt": "2026-12-06T11:22:40+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "শিক্ষাপ্রতিষ্ঠানে পরিচ্ছন্নতা কার্যক্রমে অবহেলা করলে জবাবদিহি",
+          "url": "https://www.dainikshiksha.com/bn/news/accountability-for-negligence-in-cleanliness-activities-in-educational-institutions-392695",
+          "publishedAt": "2026-12-06T23:38:58+06:00"
+        },
+        {
+          "title": "প্রশ্নফাঁস : বিসিএস ক্যাডার কর্মকর্তা গ্রেফতার",
+          "url": "https://www.dainikshiksha.com/bn/news/question-leak-bcs-cadre-official-arrested-392691",
+          "publishedAt": "2026-12-06T22:36:53+06:00"
+        },
+        {
+          "title": "ডিসি-ইউএনওর নেতৃত্বে উপানুষ্ঠানিক শিক্ষার কমিটি, নারী প্রতিনিধি রাখার নির্দেশ",
+          "url": "https://www.dainikshiksha.com/bn/news/non-formal-education-committee-led-by-dc-uno-instructed-to-have-female-representatives-392686",
+          "publishedAt": "2026-12-06T22:12:24+06:00"
+        },
+        {
           "title": "স্কুলে ভর্তি পরীক্ষা নিয়ে নতুন নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/school-admission-instructions-to-take-exams-on-the-same-day-in-the-same-upazila-or-district-392684",
           "publishedAt": "2026-12-06T21:12:01+06:00"
@@ -278,19 +293,9 @@
           "publishedAt": "2026-12-06T20:11:38+06:00"
         },
         {
-          "title": "মাদ্রাসার দাতা পরিবারকে হ/য়/রানি, অধ্যক্ষের বিরুদ্ধে জাল কাগজ তৈরির অভিযোগ",
-          "url": "https://www.dainikshiksha.com/bn/news/madrasa-donor-family-harassed-principal-accused-of-making-fake-documents-392665",
-          "publishedAt": "2026-12-06T19:40:28+06:00"
-        },
-        {
           "title": "বিশ্ববিদ্যালয়-মাদ্রাসায় একসঙ্গে পড়াশোনার তদারকির পক্ষে ৬৫ শতাংশ",
           "url": "https://www.dainikshiksha.com/bn/news/65-percent-in-favor-of-supervision-of-joint-studies-in-universities-and-madrasas-392663",
           "publishedAt": "2026-12-06T19:24:24+06:00"
-        },
-        {
-          "title": "কারিগরি শিক্ষাপ্রতিষ্ঠানের পদোন্নতিপ্রাপ্ত জনবলের যোগদানপত্র পাঠানোর নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/instructions-to-send-joining-letters-to-promoted-manpower-of-technical-educational-institutions-392659",
-          "publishedAt": "2026-12-06T19:03:12+06:00"
         },
         {
           "title": "NTRCAতে দেওয়া ১ থেকে ১২তমদের তালিকা, Part 4",
@@ -298,14 +303,14 @@
           "publishedAt": "2026-12-06T18:55:43+06:00"
         },
         {
-          "title": "এইচএসসি সাপ্লিমেন্টারির ইতিহাস ২য় পত্র পরীক্ষার প্রশ্ন দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/view-the-questions-for-the-hsc-supplementary-history-2nd-paper-examination-392655",
-          "publishedAt": "2026-12-06T18:41:38+06:00"
-        },
-        {
           "title": "প্রধান শিক্ষক ঘুষ চাইলে মিনিস্ট্রি অডিটরদের জানানোর বিজ্ঞপ্তি",
           "url": "https://www.dainikshiksha.com/bn/news/notice-to-inform-ministry-auditors-if-headmaster-asks-for-bribe-392649",
           "publishedAt": "2026-12-06T18:17:43+06:00"
+        },
+        {
+          "title": "দুই কলেজে ভর্তি বন্ধ করল জাতীয় বিশ্ববিদ্যালয়, শিক্ষকদের টিএমআইএস আইডি বাতিল",
+          "url": "https://www.dainikshiksha.com/bn/news/national-university-stops-admissions-to-two-colleges-cancels-teachers-tmis-ids-392638",
+          "publishedAt": "2026-12-06T17:11:27+06:00"
         },
         {
           "title": "উচ্চমাধ্যমিক পাসের আগেই ঝরে পড়ছে ৬২ শতাংশ শিক্ষার্থী: ইউনেসকো প্রতিবেদন",
@@ -313,19 +318,14 @@
           "publishedAt": "2026-12-06T17:00:08+06:00"
         },
         {
-          "title": "ইউজিসির সমঝোতায় আন্দোলন প্রত্যাহার চুয়েট শিক্ষার্থীদের: অধ্যাপক আব্দুল্লাহ আল মামুন",
-          "url": "https://www.dainikshiksha.com/bn/news/cuet-students-withdraw-protest-after-ugc-compromise-professor-abdullah-al-mamun-392634",
-          "publishedAt": "2026-12-06T16:56:14+06:00"
-        },
-        {
-          "title": "প্রশ্নফাঁস, ২০২ প্রাথমিক বিদ্যালয়ে পরীক্ষা স্থগিত",
-          "url": "https://www.dainikshiksha.com/bn/news/question-papers-for-202-primary-schools-leaked-392623",
-          "publishedAt": "2026-12-06T15:53:39+06:00"
-        },
-        {
           "title": "বিধি ভেঙে অতিরিক্ত শিক্ষার্থী ভর্তি, প্রতিষ্ঠানপ্রধানের বিরুদ্ধে শাস্তিমূলক ব্যবস্থা",
           "url": "https://www.dainikshiksha.com/bn/news/admitting-students-without-permission-disciplinary-action-to-be-taken-against-the-head-of-the-institution-392617",
           "publishedAt": "2026-12-06T15:12:56+06:00"
+        },
+        {
+          "title": "সব শিক্ষাপ্রতিষ্ঠান প্রধানকে বোর্ডের কড়া বার্তা",
+          "url": "https://www.dainikshiksha.com/bn/news/boards-strong-message-to-all-heads-of-educational-institutions-392586",
+          "publishedAt": "2026-12-06T11:22:40+06:00"
         }
       ]
     },
