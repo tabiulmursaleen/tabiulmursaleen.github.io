@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T22:27:45+00:00",
+  "updatedAt": "2026-12-07T03:45:21+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,51 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "৫৪ দিনের মাথায় চুয়েটে ভিসি ফেরার পর ডাকা হলো জরুরি সিন্ডিকেট সভা",
+          "url": "https://thedailycampus.com/engineering-university/285881",
+          "publishedAt": "2026-12-07T09:44:46+06:00"
+        },
+        {
+          "title": "৪ কোটি টাকায় তৈরি করা হয় তাজমহল, শ্রমিকদের হাত কেটে ফেলার গল্প সত্য নয়",
+          "url": "https://thedailycampus.com/world-news/285880",
+          "publishedAt": "2026-12-07T09:28:17+06:00"
+        },
+        {
+          "title": "দেশে এক ধরনের জ্বালানি তেলের দাম লিটারে কমল ৩০ টাকা",
+          "url": "https://thedailycampus.com/water-and-energy/285878",
+          "publishedAt": "2026-12-07T09:09:27+06:00"
+        },
+        {
+          "title": "আজ ভরিতে যে দামে বিক্রি হচ্ছে সোনা",
+          "url": "https://thedailycampus.com/economics-business/285876",
+          "publishedAt": "2026-12-07T08:53:43+06:00"
+        },
+        {
+          "title": "বাবা ফিরবেন, এই আশায় পথ চেয়ে দুই শিশু, ৩ দিন চুলা জ্বলেনি মোফাজ্জলের বাড়িতে",
+          "url": "https://thedailycampus.com/cities-villages/285874",
+          "publishedAt": "2026-12-07T08:38:52+06:00"
+        },
+        {
+          "title": "ওজন কমানো থেকে কিডনির সুরক্ষা, সকালের এক গ্লাস লেবু পানিতে যে ৭ উপকারিতা",
+          "url": "https://thedailycampus.com/health-tips/285873",
+          "publishedAt": "2026-12-07T08:20:45+06:00"
+        },
+        {
+          "title": "লা লিগায় আবারও হোঁচট খেল রিয়াল মাদ্রিদ",
+          "url": "https://thedailycampus.com/football/285872",
+          "publishedAt": "2026-12-07T08:07:34+06:00"
+        },
+        {
+          "title": "আজ টানা ৯ ঘণ্টা বিদ্যুৎ থাকবে না দুই জেলার যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/285871",
+          "publishedAt": "2026-12-07T07:52:45+06:00"
+        },
+        {
+          "title": "খুলনা জেলা যুবদলের সাধারণ সম্পাদককে গুলি করে হত্যা",
+          "url": "https://thedailycampus.com/politics/285870",
+          "publishedAt": "2026-12-07T07:43:44+06:00"
+        },
+        {
           "title": "চাঁদাবাজির সময় চবি ছাত্রদল নেতাকে পুলিশে দিল রাজশাহী মহানগর ছাত্রদল",
           "url": "https://thedailycampus.com/higher-education/285869",
           "publishedAt": "2026-12-07T02:29:30+06:00"
@@ -42,24 +87,9 @@
           "publishedAt": "2026-12-06T23:43:08+06:00"
         },
         {
-          "title": "সীমান্তে হামলার পর মিয়ানমারে সিমেন্ট রপ্তানি বন্ধ, আটক ৫৩ ট্রাক",
-          "url": "https://thedailycampus.com/national/285862",
-          "publishedAt": "2026-12-06T23:36:32+06:00"
-        },
-        {
           "title": "ক্যাম্পাসে প্রবেশ করেই জরুরি দুই ফাইলের অনুমোদন দিলেন চুয়েট উপাচার্য",
           "url": "https://thedailycampus.com/engineering-university/285861",
           "publishedAt": "2026-12-06T23:22:05+06:00"
-        },
-        {
-          "title": "নাশকতার অভিযোগে ছাত্রলীগ কর্মীকে পুলিশে দিল জবি ছাত্রদল",
-          "url": "https://thedailycampus.com/public-university/285860",
-          "publishedAt": "2026-12-06T23:13:35+06:00"
-        },
-        {
-          "title": "মহিপুরে ভেকু দিয়ে বসতঘর গুঁড়িয়ে দেওয়ার অভিযোগ, নারীসহ আহত ৪",
-          "url": "https://thedailycampus.com/cities-villages/285859",
-          "publishedAt": "2026-12-06T23:05:10+06:00"
         },
         {
           "title": "কিন্ডারগার্টেনে শ্রেণি অনুযায়ী বই নির্ধারণ করতে সরকারি আদেশ জারি হবে: মীর শাহে আলম",
@@ -70,40 +100,55 @@
           "title": "শরিফুলের পর ছিটকে গেলেন ইয়াসিরও",
           "url": "https://thedailycampus.com/cricket/285852",
           "publishedAt": "2026-12-06T22:27:14+06:00"
-        },
-        {
-          "title": "স্কুলে ভর্তি পরীক্ষা নিয়ে জরুরি নির্দেশনা দিল মাউশি",
-          "url": "https://thedailycampus.com/dshe/285849",
-          "publishedAt": "2026-12-06T22:14:56+06:00"
-        },
-        {
-          "title": "দুুপুরে শিক্ষার্থীদের আন্দোলন স্থগিত ঘোষণা, সন্ধ্যায় নিজ কার্যালয়ে চুয়েট ভিসি",
-          "url": "https://thedailycampus.com/engineering-university/285845",
-          "publishedAt": "2026-12-06T21:39:22+06:00"
-        },
-        {
-          "title": "ফিক্সিংয়ের প্রমাণ পেয়েছে বাফুফে, সর্বোচ্চ শাস্তির সুপারিশ",
-          "url": "https://thedailycampus.com/football/285844",
-          "publishedAt": "2026-12-06T21:34:09+06:00"
-        },
-        {
-          "title": "এমপক্স নিয়ে বিমানবন্দরে সতর্কতা জারির তথ্য সঠিক নয়: স্বাস্থ্য মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/healthcare/285841",
-          "publishedAt": "2026-12-06T21:07:02+06:00"
-        },
-        {
-          "title": "ভারতের সাবেক ব্যাটারকে কোচ হিসেবে নিয়োগ দিল বিসিবি",
-          "url": "https://thedailycampus.com/cricket/285839",
-          "publishedAt": "2026-12-06T20:56:15+06:00"
-        },
-        {
-          "title": "দ্বিতীয়বার অব্যাহতির পর বিএনপি নেতা বললেন— ‘জনপ্রিয়তা কাল হয়ে দাঁড়ায়’",
-          "url": "https://thedailycampus.com/politics/285837",
-          "publishedAt": "2026-12-06T20:43:38+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "৫৪ দিনের মাথায় চুয়েটে ভিসি ফেরার পর ডাকা হলো জরুরি সিন্ডিকেট সভা",
+          "url": "https://thedailycampus.com/engineering-university/285881",
+          "publishedAt": "2026-12-07T09:44:46+06:00"
+        },
+        {
+          "title": "৪ কোটি টাকায় তৈরি করা হয় তাজমহল, শ্রমিকদের হাত কেটে ফেলার গল্প সত্য নয়",
+          "url": "https://thedailycampus.com/world-news/285880",
+          "publishedAt": "2026-12-07T09:28:17+06:00"
+        },
+        {
+          "title": "দেশে এক ধরনের জ্বালানি তেলের দাম লিটারে কমল ৩০ টাকা",
+          "url": "https://thedailycampus.com/water-and-energy/285878",
+          "publishedAt": "2026-12-07T09:09:27+06:00"
+        },
+        {
+          "title": "আজ ভরিতে যে দামে বিক্রি হচ্ছে সোনা",
+          "url": "https://thedailycampus.com/economics-business/285876",
+          "publishedAt": "2026-12-07T08:53:43+06:00"
+        },
+        {
+          "title": "বাবা ফিরবেন, এই আশায় পথ চেয়ে দুই শিশু, ৩ দিন চুলা জ্বলেনি মোফাজ্জলের বাড়িতে",
+          "url": "https://thedailycampus.com/cities-villages/285874",
+          "publishedAt": "2026-12-07T08:38:52+06:00"
+        },
+        {
+          "title": "ওজন কমানো থেকে কিডনির সুরক্ষা, সকালের এক গ্লাস লেবু পানিতে যে ৭ উপকারিতা",
+          "url": "https://thedailycampus.com/health-tips/285873",
+          "publishedAt": "2026-12-07T08:20:45+06:00"
+        },
+        {
+          "title": "লা লিগায় আবারও হোঁচট খেল রিয়াল মাদ্রিদ",
+          "url": "https://thedailycampus.com/football/285872",
+          "publishedAt": "2026-12-07T08:07:34+06:00"
+        },
+        {
+          "title": "আজ টানা ৯ ঘণ্টা বিদ্যুৎ থাকবে না দুই জেলার যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/285871",
+          "publishedAt": "2026-12-07T07:52:45+06:00"
+        },
+        {
+          "title": "খুলনা জেলা যুবদলের সাধারণ সম্পাদককে গুলি করে হত্যা",
+          "url": "https://thedailycampus.com/politics/285870",
+          "publishedAt": "2026-12-07T07:43:44+06:00"
+        },
+        {
           "title": "চাঁদাবাজির সময় চবি ছাত্রদল নেতাকে পুলিশে দিল রাজশাহী মহানগর ছাত্রদল",
           "url": "https://thedailycampus.com/higher-education/285869",
           "publishedAt": "2026-12-07T02:29:30+06:00"
@@ -139,24 +184,9 @@
           "publishedAt": "2026-12-06T23:43:08+06:00"
         },
         {
-          "title": "সীমান্তে হামলার পর মিয়ানমারে সিমেন্ট রপ্তানি বন্ধ, আটক ৫৩ ট্রাক",
-          "url": "https://thedailycampus.com/national/285862",
-          "publishedAt": "2026-12-06T23:36:32+06:00"
-        },
-        {
           "title": "ক্যাম্পাসে প্রবেশ করেই জরুরি দুই ফাইলের অনুমোদন দিলেন চুয়েট উপাচার্য",
           "url": "https://thedailycampus.com/engineering-university/285861",
           "publishedAt": "2026-12-06T23:22:05+06:00"
-        },
-        {
-          "title": "নাশকতার অভিযোগে ছাত্রলীগ কর্মীকে পুলিশে দিল জবি ছাত্রদল",
-          "url": "https://thedailycampus.com/public-university/285860",
-          "publishedAt": "2026-12-06T23:13:35+06:00"
-        },
-        {
-          "title": "মহিপুরে ভেকু দিয়ে বসতঘর গুঁড়িয়ে দেওয়ার অভিযোগ, নারীসহ আহত ৪",
-          "url": "https://thedailycampus.com/cities-villages/285859",
-          "publishedAt": "2026-12-06T23:05:10+06:00"
         },
         {
           "title": "কিন্ডারগার্টেনে শ্রেণি অনুযায়ী বই নির্ধারণ করতে সরকারি আদেশ জারি হবে: মীর শাহে আলম",
@@ -167,36 +197,6 @@
           "title": "শরিফুলের পর ছিটকে গেলেন ইয়াসিরও",
           "url": "https://thedailycampus.com/cricket/285852",
           "publishedAt": "2026-12-06T22:27:14+06:00"
-        },
-        {
-          "title": "স্কুলে ভর্তি পরীক্ষা নিয়ে জরুরি নির্দেশনা দিল মাউশি",
-          "url": "https://thedailycampus.com/dshe/285849",
-          "publishedAt": "2026-12-06T22:14:56+06:00"
-        },
-        {
-          "title": "দুুপুরে শিক্ষার্থীদের আন্দোলন স্থগিত ঘোষণা, সন্ধ্যায় নিজ কার্যালয়ে চুয়েট ভিসি",
-          "url": "https://thedailycampus.com/engineering-university/285845",
-          "publishedAt": "2026-12-06T21:39:22+06:00"
-        },
-        {
-          "title": "ফিক্সিংয়ের প্রমাণ পেয়েছে বাফুফে, সর্বোচ্চ শাস্তির সুপারিশ",
-          "url": "https://thedailycampus.com/football/285844",
-          "publishedAt": "2026-12-06T21:34:09+06:00"
-        },
-        {
-          "title": "এমপক্স নিয়ে বিমানবন্দরে সতর্কতা জারির তথ্য সঠিক নয়: স্বাস্থ্য মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/healthcare/285841",
-          "publishedAt": "2026-12-06T21:07:02+06:00"
-        },
-        {
-          "title": "ভারতের সাবেক ব্যাটারকে কোচ হিসেবে নিয়োগ দিল বিসিবি",
-          "url": "https://thedailycampus.com/cricket/285839",
-          "publishedAt": "2026-12-06T20:56:15+06:00"
-        },
-        {
-          "title": "দ্বিতীয়বার অব্যাহতির পর বিএনপি নেতা বললেন— ‘জনপ্রিয়তা কাল হয়ে দাঁড়ায়’",
-          "url": "https://thedailycampus.com/politics/285837",
-          "publishedAt": "2026-12-06T20:43:38+06:00"
         }
       ]
     },
@@ -206,14 +206,39 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "প্রশ্নফাঁসের অভিযোগে মাদারীপুরে পঞ্চম শ্রেণির পরীক্ষা স্থগিত, বিপাকে শিক্ষার্থীরা",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392701",
+          "publishedAt": "2026-12-07T08:37:41+06:00"
+        },
+        {
+          "title": "উচ্চশিক্ষিতদের বেকারত্ব বাড়ছে, বিকল্পেও অনিশ্চয়তা",
+          "url": "https://www.dainikshiksha.com/bn/news/rising-unemployment-among-the-highly-educated-alternatives-and-uncertainty-392699",
+          "publishedAt": "2026-12-07T08:12:42+06:00"
+        },
+        {
+          "title": "শিক্ষামন্ত্রীর আকস্মিক পরিদর্শনে এ কোন চিত্র",
+          "url": "https://www.dainikshiksha.com/bn/news/what-is-this-picture-of-the-surprise-visit-of-the-minister-of-education-392693",
+          "publishedAt": "2026-12-07T08:00:54+06:00"
+        },
+        {
+          "title": "জানুয়ারি থেকে মার্চ: পূর্ণ ক্লাস নিশ্চিতে একাডেমিক প্রস্তাবনা",
+          "url": "https://www.dainikshiksha.com/bn/news/january-to-march-academic-proposals-to-ensure-full-classes-392690",
+          "publishedAt": "2026-12-07T08:00:20+06:00"
+        },
+        {
+          "title": "বিশ্ববিদ্যালয়ে ভিন্নমত দমন ও শিক্ষক হ/য়/রানির প্রতিবাদ বিশিষ্ট নাগরিকদের",
+          "url": "https://www.dainikshiksha.com/bn/news/prominent-citizens-protest-the-suppression-of-dissent-and-the-harassment-of-teachers-at-universities-392697",
+          "publishedAt": "2026-12-07T07:56:46+06:00"
+        },
+        {
+          "title": "রাজনৈতিক বিবেচনায় গড়া কলেজগুলো এখন গলার কাঁটা",
+          "url": "https://www.dainikshiksha.com/bn/news/colleges-established-on-political-considerations-have-now-become-a-thorn-in-the-side-392696",
+          "publishedAt": "2026-12-07T07:50:33+06:00"
+        },
+        {
           "title": "শিক্ষাপ্রতিষ্ঠানে পরিচ্ছন্নতা কার্যক্রমে অবহেলা করলে জবাবদিহি",
           "url": "https://www.dainikshiksha.com/bn/news/accountability-for-negligence-in-cleanliness-activities-in-educational-institutions-392695",
           "publishedAt": "2026-12-06T23:38:58+06:00"
-        },
-        {
-          "title": "প্রশ্নফাঁস : বিসিএস ক্যাডার কর্মকর্তা গ্রেফতার",
-          "url": "https://www.dainikshiksha.com/bn/news/question-leak-bcs-cadre-official-arrested-392691",
-          "publishedAt": "2026-12-06T22:36:53+06:00"
         },
         {
           "title": "ডিসি-ইউএনওর নেতৃত্বে উপানুষ্ঠানিক শিক্ষার কমিটি, নারী প্রতিনিধি রাখার নির্দেশ",
@@ -226,16 +251,6 @@
           "publishedAt": "2026-12-06T21:12:01+06:00"
         },
         {
-          "title": "সব শিক্ষাপ্রতিষ্ঠানে বছরের শুরুতেই ক্রীড়া সূচি নির্ধারণের নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/all-educational-institutions-instructed-to-set-sports-schedules-at-the-beginning-of-the-year-392678",
-          "publishedAt": "2026-12-06T20:11:38+06:00"
-        },
-        {
-          "title": "বিশ্ববিদ্যালয়-মাদ্রাসায় একসঙ্গে পড়াশোনার তদারকির পক্ষে ৬৫ শতাংশ",
-          "url": "https://www.dainikshiksha.com/bn/news/65-percent-in-favor-of-supervision-of-joint-studies-in-universities-and-madrasas-392663",
-          "publishedAt": "2026-12-06T19:24:24+06:00"
-        },
-        {
           "title": "NTRCAতে দেওয়া ১ থেকে ১২তমদের তালিকা, Part 4",
           "url": "https://www.dainikshiksha.com/bn/news/list-submitted-to-ntrca-part-4-392629",
           "publishedAt": "2026-12-06T18:55:43+06:00"
@@ -246,36 +261,46 @@
           "publishedAt": "2026-12-06T18:17:43+06:00"
         },
         {
-          "title": "দুই কলেজে ভর্তি বন্ধ করল জাতীয় বিশ্ববিদ্যালয়, শিক্ষকদের টিএমআইএস আইডি বাতিল",
-          "url": "https://www.dainikshiksha.com/bn/news/national-university-stops-admissions-to-two-colleges-cancels-teachers-tmis-ids-392638",
-          "publishedAt": "2026-12-06T17:11:27+06:00"
-        },
-        {
           "title": "উচ্চমাধ্যমিক পাসের আগেই ঝরে পড়ছে ৬২ শতাংশ শিক্ষার্থী: ইউনেসকো প্রতিবেদন",
           "url": "https://www.dainikshiksha.com/bn/news/62-percent-of-students-drop-out-before-passing-higher-secondary-unesco-report-392636",
           "publishedAt": "2026-12-06T17:00:08+06:00"
-        },
-        {
-          "title": "বিধি ভেঙে অতিরিক্ত শিক্ষার্থী ভর্তি, প্রতিষ্ঠানপ্রধানের বিরুদ্ধে শাস্তিমূলক ব্যবস্থা",
-          "url": "https://www.dainikshiksha.com/bn/news/admitting-students-without-permission-disciplinary-action-to-be-taken-against-the-head-of-the-institution-392617",
-          "publishedAt": "2026-12-06T15:12:56+06:00"
-        },
-        {
-          "title": "সব শিক্ষাপ্রতিষ্ঠান প্রধানকে বোর্ডের কড়া বার্তা",
-          "url": "https://www.dainikshiksha.com/bn/news/boards-strong-message-to-all-heads-of-educational-institutions-392586",
-          "publishedAt": "2026-12-06T11:22:40+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "প্রশ্নফাঁসের অভিযোগে মাদারীপুরে পঞ্চম শ্রেণির পরীক্ষা স্থগিত, বিপাকে শিক্ষার্থীরা",
+          "url": "https://www.dainikshiksha.com/bn/news/id-392701",
+          "publishedAt": "2026-12-07T08:37:41+06:00"
+        },
+        {
+          "title": "উচ্চশিক্ষিতদের বেকারত্ব বাড়ছে, বিকল্পেও অনিশ্চয়তা",
+          "url": "https://www.dainikshiksha.com/bn/news/rising-unemployment-among-the-highly-educated-alternatives-and-uncertainty-392699",
+          "publishedAt": "2026-12-07T08:12:42+06:00"
+        },
+        {
+          "title": "শিক্ষামন্ত্রীর আকস্মিক পরিদর্শনে এ কোন চিত্র",
+          "url": "https://www.dainikshiksha.com/bn/news/what-is-this-picture-of-the-surprise-visit-of-the-minister-of-education-392693",
+          "publishedAt": "2026-12-07T08:00:54+06:00"
+        },
+        {
+          "title": "জানুয়ারি থেকে মার্চ: পূর্ণ ক্লাস নিশ্চিতে একাডেমিক প্রস্তাবনা",
+          "url": "https://www.dainikshiksha.com/bn/news/january-to-march-academic-proposals-to-ensure-full-classes-392690",
+          "publishedAt": "2026-12-07T08:00:20+06:00"
+        },
+        {
+          "title": "বিশ্ববিদ্যালয়ে ভিন্নমত দমন ও শিক্ষক হ/য়/রানির প্রতিবাদ বিশিষ্ট নাগরিকদের",
+          "url": "https://www.dainikshiksha.com/bn/news/prominent-citizens-protest-the-suppression-of-dissent-and-the-harassment-of-teachers-at-universities-392697",
+          "publishedAt": "2026-12-07T07:56:46+06:00"
+        },
+        {
+          "title": "রাজনৈতিক বিবেচনায় গড়া কলেজগুলো এখন গলার কাঁটা",
+          "url": "https://www.dainikshiksha.com/bn/news/colleges-established-on-political-considerations-have-now-become-a-thorn-in-the-side-392696",
+          "publishedAt": "2026-12-07T07:50:33+06:00"
+        },
+        {
           "title": "শিক্ষাপ্রতিষ্ঠানে পরিচ্ছন্নতা কার্যক্রমে অবহেলা করলে জবাবদিহি",
           "url": "https://www.dainikshiksha.com/bn/news/accountability-for-negligence-in-cleanliness-activities-in-educational-institutions-392695",
           "publishedAt": "2026-12-06T23:38:58+06:00"
-        },
-        {
-          "title": "প্রশ্নফাঁস : বিসিএস ক্যাডার কর্মকর্তা গ্রেফতার",
-          "url": "https://www.dainikshiksha.com/bn/news/question-leak-bcs-cadre-official-arrested-392691",
-          "publishedAt": "2026-12-06T22:36:53+06:00"
         },
         {
           "title": "ডিসি-ইউএনওর নেতৃত্বে উপানুষ্ঠানিক শিক্ষার কমিটি, নারী প্রতিনিধি রাখার নির্দেশ",
@@ -288,16 +313,6 @@
           "publishedAt": "2026-12-06T21:12:01+06:00"
         },
         {
-          "title": "সব শিক্ষাপ্রতিষ্ঠানে বছরের শুরুতেই ক্রীড়া সূচি নির্ধারণের নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/all-educational-institutions-instructed-to-set-sports-schedules-at-the-beginning-of-the-year-392678",
-          "publishedAt": "2026-12-06T20:11:38+06:00"
-        },
-        {
-          "title": "বিশ্ববিদ্যালয়-মাদ্রাসায় একসঙ্গে পড়াশোনার তদারকির পক্ষে ৬৫ শতাংশ",
-          "url": "https://www.dainikshiksha.com/bn/news/65-percent-in-favor-of-supervision-of-joint-studies-in-universities-and-madrasas-392663",
-          "publishedAt": "2026-12-06T19:24:24+06:00"
-        },
-        {
           "title": "NTRCAতে দেওয়া ১ থেকে ১২তমদের তালিকা, Part 4",
           "url": "https://www.dainikshiksha.com/bn/news/list-submitted-to-ntrca-part-4-392629",
           "publishedAt": "2026-12-06T18:55:43+06:00"
@@ -308,24 +323,9 @@
           "publishedAt": "2026-12-06T18:17:43+06:00"
         },
         {
-          "title": "দুই কলেজে ভর্তি বন্ধ করল জাতীয় বিশ্ববিদ্যালয়, শিক্ষকদের টিএমআইএস আইডি বাতিল",
-          "url": "https://www.dainikshiksha.com/bn/news/national-university-stops-admissions-to-two-colleges-cancels-teachers-tmis-ids-392638",
-          "publishedAt": "2026-12-06T17:11:27+06:00"
-        },
-        {
           "title": "উচ্চমাধ্যমিক পাসের আগেই ঝরে পড়ছে ৬২ শতাংশ শিক্ষার্থী: ইউনেসকো প্রতিবেদন",
           "url": "https://www.dainikshiksha.com/bn/news/62-percent-of-students-drop-out-before-passing-higher-secondary-unesco-report-392636",
           "publishedAt": "2026-12-06T17:00:08+06:00"
-        },
-        {
-          "title": "বিধি ভেঙে অতিরিক্ত শিক্ষার্থী ভর্তি, প্রতিষ্ঠানপ্রধানের বিরুদ্ধে শাস্তিমূলক ব্যবস্থা",
-          "url": "https://www.dainikshiksha.com/bn/news/admitting-students-without-permission-disciplinary-action-to-be-taken-against-the-head-of-the-institution-392617",
-          "publishedAt": "2026-12-06T15:12:56+06:00"
-        },
-        {
-          "title": "সব শিক্ষাপ্রতিষ্ঠান প্রধানকে বোর্ডের কড়া বার্তা",
-          "url": "https://www.dainikshiksha.com/bn/news/boards-strong-message-to-all-heads-of-educational-institutions-392586",
-          "publishedAt": "2026-12-06T11:22:40+06:00"
         }
       ]
     },
