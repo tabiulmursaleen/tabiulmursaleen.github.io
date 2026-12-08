@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফলাফল তৈরি | তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</title>
+  <link rel="icon" href="images/logo/favicon-512.png" type="image/png">
+  <style>
+    @font-face{font-family:Kalpurush;src:url("fonts/kalpurush.ttf") format("truetype");font-display:swap}
+    :root{--navy:#183d63;--blue:#285780;--gold:#c79b42;--ink:#26384a;--line:#d8e1e9;--pale:#f4f8fb}
+    *{box-sizing:border-box}body{margin:0;padding:18px;background:#edf1f5;color:var(--ink);font-family:Kalpurush,Arial,sans-serif;font-size:17px;line-height:1.45}
+    .builder-page{width:min(1180px,100%);margin:auto}.builder-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .builder-brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:700}.builder-brand img{width:42px;height:42px;object-fit:contain}.builder-top a{color:var(--navy);text-decoration:none;font-weight:700}
+    .page-title{margin:0 0 14px;padding:13px 16px;border-radius:10px;background:linear-gradient(110deg,var(--navy),var(--blue));color:#fff;text-align:center;font-size:24px}
+    .form-section{margin:0 0 14px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 3px 12px #183d630c}
+    .section-title{margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid #e4eaf0;color:var(--navy);font-size:20px}
+    .field-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}.field{display:grid;gap:4px;min-width:0}.field.wide{grid-column:span 2}.field.full{grid-column:1/-1}.field label,.field-title{color:#35546f;font-weight:700;font-size:15px}
+    input,select{width:100%;min-width:0;min-height:38px;padding:6px 9px;border:1px solid #c6d3de;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+    button{border:0;border-radius:7px;padding:8px 14px;background:var(--navy);color:#fff;font:inherit;font-size:16px;cursor:pointer}button.secondary{border:1px solid #b9c8d5;background:#fff;color:var(--navy)}button.danger{border:1px solid #e0b8b8;background:#fff7f7;color:#9a3434}button:disabled{opacity:.5;cursor:not-allowed}
+    .subjects-list{display:grid;gap:9px}.subject-card{padding:11px;border:1px solid #d9e3eb;border-left:3px solid var(--gold);border-radius:8px;background:#fbfdff}.subject-head{display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(110px,.7fr) auto;gap:8px;align-items:end}.component-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}.component-setting{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px;border:1px solid #e4eaf0;border-radius:6px;background:#fff}.component-setting.disabled{opacity:.48}.component-enable{display:flex;align-items:center;gap:5px;grid-column:1/-1;color:var(--navy);font-weight:700}.component-enable input{width:16px;min-height:16px}.component-setting label{display:grid;gap:3px;font-size:13px;color:#536a7f}.component-setting input{min-height:32px;padding:4px 6px;font-size:15px}
+    .section-actions{display:flex;justify-content:flex-end;margin-top:10px}.table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:7px}.marks-table{width:100%;min-width:780px;border-collapse:collapse;background:#fff}.marks-table th,.marks-table td{padding:6px;border:1px solid #dfe6ec;text-align:center;vertical-align:middle}.marks-table thead th{position:sticky;top:0;background:#eaf2f8;color:var(--navy);font-size:15px}.marks-table input{min-width:65px;min-height:34px;padding:4px 6px;text-align:center}.marks-table .student-name{min-width:190px;text-align:left}.marks-table .roll-input{width:86px}.marks-table .computed{font-weight:700;color:var(--navy);white-space:nowrap}.student-count{margin:8px 0 0;color:#5a6e80;font-size:14px}.matrix-empty{padding:15px;color:#6a7b89;text-align:center}
+    .builder-status{margin:8px 0;color:#34546f;font-size:14px}.builder-status.error{color:#a32626}.builder-status.success{color:#22633c}.autosave-chip{position:fixed;right:12px;bottom:12px;padding:5px 10px;border:1px solid #cad7e1;border-radius:99px;background:#fff;color:#45627b;font-size:13px;box-shadow:0 2px 8px #12314f15;z-index:3}
+    .result-output{margin-top:16px}.result-output h2{margin:18px 0 8px;color:var(--navy);font-size:22px}.output-card{margin:12px 0}.output-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:14px 0 28px}.output-actions button{min-width:170px}
+    .result-output .result-institution-heading{text-align:center;border-bottom:1px solid #cbd2da;padding:0 0 12px;margin:0 0 14px}.result-output .result-institution-heading h1{margin:0;color:#183d63;font-size:23px;line-height:1.35;font-weight:800}.result-output .result-institution-heading p{margin:4px 0 0;color:#344256;font-size:14px;line-height:1.5}.result-output .public-result-card{margin-top:16px;padding:20px;background:#fff;border:1px solid #ded3b5;border-radius:10px;box-shadow:0 4px 15px #26354b0f}.result-output .result-print-watermark,.result-output .merit-print-watermark{display:none}.result-output .public-result-card h2{margin:14px 0 12px;padding:10px 12px;border-bottom:2px solid #d0aa4f;border-radius:6px;background:#edf3f8;color:#183d63;font-size:22px;line-height:1.4;text-align:center}.result-output .result-student-name{margin:0 0 7px;color:#183d63;font-size:20px;font-weight:800;text-align:center}.result-output .public-result-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 10px;margin:0 0 14px;text-align:center}.result-output .public-result-meta span{padding:3px 9px;border:1px solid #dce2e9;border-radius:999px;background:#f7f9fb}.result-output .result-merit-rank{width:max-content;max-width:100%;margin:0 auto 14px;padding:7px 18px;border:1px solid #c49a37;border-radius:999px;background:#fff6dc;color:#183d63;font-weight:800;text-align:center}.result-output .public-result-table{width:100%;border-collapse:collapse}.result-output .public-result-table-wrap{max-width:100%;overflow-x:auto}.result-output .public-result-table th,.result-output .public-result-table td,.result-output .merit-table th,.result-output .merit-table td{padding:8px;border:1px solid #dce2e9;text-align:center}.result-output .public-result-table th,.result-output .merit-table th{background:#26354b;color:white}.result-output .public-result-total{text-align:right;font-weight:700;color:#183d63}.result-output .result-signatures{display:flex;justify-content:space-between;gap:24px;margin-top:42px}.result-output .result-signatures div{width:210px;padding-top:7px;border-top:1px solid #333;text-align:center}.result-output .merit-table{width:100%;border-collapse:collapse}.result-output [data-column="name"]{min-width:170px}
+    @media(max-width:760px){body{padding:8px}.builder-top{padding:9px 10px}.builder-brand{font-size:14px}.builder-brand img{width:34px;height:34px}.page-title{font-size:21px;padding:10px}.form-section{padding:11px}.field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field.wide{grid-column:span 2}.component-settings{grid-template-columns:1fr}.component-setting{grid-template-columns:1fr 1fr}.subject-head{grid-template-columns:1fr 1fr}.subject-head .subject-name{grid-column:1/-1}.subject-head button{grid-column:1/-1}.result-output .public-result-card{padding:13px}.result-output .public-result-table th,.result-output .public-result-table td{padding:5px;font-size:14px}.output-actions button{flex:1 1 100%}}
+    @page result-builder-single{size:A4 portrait;margin:8mm}@page result-builder-merit{size:A4 portrait;margin:5mm}
+    @media print{body.print-builder-single{page:result-builder-single}body.print-builder-merit{page:result-builder-merit}body.print-builder-single,body.print-builder-merit{margin:0;padding:0;background:#fff}body.print-builder-single>*,body.print-builder-merit>*{visibility:hidden!important}body.print-builder-single #builderResults,body.print-builder-single #builderResults *,body.print-builder-merit #builderMerit,body.print-builder-merit #builderMerit *{visibility:visible!important}body.print-builder-single #builderResults,body.print-builder-merit #builderResults{display:block!important;position:absolute;inset:0 auto auto 0;width:100%;max-width:none;margin:0;padding:0}.print-builder-single #builderResults>h2,.print-builder-single #builderMerit,.print-builder-single #builderIndividuals>h2,.print-builder-single .output-actions,.print-builder-merit #builderResults>h2,.print-builder-merit #builderIndividuals,.print-builder-merit .output-actions{display:none!important}.print-builder-single #builderIndividuals{display:block!important}.print-builder-single .output-card{position:relative!important;isolation:isolate;margin:0!important;padding:3mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;break-after:page;page-break-after:always}.print-builder-single .output-card:last-child{break-after:auto;page-break-after:auto}.print-builder-single .public-result-card:not(.print-target){display:block!important}.print-builder-single .result-print-button,.print-builder-merit .merit-print-button{display:none!important}.print-builder-merit #builderMerit{display:block!important;position:absolute;inset:0 auto auto 0;width:100%;max-width:none;margin:0;padding:0}.print-builder-merit #builderMerit .public-result-card{margin:0!important;padding:2mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}.print-builder-single .result-print-watermark,.print-builder-merit .merit-print-watermark{display:block!important;position:fixed!important;z-index:0;top:50%!important;left:50%!important;width:145mm!important;height:145mm!important;object-fit:contain;transform:translate(-50%,-50%)!important;opacity:.065;pointer-events:none}.print-builder-single .result-output .result-institution-heading,.print-builder-merit .result-output .result-institution-heading{margin:0 0 2mm!important}.print-builder-single .result-output .result-institution-heading h1,.print-builder-merit .result-output .result-institution-heading h1{font-size:16pt!important;line-height:1.2!important;color:#111!important}.print-builder-single .result-output .result-institution-heading p,.print-builder-merit .result-output .result-institution-heading p{font-size:9pt!important;color:#111!important}.print-builder-single .result-output .public-result-card h2,.print-builder-merit .result-output .public-result-card h2{margin:2mm 0 3mm!important;padding:1.5mm!important;border:1px solid #333!important;border-radius:0!important;background:#fff!important;color:#111!important;font-size:12pt!important}.print-builder-single .result-output .public-result-table,.print-builder-merit .result-output .merit-table{width:100%!important;border-collapse:collapse!important}.print-builder-single .result-output .public-result-table th,.print-builder-single .result-output .public-result-table td,.print-builder-merit .result-output .merit-table th,.print-builder-merit .result-output .merit-table td{padding:1.2mm .6mm!important;background:transparent!important;color:#111!important;font-size:7.5pt!important;line-height:1.12!important;word-break:normal;overflow-wrap:anywhere}.print-builder-single .result-output .result-merit-rank,.print-builder-single .result-output .public-result-meta span{border-color:#777!important;background:#fff!important;color:#111!important}.print-builder-single .result-output .result-signatures{margin-top:16mm}.print-builder-single .result-output .result-print-button,.print-builder-merit .result-output .merit-print-button{display:none!important}.print-builder-single .public-result-card.print-target:not(.output-card){display:none!important}.print-builder-merit .merit-table tr{break-inside:avoid;page-break-inside:avoid}}
+  </style>
+  <style>
+    .result-output .public-result-card{position:relative;overflow:hidden;border:1px solid #b9d3e6;border-top:6px solid #1d78b6;border-radius:14px;background:linear-gradient(155deg,#fff 0%,#fff 68%,#f5f9fd 100%);box-shadow:0 10px 28px #173d5b1a}
+    .result-output .result-institution-heading{position:relative;overflow:hidden;padding:13px 16px 11px;border:0;border-radius:9px;background:linear-gradient(115deg,#123c67,#176da5 68%,#3289b7);text-align:center}
+    .result-output .result-institution-heading:after{content:"";position:absolute;right:-18px;top:-35px;width:100px;height:100px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 12px #ffffff10,0 0 0 24px #ffffff08}
+    .result-output .result-institution-heading h1{position:relative;z-index:1;color:#fff;font-size:24px;letter-spacing:.15px}
+    .result-output .result-institution-heading p{position:relative;z-index:1;color:#e5f3ff;font-size:14px}
+    .result-output .public-result-card>h2{border:0!important;border-bottom:3px solid #d0a348!important;border-radius:8px!important;background:linear-gradient(90deg,#e7f2fb,#f8fbfe 68%,#fff7e5)!important;color:#153e67!important;font-size:20px!important}
+    .result-output .result-student-name{width:max-content;max-width:100%;margin:0 auto 9px;padding:5px 18px;border:1px solid #c8dced;border-radius:30px;background:#edf6fc;color:#164d78}
+    .result-output .public-result-meta{padding:9px;border:1px solid #dbe7f0;border-radius:9px;background:#f7fafc}
+    .result-output .public-result-meta span{border-color:#cbddea;background:#eaf4fb;color:#254a67;font-size:14px}
+    .result-output .public-result-meta span:nth-child(3n+2){border-color:#ead8a7;background:#fff8e8;color:#75520f}
+    .result-output .public-result-meta span:nth-child(3n){border-color:#c8e2dc;background:#edf8f4;color:#24614e}
+    .result-output .result-merit-rank{border:1px solid #d5ae52;background:linear-gradient(110deg,#fff1c4,#fffaf0);box-shadow:0 3px 9px #b8882820;color:#704d0d}
+    .result-output .public-result-table,.result-output .merit-table{overflow:hidden;border:1px solid #c8d9e7;border-radius:8px}
+    .result-output .public-result-table th,.result-output .merit-table th{background:linear-gradient(110deg,#17466f,#246d9d);color:#fff;font-weight:700}
+    .result-output .public-result-table tbody tr:nth-child(even),.result-output .merit-table tbody tr:nth-child(even){background:#eef6fb}
+    .result-output .public-result-table tbody tr:nth-child(odd),.result-output .merit-table tbody tr:nth-child(odd){background:#fff}
+    .result-output .public-result-table tbody tr:hover,.result-output .merit-table tbody tr:hover{background:#fff6df}
+    .result-output .public-result-total{margin:14px 0 0;padding:9px 13px;border:1px solid #dfc577;border-left:5px solid #c9972e;border-radius:7px;background:linear-gradient(90deg,#fff5d9,#fffdf6);color:#674a13;font-size:18px}
+    .result-output .result-signatures div{border-top:2px solid #52728a;color:#34526a}
+    .result-output .merit-table [data-column="rank"]{color:#8a6212;font-weight:800}
+    .result-output .merit-table th[data-column="rank"]{color:#fff}
+    .result-output .merit-table tbody tr:first-child [data-column="rank"]{color:#fff;background:#c9972e}
+    .result-output .public-result-table{table-layout:fixed}
+    .result-output .public-result-table th:first-child,.result-output .public-result-table td:first-child{width:26%;text-align:left}
+    .result-output .public-result-table th:first-child,.result-output .public-result-table td:first-child,.result-output .public-result-table th.score-subhead{text-align:center;vertical-align:middle}
+    .result-output .public-result-table th.score-group-objective{background:#245a87;color:#fff}
+    .result-output .public-result-table th.score-group-composition{background:#247c83;color:#fff}
+    .result-output .public-result-table th.score-group-practical{background:#41704d;color:#fff}
+    .result-output .public-result-table th.score-subhead{font-size:13px}
+    .result-output .public-result-table th.score-subhead-objective{background:#e6f0f8;color:#1b496e}
+    .result-output .public-result-table th.score-subhead-composition{background:#e8f5f3;color:#236767}
+    .result-output .public-result-table th.score-subhead-practical{background:#edf5ec;color:#416a45}
+    .result-output .public-result-table tbody td:not(:first-child){font-variant-numeric:tabular-nums}
+    @media(max-width:760px){.result-output .result-institution-heading{padding:10px}.result-output .result-institution-heading h1{font-size:20px}.result-output .public-result-card>h2{font-size:18px!important}.result-output .result-student-name{font-size:18px}.result-output .public-result-meta{gap:5px;padding:7px}.result-output .public-result-meta span{font-size:13px}.result-output .public-result-total{font-size:16px}}
+    @media print{
+      .result-output .public-result-card{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;border:1px solid #aec8dc!important;border-top:4px solid #247cb3!important;border-radius:8px!important;box-shadow:none!important}
+      .result-output .result-institution-heading{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:linear-gradient(115deg,#123c67,#176da5)!important}
+      body.print-builder-single .result-output .result-institution-heading h1,body.print-builder-merit .result-output .result-institution-heading h1{color:#fff!important}
+      body.print-builder-single .result-output .result-institution-heading p,body.print-builder-merit .result-output .result-institution-heading p{color:#e5f3ff!important}
+      body.print-builder-single .result-output .public-result-card>h2,body.print-builder-merit .result-output .public-result-card>h2{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:linear-gradient(90deg,#e7f2fb,#fff7e5)!important;color:#153e67!important}
+      body.print-builder-single .result-output .public-result-table th,body.print-builder-merit .result-output .merit-table th{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:#246d9d!important;color:#fff!important}
+      body.print-builder-single .result-output .public-result-table th.score-group-objective{background:#245a87!important}
+      body.print-builder-single .result-output .public-result-table th.score-group-composition{background:#247c83!important}
+      body.print-builder-single .result-output .public-result-table th.score-group-practical{background:#41704d!important}
+      body.print-builder-single .result-output .public-result-table th.score-subhead-objective{background:#e6f0f8!important;color:#1b496e!important}
+      body.print-builder-single .result-output .public-result-table th.score-subhead-composition{background:#e8f5f3!important;color:#236767!important}
+      body.print-builder-single .result-output .public-result-table th.score-subhead-practical{background:#edf5ec!important;color:#416a45!important}
+      body.print-builder-merit .result-output .merit-table th[data-column="rank"]{color:#fff!important}
+      body.print-builder-single .result-output .public-result-table tbody tr:nth-child(even),body.print-builder-merit .result-output .merit-table tbody tr:nth-child(even){-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:#eef6fb!important}
+      body.print-builder-single .result-output .public-result-total{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:#fff5d9!important;color:#674a13!important}
+      .result-output .public-result-table td.score-cell-fail{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;background:#fff0f1!important;color:#a61f35!important;border-color:#e2a2ad!important;font-weight:800!important;box-shadow:inset 0 0 0 1px #e8b4bc!important}
+    }
+    .result-output .public-result-table td.score-cell-fail{background:#fff0f1;color:#a61f35;border-color:#e2a2ad;font-weight:800;box-shadow:inset 0 0 0 1px #e8b4bc;border-radius:3px}
+  </style>
+  <style>
+    .compact-entry-section{margin-bottom:9px;padding:10px 12px;box-shadow:none}
+    .compact-entry-section .section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;padding:0 0 5px;font-size:17px}
+    .compact-entry-section .subjects-list{gap:0;border-top:1px solid #e1e8ee}
+    .compact-entry-section .subject-card{display:grid;grid-template-columns:minmax(170px,1.5fr) minmax(105px,.55fr) auto;gap:5px 8px;align-items:center;padding:6px 2px;border:0;border-bottom:1px solid #e1e8ee;border-radius:0;background:#fff}
+    .compact-entry-section .subject-head{display:contents}
+    .compact-entry-section .subject-head .field{gap:2px}
+    .compact-entry-section .subject-head .field label{font-size:11px;color:#607487}
+    .compact-entry-section .subject-head input{min-height:30px;padding:3px 7px;font-size:15px}
+    .compact-entry-section .subject-head button{grid-column:3;grid-row:1;padding:4px 8px;font-size:13px}
+    .compact-entry-section .component-settings{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}
+    .compact-entry-section .component-setting{grid-template-columns:minmax(80px,.7fr) minmax(90px,1fr) minmax(90px,1fr);align-items:center;gap:5px;padding:4px 6px;border:1px solid #e1e8ee;border-radius:5px;background:#f9fbfd}
+    .compact-entry-section .component-enable{grid-column:auto;gap:4px;font-size:13px;white-space:nowrap}
+    .compact-entry-section .component-enable input{width:14px;min-height:14px;margin:0}
+    .compact-entry-section .component-setting>label:not(.component-enable){grid-template-columns:auto 1fr;align-items:center;gap:3px;font-size:11px;white-space:nowrap}
+    .compact-entry-section .component-setting input{min-width:0;min-height:27px;padding:2px 4px;font-size:14px;text-align:center}
+    .compact-entry-section .subjects-list{gap:0;background:#fff}
+    .compact-entry-section .subject-card{padding:5px 2px;background:transparent}
+    .compact-entry-section .component-settings{gap:2px}
+    .compact-entry-section .component-setting{padding:3px 4px;border:0;border-left:1px solid #dce5ec;border-radius:0;background:transparent}
+    .compact-entry-section .component-setting:first-child{border-left:0}
+    .compact-entry-section .marks-table .computed-head,.compact-entry-section .marks-table td.total-cell,.compact-entry-section .marks-table td.passed-cell,.compact-entry-section .marks-table td.merit-cell{display:none!important}
+    .compact-entry-section .section-actions{gap:7px;margin-top:7px}
+    .compact-entry-section .section-actions button{padding:5px 11px;font-size:14px}
+    .compact-entry-section .student-count{display:inline-block;margin:5px 0 0;font-size:12px}
+    .compact-entry-section .table-wrap{max-height:65vh;overflow:auto;border-radius:5px}
+    .compact-entry-section .marks-table{width:max-content;min-width:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
+    .compact-entry-section .marks-table th,.compact-entry-section .marks-table td{padding:3px 4px;font-size:13px}
+    .compact-entry-section .marks-table thead th{font-size:12px;line-height:1.15}
+    .compact-entry-section .marks-table th.subject-mark-head{width:38px;min-width:38px;height:66px;padding:4px 2px;vertical-align:middle;overflow-wrap:anywhere;word-break:break-word;line-height:1.05}
+    .compact-entry-section .marks-table th.subject-mark-head span{display:block;font-size:12px;font-weight:700}
+    .compact-entry-section .marks-table th.subject-mark-head small{display:block;margin-top:3px;font-size:9px;font-weight:400;color:#496985;line-height:1.05}
+    .compact-entry-section .marks-table th.computed-head,.compact-entry-section .marks-table td.computed{width:58px;min-width:58px}
+    .compact-entry-section .marks-table th.action-head,.compact-entry-section .marks-table td:last-child{width:30px;min-width:30px}
+    .compact-entry-section .marks-table .mark-entry-cell{width:38px;min-width:38px;padding:2px}
+    .compact-entry-section .marks-table th:first-child,.compact-entry-section .marks-table td:first-child{position:sticky;left:0;width:58px;min-width:58px;z-index:3;background:#edf4f9}
+    .compact-entry-section .marks-table th:nth-child(2),.compact-entry-section .marks-table td:nth-child(2){position:sticky;left:58px;width:145px;min-width:145px;z-index:3;background:#fff}
+    .compact-entry-section .marks-table thead th:first-child,.compact-entry-section .marks-table thead th:nth-child(2){z-index:5;background:#e3eef6}
+    .compact-entry-section .marks-table input{width:32px;min-width:28px;min-height:29px;padding:2px 1px;font-size:14px}
+    .compact-entry-section .marks-table input::-webkit-outer-spin-button,.compact-entry-section .marks-table input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .compact-entry-section .marks-table input[type=number]{-moz-appearance:textfield;appearance:textfield}
+    .compact-entry-section .marks-table .student-name{width:140px;min-width:130px}
+    .compact-entry-section .marks-table .roll-input{width:48px}
+    .compact-entry-section .marks-table .computed{font-size:13px}
+    .logo-input-row{display:flex;align-items:center;gap:8px}.logo-input-row input{flex:1}.logo-input-row img{width:54px;height:54px;padding:3px;border:1px solid #d5e0e9;border-radius:6px;background:#fff;object-fit:contain}.logo-input-row img[hidden]{display:none}
+    @media(max-width:760px){
+      .compact-entry-section{padding:8px}
+      .compact-entry-section .subject-card{grid-template-columns:minmax(0,1fr) 88px auto;gap:4px}
+      .compact-entry-section .subject-head .subject-name{grid-column:auto}
+      .compact-entry-section .subject-head button{grid-column:3;grid-row:1}
+      .compact-entry-section .component-settings{grid-template-columns:1fr;grid-row:2}
+      .compact-entry-section .component-setting{grid-template-columns:minmax(82px,.65fr) minmax(90px,1fr) minmax(90px,1fr)}
+      .compact-entry-section .marks-table{min-width:0}
+      .compact-entry-section .section-actions{justify-content:space-between}
+    }
+  </style>
+</head>
+<body>
+  <main class="builder-page">
+    <header class="builder-top"><div class="builder-brand"><img src="images/logo/logo-transparent.png" alt=""><span>ফলাফল তৈরি · একাডেমিক ফরম</span></div><a href="downloads.html">← ডাউনলোডে ফিরুন</a></header>
+    <h1 class="page-title">শ্রেণিভিত্তিক ফলাফল তৈরি</h1>
+    <section class="form-section">
+      <h2 class="section-title">প্রতিষ্ঠান, পরীক্ষা ও শ্রেণির তথ্য</h2>
+      <div class="field-grid">
+        <div class="field wide"><label for="institutionPreset">প্রতিষ্ঠান নির্বাচন করুন</label><select id="institutionPreset"><option value="">প্রতিষ্ঠান বেছে নিন</option><option value="tabiul">তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</option><option value="goradoba">গড়াডোবা আব্দুল হামিদ উচ্চ বিদ্যালয় এন্ড কলেজ</option><option value="custom">অন্যান্য প্রতিষ্ঠান</option></select></div>
+        <div class="field wide"><label for="institutionName">প্রতিষ্ঠানের নাম</label><input id="institutionName" autocomplete="organization" placeholder="প্রতিষ্ঠানের পূর্ণ নাম"></div>
+        <div class="field wide"><label for="institutionAddress">ঠিকানা</label><input id="institutionAddress" placeholder="প্রতিষ্ঠানের ঠিকানা"></div>
+        <div class="field"><label for="institutionEiin">EIIN / প্রতিষ্ঠান কোড</label><input id="institutionEiin" placeholder="ঐচ্ছিক"></div>
+        <div class="field wide"><label for="institutionLogo">প্রতিষ্ঠানের লোগো</label><div class="logo-input-row"><input id="institutionLogo" type="url" placeholder="ঐচ্ছিক · লোগোর সরাসরি লিংক"><img id="institutionLogoPreview" alt="নির্বাচিত প্রতিষ্ঠানের লোগো" hidden></div></div>
+        <div class="field"><label for="examName">পরীক্ষার নাম</label><input id="examName" placeholder="যেমন: বার্ষিক পরীক্ষা" required></div>
+        <div class="field"><label for="examYear">সাল</label><input id="examYear" type="number" min="2000" max="2100" inputmode="numeric" required></div>
+        <div class="field"><label for="className">শ্রেণি</label><input id="className" placeholder="যেমন: নবম শ্রেণি" required></div>
+        <div class="field"><label for="branchName">বিভাগ / শাখা</label><input id="branchName" placeholder="যেমন: বিজ্ঞান / স্কুল"></div>
+        <div class="field"><label for="tradeName">ট্রেড</label><input id="tradeName" placeholder="প্রযোজ্য হলে লিখুন"></div>
+      </div>
+    </section>
+    <section class="form-section compact-entry-section">
+      <h2 class="section-title">বিষয় ও নম্বরের কাঠামো</h2>
+      <div class="subjects-list" id="subjectCards"></div>
+      <div class="section-actions"><button type="button" class="secondary" id="addSubject">+ বিষয় যোগ করুন</button></div>
+    </section>
+    <section class="form-section compact-entry-section">
+      <h2 class="section-title">শিক্ষার্থী ও নম্বর</h2>
+      <div id="marksMatrix" class="matrix-empty">বিষয় যোগ করলে নম্বরের ছক তৈরি হবে।</div>
+      <p class="student-count" id="studentCount"></p>
+      <div class="section-actions"><button type="button" class="secondary" id="addStudent">+ শিক্ষার্থী যোগ করুন</button><button type="button" id="createResults">ফলাফল তৈরি করুন</button></div>
+    </section>
+    <p id="builderStatus" class="builder-status" role="status" hidden></p>
+    <section class="result-output" id="builderResults">
+      <h2>একক ফলাফল</h2><div id="builderIndividuals"></div>
+      <h2>চূড়ান্ত মেধাতালিকা</h2><div id="builderMerit"></div>
+      <div class="output-actions">
+        <button type="button" id="downloadAllResults" disabled>একক ফলাফল PDF ডাউনলোড</button>
+        <button type="button" id="downloadMeritList" disabled>মেধাতালিকা PDF ডাউনলোড</button>
+      </div>
+    </section>
+  </main>
+  <div class="autosave-chip" id="autosaveStatus" role="status">এই ব্রাউজারে অটো-সেভ</div>
+  <script type="module" src="js/result-renderer.js"></script>
+  <script type="module" src="js/result-builder.js"></script>
+  <style>@media print{body.print-builder-one #builderIndividuals .output-card:not(.print-target){display:none!important}}</style>
+</body>
+</html>
