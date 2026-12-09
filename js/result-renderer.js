@@ -11,6 +11,12 @@ function meritClassLabel(value) {
   return `${label} শ্রেণীর`.trim();
 }
 
+
+function subjectUnitCount(subjects = []) {
+  const groups = new Set(subjects.map((subject) => subject.passGroup).filter(Boolean));
+  return Math.max(0, subjects.length - groups.size);
+}
+
 function addCell(row, tag, text) {
   const cell = document.createElement(tag);
   cell.textContent = text == null ? "—" : String(text);
@@ -18,9 +24,9 @@ function addCell(row, tag, text) {
   return cell;
 }
 
-function addMarkCell(row, text, mark, passMark, absent = false) {
+function addMarkCell(row, text, mark, passMark, absent = false, forceFail = false) {
   const cell = addCell(row, "td", text);
-  if (!absent && passMark != null && passMark !== "" && Number(mark) < Number(passMark)) {
+  if (!absent && (forceFail || (passMark != null && passMark !== "" && Number(mark) < Number(passMark)))) {
     cell.classList.add("score-cell-fail");
   }
   return cell;
@@ -97,19 +103,24 @@ export function renderResult(result, rank, options = {}) {
     ? subject.components.some((component) => component.passMarks != null && component.passMarks !== "")
     : ((Number(subject.theoryFullMarks) > 0) && passNumberFor(subject, "theory") != null && passNumberFor(subject, "theory") !== "")
       || ((Number(subject.practicalFullMarks) > 0) && passNumberFor(subject, "practical") != null && passNumberFor(subject, "practical") !== "");
-  const subjectsWithPassNumber = resultSubjects.filter(hasPassForSubject);
-  const failedSubjectCount = result.absent === true ? 0 : resultSubjects.filter((subject) => {
-    if (subject.absent === true) return false;
-    if (Array.isArray(subject.components)) return subject.components.some((component) =>
-      component.passMarks != null && component.passMarks !== "" && Number(component.marks || 0) < Number(component.passMarks));
-    const theoryPass = passNumberFor(subject, "theory");
-    const practicalPass = passNumberFor(subject, "practical");
-    const theoryFailed = Number(subject.theoryFullMarks) > 0 && theoryPass != null && theoryPass !== ""
-      && Number(subject.theoryMarks || 0) < Number(theoryPass);
-    const practicalFailed = Number(subject.practicalFullMarks) > 0 && practicalPass != null && practicalPass !== ""
-      && Number(subject.practicalMarks || 0) < Number(practicalPass);
-    return theoryFailed || practicalFailed;
-  }).length;
+  const subjectsWithPassNumber = resultSubjects.filter((subject) => subject.passGroup || hasPassForSubject(subject));
+  const failedSubjectCount = result.absent === true ? 0 : (() => {
+    const groups = new Set();
+    return resultSubjects.reduce((count, subject) => {
+      if (subject.absent === true) return count;
+      if (subject.passGroup) {
+        if (groups.has(subject.passGroup)) return count;
+        groups.add(subject.passGroup);
+        return count + (subject.groupPassed === false ? 1 : 0);
+      }
+      if (Array.isArray(subject.components)) return count + (subject.components.some((component) => component.passMarks != null && component.passMarks !== "" && Number(component.marks || 0) < Number(component.passMarks)) ? 1 : 0);
+      const theoryPass = passNumberFor(subject, "theory");
+      const practicalPass = passNumberFor(subject, "practical");
+      const theoryFailed = Number(subject.theoryFullMarks) > 0 && theoryPass != null && theoryPass !== "" && Number(subject.theoryMarks || 0) < Number(theoryPass);
+      const practicalFailed = Number(subject.practicalFullMarks) > 0 && practicalPass != null && practicalPass !== "" && Number(subject.practicalMarks || 0) < Number(practicalPass);
+      return count + (theoryFailed || practicalFailed ? 1 : 0);
+    }, 0);
+  })();
   const absentSubjectCount = result.absent === true
     ? resultSubjects.length
     : resultSubjects.filter((subject) => subject.absent === true).length;
@@ -134,7 +145,7 @@ export function renderResult(result, rank, options = {}) {
   }
   if (displayFields.passedSubjectCount === true) {
     const item = document.createElement("span");
-    item.textContent = `কৃতকার্য বিষয়: ${number(Math.max(0, resultSubjects.length - failedSubjectCount - absentSubjectCount))}`;
+    item.textContent = `কৃতকার্য বিষয়: ${number(result.passedSubjectCount != null ? result.passedSubjectCount : Math.max(0, subjectUnitCount(resultSubjects) - failedSubjectCount - absentSubjectCount))}`;
     metadata.append(item);
   }
   if (displayFields.absentSubjectCount !== false) {
@@ -207,9 +218,10 @@ export function renderResult(result, rank, options = {}) {
       const components = new Map((subject.components || []).map((component) => [component.key, component]));
       ["objective", "composition", "practical"].forEach((key) => {
         const component = components.get(key);
-        addCell(row, "td", component?.passMarks == null ? "" : number(component.passMarks));
+        const groupPassText = subject.passGroup && subject.groupPassDisplayKey === key ? "দুই পত্র মিলে " + number(subject.combinedPassMark) : "";
+        addCell(row, "td", groupPassText || (component?.passMarks == null ? "" : number(component.passMarks)));
         if (!component) addCell(row, "td", "");
-        else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(component.marks), component.marks, component.passMarks, subjectAbsent);
+        else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(component.marks), component.marks, component.passMarks, subjectAbsent, Boolean(subject.passGroup && subject.groupPassed === false));
         addCell(row, "td", component ? number(component.fullMarks) : "");
       });
     } else if (showPractical) {
@@ -292,7 +304,7 @@ export function renderMeritList(records, target, options = {}) {
     const subjects = student.subjects || [];
     if (student.absent === true) return false;
     if (student.passedSubjectCount != null && student.passedSubjectCount !== "" && Number.isFinite(Number(student.passedSubjectCount))) {
-      return subjects.length > 0 && Number(student.passedSubjectCount) === subjects.length;
+      return subjectUnitCount(subjects) > 0 && Number(student.passedSubjectCount) === subjectUnitCount(subjects);
     }
     if (!subjects.length) return null;
     let hasPassCriteria = false;
@@ -362,27 +374,31 @@ export function renderMeritList(records, target, options = {}) {
     previousMarks = marks;
     const row = body.insertRow();
     const subjects = student.subjects || [];
-    const hasPassMarks = subjects.some((subject) =>
-      (subject.components || []).some((component) => component.passMarks != null && component.passMarks !== "")
-      ||
-      (Number(subject.theoryFullMarks) > 0 && (subject.theoryPassMarks ?? subject.passMarks) != null && (subject.theoryPassMarks ?? subject.passMarks) !== "")
-      || (Number(subject.practicalFullMarks) > 0 && subject.practicalPassMarks != null && subject.practicalPassMarks !== "")
-    );
-    const failedSubjectCount = student.absent === true ? 0 : subjects.filter((subject) => {
-      if (subject.absent === true) return false;
-      if (Array.isArray(subject.components)) return subject.components.some((component) =>
-        component.passMarks != null && component.passMarks !== "" && Number(component.marks || 0) < Number(component.passMarks));
+    const hasPassMarks = subjects.some((subject) => subject.passGroup ||
+      (subject.components || []).some((component) => component.passMarks != null && component.passMarks !== "") ||
+      (Number(subject.theoryFullMarks) > 0 && (subject.theoryPassMarks ?? subject.passMarks) != null && (subject.theoryPassMarks ?? subject.passMarks) !== "") ||
+      (Number(subject.practicalFullMarks) > 0 && subject.practicalPassMarks != null && subject.practicalPassMarks !== ""));
+    const countedGroups = new Set();
+    const failedSubjectCount = student.absent === true ? 0 : subjects.reduce((count, subject) => {
+      if (subject.absent === true) return count;
+      if (subject.passGroup) {
+        if (countedGroups.has(subject.passGroup)) return count;
+        countedGroups.add(subject.passGroup);
+        return count + (subject.groupPassed === false ? 1 : 0);
+      }
+      if (Array.isArray(subject.components)) return count + (subject.components.some((component) => component.passMarks != null && component.passMarks !== "" && Number(component.marks || 0) < Number(component.passMarks)) ? 1 : 0);
       const theoryPass = subject.theoryPassMarks ?? subject.passMarks;
       const practicalPass = subject.practicalPassMarks;
-      return (Number(subject.theoryFullMarks) > 0 && theoryPass != null && theoryPass !== "" && Number(subject.theoryMarks || 0) < Number(theoryPass))
-        || (Number(subject.practicalFullMarks) > 0 && practicalPass != null && practicalPass !== "" && Number(subject.practicalMarks || 0) < Number(practicalPass));
-    }).length;
+      const theoryFailed = Number(subject.theoryFullMarks) > 0 && theoryPass != null && theoryPass !== "" && Number(subject.theoryMarks || 0) < Number(theoryPass);
+      const practicalFailed = Number(subject.practicalFullMarks) > 0 && practicalPass != null && practicalPass !== "" && Number(subject.practicalMarks || 0) < Number(practicalPass);
+      return count + (theoryFailed || practicalFailed ? 1 : 0);
+    }, 0);
     const absentSubjectCount = student.absent === true
       ? subjects.length
       : subjects.filter((subject) => subject.absent === true).length;
     const passedSubjectCount = Number.isFinite(Number(student.passedSubjectCount))
       ? Number(student.passedSubjectCount)
-      : Math.max(0, subjects.length - failedSubjectCount - absentSubjectCount);
+      : Math.max(0, subjectUnitCount(subjects) - failedSubjectCount - absentSubjectCount);
     const values = {
       rank: number(rank),
       name: bengaliDigits(student.studentName || "—"),
