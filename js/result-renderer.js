@@ -26,19 +26,6 @@ function addMarkCell(row, text, mark, passMark, absent = false) {
   return cell;
 }
 
-function addDecorativeFrame(card) {
-  const frame = document.createElement("div");
-  frame.className = "result-card-frame";
-  frame.setAttribute("aria-hidden", "true");
-  ["top-left", "top-right", "bottom-right", "bottom-left"].forEach((corner) => {
-    const ornament = document.createElement("span");
-    ornament.className = `result-card-corner ${corner}`;
-    ornament.textContent = "❧";
-    frame.append(ornament);
-  });
-  card.append(frame);
-}
-
 function createInstitutionHeading(institutionInfo = {}, fallbackAddress = "") {
   const header = document.createElement("header");
   header.className = "result-institution-heading";
@@ -65,9 +52,21 @@ function createInstitutionHeading(institutionInfo = {}, fallbackAddress = "") {
   return header;
 }
 
+function addFloralFrame(card) {
+  const frame = document.createElement("div");
+  frame.className = "result-floral-frame";
+  frame.setAttribute("aria-hidden", "true");
+  ["top", "right", "bottom", "left"].forEach((side) => {
+    const edge = document.createElement("span");
+    edge.className = `result-floral-edge ${side}`;
+    frame.append(edge);
+  });
+  card.append(frame);
+}
+
 export function renderResult(result, rank, options = {}) {
   const card = document.createElement("article");
-  card.className = "public-result-card";
+  card.className = "public-result-card student-result-card";
   const watermark = document.createElement("img");
   watermark.className = "result-print-watermark";
   watermark.src = result.institution?.name ? (result.institution.logoUrl || "") : "images/logo/logo-transparent.png";
@@ -75,7 +74,7 @@ export function renderResult(result, rank, options = {}) {
   watermark.alt = "";
   watermark.setAttribute("aria-hidden", "true");
   card.append(watermark);
-  addDecorativeFrame(card);
+  addFloralFrame(card);
   const institutionInfo = result.institution || {};
   const institution = createInstitutionHeading(institutionInfo, `টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা · ${bengaliDigits("EIIN No. 136065")}`);
   card.append(institution);
@@ -274,7 +273,7 @@ export function renderMeritList(records, target, options = {}) {
     || Number(b.percentage || 0) - Number(a.percentage || 0)
     || String(a.studentName || "").localeCompare(String(b.studentName || ""), "bn"));
   const section = document.createElement("section");
-  section.className = "public-result-card";
+  section.className = "public-result-card merit-list-card";
   const watermark = document.createElement("img");
   watermark.className = "merit-print-watermark";
   watermark.src = sorted[0]?.institution?.name ? (sorted[0].institution.logoUrl || "") : "images/logo/logo-transparent.png";
@@ -282,7 +281,6 @@ export function renderMeritList(records, target, options = {}) {
   watermark.alt = "";
   watermark.setAttribute("aria-hidden", "true");
   section.append(watermark);
-  addDecorativeFrame(section);
   const institutionInfo = sorted[0]?.institution || {};
   const institution = createInstitutionHeading(institutionInfo, `টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা · ${bengaliDigits("EIIN No. 136065")}`);
   institution.classList.add("merit-institution-heading");
@@ -290,6 +288,48 @@ export function renderMeritList(records, target, options = {}) {
   const title = document.createElement("h2");
   title.textContent = `${meritClassLabel(sorted[0].className)} চূড়ান্ত মেধাতালিকা । ${bengaliDigits(sorted[0].exam)} ${yearNumber(sorted[0].year)}`;
   section.append(title);
+  const passStatusFor = (student) => {
+    const subjects = student.subjects || [];
+    if (student.absent === true) return false;
+    if (student.passedSubjectCount != null && student.passedSubjectCount !== "" && Number.isFinite(Number(student.passedSubjectCount))) {
+      return subjects.length > 0 && Number(student.passedSubjectCount) === subjects.length;
+    }
+    if (!subjects.length) return null;
+    let hasPassCriteria = false;
+    for (const subject of subjects) {
+      if (subject.absent === true) return false;
+      if (Array.isArray(subject.components)) {
+        if (!subject.components.length) return null;
+        for (const component of subject.components) {
+          if (component.passMarks == null || component.passMarks === "") return null;
+          hasPassCriteria = true;
+          if (Number(component.marks || 0) < Number(component.passMarks)) return false;
+        }
+      } else {
+        const parts = [];
+        if (Number(subject.theoryFullMarks) > 0) parts.push({ marks: subject.theoryMarks, pass: subject.theoryPassMarks ?? subject.passMarks });
+        if (Number(subject.practicalFullMarks) > 0) parts.push({ marks: subject.practicalMarks, pass: subject.practicalPassMarks });
+        if (!parts.length) parts.push({ marks: subject.marks, pass: subject.theoryPassMarks ?? subject.passMarks });
+        for (const part of parts) {
+          if (part.pass == null || part.pass === "") return null;
+          hasPassCriteria = true;
+          if (Number(part.marks || 0) < Number(part.pass)) return false;
+        }
+      }
+    }
+    return hasPassCriteria ? true : null;
+  };
+  const passStatuses = sorted.map(passStatusFor);
+  const passRate = document.createElement("p");
+  passRate.className = "merit-pass-rate";
+  if (passStatuses.every((status) => status !== null)) {
+    const passedStudents = passStatuses.filter(Boolean).length;
+    const rate = sorted.length ? Math.round((passedStudents / sorted.length) * 10000) / 100 : 0;
+    passRate.textContent = `শ্রেণিভিত্তিক পাশের হার: ${number(rate)}% (${number(passedStudents)} / ${number(sorted.length)} জন)`;
+  } else {
+    passRate.textContent = "শ্রেণিভিত্তিক পাশের হার: পাশ নম্বরের তথ্য অসম্পূর্ণ";
+  }
+  section.append(passRate);
   const table = document.createElement("table");
   table.className = "merit-table";
   const display = sorted[0].meritDisplayFields || {};
