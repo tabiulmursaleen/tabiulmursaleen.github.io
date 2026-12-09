@@ -26,6 +26,45 @@ function addMarkCell(row, text, mark, passMark, absent = false) {
   return cell;
 }
 
+function addDecorativeFrame(card) {
+  const frame = document.createElement("div");
+  frame.className = "result-card-frame";
+  frame.setAttribute("aria-hidden", "true");
+  ["top-left", "top-right", "bottom-right", "bottom-left"].forEach((corner) => {
+    const ornament = document.createElement("span");
+    ornament.className = `result-card-corner ${corner}`;
+    ornament.textContent = "❧";
+    frame.append(ornament);
+  });
+  card.append(frame);
+}
+
+function createInstitutionHeading(institutionInfo = {}, fallbackAddress = "") {
+  const header = document.createElement("header");
+  header.className = "result-institution-heading";
+  const brand = document.createElement("div");
+  brand.className = "result-institution-brand";
+  const logo = document.createElement("img");
+  logo.className = "result-institution-logo";
+  logo.src = institutionInfo.logoUrl || "images/logo/logo-transparent.png";
+  logo.alt = "";
+  logo.setAttribute("aria-hidden", "true");
+  const details = document.createElement("div");
+  details.className = "result-institution-details";
+  const name = document.createElement("h1");
+  name.textContent = bengaliDigits(institutionInfo.name || "তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ");
+  const address = document.createElement("p");
+  address.textContent = institutionInfo.name
+    ? [bengaliDigits(institutionInfo.address), institutionInfo.eiin ? `EIIN No. ${bengaliDigits(institutionInfo.eiin)}` : ""].filter(Boolean).join(" · ")
+    : fallbackAddress;
+  details.append(name, address);
+  const balance = document.createElement("span");
+  balance.className = "result-institution-logo-balance";
+  brand.append(logo, details, balance);
+  header.append(brand);
+  return header;
+}
+
 export function renderResult(result, rank, options = {}) {
   const card = document.createElement("article");
   card.className = "public-result-card";
@@ -36,16 +75,9 @@ export function renderResult(result, rank, options = {}) {
   watermark.alt = "";
   watermark.setAttribute("aria-hidden", "true");
   card.append(watermark);
-  const institution = document.createElement("header");
-  institution.className = "result-institution-heading";
+  addDecorativeFrame(card);
   const institutionInfo = result.institution || {};
-  const institutionName = document.createElement("h1");
-  institutionName.textContent = bengaliDigits(institutionInfo.name || "তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ");
-  const institutionAddress = document.createElement("p");
-  institutionAddress.textContent = result.institution?.name
-    ? [bengaliDigits(institutionInfo.address), institutionInfo.eiin ? `EIIN No. ${bengaliDigits(institutionInfo.eiin)}` : ""].filter(Boolean).join(" · ")
-    : `টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা · ${bengaliDigits("EIIN No. 136065")}`;
-  institution.append(institutionName, institutionAddress);
+  const institution = createInstitutionHeading(institutionInfo, `টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা · ${bengaliDigits("EIIN No. 136065")}`);
   card.append(institution);
   const heading = document.createElement("h2");
   heading.textContent = `${bengaliDigits(result.exam || "পরীক্ষা")} পরীক্ষার ফলাফল — ${yearNumber(result.year)}`;
@@ -88,7 +120,8 @@ export function renderResult(result, rank, options = {}) {
     ["ক্লাস রোল", result.roll, displayFields.classRoll !== false],
     ["শাখা", result.branch, displayFields.branch !== false],
     ["শ্রেণি", result.className, displayFields.className !== false],
-    ["ট্রেড", result.trade, displayFields.trade !== false]
+    ["ট্রেড", result.trade, displayFields.trade !== false],
+    ["বিভাগ / ট্রেড", result.divisionTrade, displayFields.divisionTrade === true]
   ].filter(([, value, enabled]) => enabled && value != null && value !== "");
   identityParts.forEach(([label, value]) => {
     const item = document.createElement("span");
@@ -215,9 +248,11 @@ export function renderResult(result, rank, options = {}) {
   signatures.className = "result-signatures";
   const parentSignature = document.createElement("div");
   parentSignature.textContent = "অভিভাবকের স্বাক্ষর";
+  const classTeacherSignature = document.createElement("div");
+  classTeacherSignature.textContent = "শ্রেণি শিক্ষকের স্বাক্ষর";
   const principalSignature = document.createElement("div");
   principalSignature.textContent = "প্রতিষ্ঠান প্রধানের স্বাক্ষর ও সিল";
-  signatures.append(parentSignature, principalSignature);
+  signatures.append(parentSignature, classTeacherSignature, principalSignature);
   card.append(signatures);
   const printButton = document.createElement("button");
   printButton.type = "button";
@@ -247,16 +282,10 @@ export function renderMeritList(records, target, options = {}) {
   watermark.alt = "";
   watermark.setAttribute("aria-hidden", "true");
   section.append(watermark);
-  const institution = document.createElement("header");
-  institution.className = "result-institution-heading merit-institution-heading";
+  addDecorativeFrame(section);
   const institutionInfo = sorted[0]?.institution || {};
-  const institutionName = document.createElement("h1");
-  institutionName.textContent = bengaliDigits(institutionInfo.name || "তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ");
-  const institutionAddress = document.createElement("p");
-  institutionAddress.textContent = sorted[0]?.institution?.name
-    ? [bengaliDigits(institutionInfo.address), institutionInfo.eiin ? `EIIN No. ${bengaliDigits(institutionInfo.eiin)}` : ""].filter(Boolean).join(" · ")
-    : `টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা · ${bengaliDigits("EIIN No. 136065")}`;
-  institution.append(institutionName, institutionAddress);
+  const institution = createInstitutionHeading(institutionInfo, `টেঙ্গুরী, কেন্দুয়া, নেত্রকোণা · ${bengaliDigits("EIIN No. 136065")}`);
+  institution.classList.add("merit-institution-heading");
   section.append(institution);
   const title = document.createElement("h2");
   title.textContent = `${meritClassLabel(sorted[0].className)} চূড়ান্ত মেধাতালিকা । ${bengaliDigits(sorted[0].exam)} ${yearNumber(sorted[0].year)}`;
@@ -270,7 +299,7 @@ export function renderMeritList(records, target, options = {}) {
     { key: "studentId", label: "শিক্ষার্থী আইডি" },
     { key: "boardRoll", label: "বোর্ড রোল" },
     { key: "classRoll", label: "ক্লাস রোল" },
-    { key: "trade", label: "ট্রেড" },
+    { key: "trade", label: "বিভাগ / ট্রেড" },
     { key: "marks", label: "প্রাপ্ত নম্বর" },
     { key: "percentage", label: "শতকরা" },
     { key: "passedSubjectCount", label: "কৃতকার্য বিষয়" },
@@ -320,7 +349,7 @@ export function renderMeritList(records, target, options = {}) {
       studentId: bengaliDigits(student.studentCode || "—"),
       boardRoll: bengaliDigits(student.boardRoll || "—"),
       classRoll: bengaliDigits(student.roll || "—"),
-      trade: bengaliDigits(student.trade || "—"),
+      trade: bengaliDigits(student.divisionTrade || student.trade || student.branch || "—"),
       marks: `${number(marks)} / ${number(student.fullMarks)}`,
       percentage: `${number(student.percentage)}%`,
       passedSubjectCount: number(passedSubjectCount),

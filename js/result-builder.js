@@ -29,7 +29,7 @@ const newSubject = () => ({
 const newStudent = () => ({ id: makeId(), roll: "", name: "", marks: {} });
 const defaultState = () => ({
   institution: { name: "", address: "", eiin: "", logoUrl: "" },
-  exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "",
+  exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "", divisionTrade: "",
   subjects: [], students: [newStudent()]
 });
 
@@ -45,6 +45,9 @@ try {
       : [newStudent()]
   };
 } catch { /* Browser storage may be disabled. */ }
+state.divisionTrade = state.divisionTrade || state.trade || state.branch || "";
+state.exam = String(state.exam || "").replace(/\s*পরীক্ষা\s*$/, "").trim();
+state.className = String(state.className || "").replace(/\s*(?:শ্রেণি|শ্রেণী)\s*$/, "").trim();
 if (!state.institutionId) {
   const name = state.institution.name.trim();
   state.institutionId = Object.entries(institutionPresets).find(([, preset]) => preset.name === name)?.[0]
@@ -86,6 +89,18 @@ function invalidateResults() {
   setStatus("তথ্য বদলেছে। PDF নেওয়ার আগে আবার ‘ফলাফল তৈরি করুন’ চাপুন।");
 }
 
+function updateDivisionTradeField() {
+  const visible = ["নবম", "দশম", "একাদশ"].includes($("className").value);
+  $("divisionTradeField").hidden = !visible;
+  $("divisionTrade").disabled = !visible;
+  if (!visible) {
+    $("divisionTrade").value = "";
+    state.divisionTrade = "";
+    state.branch = "";
+    state.trade = "";
+  }
+}
+
 function syncMetadataToForm() {
   $("institutionPreset").value = state.institutionId || "";
   $("institutionName").value = state.institution.name || "";
@@ -96,8 +111,8 @@ function syncMetadataToForm() {
   $("examName").value = state.exam || "";
   $("examYear").value = state.year || "";
   $("className").value = state.className || "";
-  $("branchName").value = state.branch || "";
-  $("tradeName").value = state.trade || "";
+  $("divisionTrade").value = state.divisionTrade || "";
+  updateDivisionTradeField();
 }
 
 function syncLogoPreview() {
@@ -293,6 +308,9 @@ function buildRecords() {
   const exam = $("examName").value.trim();
   const year = Number($("examYear").value);
   const className = $("className").value.trim();
+  const divisionTrade = $("divisionTrade").value.trim();
+  const tradeOptions = new Set(["অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"]);
+  const isTrade = tradeOptions.has(divisionTrade);
   if (!institution.name || !exam || !Number.isInteger(year) || year < 2000 || !className) throw new Error("প্রতিষ্ঠানের নাম, পরীক্ষার নাম, সাল ও শ্রেণি পূরণ করুন।");
   if (!state.subjects.length) throw new Error("অন্তত একটি বিষয় যোগ করুন।");
   if (!state.students.some((student) => student.name.trim())) throw new Error("অন্তত একজন শিক্ষার্থীর নাম লিখুন।");
@@ -328,11 +346,11 @@ function buildRecords() {
     const fullMarks = subjects.reduce((sum, subject) => sum + subject.fullMarks, 0);
     const passedSubjectCount = subjects.filter((subject) => subject.components.every((component) => component.marks >= component.passMarks)).length;
     return {
-      institution, exam, year, className, branch: $("branchName").value.trim(), trade: $("tradeName").value.trim(),
+      institution, exam, year, className, divisionTrade, branch: isTrade ? "" : divisionTrade, trade: isTrade ? divisionTrade : "",
       studentName: student.name.trim(), roll: student.roll.trim(), studentCode: "", boardRoll: "", subjects,
       totalMarks, fullMarks, percentage: fullMarks ? Math.round(totalMarks / fullMarks * 10000) / 100 : 0,
       passedSubjectCount,
-      displayFields: { studentId: false, boardRoll: false, classRoll: true, branch: true, className: true, trade: true, meritRank: true, failSubjectCount: true, passedSubjectCount: true, absentSubjectCount: false },
+      displayFields: { studentId: false, boardRoll: false, classRoll: true, branch: false, className: true, trade: false, divisionTrade: true, meritRank: true, failSubjectCount: true, passedSubjectCount: true, absentSubjectCount: false },
       meritDisplayFields: { rank: true, name: true, studentId: false, boardRoll: false, classRoll: true, trade: true, marks: true, percentage: true, failSubjectCount: true, passedSubjectCount: true, absentSubjectCount: false }
     };
   });
@@ -344,7 +362,7 @@ renderSubjectCards();
 renderMatrix();
 saveDraft();
 
-document.querySelectorAll("#institutionName,#institutionAddress,#institutionEiin,#institutionLogo,#examName,#examYear,#className,#branchName,#tradeName").forEach((input) => {
+document.querySelectorAll("#institutionName,#institutionAddress,#institutionEiin,#institutionLogo").forEach((input) => {
   input.addEventListener("input", () => {
     state.institutionId = "custom";
     $("institutionPreset").value = "custom";
@@ -353,14 +371,27 @@ document.querySelectorAll("#institutionName,#institutionAddress,#institutionEiin
     state.institution.eiin = $("institutionEiin").value;
     state.institution.logoUrl = $("institutionLogo").value;
     syncLogoPreview();
-    state.exam = $("examName").value;
-    state.year = $("examYear").value;
-    state.className = $("className").value;
-    state.branch = $("branchName").value;
-    state.trade = $("tradeName").value;
     saveDraft(); invalidateResults();
   });
 });
+
+function syncAcademicFields() {
+  state.exam = $("examName").value;
+  state.year = $("examYear").value;
+  state.className = $("className").value;
+  state.divisionTrade = $("divisionTrade").value;
+  const tradeOptions = new Set(["অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"]);
+  state.trade = tradeOptions.has(state.divisionTrade) ? state.divisionTrade : "";
+  state.branch = state.divisionTrade && !state.trade ? state.divisionTrade : "";
+  saveDraft(); invalidateResults();
+}
+$("examName").addEventListener("change", syncAcademicFields);
+$("className").addEventListener("change", () => {
+  updateDivisionTradeField();
+  syncAcademicFields();
+});
+$("divisionTrade").addEventListener("change", syncAcademicFields);
+$("examYear").addEventListener("change", syncAcademicFields);
 
 $("institutionPreset").addEventListener("change", () => {
   state.institutionId = $("institutionPreset").value;
@@ -440,7 +471,7 @@ $("createResults").addEventListener("click", () => {
   try {
     state.institution = { name: $("institutionName").value, address: $("institutionAddress").value, eiin: $("institutionEiin").value, logoUrl: $("institutionLogo").value };
     state.exam = $("examName").value; state.year = $("examYear").value; state.className = $("className").value;
-    state.branch = $("branchName").value; state.trade = $("tradeName").value;
+    syncAcademicFields();
     saveDraft();
     const records = buildRecords();
     renderOutputs(records);
