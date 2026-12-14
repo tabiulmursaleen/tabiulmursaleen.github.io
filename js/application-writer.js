@@ -223,13 +223,14 @@ $("buildLeaveApplication").addEventListener("click", () => {
   }
   const startDateText = banglaDateThenWeekday(start);
   const endDateText = banglaDateThenWeekday(end);
+  const leaveDateWord = start < formDate ? "বিগত" : "আগামী";
   const rangeSentence = usedLeave
     ? (multiple
-      ? `${leaveReason} আগামী ${startDateText} থেকে ${endDateText} পর্যন্ত আমি প্রতিষ্ঠানে উপস্থিত থাকতে পারিনি।`
-      : `${leaveReason} আগামী ${startDateText}-এ আমি প্রতিষ্ঠানে উপস্থিত থাকতে পারিনি।`)
+      ? `${leaveReason} ${leaveDateWord} ${startDateText} থেকে ${endDateText} পর্যন্ত আমি প্রতিষ্ঠানে উপস্থিত থাকতে পারিনি।`
+      : `${leaveReason} ${leaveDateWord} ${startDateText}-এ আমি প্রতিষ্ঠানে উপস্থিত থাকতে পারিনি।`)
     : (multiple
-      ? `${leaveReason} আগামী ${startDateText} থেকে ${endDateText} পর্যন্ত আমার ছুটির প্রয়োজন।`
-      : `${leaveReason} আগামী ${startDateText}-এ আমার ছুটির প্রয়োজন।`);
+      ? `${leaveReason} ${leaveDateWord} ${startDateText} থেকে ${endDateText} পর্যন্ত আমার ছুটির প্রয়োজন।`
+      : `${leaveReason} ${leaveDateWord} ${startDateText}-এ আমার ছুটির প্রয়োজন।`);
   const dayCount = countLeaveCalendarDays(start, end);
   const leaveDuration = multiple ? `উক্ত ${new Intl.NumberFormat("bn-BD").format(dayCount)} দিনের` : "উক্ত দিনের";
   const designation = person.designation || person.role || "";
