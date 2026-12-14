@@ -272,7 +272,17 @@ export function renderResult(result, rank, options = {}) {
   printButton.addEventListener("click", () => {
     if (options.onPrint) return options.onPrint(card);
     document.querySelectorAll(".public-result-card").forEach((item) => item.classList.remove("print-target"));
-    card.classList.add("print-target");
+    let printRoot = document.getElementById("singleResultPrintRoot");
+    if (!printRoot) {
+      printRoot = document.createElement("div");
+      printRoot.id = "singleResultPrintRoot";
+      printRoot.setAttribute("aria-hidden", "true");
+      document.body.append(printRoot);
+    }
+    const printCard = card.cloneNode(true);
+    printCard.classList.add("print-target");
+    printCard.querySelector(".result-print-button")?.remove();
+    printRoot.replaceChildren(printCard);
     document.body.classList.add("print-single-result");
     window.print();
   });

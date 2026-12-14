@@ -69,6 +69,25 @@ service cloud.firestore {
       allow delete: if isAdmin() || (isAnonymousUser() && request.auth.uid == uid);
     }
 
+    // Chapter-based technical guides can be edited by their authoring teacher.
+    // Public visitors can read only published guides.
+    match /tradeGuides/{guideId} {
+      allow read: if isAdmin() || resource.data.published == true
+        || (hasTeacherSession() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isAdmin() || (hasTeacherSession()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.authorTeacherId == currentTeacherId());
+      allow update: if isAdmin() || (hasTeacherSession()
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.authorTeacherId == currentTeacherId()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.authorTeacherId == resource.data.authorTeacherId
+        && request.resource.data.authorName == resource.data.authorName);
+      allow delete: if isAdmin() || (hasTeacherSession()
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.authorTeacherId == currentTeacherId());
+    }
+
     // Class learning resources are public only after publication.
     match /classContents/{contentId} {
       allow read: if isAdmin() || resource.data.published == true

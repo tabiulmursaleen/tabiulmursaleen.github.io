@@ -6,6 +6,7 @@
   <title>শিক্ষক লগইন | তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ</title>
   <link rel="stylesheet" href="css/style.css?v=20261025-footer-edit22">
   <link rel="stylesheet" href="css/admin.css?v=20261122-page-mode1">
+  <link rel="stylesheet" href="css/trade-guides.css?v=20261214-firestore-guides1">
   <style>
     .teacher-question-page { padding: 24px 0 40px; background: #f4f7fb; min-height: 55vh; }
     .teacher-question-page ~ .footer .container { text-align:center; }
@@ -19,7 +20,7 @@
     .teacher-question-login button { width: 100%; margin-top: 7px; }
     .teacher-question-note { margin-top: 12px !important; font-size: .9rem; }
     .teacher-question-workspace { padding: 18px; border: 1px solid #d7e1ed; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px #183d630d; }
-    .teacher-portal-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:8px 0 16px; }
+    .teacher-portal-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:8px 0 16px; }
     .teacher-portal-choice { display:flex; min-height:104px; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:14px 10px; border:1px solid #d8e1ec; border-radius:13px; background:linear-gradient(145deg,#f7faff,#eef3f9); color:#183d63; font:inherit; cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease; }
     .teacher-portal-choice:hover,.teacher-portal-choice:focus-visible { border-color:#d2b963; background:linear-gradient(145deg,#fff8e7,#f4e9c7); box-shadow:0 7px 18px #183d631c; transform:translateY(-2px); }
     .teacher-portal-choice.is-active { border-color:#1d4b75; background:linear-gradient(145deg,#1e527f,#153b61); color:#fff; box-shadow:0 7px 18px #183d6326; }
@@ -151,6 +152,7 @@
                         <li><a href="textbooks.html">পাঠ্যবই</a></li>
                         <li><a href="holidays.html">ছুটির তালিকা</a></li>
                         <li><a href="class-content.html">ক্লাস কন্টেন্ট</a></li>
+                        <li><a href="trade-guides.html">কারিগরি গাইড</a></li>
                         <li><a href="downloads.html">ডাউনলোড</a></li>
                     </ul>
                 </li>
@@ -198,8 +200,14 @@
         <button type="button" class="teacher-portal-choice" data-teacher-tool="content"><span aria-hidden="true">📚</span><strong>ক্লাস কন্টেন্ট আপলোড</strong></button>
         <button type="button" class="teacher-portal-choice" data-teacher-tool="results"><span aria-hidden="true">📝</span><strong>পরীক্ষার ফলাফল ইনপুট</strong></button>
         <button type="button" class="teacher-portal-choice" data-teacher-tool="questions"><span aria-hidden="true">📄</span><strong>প্রশ্নপত্র প্রণয়ন</strong></button>
+        <button type="button" class="teacher-portal-choice" data-teacher-tool="guides"><span aria-hidden="true">📘</span><strong>কারিগরি গাইড</strong></button>
       </div>
       <p id="teacherPortalMessage" class="teacher-question-message" role="status" aria-live="polite"></p>
+
+      <section id="teacherGuidesPanel" class="teacher-tool-panel" hidden>
+        <h2>আমার কারিগরি গাইড</h2>
+        <div id="teacherTradeGuideEditor"></div>
+      </section>
 
       <section id="teacherContentPanel" class="teacher-tool-panel" hidden>
         <h2>ক্লাস কন্টেন্ট আপলোড</h2>

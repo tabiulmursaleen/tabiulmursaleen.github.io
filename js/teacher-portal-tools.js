@@ -3,13 +3,15 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { db } from "./firebase-config.js";
 import { academicClassCode, getAcademicSubjects } from "./academic-subjects.js";
+import { mountTradeGuideEditor } from "./trade-guide-editor.js";
 
 const $ = (id) => document.getElementById(id);
 const tools = [...document.querySelectorAll("[data-teacher-tool]")];
 const panels = {
   content: $("teacherContentPanel"),
   results: $("teacherResultsPanel"),
-  questions: $("teacherQuestionPanel")
+  questions: $("teacherQuestionPanel"),
+  guides: $("teacherGuidesPanel")
 };
 const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
 const bn = (value) => String(value ?? "").replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit]);
@@ -20,6 +22,7 @@ let contentItems = [];
 let resultDrafts = [];
 let roster = [];
 let currentRows = [];
+let tradeGuideEditor = null;
 
 function portalMessage(text, error = false) {
   const node = $("teacherPortalMessage");
@@ -50,6 +53,13 @@ tools.forEach((button) => button.addEventListener("click", async () => {
   if (selected === "content") await loadContents();
   if (selected === "results") await loadResultDrafts();
   if (selected === "questions") portalMessage("প্রশ্নপত্র তৈরি ও সংরক্ষণের অংশ প্রস্তুত।");
+  if (selected === "guides") {
+    tradeGuideEditor ||= mountTradeGuideEditor($("teacherTradeGuideEditor"), {
+      isAdmin: () => isAdmin,
+      getTeacher: () => teacher
+    });
+    await tradeGuideEditor?.load();
+  }
 }));
 
 function getTeacherContext() {

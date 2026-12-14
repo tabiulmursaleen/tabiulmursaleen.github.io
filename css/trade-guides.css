@@ -1,0 +1,45 @@
+.trade-guide-section{max-width:1080px;padding-top:24px;padding-bottom:44px}
+.trade-guide-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 auto 18px;max-width:720px;padding:16px;border:1px solid #d9e5ef;border-radius:14px;background:linear-gradient(135deg,#f5faff,#fffdf5)}
+.trade-guide-filters label{display:grid;gap:6px;color:#183d63;font-weight:700}
+.trade-guide-filters select{width:100%;min-height:44px;padding:8px 12px;border:1px solid #b8cbdc;border-radius:9px;background:#fffdf5;color:#173b5e;font:inherit}
+.trade-guide-filters select:disabled{background:#eef2f5;color:#778494}
+.trade-guide-result{max-width:900px;margin:0 auto}
+.trade-guide-empty,.trade-guide-card{padding:20px;border:1px solid #dce5ed;border-radius:14px;background:#fff;box-shadow:0 5px 18px #173b5e0d}
+.trade-guide-empty{text-align:center;color:#536579}
+.trade-guide-card h2{margin:0 0 6px;color:#183d63;font-size:24px}
+.trade-guide-meta{margin:0 0 14px;color:#60748a}
+.trade-guide-intro{margin:0 0 16px;line-height:1.75}
+.trade-guide-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border-radius:9px;background:#183d63;color:#fff;text-decoration:none;font-weight:700}
+.trade-guide-download:hover{background:#285780;color:#fff}
+.trade-guide-toc{margin:16px 0;padding:13px 16px;border:1px solid #dce5ed;border-radius:10px;background:#f5f9fc;color:#183d63}
+.trade-guide-toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px;margin:8px 0 0;padding-left:23px}
+.trade-guide-toc a{color:#214f78;text-decoration:underline;text-underline-offset:2px}
+.trade-guide-chapter{scroll-margin-top:18px;margin-top:18px;padding:15px 16px;border:1px solid #dce5ed;border-left:4px solid #2c6c9e;border-radius:10px;background:#f8fbfd}
+.trade-guide-chapter h3{margin:0 0 10px;color:#183d63;font-size:19px}
+.trade-guide-topic{margin-top:8px;padding:11px 12px;border:1px solid #e2eaf1;border-radius:8px;background:#fff}
+.trade-guide-topic-title{display:flex;align-items:baseline;gap:7px;margin:0;color:#243d55;font-size:17px;font-weight:600;line-height:1.6}
+.trade-guide-star{flex:none;color:#c38a16;font-size:19px}
+.trade-guide-group{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:999px;background:#e8f1f8;color:#365c7a;font-size:13px}
+.trade-guide-topic-content{margin:8px 0 0;line-height:1.75;white-space:pre-wrap;color:#37485b}
+.trade-guide-topic-image{display:block;max-width:min(100%,680px);max-height:420px;margin:10px auto 0;border-radius:8px;object-fit:contain}
+.trade-guide-no-topics{margin:0;color:#657184}
+.trade-guide-editor{margin-top:10px}
+.trade-guide-editor-toolbar{display:flex;justify-content:flex-end;margin:0 0 12px}
+.trade-guide-chapter-editor{display:grid;gap:12px;margin:14px 0}
+.trade-guide-chapter-editor-card{padding:14px;border:1px solid #cbd9e5;border-radius:11px;background:#f7fafd}
+.trade-guide-editor-row{display:flex;align-items:end;gap:8px}
+.trade-guide-editor-row>label{flex:1;min-width:0;display:grid;gap:5px;color:#183d63;font-weight:700}
+.trade-guide-editor-row input,.trade-guide-topic-editor input,.trade-guide-topic-editor textarea{box-sizing:border-box;width:100%;min-height:40px;padding:8px 10px;border:1px solid #bccbd9;border-radius:7px;background:#fffdf5;color:#253b50;font:inherit}
+.trade-guide-topic-editor textarea{resize:vertical}
+.trade-guide-topic-editor-list{display:grid;gap:9px;margin:11px 0}
+.trade-guide-topic-editor{min-width:0;margin:0;padding:11px;border:1px solid #dbe4ec;border-radius:9px;background:#fff}
+.trade-guide-topic-editor .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0}
+.trade-guide-topic-editor .form-grid label,.trade-guide-topic-editor>label:not(.check-label){display:grid;gap:5px;color:#183d63;font-weight:600}
+.trade-guide-image-preview{display:block;max-width:min(100%,360px);max-height:220px;margin:8px auto;border-radius:7px;object-fit:contain}
+.trade-guide-image-preview[hidden]{display:none}
+.trade-guide-topic-editor .check-label,.trade-guide-editor .check-label{display:flex;align-items:center;gap:7px;margin:9px 0;color:#183d63}
+.trade-guide-topic-editor .check-label input,.trade-guide-editor .check-label input{width:17px;min-width:17px;height:17px;min-height:17px;margin:0;accent-color:#183d63}
+.trade-guide-editor .management-form-actions{margin:12px 0}
+.trade-guide-editor .table-action{flex:none}
+@media(max-width:600px){.trade-guide-editor-toolbar{justify-content:stretch}.trade-guide-editor-toolbar button{width:100%}.trade-guide-editor-row{align-items:end}.trade-guide-topic-editor .form-grid{grid-template-columns:1fr}.trade-guide-chapter-editor-card{padding:10px}.trade-guide-topic-editor{padding:9px}}
+@media(max-width:600px){.trade-guide-section{padding-top:16px;padding-bottom:28px}.trade-guide-filters{grid-template-columns:1fr;gap:10px;padding:12px}.trade-guide-card,.trade-guide-empty{padding:15px}.trade-guide-card h2{font-size:21px}.trade-guide-toc ol{grid-template-columns:1fr}.trade-guide-chapter{padding:12px 13px}.trade-guide-topic{padding:10px}.trade-guide-topic-title{font-size:16px}}

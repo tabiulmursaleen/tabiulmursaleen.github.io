@@ -1766,6 +1766,7 @@ button:hover {
 }
 .dashboard-card[href="#people-management"] { --card-band: linear-gradient(120deg,#527c73,#31584f); }
 .dashboard-card[href="#class-content-management"] { --card-band: linear-gradient(120deg,#457a9b,#28516f); }
+.dashboard-card[href="#trade-guides-management"] { --card-band: linear-gradient(120deg,#397b73,#225b56); }
 .dashboard-card[href="#gallery-management"] { --card-band: linear-gradient(120deg,#8c6b9d,#5e4470); }
 @media (max-width: 800px) {
   .dashboard-container {

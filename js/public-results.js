@@ -109,6 +109,7 @@ meritForm.addEventListener("submit", async (event) => {
 window.addEventListener("afterprint", () => {
   document.body.classList.remove("print-single-result", "print-merit");
   document.querySelectorAll(".public-result-card").forEach((item) => item.classList.remove("print-target"));
+  document.getElementById("singleResultPrintRoot")?.replaceChildren();
 });
 
 if (form) form.addEventListener("submit", async (event) => {

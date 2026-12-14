@@ -374,6 +374,16 @@
             width: 100% !important; max-width: none !important; min-height: 0 !important;
             margin: 0 !important; padding: 0 !important;
           }
+          body.print-single-result #publicResultList > .public-result-card:not(.print-target) {
+            display: none !important;
+          }
+          body.print-single-result #publicResultList > .public-result-card.print-target {
+            display: block !important;
+            break-before: auto !important;
+            break-after: auto !important;
+            page-break-before: auto !important;
+            page-break-after: auto !important;
+          }
           body.print-single-result *, body.print-merit * { visibility: hidden !important; }
           body.print-single-result .public-results-content,
           body.print-single-result #publicResultsProtected,
@@ -471,6 +481,37 @@
           body.print-merit .merit-table th,
           body.print-merit .merit-table td { background: transparent !important; }
         }
+        #singleResultPrintRoot{display:none}
+        @media print{
+          body.print-single-result{
+            display:block!important;page:single-result-print!important;box-sizing:border-box!important;
+            width:194mm!important;height:281mm!important;min-height:0!important;max-height:281mm!important;
+            margin:0!important;padding:0!important;overflow:hidden!important;
+            break-after:avoid-page!important;page-break-after:avoid!important;
+          }
+          body.print-single-result > :not(#singleResultPrintRoot){display:none!important}
+          body.print-single-result #singleResultPrintRoot{
+            display:block!important;position:relative!important;inset:auto!important;
+            width:100%!important;max-width:100%!important;height:281mm!important;min-height:0!important;max-height:281mm!important;
+            margin:0!important;padding:0!important;overflow:hidden!important;visibility:visible!important;
+            break-inside:avoid-page!important;page-break-inside:avoid!important;
+          }
+          body.print-single-result #singleResultPrintRoot,
+          body.print-single-result #singleResultPrintRoot *{visibility:visible!important}
+          body.print-single-result #singleResultPrintRoot .public-result-card.print-target{
+            display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;
+            width:100%!important;height:281mm!important;min-height:0!important;max-height:281mm!important;
+            margin:0!important;padding:2mm!important;overflow:hidden!important;isolation:isolate;
+            break-inside:avoid-page!important;page-break-inside:avoid!important;break-before:auto!important;break-after:avoid-page!important;
+            page-break-before:auto!important;page-break-after:auto!important;
+          }
+          body.print-single-result #singleResultPrintRoot .result-print-watermark{
+            position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+            width:130mm!important;height:130mm!important;max-width:82%!important;max-height:82%!important;
+            transform:translate(-50%,-50%)!important;opacity:.065!important;
+          }
+          body.print-single-result #singleResultPrintRoot .result-signatures{margin-top:6mm!important}
+        }
     </style>
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
@@ -547,6 +588,7 @@
                         <li><a href="textbooks.html">পাঠ্যবই</a></li>
                         <li><a href="holidays.html">ছুটির তালিকা</a></li>
                         <li><a href="class-content.html">ক্লাস কন্টেন্ট</a></li>
+                        <li><a href="trade-guides.html">কারিগরি গাইড</a></li>
                         <li><a href="downloads.html">ডাউনলোড</a></li>
                     </ul>
                 </li>
