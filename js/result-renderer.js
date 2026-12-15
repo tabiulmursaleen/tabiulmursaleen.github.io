@@ -1,5 +1,6 @@
 export const number = (value) => new Intl.NumberFormat('bn-BD', { maximumFractionDigits: 2 }).format(value || 0);
 const bengaliDigits = (value) => String(value ?? "").replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+const combinedPassLabel = (subject) => `দুই পত্র মিলে ${number(subject.combinedPassMark)}`;
 export const yearNumber = (value) => bengaliDigits(String(value ?? "0").replace(/[\s,٬]/g, ""));
 
 function meritClassLabel(value) {
@@ -218,7 +219,8 @@ export function renderResult(result, rank, options = {}) {
       const components = new Map((subject.components || []).map((component) => [component.key, component]));
       ["objective", "composition", "practical"].forEach((key) => {
         const component = components.get(key);
-        const groupPassText = subject.passGroup && subject.groupPassDisplayKey === key ? "দুই পত্র মিলে " + number(subject.combinedPassMark) : "";
+        const groupPassDisplayKey = subject.components?.[0]?.key || subject.groupPassDisplayKey;
+        const groupPassText = subject.passGroup && groupPassDisplayKey === key ? combinedPassLabel(subject) : "";
         addCell(row, "td", groupPassText || (component?.passMarks == null ? "" : number(component.passMarks)));
         if (!component) addCell(row, "td", "");
         else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(component.marks), component.marks, component.passMarks, subjectAbsent, Boolean(subject.passGroup && subject.groupPassed === false));
@@ -231,7 +233,7 @@ export function renderResult(result, rank, options = {}) {
         if (!theoryActive) addCell(row, "td", "");
         else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(subject.theoryMarks), subject.theoryMarks, subject.theoryPassMarks ?? subject.passMarks, subjectAbsent);
       }
-      if (showTheoryPass) addCell(row, "td", Number(subject.theoryFullMarks) <= 0 || (subject.theoryPassMarks == null && subject.passMarks == null) ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
+      if (showTheoryPass) addCell(row, "td", subject.passGroup ? combinedPassLabel(subject) : Number(subject.theoryFullMarks) <= 0 || (subject.theoryPassMarks == null && subject.passMarks == null) ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
       const practicalActive = Number(subject.practicalFullMarks) > 0;
       addCell(row, "td", practicalActive ? number(subject.practicalFullMarks) : "");
       if (!practicalActive) addCell(row, "td", "");
@@ -243,7 +245,7 @@ export function renderResult(result, rank, options = {}) {
     } else {
       addCell(row, "td", number(subject.fullMarks));
       addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(subject.marks), subject.marks, subject.theoryPassMarks ?? subject.passMarks, subjectAbsent);
-      if (showTheoryPass) addCell(row, "td", subject.theoryPassMarks == null && subject.passMarks == null ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
+      if (showTheoryPass) addCell(row, "td", subject.passGroup ? combinedPassLabel(subject) : subject.theoryPassMarks == null && subject.passMarks == null ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
     }
   });
   const tableWrap = document.createElement("div");

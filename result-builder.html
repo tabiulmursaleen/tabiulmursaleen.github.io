@@ -262,5 +262,35 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script type="module" src="js/result-builder.js"></script>
   <style>@media print{body.print-builder-one #builderIndividuals .output-card:not(.print-target){display:none!important}body.print-builder-single #builderIndividuals .output-card{display:flex!important;flex-direction:column!important;min-height:281mm!important;box-sizing:border-box!important;padding:6.5mm!important}body.print-builder-single #builderIndividuals .output-card .result-signatures{margin-top:auto!important;padding-top:12mm!important;break-inside:avoid!important;page-break-inside:avoid!important}}</style>
+  <style>
+    .result-output .public-result-card h2{font-size:23px!important}
+    .result-output .result-institution-heading h1{font-size:25px!important}
+    .result-output .result-institution-heading p{font-size:15px!important}
+    .result-output .result-student-name{font-size:21px!important}
+    .result-output .public-result-meta span{font-size:15px!important}
+    .result-output .public-result-table th,.result-output .public-result-table td,.result-output .merit-table th,.result-output .merit-table td{font-size:17px!important}
+    .result-output .public-result-table th.score-subhead{font-size:14px!important}
+    .result-output .merit-list-card>h2{font-size:19px!important}
+    .result-output .merit-list-card .merit-pass-rate{font-size:16px!important}
+    @media(max-width:760px){.result-output .public-result-table th,.result-output .public-result-table td,.result-output .merit-table th,.result-output .merit-table td{font-size:16px!important}.result-output .student-result-card .result-institution-heading h1{font-size:21px!important}.result-output .student-result-card .result-institution-heading p{font-size:13px!important}.result-output .student-result-card>h2{font-size:19px!important}.result-output .result-student-name{font-size:19px!important}.result-output .public-result-meta span{font-size:14px!important}.result-output .merit-list-card .merit-pass-rate{font-size:15px!important}}
+    @media print{
+      body.print-builder-single .result-output .result-institution-heading h1,body.print-builder-merit .result-output .result-institution-heading h1{font-size:20pt!important;white-space:nowrap!important;letter-spacing:-.2pt}
+      body.print-builder-single .result-output .result-institution-heading p,body.print-builder-merit .result-output .result-institution-heading p{font-size:13pt!important}
+      body.print-builder-single .result-output .public-result-card h2,body.print-builder-merit .result-output .public-result-card h2{font-size:16pt!important}
+      body.print-builder-single .result-output .public-result-table th,body.print-builder-single .result-output .public-result-table td{font-size:10.5pt!important}
+      body.print-builder-single .result-output .student-result-card .result-student-name{font-size:16pt!important}
+      body.print-builder-single .result-output .student-result-card .public-result-meta span{font-size:13pt!important}
+      body.print-builder-single .result-output .student-result-card .result-merit-rank,body.print-builder-single .result-output .student-result-card .public-result-total{font-size:13pt!important}
+      body.print-builder-single .result-output .student-result-card .result-signatures div{font-size:11pt!important}
+      body.print-builder-merit .result-output .merit-list-card .result-institution-heading h1{font-size:20pt!important;white-space:nowrap!important;letter-spacing:-.2pt}
+      body.print-builder-single .result-output .student-result-card .result-institution-brand,body.print-builder-merit .result-output .merit-list-card .result-institution-brand{grid-template-columns:12mm minmax(0,1fr) 12mm!important;gap:1mm!important}
+      body.print-builder-single .result-output .student-result-card .result-institution-logo,body.print-builder-merit .result-output .merit-list-card .result-institution-logo{width:12mm!important;height:12mm!important}
+      body.print-builder-single .result-output .student-result-card .result-institution-logo-balance,body.print-builder-merit .result-output .merit-list-card .result-institution-logo-balance{width:12mm!important}
+      body.print-builder-merit .result-output .merit-list-card .result-institution-heading p{font-size:13pt!important}
+      body.print-builder-merit .result-output .merit-list-card>h2{font-size:15pt!important}
+      body.print-builder-merit .result-output .merit-table th,body.print-builder-merit .result-output .merit-table td{font-size:8.5pt!important}
+      body.print-builder-merit .result-output .merit-pass-rate{font-size:14pt!important}
+    }
+  </style>
 </body>
 </html>

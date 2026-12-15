@@ -451,8 +451,7 @@ function buildRecords() {
       const pairedSubjects = passGroup ? state.subjects.filter((item) => combinedPassGroup(className, item.name) === passGroup) : [];
       const groupScore = passGroup ? pairedSubjects.reduce((sum, item) => sum + enabledComponents(item).reduce((part, component) => part + Number(student.marks?.[item.id + ":" + component.key] || 0), 0), 0) : 0;
       const groupPassed = passGroup ? groupScore >= Number(state.combinedPassMarks?.[passGroup]) : null;
-      const firstGroupedSubject = passGroup ? state.subjects.find((item) => combinedPassGroup(className, item.name) === passGroup) : null;
-      const groupPassDisplayKey = firstGroupedSubject?.id === subject.id ? components[0]?.key : "";
+      const groupPassDisplayKey = passGroup ? components[0]?.key : "";
       return { name: subject.name.trim(), code: subject.code.trim(), components, fullMarks, marks, absent: false, passGroup, combinedPassMark: passGroup ? Number(state.combinedPassMarks[passGroup]) : null, groupPassed, groupPassDisplayKey };
     });
     const totalMarks = subjects.reduce((sum, subject) => sum + subject.marks, 0);
