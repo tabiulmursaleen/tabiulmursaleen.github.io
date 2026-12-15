@@ -486,7 +486,9 @@ function parseResultWorkbook(workbook) {
   const subjectSheet = workbook.Sheets['বিষয়'];
   const studentSheet = workbook.Sheets['শিক্ষার্থী'];
   const marksSheet = workbook.Sheets['নম্বর'];
-  if (!metaSheet || !subjectSheet || !studentSheet || !marksSheet) throw new Error('Excel ফাইলে “পরীক্ষা”, “শিক্ষার্থী”, “বিষয়” ও “নম্বর” নামে চারটি ট্যাব থাকতে হবে। নির্দিষ্ট ফরম্যাট ডাউনলোড করে পূরণ করুন।');
+  const separateMarksSheet = Boolean(marksSheet);
+  const scoreSheet = marksSheet || studentSheet;
+  if (!metaSheet || !subjectSheet || !studentSheet) throw new Error('Excel ফাইলে “পরীক্ষা”, “শিক্ষার্থী” ও “বিষয়” ট্যাব থাকতে হবে। নির্দিষ্ট ফরম্যাট ডাউনলোড করে পূরণ করুন।');
   const selectedInstitution = workbookCellText(metaSheet, 'C5');
   const exam = workbookCellText(metaSheet, 'C6').replace(/\s*পরীক্ষা\s*$/, '').trim();
   const year = englishDigits(workbookCellText(metaSheet, 'C7'));
@@ -537,8 +539,8 @@ function parseResultWorkbook(workbook) {
   for (let row = 6; row < 206; row++) {
     const roll = workbookCellAt(studentSheet, row, 1);
     const name = workbookCellAt(studentSheet, row, 2);
-    const studentDivisionTrade = workbookCellAt(studentSheet, row, 3) || divisionTrade;
-    const scoreCells = Array.from({ length: 24 * 3 }, (_, index) => workbookCellAt(marksSheet, row, 4 + index));
+    const studentDivisionTrade = (separateMarksSheet ? workbookCellAt(studentSheet, row, 3) : '') || divisionTrade;
+    const scoreCells = Array.from({ length: 24 * 3 }, (_, index) => workbookCellAt(scoreSheet, row, (separateMarksSheet ? 4 : 3) + index));
     if (!roll && !name && !studentDivisionTrade && !scoreCells.some(Boolean)) continue;
     if (!roll || !name) throw new Error('শিক্ষার্থী শিটের ' + (row - 5) + ' নম্বর সারিতে রোল ও ইংরেজি নাম দুটোই দিন।');
     if (!['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(className) && !studentDivisionTrade) throw new Error('শিক্ষার্থী শিটের ' + (row - 5) + ' নম্বর সারিতে বিভাগ / ট্রেড দিন।');
@@ -594,11 +596,13 @@ async function importExcelResults() {
       const records = buildRecords();
       renderOutputs(records);
       setStatus(new Intl.NumberFormat('bn-BD').format(records.length) + ' জন শিক্ষার্থীর Excel তথ্য থেকে একক ফলাফল ও মেধাতালিকা তৈরি হয়েছে। হাতে-ইনপুট খসড়া অপরিবর্তিত আছে।', 'success');
+      $('builderResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } finally {
       restoreManualMetadata(previousState);
     }
   } catch (error) {
     setStatus(error.message || 'Excel ফাইলটি পড়া যায়নি। নির্দিষ্ট টেমপ্লেট ব্যবহার করে আবার চেষ্টা করুন।', 'error');
+    statusNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } finally {
     button.disabled = false;
   }
