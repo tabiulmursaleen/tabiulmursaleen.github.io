@@ -433,6 +433,9 @@ function buildRecords() {
   const namedStudents = state.students.filter((student) => student.name.trim());
   const records = namedStudents.map((student) => {
     if (!student.roll.trim()) throw new Error(`${student.name}: রোল নম্বর লিখুন।`);
+    const studentDivisionTrade = String(student.divisionTrade || divisionTrade).trim();
+    const studentIsTrade = tradeOptions.has(studentDivisionTrade);
+    if (['নবম', 'দশম', 'একাদশ'].includes(className) && !studentDivisionTrade) throw new Error(`${student.roll} রোল · ${student.name}: বিভাগ / ট্রেড দিন।`);
     const subjects = state.subjects.map((subject) => {
       const components = enabledComponents(subject).map((component) => {
         const raw = student.marks?.[`${subject.id}:${component.key}`];
@@ -456,7 +459,7 @@ function buildRecords() {
     const fullMarks = subjects.reduce((sum, subject) => sum + subject.fullMarks, 0);
     const passedSubjectCount = studentPassedSubjectCount(student, className);
     return {
-      institution, exam, year, className, divisionTrade, branch: isTrade ? "" : divisionTrade, trade: isTrade ? divisionTrade : "",
+      institution, exam, year, className, divisionTrade: studentDivisionTrade, branch: studentIsTrade ? "" : studentDivisionTrade, trade: studentIsTrade ? studentDivisionTrade : "",
       studentName: student.name.trim(), roll: student.roll.trim(), studentCode: "", boardRoll: "", subjects,
       totalMarks, fullMarks, percentage: fullMarks ? Math.round(totalMarks / fullMarks * 10000) / 100 : 0,
       passedSubjectCount,
@@ -483,7 +486,8 @@ function parseResultWorkbook(workbook) {
   const metaSheet = workbook.Sheets['পরীক্ষা'];
   const subjectSheet = workbook.Sheets['বিষয়'];
   const studentSheet = workbook.Sheets['শিক্ষার্থী'];
-  if (!metaSheet || !subjectSheet || !studentSheet) throw new Error('Excel ফাইলে “পরীক্ষা”, “বিষয়” ও “শিক্ষার্থী” নামে তিনটি শিট থাকতে হবে। নির্দিষ্ট ফরম্যাট ডাউনলোড করে পূরণ করুন।');
+  const marksSheet = workbook.Sheets['নম্বর'];
+  if (!metaSheet || !subjectSheet || !studentSheet || !marksSheet) throw new Error('Excel ফাইলে “পরীক্ষা”, “শিক্ষার্থী”, “বিষয়” ও “নম্বর” নামে চারটি ট্যাব থাকতে হবে। নির্দিষ্ট ফরম্যাট ডাউনলোড করে পূরণ করুন।');
   const selectedInstitution = workbookCellText(metaSheet, 'C5');
   const exam = workbookCellText(metaSheet, 'C6').replace(/\s*পরীক্ষা\s*$/, '').trim();
   const year = englishDigits(workbookCellText(metaSheet, 'C7'));
@@ -503,7 +507,6 @@ function parseResultWorkbook(workbook) {
   if (!exam || !['প্রাক নির্বাচনী', 'নির্বাচনী', 'বার্ষিক'].includes(exam)) throw new Error('পরীক্ষার নাম ড্রপডাউন থেকে নির্বাচন করুন।');
   if (!['2026', '2027', '2028'].includes(year)) throw new Error('২০২৬, ২০২৭ বা ২০২৮ সালের মধ্যে একটি নির্বাচন করুন।');
   if (!['ষষ্ঠ', 'সপ্তম', 'অষ্টম', 'নবম', 'দশম', 'একাদশ'].includes(className)) throw new Error('শ্রেণি ড্রপডাউন থেকে নির্বাচন করুন।');
-  if (!['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(className) && !divisionTrade) throw new Error('নবম থেকে একাদশ শ্রেণির জন্য বিভাগ / ট্রেড নির্বাচন করুন।');
   const componentsMeta = [
     { key: 'objective', name: 'নৈর্ব্যক্তিক' },
     { key: 'composition', name: 'রচনা' },
@@ -535,9 +538,11 @@ function parseResultWorkbook(workbook) {
   for (let row = 6; row < 206; row++) {
     const roll = workbookCellAt(studentSheet, row, 1);
     const name = workbookCellAt(studentSheet, row, 2);
-    const scoreCells = Array.from({ length: 24 * 3 }, (_, index) => workbookCellAt(studentSheet, row, 3 + index));
-    if (!roll && !name && !scoreCells.some(Boolean)) continue;
+    const studentDivisionTrade = workbookCellAt(studentSheet, row, 3) || divisionTrade;
+    const scoreCells = Array.from({ length: 24 * 3 }, (_, index) => workbookCellAt(marksSheet, row, 4 + index));
+    if (!roll && !name && !studentDivisionTrade && !scoreCells.some(Boolean)) continue;
     if (!roll || !name) throw new Error('শিক্ষার্থী শিটের ' + (row - 5) + ' নম্বর সারিতে রোল ও ইংরেজি নাম দুটোই দিন।');
+    if (!['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(className) && !studentDivisionTrade) throw new Error('শিক্ষার্থী শিটের ' + (row - 5) + ' নম্বর সারিতে বিভাগ / ট্রেড দিন।');
     if (seenRolls.has(roll)) throw new Error('শিক্ষার্থী শিটে ' + roll + ' রোলটি একাধিকবার আছে।');
     seenRolls.add(roll);
     const marks = {};
@@ -551,7 +556,7 @@ function parseResultWorkbook(workbook) {
         marks[subjects[slot].id + ':' + component.key] = englishDigits(raw);
       }
     }
-    students.push({ id: makeId(), roll, name, marks });
+    students.push({ id: makeId(), roll, name, divisionTrade: studentDivisionTrade, marks });
   }
   if (!students.length) throw new Error('শিক্ষার্থী শিটে অন্তত একজনের রোল, নাম ও নম্বর দিন।');
   const tradeOptions = new Set(['অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস', 'আইটি সাপোর্ট এন্ড আইওটি বেসিকস', 'জেনারেল মেকানিক্স', 'জেনারেল ইলেকট্রনিক্স', 'বিল্ডিং মেইনটেন্যান্স']);
