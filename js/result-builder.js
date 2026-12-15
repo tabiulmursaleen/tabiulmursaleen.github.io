@@ -29,7 +29,7 @@ const newSubject = () => ({
 const newStudent = () => ({ id: makeId(), roll: "", name: "", marks: {} });
 const defaultState = () => ({
   institution: { name: "", address: "", eiin: "", logoUrl: "" },
-  exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "", divisionTrade: "", classTeacherName: "",
+  exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "", divisionTrade: "", classTeacherName: "", showHighestMarks: false,
   subjects: [], combinedPassMarks: { bangla: "", english: "" }, students: [newStudent()]
 });
 
@@ -114,6 +114,7 @@ function syncMetadataToForm() {
   $("className").value = state.className || "";
   $("divisionTrade").value = state.divisionTrade || "";
   $("classTeacherName").value = state.classTeacherName || "";
+  $("showHighestMarks").checked = state.showHighestMarks === true;
   updateDivisionTradeField();
 }
 
@@ -461,7 +462,7 @@ function buildRecords() {
     const fullMarks = subjects.reduce((sum, subject) => sum + subject.fullMarks, 0);
     const passedSubjectCount = studentPassedSubjectCount(student, className);
     return {
-      institution, exam, year, className, classTeacherName: $("classTeacherName").value.trim(), divisionTrade: studentDivisionTrade, branch: studentIsTrade ? "" : studentDivisionTrade, trade: studentIsTrade ? studentDivisionTrade : "",
+      institution, exam, year, className, classTeacherName: $("classTeacherName").value.trim(), showHighestMarks: $("showHighestMarks").checked, divisionTrade: studentDivisionTrade, branch: studentIsTrade ? "" : studentDivisionTrade, trade: studentIsTrade ? studentDivisionTrade : "",
       studentName: student.name.trim(), roll: student.roll.trim(), studentCode: "", boardRoll: "", subjects,
       totalMarks, fullMarks, percentage: fullMarks ? Math.round(totalMarks / fullMarks * 10000) / 100 : 0,
       passedSubjectCount,
@@ -637,6 +638,7 @@ function syncAcademicFields() {
   state.year = $("examYear").value;
   state.className = $("className").value;
   state.classTeacherName = $("classTeacherName").value.trim();
+  state.showHighestMarks = $("showHighestMarks").checked;
   state.divisionTrade = $("divisionTrade").value;
   const tradeOptions = new Set(["অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"]);
   state.trade = tradeOptions.has(state.divisionTrade) ? state.divisionTrade : "";
@@ -653,6 +655,7 @@ $("className").addEventListener("change", () => {
 });
 $("divisionTrade").addEventListener("change", syncAcademicFields);
 $("classTeacherName").addEventListener("input", syncAcademicFields);
+$("showHighestMarks").addEventListener("change", syncAcademicFields);
 $("examYear").addEventListener("change", syncAcademicFields);
 
 $("institutionPreset").addEventListener("change", () => {

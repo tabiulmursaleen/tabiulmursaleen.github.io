@@ -109,6 +109,7 @@ export function renderResult(result, rank, options = {}) {
   const displayFields = result.displayFields || {};
   const resultSubjects = result.subjects || [];
   const hasComponentScores = resultSubjects.some((subject) => Array.isArray(subject.components));
+  const showHighestMarks = result.showHighestMarks === true || options.showHighestMarks === true;
   const passNumberFor = (subject, component) => component === "theory"
     ? (subject.theoryPassMarks ?? subject.passMarks)
     : subject.practicalPassMarks;
@@ -175,7 +176,7 @@ export function renderResult(result, rank, options = {}) {
   }
 
   const table = document.createElement("table");
-  table.className = `public-result-table${hasComponentScores ? " component-score-table" : ""}`;
+  table.className = `public-result-table${hasComponentScores ? ` component-score-table${showHighestMarks ? " component-score-table-maximum" : ""}` : ""}`;
   const thead = table.createTHead();
   const header = thead.insertRow();
   const subjects = result.subjects || [];
@@ -195,9 +196,9 @@ export function renderResult(result, rank, options = {}) {
       { key: "practical", label: "ব্যবহারিক" }
     ].forEach((group) => {
       const groupHead = addCell(header, "th", group.label);
-      groupHead.colSpan = 4;
+      groupHead.colSpan = showHighestMarks ? 4 : 3;
       groupHead.className = `score-group score-group-${group.key}`;
-      ["পাশ", "প্রাপ্ত", "সর্বোচ্চ", "পূর্ণমান"].forEach((label) => {
+      ["পাশ", "প্রাপ্ত", ...(showHighestMarks ? ["সর্বোচ্চ"] : []), "পূর্ণমান"].forEach((label) => {
         const subHead = addCell(componentRow, "th", label);
         subHead.className = `score-subhead score-subhead-${group.key}`;
       });
@@ -230,12 +231,12 @@ export function renderResult(result, rank, options = {}) {
         addCell(row, "td", subject.passGroup || component?.passMarks == null ? "" : number(component.passMarks));
         if (!component) {
           addCell(row, "td", "");
-          addCell(row, "td", "");
+          if (showHighestMarks) addCell(row, "td", "");
           addCell(row, "td", "");
         } else {
           addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(component.marks), component.marks, component.passMarks, subjectAbsent, Boolean(subject.passGroup && subject.groupPassed === false));
           const highest = options.highestMarks?.[`${subject.name || ""}|${subject.code || ""}|${key}`];
-          addCell(row, "td", highest == null ? "" : number(highest));
+          if (showHighestMarks) addCell(row, "td", highest == null ? "" : number(highest));
           addCell(row, "td", number(component.fullMarks));
         }
       });
@@ -266,7 +267,7 @@ export function renderResult(result, rank, options = {}) {
   const scoreOrZero = (value, absent) => absent ? 0 : (Number(value) || 0);
   const totalRow = table.createTFoot().insertRow();
   totalRow.className = "result-total-row";
-  addCell(totalRow, "td", "মোট");
+  addCell(totalRow, "td", "সর্বমোট নম্বর");
   if (hasComponentScores) {
     ["objective", "composition", "practical"].forEach((key) => {
       addCell(totalRow, "td", "");
@@ -274,7 +275,7 @@ export function renderResult(result, rank, options = {}) {
         const component = (subject.components || []).find((item) => item.key === key);
         return component ? scoreOrZero(component.marks, result.absent === true || subject.absent === true) : 0;
       })));
-      addCell(totalRow, "td", "");
+      if (showHighestMarks) addCell(totalRow, "td", "");
       addCell(totalRow, "td", "");
     });
     addCell(totalRow, "td", number(sumMarks((subject) => scoreOrZero(componentScoreTotal(subject), result.absent === true || subject.absent === true))));
