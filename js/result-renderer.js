@@ -1,15 +1,12 @@
 export const number = (value) => new Intl.NumberFormat('bn-BD', { maximumFractionDigits: 2 }).format(value || 0);
 const bengaliDigits = (value) => String(value ?? "").replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
-const combinedPassLabel = (subject) => `দুই পত্র মিলে ${number(subject.combinedPassMark)}`;
 export const yearNumber = (value) => bengaliDigits(String(value ?? "0").replace(/[\s,٬]/g, ""));
 
 function meritClassLabel(value) {
-  const label = bengaliDigits(value || "").trim();
-  if (/শ্রেণীর$/.test(label)) return label;
-  if (/শ্রেণি$/.test(label)) return label.replace(/শ্রেণি$/, "শ্রেণীর");
-  if (/শ্রেণী$/.test(label)) return label.replace(/শ্রেণী$/, "শ্রেণীর");
-  if (/শ্রেণির$/.test(label)) return label.replace(/শ্রেণির$/, "শ্রেণীর");
-  return `${label} শ্রেণীর`.trim();
+  const label = bengaliDigits(value || "").trim().replace(/শ্রেণী|শ্রেনী/g, "শ্রেণি");
+  if (/শ্রেণির$/.test(label)) return label;
+  if (/শ্রেণি$/.test(label)) return label.replace(/শ্রেণি$/, "শ্রেণির");
+  return `${label} শ্রেণির`.trim();
 }
 
 
@@ -23,6 +20,17 @@ function addCell(row, tag, text) {
   cell.textContent = text == null ? "—" : String(text);
   row.append(cell);
   return cell;
+}
+
+function createResultStat(label, value) {
+  const item = document.createElement("span");
+  item.className = "result-stat";
+  const title = document.createElement("small");
+  title.textContent = label;
+  const amount = document.createElement("strong");
+  amount.textContent = value == null ? "—" : String(value);
+  item.append(title, amount);
+  return item;
 }
 
 function addMarkCell(row, text, mark, passMark, absent = false, forceFail = false) {
@@ -91,9 +99,13 @@ export function renderResult(result, rank, options = {}) {
 
   const metadata = document.createElement("p");
   metadata.className = "public-result-meta";
+  const studentIdentity = document.createElement("p");
+  studentIdentity.className = "result-student-identity";
   const studentName = document.createElement("p");
   studentName.className = "result-student-name";
   studentName.textContent = bengaliDigits(result.studentName || "");
+  const performance = document.createElement("div");
+  performance.className = "result-performance";
   const displayFields = result.displayFields || {};
   const resultSubjects = result.subjects || [];
   const hasComponentScores = resultSubjects.some((subject) => Array.isArray(subject.components));
@@ -126,35 +138,35 @@ export function renderResult(result, rank, options = {}) {
     ? resultSubjects.length
     : resultSubjects.filter((subject) => subject.absent === true).length;
   const identityParts = [
-    ["আইডি", result.studentCode, displayFields.studentId !== false],
-    ["বোর্ড রোল", result.boardRoll, displayFields.boardRoll !== false],
     ["ক্লাস রোল", result.roll, displayFields.classRoll !== false],
-    ["শাখা", result.branch, displayFields.branch !== false],
     ["শ্রেণি", result.className, displayFields.className !== false],
+    ["শাখা", result.branch, displayFields.branch !== false],
     ["ট্রেড", result.trade, displayFields.trade !== false],
-    ["বিভাগ / ট্রেড", result.divisionTrade, displayFields.divisionTrade === true]
+    ["বিভাগ / ট্রেড", result.divisionTrade, displayFields.divisionTrade === true],
+    ["বোর্ড রোল", result.boardRoll, displayFields.boardRoll !== false],
+    ["আইডি", result.studentCode, displayFields.studentId !== false]
   ].filter(([, value, enabled]) => enabled && value != null && value !== "");
   identityParts.forEach(([label, value]) => {
     const item = document.createElement("span");
+    item.className = "result-identity-chip";
     item.textContent = `${label}: ${bengaliDigits(value)}`;
-    metadata.append(item);
+    if (label === "ক্লাস রোল" || label === "শ্রেণি") studentIdentity.append(item);
+    else metadata.append(item);
   });
-  if (displayFields.failSubjectCount !== false) {
-    const item = document.createElement("span");
-    item.textContent = `ফেল বিষয়: ${subjectsWithPassNumber.length ? number(failedSubjectCount) : "পাশ নম্বর দেওয়া নেই"}`;
-    metadata.append(item);
+  if (displayFields.meritRank !== false) {
+    const rankSuffix = ({ 1: "ম", 2: "য়", 3: "য়", 4: "র্থ" })[rank] || "তম";
+    performance.append(createResultStat("মেধাতালিকায় অবস্থান", `${number(rank)}${rankSuffix} স্থান`));
   }
-  if (displayFields.passedSubjectCount === true) {
-    const item = document.createElement("span");
-    item.textContent = `কৃতকার্য বিষয়: ${number(result.passedSubjectCount != null ? result.passedSubjectCount : Math.max(0, subjectUnitCount(resultSubjects) - failedSubjectCount - absentSubjectCount))}`;
-    metadata.append(item);
+  performance.append(createResultStat("শতকরা প্রাপ্ত নম্বর", `${number(result.percentage)}%`));
+  performance.append(createResultStat("মোট প্রাপ্ত নম্বর", number(result.totalMarks)));
+  performance.append(createResultStat("১ম স্থান অধিকারীর\nমোট প্রাপ্ত নম্বর", number(options.highestTotalMarks ?? result.totalMarks)));
+  if (displayFields.failSubjectCount !== false) {
+    performance.append(createResultStat("ফেল বিষয়", subjectsWithPassNumber.length ? number(failedSubjectCount) : "পাশ নম্বর দেওয়া নেই"));
   }
   if (displayFields.absentSubjectCount !== false) {
-    const item = document.createElement("span");
-    item.textContent = `অনুপস্থিত বিষয়: ${number(absentSubjectCount)}`;
-    metadata.append(item);
+    performance.append(createResultStat("অনুপস্থিত বিষয়", number(absentSubjectCount)));
   }
-  card.append(studentName, metadata);
+  card.append(studentName, studentIdentity, performance, metadata);
   if (result.absent === true) {
     const absentBadge = document.createElement("p");
     absentBadge.className = "result-absent-badge";
@@ -162,16 +174,8 @@ export function renderResult(result, rank, options = {}) {
     card.append(absentBadge);
   }
 
-  if (displayFields.meritRank !== false) {
-    const rankBadge = document.createElement("p");
-    rankBadge.className = "result-merit-rank";
-    const rankSuffix = ({ 1: "ম", 2: "য়", 3: "য়", 4: "র্থ" })[rank] || "তম";
-    rankBadge.textContent = `🏅 মেধাতালিকায় ${number(rank)}${rankSuffix} স্থান`;
-    card.append(rankBadge);
-  }
-
   const table = document.createElement("table");
-  table.className = "public-result-table";
+  table.className = `public-result-table${hasComponentScores ? " component-score-table" : ""}`;
   const thead = table.createTHead();
   const header = thead.insertRow();
   const subjects = result.subjects || [];
@@ -187,30 +191,34 @@ export function renderResult(result, rank, options = {}) {
     const componentRow = thead.insertRow();
     [
       { key: "objective", label: "নৈর্ব্যক্তিক" },
-      { key: "composition", label: "রচনা" },
+      { key: "composition", label: "রচনামূলক" },
       { key: "practical", label: "ব্যবহারিক" }
     ].forEach((group) => {
       const groupHead = addCell(header, "th", group.label);
-      groupHead.colSpan = 3;
+      groupHead.colSpan = 4;
       groupHead.className = `score-group score-group-${group.key}`;
-      ["পাশ", "প্রাপ্ত", "পূর্ণমান"].forEach((label) => {
+      ["পাশ", "প্রাপ্ত", "সর্বোচ্চ", "পূর্ণমান"].forEach((label) => {
         const subHead = addCell(componentRow, "th", label);
         subHead.className = `score-subhead score-subhead-${group.key}`;
       });
     });
+    const totalHead = addCell(header, "th", "মোট প্রাপ্ত");
+    totalHead.rowSpan = 2;
+    totalHead.className = "score-group-total";
   } else if (showPractical) {
     headers.push("বিষয়");
-    if (hasTheory) headers.push("তাত্ত্বিক পূর্ণমান", "তাত্ত্বিক নম্বর");
+    if (hasTheory) headers.push("তাত্ত্বিক প্রাপ্ত নম্বর", "তাত্ত্বিক সর্বোচ্চ নম্বর");
     if (showTheoryPass) headers.push("তাত্ত্বিক পাশ নম্বর");
-    headers.push("ব্যবহারিক পূর্ণমান", "ব্যবহারিক নম্বর");
+    headers.push("ব্যবহারিক প্রাপ্ত নম্বর", "ব্যবহারিক সর্বোচ্চ নম্বর");
     if (showPracticalPass) headers.push("ব্যবহারিক পাশ নম্বর");
-    headers.push("মোট পূর্ণমান", "মোট নম্বর");
+    headers.push("মোট প্রাপ্ত নম্বর", "সর্বোচ্চ মোট নম্বর");
   } else {
-    headers.push("বিষয়", "পূর্ণমান", "প্রাপ্ত নম্বর");
+    headers.push("বিষয়", "প্রাপ্ত নম্বর", "সর্বোচ্চ নম্বর");
     if (showTheoryPass) headers.push("তাত্ত্বিক পাশ নম্বর");
   }
   if (!hasComponentScores) headers.forEach((title) => addCell(header, "th", title));
   const tbody = table.createTBody();
+  const componentScoreTotal = (subject) => (subject.components || []).reduce((sum, component) => sum + (Number(component.marks) || 0), 0);
   subjects.forEach((subject) => {
     const row = tbody.insertRow();
     const subjectAbsent = result.absent === true || subject.absent === true;
@@ -219,50 +227,108 @@ export function renderResult(result, rank, options = {}) {
       const components = new Map((subject.components || []).map((component) => [component.key, component]));
       ["objective", "composition", "practical"].forEach((key) => {
         const component = components.get(key);
-        const groupPassDisplayKey = subject.components?.[0]?.key || subject.groupPassDisplayKey;
-        const groupPassText = subject.passGroup && groupPassDisplayKey === key ? combinedPassLabel(subject) : "";
-        addCell(row, "td", groupPassText || (component?.passMarks == null ? "" : number(component.passMarks)));
-        if (!component) addCell(row, "td", "");
-        else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(component.marks), component.marks, component.passMarks, subjectAbsent, Boolean(subject.passGroup && subject.groupPassed === false));
-        addCell(row, "td", component ? number(component.fullMarks) : "");
+        addCell(row, "td", subject.passGroup || component?.passMarks == null ? "" : number(component.passMarks));
+        if (!component) {
+          addCell(row, "td", "");
+          addCell(row, "td", "");
+          addCell(row, "td", "");
+        } else {
+          addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(component.marks), component.marks, component.passMarks, subjectAbsent, Boolean(subject.passGroup && subject.groupPassed === false));
+          const highest = options.highestMarks?.[`${subject.name || ""}|${subject.code || ""}|${key}`];
+          addCell(row, "td", highest == null ? "" : number(highest));
+          addCell(row, "td", number(component.fullMarks));
+        }
       });
+      addCell(row, "td", subjectAbsent ? "অনুপস্থিত" : number(componentScoreTotal(subject))).classList.add("score-total-mark");
     } else if (showPractical) {
       if (hasTheory) {
         const theoryActive = Number(subject.theoryFullMarks) > 0;
-        addCell(row, "td", theoryActive ? number(subject.theoryFullMarks) : "");
         if (!theoryActive) addCell(row, "td", "");
         else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(subject.theoryMarks), subject.theoryMarks, subject.theoryPassMarks ?? subject.passMarks, subjectAbsent);
+        addCell(row, "td", theoryActive ? number(subject.theoryFullMarks) : "");
       }
-      if (showTheoryPass) addCell(row, "td", subject.passGroup ? combinedPassLabel(subject) : Number(subject.theoryFullMarks) <= 0 || (subject.theoryPassMarks == null && subject.passMarks == null) ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
+      if (showTheoryPass) addCell(row, "td", subject.passGroup ? "" : Number(subject.theoryFullMarks) <= 0 || (subject.theoryPassMarks == null && subject.passMarks == null) ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
       const practicalActive = Number(subject.practicalFullMarks) > 0;
-      addCell(row, "td", practicalActive ? number(subject.practicalFullMarks) : "");
       if (!practicalActive) addCell(row, "td", "");
       else addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(subject.practicalMarks), subject.practicalMarks, subject.practicalPassMarks, subjectAbsent);
+      addCell(row, "td", practicalActive ? number(subject.practicalFullMarks) : "");
       if (showPracticalPass) addCell(row, "td", !practicalActive || subject.practicalPassMarks == null || subject.practicalPassMarks === "" ? "" : number(subject.practicalPassMarks));
-      addCell(row, "td", number(subject.fullMarks));
       const passMark = subject.theoryPassMarks ?? subject.passMarks;
       addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(subject.marks), subject.marks, passMark, subjectAbsent);
-    } else {
       addCell(row, "td", number(subject.fullMarks));
+    } else {
       addMarkCell(row, subjectAbsent ? "অনুপস্থিত" : number(subject.marks), subject.marks, subject.theoryPassMarks ?? subject.passMarks, subjectAbsent);
-      if (showTheoryPass) addCell(row, "td", subject.passGroup ? combinedPassLabel(subject) : subject.theoryPassMarks == null && subject.passMarks == null ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
+      addCell(row, "td", number(subject.fullMarks));
+      if (showTheoryPass) addCell(row, "td", subject.passGroup ? "" : subject.theoryPassMarks == null && subject.passMarks == null ? "" : number(subject.theoryPassMarks ?? subject.passMarks));
     }
   });
+  const sumMarks = (selector) => subjects.reduce((total, subject) => total + (Number(selector(subject)) || 0), 0);
+  const scoreOrZero = (value, absent) => absent ? 0 : (Number(value) || 0);
+  const totalRow = table.createTFoot().insertRow();
+  totalRow.className = "result-total-row";
+  addCell(totalRow, "td", "মোট");
+  if (hasComponentScores) {
+    ["objective", "composition", "practical"].forEach((key) => {
+      addCell(totalRow, "td", "");
+      addCell(totalRow, "td", number(sumMarks((subject) => {
+        const component = (subject.components || []).find((item) => item.key === key);
+        return component ? scoreOrZero(component.marks, result.absent === true || subject.absent === true) : 0;
+      })));
+      addCell(totalRow, "td", "");
+      addCell(totalRow, "td", "");
+    });
+    addCell(totalRow, "td", number(sumMarks((subject) => scoreOrZero(componentScoreTotal(subject), result.absent === true || subject.absent === true))));
+  } else if (showPractical) {
+    if (hasTheory) {
+      addCell(totalRow, "td", number(sumMarks((subject) => scoreOrZero(subject.theoryMarks, result.absent === true || subject.absent === true))));
+      addCell(totalRow, "td", number(sumMarks((subject) => subject.theoryFullMarks)));
+    }
+    if (showTheoryPass) addCell(totalRow, "td", "");
+    addCell(totalRow, "td", number(sumMarks((subject) => scoreOrZero(subject.practicalMarks, result.absent === true || subject.absent === true))));
+    addCell(totalRow, "td", number(sumMarks((subject) => subject.practicalFullMarks)));
+    if (showPracticalPass) addCell(totalRow, "td", "");
+    addCell(totalRow, "td", number(sumMarks((subject) => scoreOrZero(subject.marks, result.absent === true || subject.absent === true))));
+    addCell(totalRow, "td", number(sumMarks((subject) => subject.fullMarks)));
+  } else {
+    addCell(totalRow, "td", number(sumMarks((subject) => scoreOrZero(subject.marks, result.absent === true || subject.absent === true))));
+    addCell(totalRow, "td", number(sumMarks((subject) => subject.fullMarks)));
+    if (showTheoryPass) addCell(totalRow, "td", "");
+  }
   const tableWrap = document.createElement("div");
   tableWrap.className = "public-result-table-wrap";
   tableWrap.append(table);
   card.append(tableWrap);
 
-  const total = document.createElement("p");
-  total.className = "public-result-total";
-  total.textContent = `মোট: ${number(result.totalMarks)} / ${number(result.fullMarks)} · শতকরা: ${number(result.percentage)}%`;
-  card.append(total);
+  const combinedPassGroups = new Map();
+  subjects.forEach((subject) => {
+    if (subject.passGroup && !combinedPassGroups.has(subject.passGroup)) {
+      const groupName = subject.passGroup === "bangla" ? "বাংলা ১ম ও ২য় পত্র" : subject.passGroup === "english" ? "ইংরেজি ১ম ও ২য় পত্র" : `${subject.name || "বিষয়"}`;
+      combinedPassGroups.set(subject.passGroup, `${groupName} মিলে পাশ নম্বর ${number(subject.combinedPassMark)}`);
+    }
+  });
+  if (combinedPassGroups.size) {
+    const notes = document.createElement("ul");
+    notes.className = "result-pass-notes";
+    combinedPassGroups.forEach((label) => {
+      const item = document.createElement("li");
+      item.textContent = label;
+      notes.append(item);
+    });
+    card.append(notes);
+  }
+
   const signatures = document.createElement("div");
   signatures.className = "result-signatures";
   const parentSignature = document.createElement("div");
   parentSignature.textContent = "অভিভাবকের স্বাক্ষর";
   const classTeacherSignature = document.createElement("div");
   classTeacherSignature.textContent = "শ্রেণি শিক্ষকের স্বাক্ষর";
+  if (result.classTeacherName) {
+    const teacherName = document.createElement("small");
+    teacherName.className = "result-class-teacher-name";
+    teacherName.textContent = `(${result.classTeacherName})`;
+    classTeacherSignature.append(teacherName);
+  }
   const principalSignature = document.createElement("div");
   principalSignature.textContent = "প্রতিষ্ঠান প্রধানের স্বাক্ষর ও সিল";
   signatures.append(parentSignature, classTeacherSignature, principalSignature);
@@ -290,6 +356,16 @@ export function renderResult(result, rank, options = {}) {
   });
   card.append(printButton);
   return card;
+}
+
+export function getHighestComponentMarks(results = []) {
+  const highest = {};
+  results.forEach((result) => (result.subjects || []).forEach((subject) => (subject.components || []).forEach((component) => {
+    const key = `${subject.name || ""}|${subject.code || ""}|${component.key}`;
+    const mark = Number(component.marks);
+    if (Number.isFinite(mark)) highest[key] = Math.max(highest[key] ?? -Infinity, mark);
+  })));
+  return highest;
 }
 
 export function renderMeritList(records, target, options = {}) {

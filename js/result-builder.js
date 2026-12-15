@@ -1,4 +1,4 @@
-import { renderResult, renderMeritList } from "./result-renderer.js";
+import { renderResult, renderMeritList, getHighestComponentMarks } from "./result-renderer.js";
 
 const $ = (id) => document.getElementById(id);
 const storageKey = "tmn-flexible-result-builder-v1";
@@ -29,7 +29,7 @@ const newSubject = () => ({
 const newStudent = () => ({ id: makeId(), roll: "", name: "", marks: {} });
 const defaultState = () => ({
   institution: { name: "", address: "", eiin: "", logoUrl: "" },
-  exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "", divisionTrade: "",
+  exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "", divisionTrade: "", classTeacherName: "",
   subjects: [], combinedPassMarks: { bangla: "", english: "" }, students: [newStudent()]
 });
 
@@ -113,6 +113,7 @@ function syncMetadataToForm() {
   $("examYear").value = state.year || "";
   $("className").value = state.className || "";
   $("divisionTrade").value = state.divisionTrade || "";
+  $("classTeacherName").value = state.classTeacherName || "";
   updateDivisionTradeField();
 }
 
@@ -375,9 +376,11 @@ function printOneCard(card) {
 function renderOutputs(records) {
   const ranked = [...records].sort((a, b) => b.totalMarks - a.totalMarks || b.percentage - a.percentage || a.studentName.localeCompare(b.studentName, "bn"));
   const positions = new Map(records.map((record) => [record, ranked.findIndex((item) => item.totalMarks === record.totalMarks) + 1]));
+  const highestMarks = getHighestComponentMarks(records);
+  const highestTotalMarks = Math.max(0, ...records.map((record) => Number(record.totalMarks) || 0));
   individualHost.replaceChildren();
   records.forEach((record) => {
-    const card = renderResult(record, positions.get(record), { onPrint: printOneCard });
+    const card = renderResult(record, positions.get(record), { onPrint: printOneCard, highestMarks, highestTotalMarks });
     card.classList.add("output-card");
     const printButton = card.querySelector(".result-print-button");
     if (printButton) printButton.textContent = `${record.studentName} · PDF ডাউনলোড`;
@@ -458,7 +461,7 @@ function buildRecords() {
     const fullMarks = subjects.reduce((sum, subject) => sum + subject.fullMarks, 0);
     const passedSubjectCount = studentPassedSubjectCount(student, className);
     return {
-      institution, exam, year, className, divisionTrade: studentDivisionTrade, branch: studentIsTrade ? "" : studentDivisionTrade, trade: studentIsTrade ? studentDivisionTrade : "",
+      institution, exam, year, className, classTeacherName: $("classTeacherName").value.trim(), divisionTrade: studentDivisionTrade, branch: studentIsTrade ? "" : studentDivisionTrade, trade: studentIsTrade ? studentDivisionTrade : "",
       studentName: student.name.trim(), roll: student.roll.trim(), studentCode: "", boardRoll: "", subjects,
       totalMarks, fullMarks, percentage: fullMarks ? Math.round(totalMarks / fullMarks * 10000) / 100 : 0,
       passedSubjectCount,
@@ -633,6 +636,7 @@ function syncAcademicFields() {
   state.exam = $("examName").value;
   state.year = $("examYear").value;
   state.className = $("className").value;
+  state.classTeacherName = $("classTeacherName").value.trim();
   state.divisionTrade = $("divisionTrade").value;
   const tradeOptions = new Set(["অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"]);
   state.trade = tradeOptions.has(state.divisionTrade) ? state.divisionTrade : "";
@@ -648,6 +652,7 @@ $("className").addEventListener("change", () => {
   syncAcademicFields();
 });
 $("divisionTrade").addEventListener("change", syncAcademicFields);
+$("classTeacherName").addEventListener("input", syncAcademicFields);
 $("examYear").addEventListener("change", syncAcademicFields);
 
 $("institutionPreset").addEventListener("change", () => {

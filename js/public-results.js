@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 import { db } from "./firebase-config.js";
-import { number, yearNumber, renderResult, renderMeritList } from "./result-renderer.js";
+import { number, yearNumber, renderResult, renderMeritList, getHighestComponentMarks } from "./result-renderer.js";
 
 const form = document.getElementById("publicResultSearch");
 const resultYearSelect = document.getElementById("publicResultYear");
@@ -150,7 +150,8 @@ if (form) form.addEventListener("submit", async (event) => {
         && Number(candidate.year) === Number(result.year)
         && candidate.exam === result.exam);
       const higherScores = cohort.filter((candidate) => Number(candidate.totalMarks || 0) > Number(result.totalMarks || 0)).length;
-      resultList.append(renderResult(result, higherScores + 1));
+      const highestTotalMarks = Math.max(...cohort.map((candidate) => Number(candidate.totalMarks) || 0));
+      resultList.append(renderResult(result, higherScores + 1, { highestMarks: getHighestComponentMarks(cohort), highestTotalMarks }));
     });
   } catch (error) {
     console.error("ফলাফল খোঁজার সমস্যা:", error);
