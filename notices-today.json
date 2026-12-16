@@ -1,17 +1,45 @@
 {
   "date": "2026-12-15",
-  "updatedAt": "2026-12-15T13:48:01+06:00",
+  "updatedAt": "2026-12-16T09:15:28+06:00",
   "notices": [
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "সারাদেশে উৎসবমুখর পরিবেশে বই বিতরণ কার্যক্রম সম্পন্নকরণ প্রসঙ্গে",
+      "title": "২০২৬ সালের এইচএসসি (বিএমটি), এইচএসসি (ভোকেশনাল) ও ডিপ্লোমা-ইন-কমার্স ১ম বর্ষ পরীক্ষার পুনঃনিরীক্ষণসহ পুনর্মূল্যায়নের ফলাফল প্রকাশ",
+      "date": "2026-12-15",
+      "displayDate": "১৫-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/২০২৬-সালের-এইচএসসি-বিএমটি-এইচএসসি-ভোকেশনাল-ও-ডিপ্লোমা-ইন-কমার্স-১ম-বর্ষ-পরীক্ষার-পুনঃনিরীক্ষণসহ-পুনর্মূল্যায়নের-ফলাফল-প্রকাশ-rm9dlj-6b216b879e638a4210b41f19",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/dcb1ba48-dc63-403d-825d-d8bfdb870ccf.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "সারাদেশে উৎসবমুখর পরিবেশে বই বিতরণ কার্যক্রম সম্পন্নকরণ সংক্রান্ত পুনঃবিজ্ঞপ্তি",
       "date": "2026-12-15",
       "displayDate": "১৫-১২-২০২৬",
       "noticeUrl": "https://bteb.gov.bd/pages/notices/সারাদেশে-উৎসবমুখর-পরিবেশে-বই-বিতরণ-কার্যক্রম-সম্পন্নকরণ-প্রসঙ্গে-54247c-6b20f0a7d980b1c27174beee",
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/8f704894-ab09-48ee-8df2-1e302ea0c008.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "সরকারি পলিটেকনিক ইন্সটিটিউটের জরাজীর্ণ ভবন মেরামত, নতুন ভবন নির্মাণ ও অবকাঠামো উন্নয়নের চাহিদা প্রেরণ প্রসঙ্গে",
+      "date": "2026-12-15",
+      "displayDate": "১৫-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/সরকারি-পলিটেকনিক-ইন্সটিটিউটের-জরাজীর্ণ-ভবন-মেরামত-নতুন-ভবন-নির্মাণ-ও-অবকাঠামো-উন্নয়নের-চাহিদা-প্রেরণ-প্রসঙ্গে-bfoz0q-6b21139e474f704c1164375f",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/a36eddb6-8838-4538-8043-acb9e0512e47.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
@@ -33,6 +61,20 @@
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "ডিপ্লোমা পর্যায়ের প্রবিধান ২০২২ এর ধারা ৫.০ সংশোধন প্রসঙ্গে",
+      "date": "2026-12-15",
+      "displayDate": "১৫-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-পর্যায়ের-প্রবিধান-২০২২-এর-ধারা-৫০-সংশোধন-প্রসঙ্গে-p60v6r-6b216b38dd78a7b8ec9b37c6",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/be32eed3-74da-40f9-96d7-ecf61b4f00a9.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
       "title": "ডিপ্লোমা ও এইচএসসি পর্যায়ে সকল ভর্তির কার্যক্রম ২০ ডিসেম্বর ২০২৬ পর্যন্ত চলমান থাকবে",
       "date": "2026-12-15",
       "displayDate": "১৫-১২-২০২৬",
@@ -40,6 +82,38 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/6515ba93-52ff-4b68-a121-f13589e2a2b5.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "HSC (BMT), HSC (Vocational) XI RESCRUTINY & CORRECTION RESULT - 2026",
+      "date": "2026-12-15",
+      "displayDate": "১৫-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/hsc-bmt-hsc-vocational-xi-rescrutiny-correction-result-2026-fv5xrq-6b216c3e78fa6d4467bde2e0",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/885a9e73-5028-4db4-80b9-abe51be2f523.pdf",
+          "name": "ফাইল খুলুন"
+        },
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/653bfecc-11d0-4b58-b752-1a3e91c5eeee.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "Diploma In Engineering Exam-2025( Held in Aug-Sep-2026) Manual Result",
+      "date": "2026-12-15",
+      "displayDate": "১৫-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/diploma-in-engineering-exam-2025-held-in-aug-sep-2026-manual-result-exadop-6b216bfadd78a7b8ec9b37d2",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/99bac522-5f06-43bf-ac3c-a9f26a32d60a.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
@@ -96,20 +170,6 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/c7a71779-b831-4ca6-b561-790264ab6511.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "প্রকাশ্য নিলাম বিজ্ঞপ্তি ওয়েবসাইটে প্রকাশ প্রসঙ্গে - দিনাজপুর সরকারি পলিটেকনিক ইনস্টিটিউট",
-      "date": "2026-12-07",
-      "displayDate": "০৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/প্রকাশ্য-নিলাম-বিজ্ঞপ্তি-ওয়েবসাইটে-প্রকাশ-প্রসঙ্গে-দিনাজপুর-সরকারি-পলিটেকনিক-ইনস্টিটিউট-7frltf-6b1657ce0b7998cc3548201a",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/7e0c6efa-f48c-40b5-806e-b94cc5963d33.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
