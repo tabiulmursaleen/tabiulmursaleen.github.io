@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:25:21+00:00",
+  "updatedAt": "2026-12-17T19:55:09+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,9 +7,79 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "উন্মুক্ত বিশ্ববিদ্যালয়ের উন্নয়নে ১৮০ দিনের কর্মপরিকল্পনা ঘোষণা নবনিযুক্ত উপাচার্যের",
-          "url": "https://thedailycampus.com/public-university/287670",
-          "publishedAt": "2026-12-17T21:24:44+06:00"
+          "title": "কারামুক্তির পরদিনই বিএনপির চেয়ারম্যান প্রার্থী হলেন সাবেক আ.লীগ নেতা",
+          "url": "https://thedailycampus.com/politics/287693",
+          "publishedAt": "2026-12-18T01:50:48+06:00"
+        },
+        {
+          "title": "নারীদের আত্মরক্ষার কৌশল শেখাতে ইবিতে সপ্তাহব্যাপী মার্শাল আর্ট প্রশিক্ষণ শুরু",
+          "url": "https://thedailycampus.com/public-university/287692",
+          "publishedAt": "2026-12-18T01:24:26+06:00"
+        },
+        {
+          "title": "ইনকিলাব মঞ্চের ‘শহীদি সমাবেশে’ যোগ দেবেন ইশরাক হোসেন",
+          "url": "https://thedailycampus.com/national/287691",
+          "publishedAt": "2026-12-18T01:15:03+06:00"
+        },
+        {
+          "title": "সাবেক সচিব আবু আলম শহীদ গ্রেপ্তার",
+          "url": "https://thedailycampus.com/national/287690",
+          "publishedAt": "2026-12-18T00:43:41+06:00"
+        },
+        {
+          "title": "মুহসীন হল সংসদের সাহিত্য সম্পাদকের উদ্যোগে ৩৫ কার্যক্রম বাস্তবায়ন",
+          "url": "https://thedailycampus.com/universities/287689",
+          "publishedAt": "2026-12-18T00:26:30+06:00"
+        },
+        {
+          "title": "খুলনায় বিভাগীয় ভলান্টিয়ার অ্যাওয়ার্ড পেলেন ৮ তরুণ",
+          "url": "https://thedailycampus.com/success-story/287688",
+          "publishedAt": "2026-12-18T00:17:11+06:00"
+        },
+        {
+          "title": "ফের বাংলাদেশের আকাশে ভারতীয় ড্রোন, বিজিবির গুলি",
+          "url": "https://thedailycampus.com/national/287687",
+          "publishedAt": "2026-12-18T00:12:34+06:00"
+        },
+        {
+          "title": "শেকৃবির এগ্রিবিজনেস অনুষদে ডিনস অ্যাওয়ার্ড পেলেন ৮৬ শিক্ষার্থী, শীর্ষে নারীরা",
+          "url": "https://thedailycampus.com/agri-university/287686",
+          "publishedAt": "2026-12-18T00:05:23+06:00"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের প্রিলিমিনারি টু মাস্টার্স পরীক্ষার ফরম পূরণের বিজ্ঞপ্তি প্রকাশ",
+          "url": "https://thedailycampus.com/public-university/287684",
+          "publishedAt": "2026-12-17T23:17:47+06:00"
+        },
+        {
+          "title": "থানা ঘেরাওয়ের চেষ্টা আওয়ামী লীগের, যৌথবাহিনীর সঙ্গে সংঘর্ষে ওসিসহ আহত ১৪",
+          "url": "https://thedailycampus.com/crime-and-discipline/287683",
+          "publishedAt": "2026-12-17T23:00:44+06:00"
+        },
+        {
+          "title": "পিচ্ছিল মাঠে জোর করে হ্যান্ডবল ম্যাচ আয়োজনের অভিযোগ পরিচালকের বিরুদ্ধে, হাসপাতালে খেলোয়াড়",
+          "url": "https://thedailycampus.com/universities/287682",
+          "publishedAt": "2026-12-17T22:38:10+06:00"
+        },
+        {
+          "title": "মৃত্যুদণ্ডপ্রাপ্ত নজরুল-সুইটির লাশ দাফন করে ফেলেছে সৌদি আরব",
+          "url": "https://thedailycampus.com/government/287680",
+          "publishedAt": "2026-12-17T22:36:15+06:00"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের মাস্টার্স ভর্তির প্রথম মেধাতালিকা প্রকাশ",
+          "url": "https://thedailycampus.com/public-university/287678",
+          "publishedAt": "2026-12-17T22:02:08+06:00"
+        },
+        {
+          "title": "থানায় আওয়ামী লীগের বোমা হামলা, পুলিশ-বিজিবির সঙ্গে সংঘর্ষ চলছে",
+          "url": "https://thedailycampus.com/crime-and-discipline/287677",
+          "publishedAt": "2026-12-17T21:54:06+06:00"
+        },
+        {
+          "title": "ছাত্রদলের দখল করা সেই হল সংসদ কার্যালয় সিলগালা, ভেঙে ফেলা অনার বোর্ড কোথায়— কেউ জানে না",
+          "url": "https://thedailycampus.com/universities/287676",
+          "publishedAt": "2026-12-17T21:53:57+06:00"
         },
         {
           "title": "ম্যালেরিয়া সংক্রমণ ৭৫% কমিয়ে মাইলফলক অর্জন বাংলাদেশের",
@@ -17,96 +87,96 @@
           "publishedAt": "2026-12-17T21:21:33+06:00"
         },
         {
-          "title": "সমাজকল্যাণ প্রতিমন্ত্রীর সঙ্গে ম্যানেজমেন্ট এফবিএস ক্লাবের নতুন কমিটির সাক্ষাৎ",
-          "url": "https://thedailycampus.com/national/287668",
-          "publishedAt": "2026-12-17T21:13:56+06:00"
-        },
-        {
           "title": "বিদেশি চিকিৎসক আনতে আগেই নিতে হবে বিএমডিসির নিবন্ধন",
           "url": "https://thedailycampus.com/healthcare/287667",
           "publishedAt": "2026-12-17T21:10:42+06:00"
         },
         {
-          "title": "অগ্নিনিরাপত্তায় ‘ইএসএসএবি সেফটি এক্সিলেন্স অ্যাওয়ার্ড’ পেল এআইইউবি",
-          "url": "https://thedailycampus.com/public-university/287666",
-          "publishedAt": "2026-12-17T21:08:10+06:00"
-        },
-        {
-          "title": "হাদির হত্যাকারীদের ভারত থেকে ফিরিয়ে এনে ফাঁসি কার্যকরের দাবি বিপ্লবী পরিষদের",
-          "url": "https://thedailycampus.com/national/287664",
-          "publishedAt": "2026-12-17T21:06:36+06:00"
+          "title": "তিন ভাইয়ের জমি দান করেছেন এক ভাই, আপত্তি বাকিদের— জিয়াউর রহমানের দাদির নামে গড়া বিদ্যালয়ে বেড়া",
+          "url": "https://thedailycampus.com/school/287665",
+          "publishedAt": "2026-12-17T21:06:49+06:00"
         },
         {
           "title": "ইউজিসির উপ-পরিচালক হাফিজ ওএসডি, তদন্ত কমিটি গঠন",
           "url": "https://thedailycampus.com/ugc/287663",
           "publishedAt": "2026-12-17T21:05:07+06:00"
-        },
-        {
-          "title": "আইইউবিএটিতে যথাযোগ্য মর্যাদায় মহান বিজয় দিবস উদ্‌যাপন",
-          "url": "https://thedailycampus.com/private-university/287662",
-          "publishedAt": "2026-12-17T21:03:58+06:00"
-        },
-        {
-          "title": "দুই ঘণ্টার ব্যবধানে দেশের শীর্ষ দুই চাকরির খবর পেলেন প্রীতম",
-          "url": "https://thedailycampus.com/youth/287661",
-          "publishedAt": "2026-12-17T20:59:09+06:00"
-        },
-        {
-          "title": "যেভাবে পাবেন হারানো এনআইডি কার্ডের অনলাইন কপি",
-          "url": "https://thedailycampus.com/national/287660",
-          "publishedAt": "2026-12-17T20:54:47+06:00"
-        },
-        {
-          "title": "মেডিকেল ভর্তি পরীক্ষার আসন বিন্যাস প্রকাশ, দেখুন এখানে",
-          "url": "https://thedailycampus.com/admission-updates/287659",
-          "publishedAt": "2026-12-17T20:37:23+06:00"
-        },
-        {
-          "title": "শিক্ষাসহ চার খাতে ৮০ কোটি ডলার দিচ্ছে এডিবি, চুক্তি সই",
-          "url": "https://thedailycampus.com/economics-business/287658",
-          "publishedAt": "2026-12-17T20:37:09+06:00"
-        },
-        {
-          "title": "পরিচয় ছাড়া যে কারো সঙ্গে ‘ওপেন চ্যাট’, তুমুল সাড়ায় ‘টু স্ট্রেঞ্জার’—কী, কীভাবে কাজ করে?",
-          "url": "https://thedailycampus.com/science-and-technology/287657",
-          "publishedAt": "2026-12-17T20:35:26+06:00"
-        },
-        {
-          "title": "বিশ্ববিদ্যালয় ও শিল্পপ্রতিষ্ঠানের যৌথ গবেষণার উদ্যোগে অর্থায়নের আশ্বাস ইউজিসি চেয়ারম্যানের",
-          "url": "https://thedailycampus.com/ugc/287656",
-          "publishedAt": "2026-12-17T20:26:34+06:00"
-        },
-        {
-          "title": "পদোন্নতি পেলেন ২২ প্রাথমিক শিক্ষা অফিসার, দেখুন তালিকা",
-          "url": "https://thedailycampus.com/primary-mass-education/287655",
-          "publishedAt": "2026-12-17T20:19:50+06:00"
-        },
-        {
-          "title": "শিক্ষার্থী পাস না করলে শিক্ষকের বেতন হালাল নাকি হারাম, প্রশ্ন শিক্ষামন্ত্রীর",
-          "url": "https://thedailycampus.com/education-ministry/287652",
-          "publishedAt": "2026-12-17T19:51:49+06:00"
-        },
-        {
-          "title": "ভাইভায় নম্বর বাড়ানোর সিদ্ধান্তে যুক্ত ব্যক্তিরা বিশেষ কাউকে সুবিধা দিতে পারেন",
-          "url": "https://thedailycampus.com/interview/287651",
-          "publishedAt": "2026-12-17T19:36:19+06:00"
-        },
-        {
-          "title": "যেসব ভুলে উত্তরপত্র বাতিল ও বহিষ্কার হতে পারেন শিক্ষার্থীরা",
-          "url": "https://thedailycampus.com/admission-updates/287648",
-          "publishedAt": "2026-12-17T19:24:33+06:00"
-        },
-        {
-          "title": "রাকসুর দাবিতে টানা ৩০ দিন অবস্থান, কঠোর কর্মসূচির হুঁশিয়ারি",
-          "url": "https://thedailycampus.com/universities/287647",
-          "publishedAt": "2026-12-17T19:24:26+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "উন্মুক্ত বিশ্ববিদ্যালয়ের উন্নয়নে ১৮০ দিনের কর্মপরিকল্পনা ঘোষণা নবনিযুক্ত উপাচার্যের",
-          "url": "https://thedailycampus.com/public-university/287670",
-          "publishedAt": "2026-12-17T21:24:44+06:00"
+          "title": "কারামুক্তির পরদিনই বিএনপির চেয়ারম্যান প্রার্থী হলেন সাবেক আ.লীগ নেতা",
+          "url": "https://thedailycampus.com/politics/287693",
+          "publishedAt": "2026-12-18T01:50:48+06:00"
+        },
+        {
+          "title": "নারীদের আত্মরক্ষার কৌশল শেখাতে ইবিতে সপ্তাহব্যাপী মার্শাল আর্ট প্রশিক্ষণ শুরু",
+          "url": "https://thedailycampus.com/public-university/287692",
+          "publishedAt": "2026-12-18T01:24:26+06:00"
+        },
+        {
+          "title": "ইনকিলাব মঞ্চের ‘শহীদি সমাবেশে’ যোগ দেবেন ইশরাক হোসেন",
+          "url": "https://thedailycampus.com/national/287691",
+          "publishedAt": "2026-12-18T01:15:03+06:00"
+        },
+        {
+          "title": "সাবেক সচিব আবু আলম শহীদ গ্রেপ্তার",
+          "url": "https://thedailycampus.com/national/287690",
+          "publishedAt": "2026-12-18T00:43:41+06:00"
+        },
+        {
+          "title": "মুহসীন হল সংসদের সাহিত্য সম্পাদকের উদ্যোগে ৩৫ কার্যক্রম বাস্তবায়ন",
+          "url": "https://thedailycampus.com/universities/287689",
+          "publishedAt": "2026-12-18T00:26:30+06:00"
+        },
+        {
+          "title": "খুলনায় বিভাগীয় ভলান্টিয়ার অ্যাওয়ার্ড পেলেন ৮ তরুণ",
+          "url": "https://thedailycampus.com/success-story/287688",
+          "publishedAt": "2026-12-18T00:17:11+06:00"
+        },
+        {
+          "title": "ফের বাংলাদেশের আকাশে ভারতীয় ড্রোন, বিজিবির গুলি",
+          "url": "https://thedailycampus.com/national/287687",
+          "publishedAt": "2026-12-18T00:12:34+06:00"
+        },
+        {
+          "title": "শেকৃবির এগ্রিবিজনেস অনুষদে ডিনস অ্যাওয়ার্ড পেলেন ৮৬ শিক্ষার্থী, শীর্ষে নারীরা",
+          "url": "https://thedailycampus.com/agri-university/287686",
+          "publishedAt": "2026-12-18T00:05:23+06:00"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের প্রিলিমিনারি টু মাস্টার্স পরীক্ষার ফরম পূরণের বিজ্ঞপ্তি প্রকাশ",
+          "url": "https://thedailycampus.com/public-university/287684",
+          "publishedAt": "2026-12-17T23:17:47+06:00"
+        },
+        {
+          "title": "থানা ঘেরাওয়ের চেষ্টা আওয়ামী লীগের, যৌথবাহিনীর সঙ্গে সংঘর্ষে ওসিসহ আহত ১৪",
+          "url": "https://thedailycampus.com/crime-and-discipline/287683",
+          "publishedAt": "2026-12-17T23:00:44+06:00"
+        },
+        {
+          "title": "পিচ্ছিল মাঠে জোর করে হ্যান্ডবল ম্যাচ আয়োজনের অভিযোগ পরিচালকের বিরুদ্ধে, হাসপাতালে খেলোয়াড়",
+          "url": "https://thedailycampus.com/universities/287682",
+          "publishedAt": "2026-12-17T22:38:10+06:00"
+        },
+        {
+          "title": "মৃত্যুদণ্ডপ্রাপ্ত নজরুল-সুইটির লাশ দাফন করে ফেলেছে সৌদি আরব",
+          "url": "https://thedailycampus.com/government/287680",
+          "publishedAt": "2026-12-17T22:36:15+06:00"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের মাস্টার্স ভর্তির প্রথম মেধাতালিকা প্রকাশ",
+          "url": "https://thedailycampus.com/public-university/287678",
+          "publishedAt": "2026-12-17T22:02:08+06:00"
+        },
+        {
+          "title": "থানায় আওয়ামী লীগের বোমা হামলা, পুলিশ-বিজিবির সঙ্গে সংঘর্ষ চলছে",
+          "url": "https://thedailycampus.com/crime-and-discipline/287677",
+          "publishedAt": "2026-12-17T21:54:06+06:00"
+        },
+        {
+          "title": "ছাত্রদলের দখল করা সেই হল সংসদ কার্যালয় সিলগালা, ভেঙে ফেলা অনার বোর্ড কোথায়— কেউ জানে না",
+          "url": "https://thedailycampus.com/universities/287676",
+          "publishedAt": "2026-12-17T21:53:57+06:00"
         },
         {
           "title": "ম্যালেরিয়া সংক্রমণ ৭৫% কমিয়ে মাইলফলক অর্জন বাংলাদেশের",
@@ -114,89 +184,19 @@
           "publishedAt": "2026-12-17T21:21:33+06:00"
         },
         {
-          "title": "সমাজকল্যাণ প্রতিমন্ত্রীর সঙ্গে ম্যানেজমেন্ট এফবিএস ক্লাবের নতুন কমিটির সাক্ষাৎ",
-          "url": "https://thedailycampus.com/national/287668",
-          "publishedAt": "2026-12-17T21:13:56+06:00"
-        },
-        {
           "title": "বিদেশি চিকিৎসক আনতে আগেই নিতে হবে বিএমডিসির নিবন্ধন",
           "url": "https://thedailycampus.com/healthcare/287667",
           "publishedAt": "2026-12-17T21:10:42+06:00"
         },
         {
-          "title": "অগ্নিনিরাপত্তায় ‘ইএসএসএবি সেফটি এক্সিলেন্স অ্যাওয়ার্ড’ পেল এআইইউবি",
-          "url": "https://thedailycampus.com/public-university/287666",
-          "publishedAt": "2026-12-17T21:08:10+06:00"
-        },
-        {
-          "title": "হাদির হত্যাকারীদের ভারত থেকে ফিরিয়ে এনে ফাঁসি কার্যকরের দাবি বিপ্লবী পরিষদের",
-          "url": "https://thedailycampus.com/national/287664",
-          "publishedAt": "2026-12-17T21:06:36+06:00"
+          "title": "তিন ভাইয়ের জমি দান করেছেন এক ভাই, আপত্তি বাকিদের— জিয়াউর রহমানের দাদির নামে গড়া বিদ্যালয়ে বেড়া",
+          "url": "https://thedailycampus.com/school/287665",
+          "publishedAt": "2026-12-17T21:06:49+06:00"
         },
         {
           "title": "ইউজিসির উপ-পরিচালক হাফিজ ওএসডি, তদন্ত কমিটি গঠন",
           "url": "https://thedailycampus.com/ugc/287663",
           "publishedAt": "2026-12-17T21:05:07+06:00"
-        },
-        {
-          "title": "আইইউবিএটিতে যথাযোগ্য মর্যাদায় মহান বিজয় দিবস উদ্‌যাপন",
-          "url": "https://thedailycampus.com/private-university/287662",
-          "publishedAt": "2026-12-17T21:03:58+06:00"
-        },
-        {
-          "title": "দুই ঘণ্টার ব্যবধানে দেশের শীর্ষ দুই চাকরির খবর পেলেন প্রীতম",
-          "url": "https://thedailycampus.com/youth/287661",
-          "publishedAt": "2026-12-17T20:59:09+06:00"
-        },
-        {
-          "title": "যেভাবে পাবেন হারানো এনআইডি কার্ডের অনলাইন কপি",
-          "url": "https://thedailycampus.com/national/287660",
-          "publishedAt": "2026-12-17T20:54:47+06:00"
-        },
-        {
-          "title": "মেডিকেল ভর্তি পরীক্ষার আসন বিন্যাস প্রকাশ, দেখুন এখানে",
-          "url": "https://thedailycampus.com/admission-updates/287659",
-          "publishedAt": "2026-12-17T20:37:23+06:00"
-        },
-        {
-          "title": "শিক্ষাসহ চার খাতে ৮০ কোটি ডলার দিচ্ছে এডিবি, চুক্তি সই",
-          "url": "https://thedailycampus.com/economics-business/287658",
-          "publishedAt": "2026-12-17T20:37:09+06:00"
-        },
-        {
-          "title": "পরিচয় ছাড়া যে কারো সঙ্গে ‘ওপেন চ্যাট’, তুমুল সাড়ায় ‘টু স্ট্রেঞ্জার’—কী, কীভাবে কাজ করে?",
-          "url": "https://thedailycampus.com/science-and-technology/287657",
-          "publishedAt": "2026-12-17T20:35:26+06:00"
-        },
-        {
-          "title": "বিশ্ববিদ্যালয় ও শিল্পপ্রতিষ্ঠানের যৌথ গবেষণার উদ্যোগে অর্থায়নের আশ্বাস ইউজিসি চেয়ারম্যানের",
-          "url": "https://thedailycampus.com/ugc/287656",
-          "publishedAt": "2026-12-17T20:26:34+06:00"
-        },
-        {
-          "title": "পদোন্নতি পেলেন ২২ প্রাথমিক শিক্ষা অফিসার, দেখুন তালিকা",
-          "url": "https://thedailycampus.com/primary-mass-education/287655",
-          "publishedAt": "2026-12-17T20:19:50+06:00"
-        },
-        {
-          "title": "শিক্ষার্থী পাস না করলে শিক্ষকের বেতন হালাল নাকি হারাম, প্রশ্ন শিক্ষামন্ত্রীর",
-          "url": "https://thedailycampus.com/education-ministry/287652",
-          "publishedAt": "2026-12-17T19:51:49+06:00"
-        },
-        {
-          "title": "ভাইভায় নম্বর বাড়ানোর সিদ্ধান্তে যুক্ত ব্যক্তিরা বিশেষ কাউকে সুবিধা দিতে পারেন",
-          "url": "https://thedailycampus.com/interview/287651",
-          "publishedAt": "2026-12-17T19:36:19+06:00"
-        },
-        {
-          "title": "যেসব ভুলে উত্তরপত্র বাতিল ও বহিষ্কার হতে পারেন শিক্ষার্থীরা",
-          "url": "https://thedailycampus.com/admission-updates/287648",
-          "publishedAt": "2026-12-17T19:24:33+06:00"
-        },
-        {
-          "title": "রাকসুর দাবিতে টানা ৩০ দিন অবস্থান, কঠোর কর্মসূচির হুঁশিয়ারি",
-          "url": "https://thedailycampus.com/universities/287647",
-          "publishedAt": "2026-12-17T19:24:26+06:00"
         }
       ]
     },
@@ -206,14 +206,39 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "দাওরায়ে হাদিস পরীক্ষায় ভালো ফল করা শিক্ষার্থীদের জন্য সুখবর",
+          "url": "https://www.dainikshiksha.com/bn/news/good-news-for-students-who-performed-well-in-the-dawra-e-hadith-examination-393865",
+          "publishedAt": "2026-12-17T23:38:37+06:00"
+        },
+        {
+          "title": "নতুন পে-স্কেলের গেজেট, বিচারকদের বেতন-ভাতা নির্ধারণ",
+          "url": "https://www.dainikshiksha.com/bn/news/gazette-for-the-new-pay-scale-determination-of-salaries-and-allowances-for-judges-393864",
+          "publishedAt": "2026-12-17T23:36:31+06:00"
+        },
+        {
+          "title": "পিএসসির বাইরে শিক্ষক নিয়োগের বিপক্ষে ৫৭ শতাংশ",
+          "url": "https://www.dainikshiksha.com/bn/news/57-oppose-teacher-recruitment-outside-the-psc-393862",
+          "publishedAt": "2026-12-17T22:23:40+06:00"
+        },
+        {
+          "title": "ইউপি নির্বাচনে সভাপতি প্রার্থী হলে শিক্ষাপ্রতিষ্ঠানের সভায় থাকতে পারবেন না",
+          "url": "https://www.dainikshiksha.com/bn/news/candidates-for-the-position-of-chairperson-in-up-elections-cannot-be-present-at-meetings-held-in-educational-institutions-393860",
+          "publishedAt": "2026-12-17T21:45:17+06:00"
+        },
+        {
+          "title": "সিসিটিভি কাপড়ে ঢেকে প্রধান শিক্ষককে মা/রধ/রের অভিযোগ, শিক্ষার্থীদের বিক্ষোভ",
+          "url": "https://www.dainikshiksha.com/bn/news/id-393859",
+          "publishedAt": "2026-12-17T21:22:31+06:00"
+        },
+        {
+          "title": "প্রধান শিক্ষককে মারধর : দোষীদের কঠোর শাস্তি চায় এনএফটিই",
+          "url": "https://www.dainikshiksha.com/bn/news/nfte-demands-punishment-of-culprits-of-harrasment-of-headteacher-393861",
+          "publishedAt": "2026-12-17T21:17:56+06:00"
+        },
+        {
           "title": "বিপুল পরিমাণ নতুন সরকারি পাঠ্যবই পেপার মিলে জব্দ",
           "url": "https://www.dainikshiksha.com/bn/news/large-quantity-of-new-textbooks-at-the-paper-mill-393844",
           "publishedAt": "2026-12-17T19:51:25+06:00"
-        },
-        {
-          "title": "‘শিক্ষকদের বেতন-ভাতার বিপরীতে যথাযথ দায়িত্ব পালন নিশ্চিত করতে হবে’",
-          "url": "https://www.dainikshiksha.com/bn/news/it-must-be-ensured-that-teachers-perform-their-duties-appropriately-in-exchange-for-their-salaries-and-allowances-393839",
-          "publishedAt": "2026-12-17T19:03:54+06:00"
         },
         {
           "title": "'MPO শিক্ষকদের উৎসবভাতা শতভাগ করা হবে'",
@@ -221,24 +246,9 @@
           "publishedAt": "2026-12-17T18:44:38+06:00"
         },
         {
-          "title": "বৃক্ষরোপণ কর্মসূচি: শিক্ষাপ্রতিষ্ঠানের জমির তথ্য আহ্বান",
-          "url": "https://www.dainikshiksha.com/bn/news/tree-plantation-program-information-requested-regarding-land-at-educational-institutions-393835",
-          "publishedAt": "2026-12-17T18:39:43+06:00"
-        },
-        {
-          "title": "শিক্ষাপ্রতিষ্ঠানের পরিচ্ছন্নতায় প্রধানমন্ত্রীর ৮ অনুশাসন",
-          "url": "https://www.dainikshiksha.com/bn/news/prime-ministers-8-directives-for-cleanliness-in-educational-institutions-393833",
-          "publishedAt": "2026-12-17T18:23:46+06:00"
-        },
-        {
           "title": "NTRCA‘র ১৮তম শিক্ষক নিবন্ধনধারীদের নিয়ে যা বললেন শিক্ষামন্ত্রী",
           "url": "https://www.dainikshiksha.com/bn/news/what-the-education-minister-said-regarding-those-who-passed-the-18th-ntrca-teacher-registration-exam-393828",
           "publishedAt": "2026-12-17T17:51:42+06:00"
-        },
-        {
-          "title": "১ থেকে ১২ তমদের নিয়ে যা বললেন শিক্ষামন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/what-the-education-minister-said-regarding-classes-1-to-12-393829",
-          "publishedAt": "2026-12-17T17:45:44+06:00"
         },
         {
           "title": "এমপিও শিক্ষকদের পে-স্কেল নিয়ে শিক্ষামন্ত্রীর নতুন বার্তা",
@@ -254,28 +264,43 @@
           "title": "‘তদবিরে শিক্ষক বদলি বন্ধ করবোই’",
           "url": "https://www.dainikshiksha.com/bn/news/i-will-put-an-end-to-teacher-transfers-based-on-lobbying-393813",
           "publishedAt": "2026-12-17T16:10:33+06:00"
-        },
-        {
-          "title": "NTRCA‘র নতুন শিক্ষক নিয়োগ নিয়ে যা জানালেন শিক্ষামন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/what-the-education-minister-said-regarding-the-new-ntrca-teacher-recruitment-circular-393812",
-          "publishedAt": "2026-12-17T16:04:52+06:00"
-        },
-        {
-          "title": "MPO শিক্ষকদের বদলি নিয়ে নতুন তথ্য দিলেন শিক্ষামন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/education-minister-provides-new-information-regarding-the-transfer-of-mpo-listed-teachers-393810",
-          "publishedAt": "2026-12-17T16:02:45+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "দাওরায়ে হাদিস পরীক্ষায় ভালো ফল করা শিক্ষার্থীদের জন্য সুখবর",
+          "url": "https://www.dainikshiksha.com/bn/news/good-news-for-students-who-performed-well-in-the-dawra-e-hadith-examination-393865",
+          "publishedAt": "2026-12-17T23:38:37+06:00"
+        },
+        {
+          "title": "নতুন পে-স্কেলের গেজেট, বিচারকদের বেতন-ভাতা নির্ধারণ",
+          "url": "https://www.dainikshiksha.com/bn/news/gazette-for-the-new-pay-scale-determination-of-salaries-and-allowances-for-judges-393864",
+          "publishedAt": "2026-12-17T23:36:31+06:00"
+        },
+        {
+          "title": "পিএসসির বাইরে শিক্ষক নিয়োগের বিপক্ষে ৫৭ শতাংশ",
+          "url": "https://www.dainikshiksha.com/bn/news/57-oppose-teacher-recruitment-outside-the-psc-393862",
+          "publishedAt": "2026-12-17T22:23:40+06:00"
+        },
+        {
+          "title": "ইউপি নির্বাচনে সভাপতি প্রার্থী হলে শিক্ষাপ্রতিষ্ঠানের সভায় থাকতে পারবেন না",
+          "url": "https://www.dainikshiksha.com/bn/news/candidates-for-the-position-of-chairperson-in-up-elections-cannot-be-present-at-meetings-held-in-educational-institutions-393860",
+          "publishedAt": "2026-12-17T21:45:17+06:00"
+        },
+        {
+          "title": "সিসিটিভি কাপড়ে ঢেকে প্রধান শিক্ষককে মা/রধ/রের অভিযোগ, শিক্ষার্থীদের বিক্ষোভ",
+          "url": "https://www.dainikshiksha.com/bn/news/id-393859",
+          "publishedAt": "2026-12-17T21:22:31+06:00"
+        },
+        {
+          "title": "প্রধান শিক্ষককে মারধর : দোষীদের কঠোর শাস্তি চায় এনএফটিই",
+          "url": "https://www.dainikshiksha.com/bn/news/nfte-demands-punishment-of-culprits-of-harrasment-of-headteacher-393861",
+          "publishedAt": "2026-12-17T21:17:56+06:00"
+        },
+        {
           "title": "বিপুল পরিমাণ নতুন সরকারি পাঠ্যবই পেপার মিলে জব্দ",
           "url": "https://www.dainikshiksha.com/bn/news/large-quantity-of-new-textbooks-at-the-paper-mill-393844",
           "publishedAt": "2026-12-17T19:51:25+06:00"
-        },
-        {
-          "title": "‘শিক্ষকদের বেতন-ভাতার বিপরীতে যথাযথ দায়িত্ব পালন নিশ্চিত করতে হবে’",
-          "url": "https://www.dainikshiksha.com/bn/news/it-must-be-ensured-that-teachers-perform-their-duties-appropriately-in-exchange-for-their-salaries-and-allowances-393839",
-          "publishedAt": "2026-12-17T19:03:54+06:00"
         },
         {
           "title": "'MPO শিক্ষকদের উৎসবভাতা শতভাগ করা হবে'",
@@ -283,24 +308,9 @@
           "publishedAt": "2026-12-17T18:44:38+06:00"
         },
         {
-          "title": "বৃক্ষরোপণ কর্মসূচি: শিক্ষাপ্রতিষ্ঠানের জমির তথ্য আহ্বান",
-          "url": "https://www.dainikshiksha.com/bn/news/tree-plantation-program-information-requested-regarding-land-at-educational-institutions-393835",
-          "publishedAt": "2026-12-17T18:39:43+06:00"
-        },
-        {
-          "title": "শিক্ষাপ্রতিষ্ঠানের পরিচ্ছন্নতায় প্রধানমন্ত্রীর ৮ অনুশাসন",
-          "url": "https://www.dainikshiksha.com/bn/news/prime-ministers-8-directives-for-cleanliness-in-educational-institutions-393833",
-          "publishedAt": "2026-12-17T18:23:46+06:00"
-        },
-        {
           "title": "NTRCA‘র ১৮তম শিক্ষক নিবন্ধনধারীদের নিয়ে যা বললেন শিক্ষামন্ত্রী",
           "url": "https://www.dainikshiksha.com/bn/news/what-the-education-minister-said-regarding-those-who-passed-the-18th-ntrca-teacher-registration-exam-393828",
           "publishedAt": "2026-12-17T17:51:42+06:00"
-        },
-        {
-          "title": "১ থেকে ১২ তমদের নিয়ে যা বললেন শিক্ষামন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/what-the-education-minister-said-regarding-classes-1-to-12-393829",
-          "publishedAt": "2026-12-17T17:45:44+06:00"
         },
         {
           "title": "এমপিও শিক্ষকদের পে-স্কেল নিয়ে শিক্ষামন্ত্রীর নতুন বার্তা",
@@ -316,16 +326,6 @@
           "title": "‘তদবিরে শিক্ষক বদলি বন্ধ করবোই’",
           "url": "https://www.dainikshiksha.com/bn/news/i-will-put-an-end-to-teacher-transfers-based-on-lobbying-393813",
           "publishedAt": "2026-12-17T16:10:33+06:00"
-        },
-        {
-          "title": "NTRCA‘র নতুন শিক্ষক নিয়োগ নিয়ে যা জানালেন শিক্ষামন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/what-the-education-minister-said-regarding-the-new-ntrca-teacher-recruitment-circular-393812",
-          "publishedAt": "2026-12-17T16:04:52+06:00"
-        },
-        {
-          "title": "MPO শিক্ষকদের বদলি নিয়ে নতুন তথ্য দিলেন শিক্ষামন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/education-minister-provides-new-information-regarding-the-transfer-of-mpo-listed-teachers-393810",
-          "publishedAt": "2026-12-17T16:02:45+06:00"
         }
       ]
     },
@@ -335,32 +335,52 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
+          "title": "মেডিকেল-ডেন্টালে ভর্তি পরীক্ষা কাল, প্রতি আসনের বিপরীতে লড়বেন ১৬ জন",
+          "url": "https://shikshabarta.com/242847/",
+          "publishedAt": "Thu, 17 Dec 2026 17:32:16 +0000"
+        },
+        {
+          "title": "শিক্ষকের বেতন হালাল নাকি হারাম প্রশ্ন শিক্ষামন্ত্রীর",
+          "url": "https://shikshabarta.com/242846/",
+          "publishedAt": "Thu, 17 Dec 2026 17:29:44 +0000"
+        },
+        {
+          "title": "দেশের সব শিক্ষাপ্রতিষ্ঠানের জন্য মাউশির জরুরি নির্দেশনা",
+          "url": "https://shikshabarta.com/242845/",
+          "publishedAt": "Thu, 17 Dec 2026 17:23:16 +0000"
+        },
+        {
+          "title": "হুট করে দেশের ১০ লাখ শিক্ষককে জাতীয়করণ করা সম্ভব নয়- শিক্ষামন্ত্রী ড. আ ন ম এহসানুল",
+          "url": "https://shikshabarta.com/242844/",
+          "publishedAt": "Thu, 17 Dec 2026 17:19:48 +0000"
+        },
+        {
           "title": "এসএসসি-এইচএসসির খাতা মূল্যায়নে আসছে নতুন পদ্ধতি, যুক্ত হচ্ছেন তৃতীয় পরীক্ষক",
           "url": "https://shikshabarta.com/242842/",
           "publishedAt": "Thu, 17 Dec 2026 14:32:06 +0000"
-        },
-        {
-          "title": "২০২৭ সালের হজযাত্রীদের স্বাস্থ্য পরীক্ষা শুরু, মানতে হবে যেসব নির্দেশনা",
-          "url": "https://shikshabarta.com/242840/",
-          "publishedAt": "Thu, 17 Dec 2026 10:05:18 +0000"
-        },
-        {
-          "title": "জাতীয় বিশ্ববিদ্যালয়ের মাস্টার্স ফাইনাল পরীক্ষার সূচি প্রকাশ",
-          "url": "https://shikshabarta.com/242839/",
-          "publishedAt": "Thu, 17 Dec 2026 10:02:12 +0000"
-        },
-        {
-          "title": "জেঁকে বসেছে শীত, তেঁতুলিয়ায় তাপমাত্রা ৮ ডিগ্রি",
-          "url": "https://shikshabarta.com/242838/",
-          "publishedAt": "Thu, 17 Dec 2026 09:57:29 +0000"
-        },
-        {
-          "title": "এমপিওভুক্ত শিক্ষকদের বদলি নিয়ে যা জানা গেল",
-          "url": "https://shikshabarta.com/242837/",
-          "publishedAt": "Thu, 17 Dec 2026 09:54:33 +0000"
         }
       ],
       "candidates": [
+        {
+          "title": "মেডিকেল-ডেন্টালে ভর্তি পরীক্ষা কাল, প্রতি আসনের বিপরীতে লড়বেন ১৬ জন",
+          "url": "https://shikshabarta.com/242847/",
+          "publishedAt": "Thu, 17 Dec 2026 17:32:16 +0000"
+        },
+        {
+          "title": "শিক্ষকের বেতন হালাল নাকি হারাম প্রশ্ন শিক্ষামন্ত্রীর",
+          "url": "https://shikshabarta.com/242846/",
+          "publishedAt": "Thu, 17 Dec 2026 17:29:44 +0000"
+        },
+        {
+          "title": "দেশের সব শিক্ষাপ্রতিষ্ঠানের জন্য মাউশির জরুরি নির্দেশনা",
+          "url": "https://shikshabarta.com/242845/",
+          "publishedAt": "Thu, 17 Dec 2026 17:23:16 +0000"
+        },
+        {
+          "title": "হুট করে দেশের ১০ লাখ শিক্ষককে জাতীয়করণ করা সম্ভব নয়- শিক্ষামন্ত্রী ড. আ ন ম এহসানুল",
+          "url": "https://shikshabarta.com/242844/",
+          "publishedAt": "Thu, 17 Dec 2026 17:19:48 +0000"
+        },
         {
           "title": "এসএসসি-এইচএসসির খাতা মূল্যায়নে আসছে নতুন পদ্ধতি, যুক্ত হচ্ছেন তৃতীয় পরীক্ষক",
           "url": "https://shikshabarta.com/242842/",
@@ -390,26 +410,6 @@
           "title": "শিক্ষাসফর শেষে ফেরার পথে বাসচালক নিহত, ১৫ শিক্ষক-শিক্ষার্থী আহত",
           "url": "https://shikshabarta.com/242836/",
           "publishedAt": "Thu, 17 Dec 2026 09:47:14 +0000"
-        },
-        {
-          "title": "১৩ হাজার আসনের বিপরীতে ৯৩ হাজার শিক্ষার্থীর লড়াই",
-          "url": "https://shikshabarta.com/242835/",
-          "publishedAt": "Thu, 17 Dec 2026 09:43:36 +0000"
-        },
-        {
-          "title": "ঢাকায় মাথাপিছু ঋণ ৭ লাখ, কুড়িগ্রামে ১১ হাজার টাকা: গভর্নর",
-          "url": "https://shikshabarta.com/242832/",
-          "publishedAt": "Thu, 17 Dec 2026 09:40:42 +0000"
-        },
-        {
-          "title": "৮ ফেব্রুয়ারি শুরু হতে পারে রমজান, সেহরি-ইফতারের সময়সূচি প্রকাশ",
-          "url": "https://shikshabarta.com/242831/",
-          "publishedAt": "Thu, 17 Dec 2026 09:38:05 +0000"
-        },
-        {
-          "title": "২০১৬-১৭ সালে চাকরিতে যোগদানকারীদের জন্য বড় সুখবর",
-          "url": "https://shikshabarta.com/242830/",
-          "publishedAt": "Thu, 17 Dec 2026 09:34:47 +0000"
         }
       ]
     }
