@@ -191,8 +191,8 @@ export function renderResult(result, rank, options = {}) {
     subjectHead.rowSpan = 2;
     const componentRow = thead.insertRow();
     [
-      { key: "objective", label: "নৈর্ব্যক্তিক" },
       { key: "composition", label: "রচনামূলক" },
+      { key: "objective", label: "নৈর্ব্যক্তিক" },
       { key: "practical", label: "ব্যবহারিক" }
     ].forEach((group) => {
       const groupHead = addCell(header, "th", group.label);
@@ -226,7 +226,7 @@ export function renderResult(result, rank, options = {}) {
     addCell(row, "td", `${bengaliDigits(subject.name || "")}${subject.code ? ` (${bengaliDigits(subject.code)})` : ""}`);
     if (hasComponentScores) {
       const components = new Map((subject.components || []).map((component) => [component.key, component]));
-      ["objective", "composition", "practical"].forEach((key) => {
+      ["composition", "objective", "practical"].forEach((key) => {
         const component = components.get(key);
         addCell(row, "td", subject.passGroup || component?.passMarks == null ? "" : number(component.passMarks));
         if (!component) {
@@ -269,7 +269,7 @@ export function renderResult(result, rank, options = {}) {
   totalRow.className = "result-total-row";
   addCell(totalRow, "td", "সর্বমোট নম্বর");
   if (hasComponentScores) {
-    ["objective", "composition", "practical"].forEach((key) => {
+    ["composition", "objective", "practical"].forEach((key) => {
       addCell(totalRow, "td", "");
       addCell(totalRow, "td", number(sumMarks((subject) => {
         const component = (subject.components || []).find((item) => item.key === key);
