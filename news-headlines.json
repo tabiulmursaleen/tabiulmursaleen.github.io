@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T19:55:09+00:00",
+  "updatedAt": "2026-12-18T02:39:10+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,56 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "বিভিন্ন বিভাগে ৩৬ শিক্ষক নেবে বরিশাল বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/public-university/287704",
+          "publishedAt": "2026-12-18T08:28:43+06:00"
+        },
+        {
+          "title": "টানা ঘন কুয়াশায় শীতে কাঁপছে দেশ, ৯ জেলায় শৈত্যপ্রবাহ",
+          "url": "https://thedailycampus.com/weather-environment/287702",
+          "publishedAt": "2026-12-18T08:12:31+06:00"
+        },
+        {
+          "title": "এমপি শাহজাহান চৌধুরীর বিরুদ্ধে যে ব্যবস্থা নিল জামায়াত",
+          "url": "https://thedailycampus.com/politics/287701",
+          "publishedAt": "2026-12-18T08:10:25+06:00"
+        },
+        {
+          "title": "দেশে ফেরেনো যায়নি আসামিদের, জাতিসংঘের হস্তক্ষেপ চায় ইনকিলাব মঞ্চ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287700",
+          "publishedAt": "2026-12-18T08:09:07+06:00"
+        },
+        {
+          "title": "যুবদল নেতা নয়নের ‘নেটওয়ার্কে বাড়ি’ খেলেন কার্যক্রম নিষিদ্ধ আওয়ামী লীগের সাবেক এমপি",
+          "url": "https://thedailycampus.com/politics/287699",
+          "publishedAt": "2026-12-18T08:08:01+06:00"
+        },
+        {
+          "title": "মেডিকেল ভর্তি পরীক্ষায় মানতে হবে যেসব নির্দেশনা",
+          "url": "https://thedailycampus.com/admission-updates/287698",
+          "publishedAt": "2026-12-18T07:48:30+06:00"
+        },
+        {
+          "title": "মেডিকেল ভর্তি পরীক্ষা আজ, আসনপ্রতি লড়বেন ১৬ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/287697",
+          "publishedAt": "2026-12-18T07:43:59+06:00"
+        },
+        {
+          "title": "ভেটো বাতিল করল কংগ্রেস, বড় ধাক্কা খেলেন ডোনাল্ড ট্রাম্প",
+          "url": "https://thedailycampus.com/world-news/287696",
+          "publishedAt": "2026-12-18T07:35:28+06:00"
+        },
+        {
+          "title": "কার্যক্রম নিষিদ্ধ আ.লীগের প্রভাবশালী সাবেক এমপি গ্রেপ্তার",
+          "url": "https://thedailycampus.com/politics/287695",
+          "publishedAt": "2026-12-18T07:32:10+06:00"
+        },
+        {
+          "title": "সংসদের সাউন্ড সিস্টেম মেরামতে অনিয়ম, আসামি গণপূর্তের তিন প্রকৌশলীসহ ৫",
+          "url": "https://thedailycampus.com/crime-and-discipline/287694",
+          "publishedAt": "2026-12-18T07:27:35+06:00"
+        },
+        {
           "title": "কারামুক্তির পরদিনই বিএনপির চেয়ারম্যান প্রার্থী হলেন সাবেক আ.লীগ নেতা",
           "url": "https://thedailycampus.com/politics/287693",
           "publishedAt": "2026-12-18T01:50:48+06:00"
@@ -17,11 +67,6 @@
           "publishedAt": "2026-12-18T01:24:26+06:00"
         },
         {
-          "title": "ইনকিলাব মঞ্চের ‘শহীদি সমাবেশে’ যোগ দেবেন ইশরাক হোসেন",
-          "url": "https://thedailycampus.com/national/287691",
-          "publishedAt": "2026-12-18T01:15:03+06:00"
-        },
-        {
           "title": "সাবেক সচিব আবু আলম শহীদ গ্রেপ্তার",
           "url": "https://thedailycampus.com/national/287690",
           "publishedAt": "2026-12-18T00:43:41+06:00"
@@ -30,16 +75,6 @@
           "title": "মুহসীন হল সংসদের সাহিত্য সম্পাদকের উদ্যোগে ৩৫ কার্যক্রম বাস্তবায়ন",
           "url": "https://thedailycampus.com/universities/287689",
           "publishedAt": "2026-12-18T00:26:30+06:00"
-        },
-        {
-          "title": "খুলনায় বিভাগীয় ভলান্টিয়ার অ্যাওয়ার্ড পেলেন ৮ তরুণ",
-          "url": "https://thedailycampus.com/success-story/287688",
-          "publishedAt": "2026-12-18T00:17:11+06:00"
-        },
-        {
-          "title": "ফের বাংলাদেশের আকাশে ভারতীয় ড্রোন, বিজিবির গুলি",
-          "url": "https://thedailycampus.com/national/287687",
-          "publishedAt": "2026-12-18T00:12:34+06:00"
         },
         {
           "title": "শেকৃবির এগ্রিবিজনেস অনুষদে ডিনস অ্যাওয়ার্ড পেলেন ৮৬ শিক্ষার্থী, শীর্ষে নারীরা",
@@ -57,26 +92,6 @@
           "publishedAt": "2026-12-17T23:00:44+06:00"
         },
         {
-          "title": "পিচ্ছিল মাঠে জোর করে হ্যান্ডবল ম্যাচ আয়োজনের অভিযোগ পরিচালকের বিরুদ্ধে, হাসপাতালে খেলোয়াড়",
-          "url": "https://thedailycampus.com/universities/287682",
-          "publishedAt": "2026-12-17T22:38:10+06:00"
-        },
-        {
-          "title": "মৃত্যুদণ্ডপ্রাপ্ত নজরুল-সুইটির লাশ দাফন করে ফেলেছে সৌদি আরব",
-          "url": "https://thedailycampus.com/government/287680",
-          "publishedAt": "2026-12-17T22:36:15+06:00"
-        },
-        {
-          "title": "জাতীয় বিশ্ববিদ্যালয়ের মাস্টার্স ভর্তির প্রথম মেধাতালিকা প্রকাশ",
-          "url": "https://thedailycampus.com/public-university/287678",
-          "publishedAt": "2026-12-17T22:02:08+06:00"
-        },
-        {
-          "title": "থানায় আওয়ামী লীগের বোমা হামলা, পুলিশ-বিজিবির সঙ্গে সংঘর্ষ চলছে",
-          "url": "https://thedailycampus.com/crime-and-discipline/287677",
-          "publishedAt": "2026-12-17T21:54:06+06:00"
-        },
-        {
           "title": "ছাত্রদলের দখল করা সেই হল সংসদ কার্যালয় সিলগালা, ভেঙে ফেলা অনার বোর্ড কোথায়— কেউ জানে না",
           "url": "https://thedailycampus.com/universities/287676",
           "publishedAt": "2026-12-17T21:53:57+06:00"
@@ -85,25 +100,60 @@
           "title": "ম্যালেরিয়া সংক্রমণ ৭৫% কমিয়ে মাইলফলক অর্জন বাংলাদেশের",
           "url": "https://thedailycampus.com/healthcare/287669",
           "publishedAt": "2026-12-17T21:21:33+06:00"
-        },
-        {
-          "title": "বিদেশি চিকিৎসক আনতে আগেই নিতে হবে বিএমডিসির নিবন্ধন",
-          "url": "https://thedailycampus.com/healthcare/287667",
-          "publishedAt": "2026-12-17T21:10:42+06:00"
-        },
-        {
-          "title": "তিন ভাইয়ের জমি দান করেছেন এক ভাই, আপত্তি বাকিদের— জিয়াউর রহমানের দাদির নামে গড়া বিদ্যালয়ে বেড়া",
-          "url": "https://thedailycampus.com/school/287665",
-          "publishedAt": "2026-12-17T21:06:49+06:00"
-        },
-        {
-          "title": "ইউজিসির উপ-পরিচালক হাফিজ ওএসডি, তদন্ত কমিটি গঠন",
-          "url": "https://thedailycampus.com/ugc/287663",
-          "publishedAt": "2026-12-17T21:05:07+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "বিভিন্ন বিভাগে ৩৬ শিক্ষক নেবে বরিশাল বিশ্ববিদ্যালয়",
+          "url": "https://thedailycampus.com/public-university/287704",
+          "publishedAt": "2026-12-18T08:28:43+06:00"
+        },
+        {
+          "title": "টানা ঘন কুয়াশায় শীতে কাঁপছে দেশ, ৯ জেলায় শৈত্যপ্রবাহ",
+          "url": "https://thedailycampus.com/weather-environment/287702",
+          "publishedAt": "2026-12-18T08:12:31+06:00"
+        },
+        {
+          "title": "এমপি শাহজাহান চৌধুরীর বিরুদ্ধে যে ব্যবস্থা নিল জামায়াত",
+          "url": "https://thedailycampus.com/politics/287701",
+          "publishedAt": "2026-12-18T08:10:25+06:00"
+        },
+        {
+          "title": "দেশে ফেরেনো যায়নি আসামিদের, জাতিসংঘের হস্তক্ষেপ চায় ইনকিলাব মঞ্চ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287700",
+          "publishedAt": "2026-12-18T08:09:07+06:00"
+        },
+        {
+          "title": "যুবদল নেতা নয়নের ‘নেটওয়ার্কে বাড়ি’ খেলেন কার্যক্রম নিষিদ্ধ আওয়ামী লীগের সাবেক এমপি",
+          "url": "https://thedailycampus.com/politics/287699",
+          "publishedAt": "2026-12-18T08:08:01+06:00"
+        },
+        {
+          "title": "মেডিকেল ভর্তি পরীক্ষায় মানতে হবে যেসব নির্দেশনা",
+          "url": "https://thedailycampus.com/admission-updates/287698",
+          "publishedAt": "2026-12-18T07:48:30+06:00"
+        },
+        {
+          "title": "মেডিকেল ভর্তি পরীক্ষা আজ, আসনপ্রতি লড়বেন ১৬ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/287697",
+          "publishedAt": "2026-12-18T07:43:59+06:00"
+        },
+        {
+          "title": "ভেটো বাতিল করল কংগ্রেস, বড় ধাক্কা খেলেন ডোনাল্ড ট্রাম্প",
+          "url": "https://thedailycampus.com/world-news/287696",
+          "publishedAt": "2026-12-18T07:35:28+06:00"
+        },
+        {
+          "title": "কার্যক্রম নিষিদ্ধ আ.লীগের প্রভাবশালী সাবেক এমপি গ্রেপ্তার",
+          "url": "https://thedailycampus.com/politics/287695",
+          "publishedAt": "2026-12-18T07:32:10+06:00"
+        },
+        {
+          "title": "সংসদের সাউন্ড সিস্টেম মেরামতে অনিয়ম, আসামি গণপূর্তের তিন প্রকৌশলীসহ ৫",
+          "url": "https://thedailycampus.com/crime-and-discipline/287694",
+          "publishedAt": "2026-12-18T07:27:35+06:00"
+        },
+        {
           "title": "কারামুক্তির পরদিনই বিএনপির চেয়ারম্যান প্রার্থী হলেন সাবেক আ.লীগ নেতা",
           "url": "https://thedailycampus.com/politics/287693",
           "publishedAt": "2026-12-18T01:50:48+06:00"
@@ -114,11 +164,6 @@
           "publishedAt": "2026-12-18T01:24:26+06:00"
         },
         {
-          "title": "ইনকিলাব মঞ্চের ‘শহীদি সমাবেশে’ যোগ দেবেন ইশরাক হোসেন",
-          "url": "https://thedailycampus.com/national/287691",
-          "publishedAt": "2026-12-18T01:15:03+06:00"
-        },
-        {
           "title": "সাবেক সচিব আবু আলম শহীদ গ্রেপ্তার",
           "url": "https://thedailycampus.com/national/287690",
           "publishedAt": "2026-12-18T00:43:41+06:00"
@@ -127,16 +172,6 @@
           "title": "মুহসীন হল সংসদের সাহিত্য সম্পাদকের উদ্যোগে ৩৫ কার্যক্রম বাস্তবায়ন",
           "url": "https://thedailycampus.com/universities/287689",
           "publishedAt": "2026-12-18T00:26:30+06:00"
-        },
-        {
-          "title": "খুলনায় বিভাগীয় ভলান্টিয়ার অ্যাওয়ার্ড পেলেন ৮ তরুণ",
-          "url": "https://thedailycampus.com/success-story/287688",
-          "publishedAt": "2026-12-18T00:17:11+06:00"
-        },
-        {
-          "title": "ফের বাংলাদেশের আকাশে ভারতীয় ড্রোন, বিজিবির গুলি",
-          "url": "https://thedailycampus.com/national/287687",
-          "publishedAt": "2026-12-18T00:12:34+06:00"
         },
         {
           "title": "শেকৃবির এগ্রিবিজনেস অনুষদে ডিনস অ্যাওয়ার্ড পেলেন ৮৬ শিক্ষার্থী, শীর্ষে নারীরা",
@@ -154,26 +189,6 @@
           "publishedAt": "2026-12-17T23:00:44+06:00"
         },
         {
-          "title": "পিচ্ছিল মাঠে জোর করে হ্যান্ডবল ম্যাচ আয়োজনের অভিযোগ পরিচালকের বিরুদ্ধে, হাসপাতালে খেলোয়াড়",
-          "url": "https://thedailycampus.com/universities/287682",
-          "publishedAt": "2026-12-17T22:38:10+06:00"
-        },
-        {
-          "title": "মৃত্যুদণ্ডপ্রাপ্ত নজরুল-সুইটির লাশ দাফন করে ফেলেছে সৌদি আরব",
-          "url": "https://thedailycampus.com/government/287680",
-          "publishedAt": "2026-12-17T22:36:15+06:00"
-        },
-        {
-          "title": "জাতীয় বিশ্ববিদ্যালয়ের মাস্টার্স ভর্তির প্রথম মেধাতালিকা প্রকাশ",
-          "url": "https://thedailycampus.com/public-university/287678",
-          "publishedAt": "2026-12-17T22:02:08+06:00"
-        },
-        {
-          "title": "থানায় আওয়ামী লীগের বোমা হামলা, পুলিশ-বিজিবির সঙ্গে সংঘর্ষ চলছে",
-          "url": "https://thedailycampus.com/crime-and-discipline/287677",
-          "publishedAt": "2026-12-17T21:54:06+06:00"
-        },
-        {
           "title": "ছাত্রদলের দখল করা সেই হল সংসদ কার্যালয় সিলগালা, ভেঙে ফেলা অনার বোর্ড কোথায়— কেউ জানে না",
           "url": "https://thedailycampus.com/universities/287676",
           "publishedAt": "2026-12-17T21:53:57+06:00"
@@ -182,21 +197,6 @@
           "title": "ম্যালেরিয়া সংক্রমণ ৭৫% কমিয়ে মাইলফলক অর্জন বাংলাদেশের",
           "url": "https://thedailycampus.com/healthcare/287669",
           "publishedAt": "2026-12-17T21:21:33+06:00"
-        },
-        {
-          "title": "বিদেশি চিকিৎসক আনতে আগেই নিতে হবে বিএমডিসির নিবন্ধন",
-          "url": "https://thedailycampus.com/healthcare/287667",
-          "publishedAt": "2026-12-17T21:10:42+06:00"
-        },
-        {
-          "title": "তিন ভাইয়ের জমি দান করেছেন এক ভাই, আপত্তি বাকিদের— জিয়াউর রহমানের দাদির নামে গড়া বিদ্যালয়ে বেড়া",
-          "url": "https://thedailycampus.com/school/287665",
-          "publishedAt": "2026-12-17T21:06:49+06:00"
-        },
-        {
-          "title": "ইউজিসির উপ-পরিচালক হাফিজ ওএসডি, তদন্ত কমিটি গঠন",
-          "url": "https://thedailycampus.com/ugc/287663",
-          "publishedAt": "2026-12-17T21:05:07+06:00"
         }
       ]
     },
