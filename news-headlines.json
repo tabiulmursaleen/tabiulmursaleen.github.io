@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:41:59+00:00",
+  "updatedAt": "2026-12-18T23:44:59+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,81 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "নিষিদ্ধ ছাত্রলীগ নেতার সঙ্গে ছবি, এমসি কলেজে প্রিফেক্টকে ঘিরে উত্তেজনা",
+          "url": "https://thedailycampus.com/college/287825",
+          "publishedAt": "2026-12-19T01:49:59+06:00"
+        },
+        {
+          "title": "মাস্ক পরে মোটরসাইকেলে এসে দুই সরকারি কার্যালয়ে ককটেল নিক্ষেপ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287824",
+          "publishedAt": "2026-12-19T01:33:24+06:00"
+        },
+        {
+          "title": "পদ্মা ব্যাংকের পর্ষদ ভেঙে দিল বাংলাদেশ ব্যাংক, প্রশাসক নিয়োগ",
+          "url": "https://thedailycampus.com/economics-business/287823",
+          "publishedAt": "2026-12-19T01:19:04+06:00"
+        },
+        {
+          "title": "একুশে পদকপ্রাপ্ত সাবেক সচিব মোহাম্মদ আসাফুদ্দৌলা আর নেই",
+          "url": "https://thedailycampus.com/country-others/287818",
+          "publishedAt": "2026-12-19T00:11:33+06:00"
+        },
+        {
+          "title": "‘না বুঝে ছাত্ররাজনীতিতে ঢুকে সময় নামের অমূল্য সম্পদ আমি হারিয়ে ফেলেছি’",
+          "url": "https://thedailycampus.com/politics/287815",
+          "publishedAt": "2026-12-18T23:12:23+06:00"
+        },
+        {
+          "title": "‘আমাকে মেরে ফেলছে’—মায়ের কাছে ফোন, পরে মিলল গৃহবধূর মরদেহ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287814",
+          "publishedAt": "2026-12-18T23:12:20+06:00"
+        },
+        {
+          "title": "বাজারে এসে পরিবেশ নষ্ট করবেন না— নারীদের প্রতি আহ্বান বিএনপি নেতার",
+          "url": "https://thedailycampus.com/politics/287812",
+          "publishedAt": "2026-12-18T22:51:04+06:00"
+        },
+        {
+          "title": "নুরানি মাদ্রাসার পরিচালকের সাবেক স্ত্রীকে ধর্ষণচেষ্টার অভিযোগ উঠার পর দুই পক্ষের ধাওয়া-পাল্টা ধাওয়া",
+          "url": "https://thedailycampus.com/madrasha/287811",
+          "publishedAt": "2026-12-18T22:44:41+06:00"
+        },
+        {
+          "title": "একদিনেই না ফেরার দেশে বিশ্ববিদ্যালয়ের সাবেক-বর্তমান চার শিক্ষার্থী",
+          "url": "https://thedailycampus.com/public-university/287810",
+          "publishedAt": "2026-12-18T22:34:12+06:00"
+        },
+        {
+          "title": "স্থানীয় সরকার নির্বাচনে দলীয় প্রতীক থাকছে না, প্রচারে ব্যবহার করা যাবে না কেন্দ্রীয় নেতাদের ছবি",
+          "url": "https://thedailycampus.com/government/287809",
+          "publishedAt": "2026-12-18T22:31:22+06:00"
+        },
+        {
+          "title": "কলা ও সামাজিক বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা শনিবার, আসনপ্রতি লড়বেন ৩৪ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/287808",
+          "publishedAt": "2026-12-18T22:17:37+06:00"
+        },
+        {
+          "title": "রাবির সাবেক শিক্ষার্থী তরুণ কবি জসিম উদ্দিন বিজয় আর নেই",
+          "url": "https://thedailycampus.com/universities/287807",
+          "publishedAt": "2026-12-18T22:09:29+06:00"
+        },
+        {
+          "title": "বিশ্ববিদ্যালয়ের একটি আবাসিক হলের ডালে পাওয়া গেল টিকটিকি",
+          "url": "https://thedailycampus.com/universities/287806",
+          "publishedAt": "2026-12-18T21:57:40+06:00"
+        },
+        {
+          "title": "ভিডিও ভাইরালের পর দুঃসময়ের ছবি শেয়ার করলেন হাবিব উন নবী",
+          "url": "https://thedailycampus.com/politics/287805",
+          "publishedAt": "2026-12-18T21:52:43+06:00"
+        },
+        {
+          "title": "বেগম খালেদা জিয়া শুধু একটি নাম নন, ইতিহাসের উজ্জ্বল অধ্যায়: রিজভী",
+          "url": "https://thedailycampus.com/universities/287804",
+          "publishedAt": "2026-12-18T21:48:52+06:00"
+        },
+        {
           "title": "মেডিকেল ভর্তি পরীক্ষায় প্রক্সি দিতে গিয়ে ডিভাইসসহ আটক",
           "url": "https://thedailycampus.com/admission-updates/287802",
           "publishedAt": "2026-12-18T21:38:34+06:00"
@@ -25,85 +100,85 @@
           "title": "কাগজ তৈরির কারখানায় সরকারি পাঠ্যবই: জেলা প্রশাসন ও এনসিটিবির পৃথক তদন্ত কমিটি গঠন",
           "url": "https://thedailycampus.com/education-administration/287799",
           "publishedAt": "2026-12-18T21:09:10+06:00"
-        },
-        {
-          "title": "হাসিনার দেশে ফেরা নিয়ে কোটি টাকার জুয়া",
-          "url": "https://thedailycampus.com/politics/287798",
-          "publishedAt": "2026-12-18T21:01:40+06:00"
-        },
-        {
-          "title": "চুলের যত্নে ম্যাজিকের মতো কাজ করবে চালের পানি, জানুন ৫ উপকারিতা",
-          "url": "https://thedailycampus.com/tips-tutorial/287797",
-          "publishedAt": "2026-12-18T20:55:15+06:00"
-        },
-        {
-          "title": "শীতের রাতে মোমের আলোয় চবিসাসের বারবিকিউ আয়োজন",
-          "url": "https://thedailycampus.com/universities/287796",
-          "publishedAt": "2026-12-18T20:39:08+06:00"
-        },
-        {
-          "title": "রান্না করে না খেয়েই ঘুমিয়েছিলেন বিশ্ববিদ্যালয় শিক্ষার্থী করিম, চলে গেলেন চিরঘুমে",
-          "url": "https://thedailycampus.com/public-university/287795",
-          "publishedAt": "2026-12-18T20:27:14+06:00"
-        },
-        {
-          "title": "এক দেশে বিশ্ববিদ্যালয় ভর্তিতে ‘পুরুষ কোটা’ চালু",
-          "url": "https://thedailycampus.com/international-university/287794",
-          "publishedAt": "2026-12-18T19:51:41+06:00"
-        },
-        {
-          "title": "ইটবাহী ট্রাক্টরের চাকায় পিষ্ট হয়ে প্রাণ হারালেন প্রধান শিক্ষক",
-          "url": "https://thedailycampus.com/national/287792",
-          "publishedAt": "2026-12-18T19:36:36+06:00"
-        },
-        {
-          "title": "হাদি হত্যার বিচার না হলে ছাত্র-জনতা দাঁতভাঙা জবাব দেবে: ইবি শিবির সভাপতি",
-          "url": "https://thedailycampus.com/public-university/287790",
-          "publishedAt": "2026-12-18T19:13:20+06:00"
-        },
-        {
-          "title": "না ফেরার দেশে সিভিল জজ উজমা শুকরানা",
-          "url": "https://thedailycampus.com/government-jobs/287789",
-          "publishedAt": "2026-12-18T19:10:46+06:00"
-        },
-        {
-          "title": "ডান-বাম বা ধর্মীয় পরিচয় নয়, লাল-সবুজের পতাকাই আমাদের দল : ব্যারিস্টার ফুয়াদ",
-          "url": "https://thedailycampus.com/politics/287788",
-          "publishedAt": "2026-12-18T19:05:56+06:00"
-        },
-        {
-          "title": "হাদির গুলিবিদ্ধ হওয়ার স্মৃতিচারণ করে ছাত্রদল সম্পাদক নাছির বললেন— ওপারে ভালো থাকুন, সহযোদ্ধা",
-          "url": "https://thedailycampus.com/politics/287787",
-          "publishedAt": "2026-12-18T19:04:38+06:00"
-        },
-        {
-          "title": "ঘুম থেকে চিরঘুমে বিশ্ববিদ্যালয় শিক্ষার্থী আব্দুল করিম",
-          "url": "https://thedailycampus.com/public-university/287786",
-          "publishedAt": "2026-12-18T18:51:58+06:00"
-        },
-        {
-          "title": "স্মৃতিস্তম্ভ নির্মাণ ও পাঠ্যবইয়ে শহীদ হাদি-আবরার-আবু সাঈদ-ফেলানীর অন্তর্ভুক্তির দাবি",
-          "url": "https://thedailycampus.com/politics/287784",
-          "publishedAt": "2026-12-18T18:31:27+06:00"
-        },
-        {
-          "title": "বিজ্ঞপ্তি-পরীক্ষা ছাড়াই ৭ম গ্রেডে ছাত্রদলের সাবেক তিন নেতাকে নিয়োগ",
-          "url": "https://thedailycampus.com/public-university/287783",
-          "publishedAt": "2026-12-18T18:29:29+06:00"
-        },
-        {
-          "title": "শেখ হাসিনার মৃত্যুদণ্ড পরিবর্তনের ক্ষমতা জাতিসংঘের নেই : আইনমন্ত্রী",
-          "url": "https://thedailycampus.com/government/287782",
-          "publishedAt": "2026-12-18T18:18:01+06:00"
-        },
-        {
-          "title": "কত হতে পারে এবারের মেডিকেল ভর্তি পরীক্ষার কাট মার্ক?",
-          "url": "https://thedailycampus.com/admission-updates/287780",
-          "publishedAt": "2026-12-18T18:11:00+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "নিষিদ্ধ ছাত্রলীগ নেতার সঙ্গে ছবি, এমসি কলেজে প্রিফেক্টকে ঘিরে উত্তেজনা",
+          "url": "https://thedailycampus.com/college/287825",
+          "publishedAt": "2026-12-19T01:49:59+06:00"
+        },
+        {
+          "title": "মাস্ক পরে মোটরসাইকেলে এসে দুই সরকারি কার্যালয়ে ককটেল নিক্ষেপ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287824",
+          "publishedAt": "2026-12-19T01:33:24+06:00"
+        },
+        {
+          "title": "পদ্মা ব্যাংকের পর্ষদ ভেঙে দিল বাংলাদেশ ব্যাংক, প্রশাসক নিয়োগ",
+          "url": "https://thedailycampus.com/economics-business/287823",
+          "publishedAt": "2026-12-19T01:19:04+06:00"
+        },
+        {
+          "title": "একুশে পদকপ্রাপ্ত সাবেক সচিব মোহাম্মদ আসাফুদ্দৌলা আর নেই",
+          "url": "https://thedailycampus.com/country-others/287818",
+          "publishedAt": "2026-12-19T00:11:33+06:00"
+        },
+        {
+          "title": "‘না বুঝে ছাত্ররাজনীতিতে ঢুকে সময় নামের অমূল্য সম্পদ আমি হারিয়ে ফেলেছি’",
+          "url": "https://thedailycampus.com/politics/287815",
+          "publishedAt": "2026-12-18T23:12:23+06:00"
+        },
+        {
+          "title": "‘আমাকে মেরে ফেলছে’—মায়ের কাছে ফোন, পরে মিলল গৃহবধূর মরদেহ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287814",
+          "publishedAt": "2026-12-18T23:12:20+06:00"
+        },
+        {
+          "title": "বাজারে এসে পরিবেশ নষ্ট করবেন না— নারীদের প্রতি আহ্বান বিএনপি নেতার",
+          "url": "https://thedailycampus.com/politics/287812",
+          "publishedAt": "2026-12-18T22:51:04+06:00"
+        },
+        {
+          "title": "নুরানি মাদ্রাসার পরিচালকের সাবেক স্ত্রীকে ধর্ষণচেষ্টার অভিযোগ উঠার পর দুই পক্ষের ধাওয়া-পাল্টা ধাওয়া",
+          "url": "https://thedailycampus.com/madrasha/287811",
+          "publishedAt": "2026-12-18T22:44:41+06:00"
+        },
+        {
+          "title": "একদিনেই না ফেরার দেশে বিশ্ববিদ্যালয়ের সাবেক-বর্তমান চার শিক্ষার্থী",
+          "url": "https://thedailycampus.com/public-university/287810",
+          "publishedAt": "2026-12-18T22:34:12+06:00"
+        },
+        {
+          "title": "স্থানীয় সরকার নির্বাচনে দলীয় প্রতীক থাকছে না, প্রচারে ব্যবহার করা যাবে না কেন্দ্রীয় নেতাদের ছবি",
+          "url": "https://thedailycampus.com/government/287809",
+          "publishedAt": "2026-12-18T22:31:22+06:00"
+        },
+        {
+          "title": "কলা ও সামাজিক বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা শনিবার, আসনপ্রতি লড়বেন ৩৪ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/287808",
+          "publishedAt": "2026-12-18T22:17:37+06:00"
+        },
+        {
+          "title": "রাবির সাবেক শিক্ষার্থী তরুণ কবি জসিম উদ্দিন বিজয় আর নেই",
+          "url": "https://thedailycampus.com/universities/287807",
+          "publishedAt": "2026-12-18T22:09:29+06:00"
+        },
+        {
+          "title": "বিশ্ববিদ্যালয়ের একটি আবাসিক হলের ডালে পাওয়া গেল টিকটিকি",
+          "url": "https://thedailycampus.com/universities/287806",
+          "publishedAt": "2026-12-18T21:57:40+06:00"
+        },
+        {
+          "title": "ভিডিও ভাইরালের পর দুঃসময়ের ছবি শেয়ার করলেন হাবিব উন নবী",
+          "url": "https://thedailycampus.com/politics/287805",
+          "publishedAt": "2026-12-18T21:52:43+06:00"
+        },
+        {
+          "title": "বেগম খালেদা জিয়া শুধু একটি নাম নন, ইতিহাসের উজ্জ্বল অধ্যায়: রিজভী",
+          "url": "https://thedailycampus.com/universities/287804",
+          "publishedAt": "2026-12-18T21:48:52+06:00"
+        },
+        {
           "title": "মেডিকেল ভর্তি পরীক্ষায় প্রক্সি দিতে গিয়ে ডিভাইসসহ আটক",
           "url": "https://thedailycampus.com/admission-updates/287802",
           "publishedAt": "2026-12-18T21:38:34+06:00"
@@ -122,81 +197,6 @@
           "title": "কাগজ তৈরির কারখানায় সরকারি পাঠ্যবই: জেলা প্রশাসন ও এনসিটিবির পৃথক তদন্ত কমিটি গঠন",
           "url": "https://thedailycampus.com/education-administration/287799",
           "publishedAt": "2026-12-18T21:09:10+06:00"
-        },
-        {
-          "title": "হাসিনার দেশে ফেরা নিয়ে কোটি টাকার জুয়া",
-          "url": "https://thedailycampus.com/politics/287798",
-          "publishedAt": "2026-12-18T21:01:40+06:00"
-        },
-        {
-          "title": "চুলের যত্নে ম্যাজিকের মতো কাজ করবে চালের পানি, জানুন ৫ উপকারিতা",
-          "url": "https://thedailycampus.com/tips-tutorial/287797",
-          "publishedAt": "2026-12-18T20:55:15+06:00"
-        },
-        {
-          "title": "শীতের রাতে মোমের আলোয় চবিসাসের বারবিকিউ আয়োজন",
-          "url": "https://thedailycampus.com/universities/287796",
-          "publishedAt": "2026-12-18T20:39:08+06:00"
-        },
-        {
-          "title": "রান্না করে না খেয়েই ঘুমিয়েছিলেন বিশ্ববিদ্যালয় শিক্ষার্থী করিম, চলে গেলেন চিরঘুমে",
-          "url": "https://thedailycampus.com/public-university/287795",
-          "publishedAt": "2026-12-18T20:27:14+06:00"
-        },
-        {
-          "title": "এক দেশে বিশ্ববিদ্যালয় ভর্তিতে ‘পুরুষ কোটা’ চালু",
-          "url": "https://thedailycampus.com/international-university/287794",
-          "publishedAt": "2026-12-18T19:51:41+06:00"
-        },
-        {
-          "title": "ইটবাহী ট্রাক্টরের চাকায় পিষ্ট হয়ে প্রাণ হারালেন প্রধান শিক্ষক",
-          "url": "https://thedailycampus.com/national/287792",
-          "publishedAt": "2026-12-18T19:36:36+06:00"
-        },
-        {
-          "title": "হাদি হত্যার বিচার না হলে ছাত্র-জনতা দাঁতভাঙা জবাব দেবে: ইবি শিবির সভাপতি",
-          "url": "https://thedailycampus.com/public-university/287790",
-          "publishedAt": "2026-12-18T19:13:20+06:00"
-        },
-        {
-          "title": "না ফেরার দেশে সিভিল জজ উজমা শুকরানা",
-          "url": "https://thedailycampus.com/government-jobs/287789",
-          "publishedAt": "2026-12-18T19:10:46+06:00"
-        },
-        {
-          "title": "ডান-বাম বা ধর্মীয় পরিচয় নয়, লাল-সবুজের পতাকাই আমাদের দল : ব্যারিস্টার ফুয়াদ",
-          "url": "https://thedailycampus.com/politics/287788",
-          "publishedAt": "2026-12-18T19:05:56+06:00"
-        },
-        {
-          "title": "হাদির গুলিবিদ্ধ হওয়ার স্মৃতিচারণ করে ছাত্রদল সম্পাদক নাছির বললেন— ওপারে ভালো থাকুন, সহযোদ্ধা",
-          "url": "https://thedailycampus.com/politics/287787",
-          "publishedAt": "2026-12-18T19:04:38+06:00"
-        },
-        {
-          "title": "ঘুম থেকে চিরঘুমে বিশ্ববিদ্যালয় শিক্ষার্থী আব্দুল করিম",
-          "url": "https://thedailycampus.com/public-university/287786",
-          "publishedAt": "2026-12-18T18:51:58+06:00"
-        },
-        {
-          "title": "স্মৃতিস্তম্ভ নির্মাণ ও পাঠ্যবইয়ে শহীদ হাদি-আবরার-আবু সাঈদ-ফেলানীর অন্তর্ভুক্তির দাবি",
-          "url": "https://thedailycampus.com/politics/287784",
-          "publishedAt": "2026-12-18T18:31:27+06:00"
-        },
-        {
-          "title": "বিজ্ঞপ্তি-পরীক্ষা ছাড়াই ৭ম গ্রেডে ছাত্রদলের সাবেক তিন নেতাকে নিয়োগ",
-          "url": "https://thedailycampus.com/public-university/287783",
-          "publishedAt": "2026-12-18T18:29:29+06:00"
-        },
-        {
-          "title": "শেখ হাসিনার মৃত্যুদণ্ড পরিবর্তনের ক্ষমতা জাতিসংঘের নেই : আইনমন্ত্রী",
-          "url": "https://thedailycampus.com/government/287782",
-          "publishedAt": "2026-12-18T18:18:01+06:00"
-        },
-        {
-          "title": "কত হতে পারে এবারের মেডিকেল ভর্তি পরীক্ষার কাট মার্ক?",
-          "url": "https://thedailycampus.com/admission-updates/287780",
-          "publishedAt": "2026-12-18T18:11:00+06:00"
         }
       ]
     },
@@ -205,6 +205,16 @@
       "name": "দৈনিক শিক্ষা",
       "url": "https://www.dainikshiksha.com/",
       "items": [
+        {
+          "title": "এআইয়ের নিরীক্ষায় শত শত গবেষণাপত্রে জালিয়াতির সন্দেহ, তালিকায় নোবেলজয়ী বিজ্ঞানী",
+          "url": "https://www.dainikshiksha.com/bn/news/id-393942",
+          "publishedAt": "2026-12-18T22:03:08+06:00"
+        },
+        {
+          "title": "সংসদ সদস্যের স্টিকার লাগিয়ে ঘোরাফেরা, দুই শিক্ষার্থী গ্রেফতার",
+          "url": "https://www.dainikshiksha.com/bn/news/two-students-arrested-for-moving-around-with-member-of-parliament-sticker-on-their-vehicle-393941",
+          "publishedAt": "2026-12-18T21:42:08+06:00"
+        },
         {
           "title": "কেজি দরে পাঠ্যবই বিক্রির ঘটনা তদন্তে কমিটি গঠন",
           "url": "https://www.dainikshiksha.com/bn/news/committee-formed-to-investigate-the-sale-of-textbooks-by-weight-393931",
@@ -239,16 +249,6 @@
           "title": "সরকার বিরোধী প্রচারণার অভিযোগে দুই প্রধান শিক্ষক সাময়িক বরখাস্ত",
           "url": "https://www.dainikshiksha.com/bn/news/two-headmasters-temporarily-suspended-on-charges-of-anti-government-propaganda-393908",
           "publishedAt": "2026-12-18T15:53:13+06:00"
-        },
-        {
-          "title": "ঢাবি এখন সিনিয়র মাদ্রাসায় পরিণত হয়েছে: ফজলুর রহমান",
-          "url": "https://www.dainikshiksha.com/bn/news/du-has-now-turned-into-a-senior-madrasa-fazlur-rahman-393891",
-          "publishedAt": "2026-12-18T13:37:35+06:00"
-        },
-        {
-          "title": "শিক্ষার্থী ভর্তিতে ‘পুরুষ কোটা’ চালু",
-          "url": "https://www.dainikshiksha.com/bn/news/male-quota-introduced-for-student-admissions-393890",
-          "publishedAt": "2026-12-18T13:33:12+06:00"
         },
         {
           "title": "মুক্তিযুদ্ধে ৩০ লাখ শহীদের সংখ্যা নিয়ে প্রশ্ন তুললেন কলেজ অধ্যক্ষ",
@@ -268,6 +268,16 @@
       ],
       "candidates": [
         {
+          "title": "এআইয়ের নিরীক্ষায় শত শত গবেষণাপত্রে জালিয়াতির সন্দেহ, তালিকায় নোবেলজয়ী বিজ্ঞানী",
+          "url": "https://www.dainikshiksha.com/bn/news/id-393942",
+          "publishedAt": "2026-12-18T22:03:08+06:00"
+        },
+        {
+          "title": "সংসদ সদস্যের স্টিকার লাগিয়ে ঘোরাফেরা, দুই শিক্ষার্থী গ্রেফতার",
+          "url": "https://www.dainikshiksha.com/bn/news/two-students-arrested-for-moving-around-with-member-of-parliament-sticker-on-their-vehicle-393941",
+          "publishedAt": "2026-12-18T21:42:08+06:00"
+        },
+        {
           "title": "কেজি দরে পাঠ্যবই বিক্রির ঘটনা তদন্তে কমিটি গঠন",
           "url": "https://www.dainikshiksha.com/bn/news/committee-formed-to-investigate-the-sale-of-textbooks-by-weight-393931",
           "publishedAt": "2026-12-18T19:35:25+06:00"
@@ -301,16 +311,6 @@
           "title": "সরকার বিরোধী প্রচারণার অভিযোগে দুই প্রধান শিক্ষক সাময়িক বরখাস্ত",
           "url": "https://www.dainikshiksha.com/bn/news/two-headmasters-temporarily-suspended-on-charges-of-anti-government-propaganda-393908",
           "publishedAt": "2026-12-18T15:53:13+06:00"
-        },
-        {
-          "title": "ঢাবি এখন সিনিয়র মাদ্রাসায় পরিণত হয়েছে: ফজলুর রহমান",
-          "url": "https://www.dainikshiksha.com/bn/news/du-has-now-turned-into-a-senior-madrasa-fazlur-rahman-393891",
-          "publishedAt": "2026-12-18T13:37:35+06:00"
-        },
-        {
-          "title": "শিক্ষার্থী ভর্তিতে ‘পুরুষ কোটা’ চালু",
-          "url": "https://www.dainikshiksha.com/bn/news/male-quota-introduced-for-student-admissions-393890",
-          "publishedAt": "2026-12-18T13:33:12+06:00"
         },
         {
           "title": "মুক্তিযুদ্ধে ৩০ লাখ শহীদের সংখ্যা নিয়ে প্রশ্ন তুললেন কলেজ অধ্যক্ষ",
