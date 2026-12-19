@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T23:44:59+00:00",
+  "updatedAt": "2026-12-19T02:43:59+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,31 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "ঢাবির কলা ও সামাজিক বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা আজ, আসনপ্রতি লড়বেন ৩৪ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/287830",
+          "publishedAt": "2026-12-19T08:23:06+06:00"
+        },
+        {
+          "title": "মিছিলের প্রস্তুতিকালে কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ৯ নেতাকর্মী আটক",
+          "url": "https://thedailycampus.com/crime-and-discipline/287829",
+          "publishedAt": "2026-12-19T08:15:10+06:00"
+        },
+        {
+          "title": "ফ্যাটি লিভার থাকলে ডিম খাওয়া কী ভালো, কী বলছে গবেষণা",
+          "url": "https://thedailycampus.com/fooding/287828",
+          "publishedAt": "2026-12-19T07:58:35+06:00"
+        },
+        {
+          "title": "১০ জেলায় শৈত্যপ্রবাহ, আর কত দিন থাকবে এই শীত",
+          "url": "https://thedailycampus.com/weather-environment/287827",
+          "publishedAt": "2026-12-19T07:40:11+06:00"
+        },
+        {
+          "title": "ঢাকাসহ দেশের ৯ জেলার যেসব এলাকায় ১১ ঘণ্টা বিদ্যুৎ থাকবে না আজ",
+          "url": "https://thedailycampus.com/water-and-energy/287826",
+          "publishedAt": "2026-12-19T07:39:40+06:00"
+        },
+        {
           "title": "নিষিদ্ধ ছাত্রলীগ নেতার সঙ্গে ছবি, এমসি কলেজে প্রিফেক্টকে ঘিরে উত্তেজনা",
           "url": "https://thedailycampus.com/college/287825",
           "publishedAt": "2026-12-19T01:49:59+06:00"
@@ -17,11 +42,6 @@
           "publishedAt": "2026-12-19T01:33:24+06:00"
         },
         {
-          "title": "পদ্মা ব্যাংকের পর্ষদ ভেঙে দিল বাংলাদেশ ব্যাংক, প্রশাসক নিয়োগ",
-          "url": "https://thedailycampus.com/economics-business/287823",
-          "publishedAt": "2026-12-19T01:19:04+06:00"
-        },
-        {
           "title": "একুশে পদকপ্রাপ্ত সাবেক সচিব মোহাম্মদ আসাফুদ্দৌলা আর নেই",
           "url": "https://thedailycampus.com/country-others/287818",
           "publishedAt": "2026-12-19T00:11:33+06:00"
@@ -30,11 +50,6 @@
           "title": "‘না বুঝে ছাত্ররাজনীতিতে ঢুকে সময় নামের অমূল্য সম্পদ আমি হারিয়ে ফেলেছি’",
           "url": "https://thedailycampus.com/politics/287815",
           "publishedAt": "2026-12-18T23:12:23+06:00"
-        },
-        {
-          "title": "‘আমাকে মেরে ফেলছে’—মায়ের কাছে ফোন, পরে মিলল গৃহবধূর মরদেহ",
-          "url": "https://thedailycampus.com/crime-and-discipline/287814",
-          "publishedAt": "2026-12-18T23:12:20+06:00"
         },
         {
           "title": "বাজারে এসে পরিবেশ নষ্ট করবেন না— নারীদের প্রতি আহ্বান বিএনপি নেতার",
@@ -85,25 +100,35 @@
           "title": "মেডিকেল ভর্তি পরীক্ষায় প্রক্সি দিতে গিয়ে ডিভাইসসহ আটক",
           "url": "https://thedailycampus.com/admission-updates/287802",
           "publishedAt": "2026-12-18T21:38:34+06:00"
-        },
-        {
-          "title": "সীমান্ত এলাকায় হেলিকপ্টার অবতরণ ঠেকাতে মাঠে মাঠে পোঁতা হয়েছে বাঁশ",
-          "url": "https://thedailycampus.com/politics/287801",
-          "publishedAt": "2026-12-18T21:27:22+06:00"
-        },
-        {
-          "title": "আবে জমজম: হাজারও বছরের রহস্য বনাম বৈজ্ঞানিক অনুসন্ধান",
-          "url": "https://thedailycampus.com/islam/287800",
-          "publishedAt": "2026-12-18T21:25:53+06:00"
-        },
-        {
-          "title": "কাগজ তৈরির কারখানায় সরকারি পাঠ্যবই: জেলা প্রশাসন ও এনসিটিবির পৃথক তদন্ত কমিটি গঠন",
-          "url": "https://thedailycampus.com/education-administration/287799",
-          "publishedAt": "2026-12-18T21:09:10+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "ঢাবির কলা ও সামাজিক বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা আজ, আসনপ্রতি লড়বেন ৩৪ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/287830",
+          "publishedAt": "2026-12-19T08:23:06+06:00"
+        },
+        {
+          "title": "মিছিলের প্রস্তুতিকালে কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ৯ নেতাকর্মী আটক",
+          "url": "https://thedailycampus.com/crime-and-discipline/287829",
+          "publishedAt": "2026-12-19T08:15:10+06:00"
+        },
+        {
+          "title": "ফ্যাটি লিভার থাকলে ডিম খাওয়া কী ভালো, কী বলছে গবেষণা",
+          "url": "https://thedailycampus.com/fooding/287828",
+          "publishedAt": "2026-12-19T07:58:35+06:00"
+        },
+        {
+          "title": "১০ জেলায় শৈত্যপ্রবাহ, আর কত দিন থাকবে এই শীত",
+          "url": "https://thedailycampus.com/weather-environment/287827",
+          "publishedAt": "2026-12-19T07:40:11+06:00"
+        },
+        {
+          "title": "ঢাকাসহ দেশের ৯ জেলার যেসব এলাকায় ১১ ঘণ্টা বিদ্যুৎ থাকবে না আজ",
+          "url": "https://thedailycampus.com/water-and-energy/287826",
+          "publishedAt": "2026-12-19T07:39:40+06:00"
+        },
+        {
           "title": "নিষিদ্ধ ছাত্রলীগ নেতার সঙ্গে ছবি, এমসি কলেজে প্রিফেক্টকে ঘিরে উত্তেজনা",
           "url": "https://thedailycampus.com/college/287825",
           "publishedAt": "2026-12-19T01:49:59+06:00"
@@ -114,11 +139,6 @@
           "publishedAt": "2026-12-19T01:33:24+06:00"
         },
         {
-          "title": "পদ্মা ব্যাংকের পর্ষদ ভেঙে দিল বাংলাদেশ ব্যাংক, প্রশাসক নিয়োগ",
-          "url": "https://thedailycampus.com/economics-business/287823",
-          "publishedAt": "2026-12-19T01:19:04+06:00"
-        },
-        {
           "title": "একুশে পদকপ্রাপ্ত সাবেক সচিব মোহাম্মদ আসাফুদ্দৌলা আর নেই",
           "url": "https://thedailycampus.com/country-others/287818",
           "publishedAt": "2026-12-19T00:11:33+06:00"
@@ -127,11 +147,6 @@
           "title": "‘না বুঝে ছাত্ররাজনীতিতে ঢুকে সময় নামের অমূল্য সম্পদ আমি হারিয়ে ফেলেছি’",
           "url": "https://thedailycampus.com/politics/287815",
           "publishedAt": "2026-12-18T23:12:23+06:00"
-        },
-        {
-          "title": "‘আমাকে মেরে ফেলছে’—মায়ের কাছে ফোন, পরে মিলল গৃহবধূর মরদেহ",
-          "url": "https://thedailycampus.com/crime-and-discipline/287814",
-          "publishedAt": "2026-12-18T23:12:20+06:00"
         },
         {
           "title": "বাজারে এসে পরিবেশ নষ্ট করবেন না— নারীদের প্রতি আহ্বান বিএনপি নেতার",
@@ -182,21 +197,6 @@
           "title": "মেডিকেল ভর্তি পরীক্ষায় প্রক্সি দিতে গিয়ে ডিভাইসসহ আটক",
           "url": "https://thedailycampus.com/admission-updates/287802",
           "publishedAt": "2026-12-18T21:38:34+06:00"
-        },
-        {
-          "title": "সীমান্ত এলাকায় হেলিকপ্টার অবতরণ ঠেকাতে মাঠে মাঠে পোঁতা হয়েছে বাঁশ",
-          "url": "https://thedailycampus.com/politics/287801",
-          "publishedAt": "2026-12-18T21:27:22+06:00"
-        },
-        {
-          "title": "আবে জমজম: হাজারও বছরের রহস্য বনাম বৈজ্ঞানিক অনুসন্ধান",
-          "url": "https://thedailycampus.com/islam/287800",
-          "publishedAt": "2026-12-18T21:25:53+06:00"
-        },
-        {
-          "title": "কাগজ তৈরির কারখানায় সরকারি পাঠ্যবই: জেলা প্রশাসন ও এনসিটিবির পৃথক তদন্ত কমিটি গঠন",
-          "url": "https://thedailycampus.com/education-administration/287799",
-          "publishedAt": "2026-12-18T21:09:10+06:00"
         }
       ]
     },
@@ -206,6 +206,21 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "শিক্ষায় কোনো সংকীর্ণতা নয়, চাই আধুনিক ও মানসম্মত পাঠদান: প্রতিমন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/no-narrow-mindedness-in-education-we-need-modern-and-quality-instruction-393947",
+          "publishedAt": "2026-12-19T08:24:48+06:00"
+        },
+        {
+          "title": "১০ জেলায় বইছে শৈত্যপ্রবাহ, থাকতে পারে আরও ৫ দিন",
+          "url": "https://www.dainikshiksha.com/bn/news/cold-wave-sweeps-across-10-districts-may-persist-for-another-5-days-393945",
+          "publishedAt": "2026-12-19T08:04:02+06:00"
+        },
+        {
+          "title": "ঢাবির কলা, আইন ও সামাজিক বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা আজ",
+          "url": "https://www.dainikshiksha.com/bn/news/dhaka-universitys-arts-law-and-social-sciences-unit-admission-test-is-today-393944",
+          "publishedAt": "2026-12-19T07:35:24+06:00"
+        },
+        {
           "title": "এআইয়ের নিরীক্ষায় শত শত গবেষণাপত্রে জালিয়াতির সন্দেহ, তালিকায় নোবেলজয়ী বিজ্ঞানী",
           "url": "https://www.dainikshiksha.com/bn/news/id-393942",
           "publishedAt": "2026-12-18T22:03:08+06:00"
@@ -231,11 +246,6 @@
           "publishedAt": "2026-12-18T19:00:21+06:00"
         },
         {
-          "title": "জাতীয় স্মৃতিসৌধে শিক্ষক-শিক্ষার্থীদের দুর্নীতিবিরোধী শপথ",
-          "url": "https://www.dainikshiksha.com/bn/news/teachers-and-students-take-an-anti-corruption-oath-at-the-national-memorial-393925",
-          "publishedAt": "2026-12-18T18:23:01+06:00"
-        },
-        {
           "title": "‘শিক্ষক সুরক্ষায় আইন প্রণয়নের আহ্বান’",
           "url": "https://www.dainikshiksha.com/bn/news/call-for-enacting-a-law-for-the-protection-of-teachers-393923",
           "publishedAt": "2026-12-18T17:46:57+06:00"
@@ -249,16 +259,6 @@
           "title": "সরকার বিরোধী প্রচারণার অভিযোগে দুই প্রধান শিক্ষক সাময়িক বরখাস্ত",
           "url": "https://www.dainikshiksha.com/bn/news/two-headmasters-temporarily-suspended-on-charges-of-anti-government-propaganda-393908",
           "publishedAt": "2026-12-18T15:53:13+06:00"
-        },
-        {
-          "title": "মুক্তিযুদ্ধে ৩০ লাখ শহীদের সংখ্যা নিয়ে প্রশ্ন তুললেন কলেজ অধ্যক্ষ",
-          "url": "https://www.dainikshiksha.com/bn/news/college-principal-raises-questions-about-the-figure-of-3-million-martyrs-in-the-liberation-war-393884",
-          "publishedAt": "2026-12-18T12:13:15+06:00"
-        },
-        {
-          "title": "দুই দিনের মধ্যে মেডিক্যাল ভর্তি পরীক্ষার ফল",
-          "url": "https://www.dainikshiksha.com/bn/news/medical-admission-test-results-within-two-days-393881",
-          "publishedAt": "2026-12-18T11:37:25+06:00"
         },
         {
           "title": "স্কুলে গলা/কা/টা সেশনচার্জ ও অন্যান্য ফি বন্ধের দাবি অভিভাবক ফোরামের",
@@ -268,6 +268,21 @@
       ],
       "candidates": [
         {
+          "title": "শিক্ষায় কোনো সংকীর্ণতা নয়, চাই আধুনিক ও মানসম্মত পাঠদান: প্রতিমন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/no-narrow-mindedness-in-education-we-need-modern-and-quality-instruction-393947",
+          "publishedAt": "2026-12-19T08:24:48+06:00"
+        },
+        {
+          "title": "১০ জেলায় বইছে শৈত্যপ্রবাহ, থাকতে পারে আরও ৫ দিন",
+          "url": "https://www.dainikshiksha.com/bn/news/cold-wave-sweeps-across-10-districts-may-persist-for-another-5-days-393945",
+          "publishedAt": "2026-12-19T08:04:02+06:00"
+        },
+        {
+          "title": "ঢাবির কলা, আইন ও সামাজিক বিজ্ঞান ইউনিটের ভর্তি পরীক্ষা আজ",
+          "url": "https://www.dainikshiksha.com/bn/news/dhaka-universitys-arts-law-and-social-sciences-unit-admission-test-is-today-393944",
+          "publishedAt": "2026-12-19T07:35:24+06:00"
+        },
+        {
           "title": "এআইয়ের নিরীক্ষায় শত শত গবেষণাপত্রে জালিয়াতির সন্দেহ, তালিকায় নোবেলজয়ী বিজ্ঞানী",
           "url": "https://www.dainikshiksha.com/bn/news/id-393942",
           "publishedAt": "2026-12-18T22:03:08+06:00"
@@ -293,11 +308,6 @@
           "publishedAt": "2026-12-18T19:00:21+06:00"
         },
         {
-          "title": "জাতীয় স্মৃতিসৌধে শিক্ষক-শিক্ষার্থীদের দুর্নীতিবিরোধী শপথ",
-          "url": "https://www.dainikshiksha.com/bn/news/teachers-and-students-take-an-anti-corruption-oath-at-the-national-memorial-393925",
-          "publishedAt": "2026-12-18T18:23:01+06:00"
-        },
-        {
           "title": "‘শিক্ষক সুরক্ষায় আইন প্রণয়নের আহ্বান’",
           "url": "https://www.dainikshiksha.com/bn/news/call-for-enacting-a-law-for-the-protection-of-teachers-393923",
           "publishedAt": "2026-12-18T17:46:57+06:00"
@@ -311,16 +321,6 @@
           "title": "সরকার বিরোধী প্রচারণার অভিযোগে দুই প্রধান শিক্ষক সাময়িক বরখাস্ত",
           "url": "https://www.dainikshiksha.com/bn/news/two-headmasters-temporarily-suspended-on-charges-of-anti-government-propaganda-393908",
           "publishedAt": "2026-12-18T15:53:13+06:00"
-        },
-        {
-          "title": "মুক্তিযুদ্ধে ৩০ লাখ শহীদের সংখ্যা নিয়ে প্রশ্ন তুললেন কলেজ অধ্যক্ষ",
-          "url": "https://www.dainikshiksha.com/bn/news/college-principal-raises-questions-about-the-figure-of-3-million-martyrs-in-the-liberation-war-393884",
-          "publishedAt": "2026-12-18T12:13:15+06:00"
-        },
-        {
-          "title": "দুই দিনের মধ্যে মেডিক্যাল ভর্তি পরীক্ষার ফল",
-          "url": "https://www.dainikshiksha.com/bn/news/medical-admission-test-results-within-two-days-393881",
-          "publishedAt": "2026-12-18T11:37:25+06:00"
         },
         {
           "title": "স্কুলে গলা/কা/টা সেশনচার্জ ও অন্যান্য ফি বন্ধের দাবি অভিভাবক ফোরামের",
