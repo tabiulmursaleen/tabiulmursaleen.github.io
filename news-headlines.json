@@ -1,11 +1,36 @@
 {
-  "updatedAt": "2026-12-19T18:54:21+00:00",
+  "updatedAt": "2026-12-19T21:58:55+00:00",
   "sources": [
     {
       "id": "daily-campus",
       "name": "দ্য ডেইলি ক্যাম্পাস",
       "url": "https://thedailycampus.com/",
       "items": [
+        {
+          "title": "মেস থেকে হাবিপ্রবি ছাত্রীর ঝুলন্ত মরদেহ উদ্ধার",
+          "url": "https://thedailycampus.com/engineering-university/287983",
+          "publishedAt": "2026-12-20T01:59:55+06:00"
+        },
+        {
+          "title": "গোপালগঞ্জসহ কয়েক জেলায় সংঘর্ষে প্রাণহানিতে শিক্ষক নেটওয়ার্কের শোক ও উদ্বেগ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287982",
+          "publishedAt": "2026-12-20T01:45:46+06:00"
+        },
+        {
+          "title": "ইতিবাচক কর্মকাণ্ডে অনুপ্রাণিত হয়ে বিএনপিতে যোগ দিলেন আ.লীগের ৩ শতাধিক নেতাকর্মী",
+          "url": "https://thedailycampus.com/politics/287981",
+          "publishedAt": "2026-12-20T01:35:14+06:00"
+        },
+        {
+          "title": "রাজধানীতে গ্রেপ্তার ৩ বারের সাবেক উপজেলা চেয়ারম্যান ও আ.লীগ নেতা",
+          "url": "https://thedailycampus.com/crime-and-discipline/287980",
+          "publishedAt": "2026-12-20T01:21:55+06:00"
+        },
+        {
+          "title": "জিয়াউর রহমান ফাউন্ডেশনের অনুষ্ঠানের জন্য কুবিতে স্থগিত সেমিস্টার ফাইনাল",
+          "url": "https://thedailycampus.com/public-university/287979",
+          "publishedAt": "2026-12-20T00:58:38+06:00"
+        },
         {
           "title": "ইউপি নির্বাচনে প্রার্থীদের খুলতে হবে ব্যাংক হিসাব, মানতে হবে আরও যেসব নিয়ম",
           "url": "https://thedailycampus.com/government/287978",
@@ -27,11 +52,6 @@
           "publishedAt": "2026-12-19T23:10:48+06:00"
         },
         {
-          "title": "বিয়ের ১০ দিনেই ই-রিকশাচালক প্রেমিককে দিয়ে স্বামীকে চিরতরে সরালেন নববধূ",
-          "url": "https://thedailycampus.com/world-news/287974",
-          "publishedAt": "2026-12-19T22:55:58+06:00"
-        },
-        {
           "title": "গোপালগঞ্জে সংঘর্ষ শুরু যেভাবে, এরপর সারাদিন কী কী ঘটল?",
           "url": "https://thedailycampus.com/cities-villages/287973",
           "publishedAt": "2026-12-19T22:54:14+06:00"
@@ -45,11 +65,6 @@
           "title": "হেফাজত আমিরকে দেখতে হাসপাতালে এনসিপির নেতারা",
           "url": "https://thedailycampus.com/politics/287970",
           "publishedAt": "2026-12-19T22:29:30+06:00"
-        },
-        {
-          "title": "বর্ণিল আয়োজনে শিবিরের সায়েন্স ফেস্ট, চ্যাম্পিয়ন ‌‌‘টিম কোপা শামসু’— বিজয়ীরা পেলেন ৮ লাখ টাকা পুরস্কার",
-          "url": "https://thedailycampus.com/student-movement-politics/287969",
-          "publishedAt": "2026-12-19T22:28:55+06:00"
         },
         {
           "title": "মনিপুর স্কুলে পুনঃভর্তি নেওয়ার ঘোষণায় বিক্ষোভ অভিভাবকদের",
@@ -77,24 +92,9 @@
           "publishedAt": "2026-12-19T21:48:08+06:00"
         },
         {
-          "title": "‘শেখ হাসিনার দেশে ফেরার খবর গুজব’",
-          "url": "https://thedailycampus.com/government/287957",
-          "publishedAt": "2026-12-19T21:42:25+06:00"
-        },
-        {
           "title": "আদালত অবমাননাকারী অধ্যাপক হলেন ঢাবির নতুন ডিন",
           "url": "https://thedailycampus.com/universities/287956",
           "publishedAt": "2026-12-19T21:42:10+06:00"
-        },
-        {
-          "title": "২৩ দিনের ছুটিতে নজরুল বিশ্ববিদ্যালয়, চালু থাকছে হল",
-          "url": "https://thedailycampus.com/public-university/287955",
-          "publishedAt": "2026-12-19T21:35:54+06:00"
-        },
-        {
-          "title": "যবিপ্রবির কেন্দ্রীয় মসজিদে জায়গার সংকট, ভোগান্তিতে মুসল্লিরা",
-          "url": "https://thedailycampus.com/public-university/287954",
-          "publishedAt": "2026-12-19T21:33:51+06:00"
         },
         {
           "title": "দুইবার প্রিলিতেই বাদ, তৃতীয় বিসিএসে বাজিমাত—তথ্য ক্যাডারে প্রথম সেজু",
@@ -104,6 +104,31 @@
       ],
       "candidates": [
         {
+          "title": "মেস থেকে হাবিপ্রবি ছাত্রীর ঝুলন্ত মরদেহ উদ্ধার",
+          "url": "https://thedailycampus.com/engineering-university/287983",
+          "publishedAt": "2026-12-20T01:59:55+06:00"
+        },
+        {
+          "title": "গোপালগঞ্জসহ কয়েক জেলায় সংঘর্ষে প্রাণহানিতে শিক্ষক নেটওয়ার্কের শোক ও উদ্বেগ",
+          "url": "https://thedailycampus.com/crime-and-discipline/287982",
+          "publishedAt": "2026-12-20T01:45:46+06:00"
+        },
+        {
+          "title": "ইতিবাচক কর্মকাণ্ডে অনুপ্রাণিত হয়ে বিএনপিতে যোগ দিলেন আ.লীগের ৩ শতাধিক নেতাকর্মী",
+          "url": "https://thedailycampus.com/politics/287981",
+          "publishedAt": "2026-12-20T01:35:14+06:00"
+        },
+        {
+          "title": "রাজধানীতে গ্রেপ্তার ৩ বারের সাবেক উপজেলা চেয়ারম্যান ও আ.লীগ নেতা",
+          "url": "https://thedailycampus.com/crime-and-discipline/287980",
+          "publishedAt": "2026-12-20T01:21:55+06:00"
+        },
+        {
+          "title": "জিয়াউর রহমান ফাউন্ডেশনের অনুষ্ঠানের জন্য কুবিতে স্থগিত সেমিস্টার ফাইনাল",
+          "url": "https://thedailycampus.com/public-university/287979",
+          "publishedAt": "2026-12-20T00:58:38+06:00"
+        },
+        {
           "title": "ইউপি নির্বাচনে প্রার্থীদের খুলতে হবে ব্যাংক হিসাব, মানতে হবে আরও যেসব নিয়ম",
           "url": "https://thedailycampus.com/government/287978",
           "publishedAt": "2026-12-20T00:34:45+06:00"
@@ -124,11 +149,6 @@
           "publishedAt": "2026-12-19T23:10:48+06:00"
         },
         {
-          "title": "বিয়ের ১০ দিনেই ই-রিকশাচালক প্রেমিককে দিয়ে স্বামীকে চিরতরে সরালেন নববধূ",
-          "url": "https://thedailycampus.com/world-news/287974",
-          "publishedAt": "2026-12-19T22:55:58+06:00"
-        },
-        {
           "title": "গোপালগঞ্জে সংঘর্ষ শুরু যেভাবে, এরপর সারাদিন কী কী ঘটল?",
           "url": "https://thedailycampus.com/cities-villages/287973",
           "publishedAt": "2026-12-19T22:54:14+06:00"
@@ -142,11 +162,6 @@
           "title": "হেফাজত আমিরকে দেখতে হাসপাতালে এনসিপির নেতারা",
           "url": "https://thedailycampus.com/politics/287970",
           "publishedAt": "2026-12-19T22:29:30+06:00"
-        },
-        {
-          "title": "বর্ণিল আয়োজনে শিবিরের সায়েন্স ফেস্ট, চ্যাম্পিয়ন ‌‌‘টিম কোপা শামসু’— বিজয়ীরা পেলেন ৮ লাখ টাকা পুরস্কার",
-          "url": "https://thedailycampus.com/student-movement-politics/287969",
-          "publishedAt": "2026-12-19T22:28:55+06:00"
         },
         {
           "title": "মনিপুর স্কুলে পুনঃভর্তি নেওয়ার ঘোষণায় বিক্ষোভ অভিভাবকদের",
@@ -174,24 +189,9 @@
           "publishedAt": "2026-12-19T21:48:08+06:00"
         },
         {
-          "title": "‘শেখ হাসিনার দেশে ফেরার খবর গুজব’",
-          "url": "https://thedailycampus.com/government/287957",
-          "publishedAt": "2026-12-19T21:42:25+06:00"
-        },
-        {
           "title": "আদালত অবমাননাকারী অধ্যাপক হলেন ঢাবির নতুন ডিন",
           "url": "https://thedailycampus.com/universities/287956",
           "publishedAt": "2026-12-19T21:42:10+06:00"
-        },
-        {
-          "title": "২৩ দিনের ছুটিতে নজরুল বিশ্ববিদ্যালয়, চালু থাকছে হল",
-          "url": "https://thedailycampus.com/public-university/287955",
-          "publishedAt": "2026-12-19T21:35:54+06:00"
-        },
-        {
-          "title": "যবিপ্রবির কেন্দ্রীয় মসজিদে জায়গার সংকট, ভোগান্তিতে মুসল্লিরা",
-          "url": "https://thedailycampus.com/public-university/287954",
-          "publishedAt": "2026-12-19T21:33:51+06:00"
         },
         {
           "title": "দুইবার প্রিলিতেই বাদ, তৃতীয় বিসিএসে বাজিমাত—তথ্য ক্যাডারে প্রথম সেজু",
