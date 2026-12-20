@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:58:55+00:00",
+  "updatedAt": "2026-12-20T00:42:31+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -335,33 +335,58 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
-          "title": "জিয়ার মাজারে প্রবেশে বাধার মুখে সোহেল, প্রধানমন্ত্রীকে বললেন—‘ঢুকতে দেয় নাই তো’",
-          "url": "https://shikshabarta.com/242883/",
-          "publishedAt": "Sat, 19 Dec 2026 11:16:08 +0000"
+          "title": "এলএলবি পরীক্ষায় নকল, ভিসির পরিদর্শনে এবার বহিষ্কার ১৮",
+          "url": "https://shikshabarta.com/242892/",
+          "publishedAt": "Sat, 19 Dec 2026 22:46:30 +0000"
         },
         {
-          "title": "প্রায় ১ কোটি শিক্ষার্থী পাবে উপবৃত্তি, উদ্বোধন ৩০ ডিসেম্বর",
-          "url": "https://shikshabarta.com/242882/",
-          "publishedAt": "Sat, 19 Dec 2026 11:05:43 +0000"
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের সমাবর্তনে অংশ নেবেন ৫০ হাজার গ্র্যাজুয়েট",
+          "url": "https://shikshabarta.com/242891/",
+          "publishedAt": "Sat, 19 Dec 2026 22:44:00 +0000"
         },
         {
-          "title": "১০ জেলায় শৈত্যপ্রবাহ",
-          "url": "https://shikshabarta.com/242880/",
-          "publishedAt": "Sat, 19 Dec 2026 03:56:15 +0000"
+          "title": "১১০০ কোটি টাকা পাবেন ১৩ হাজারের বেশি শিক্ষক",
+          "url": "https://shikshabarta.com/242890/",
+          "publishedAt": "Sat, 19 Dec 2026 22:35:49 +0000"
         },
         {
-          "title": "সেশন চার্জের নামে বাড়তি ফি আদায় বন্ধে অভিভাবকদের বিক্ষোভ",
-          "url": "https://shikshabarta.com/242879/",
-          "publishedAt": "Sat, 19 Dec 2026 03:53:15 +0000"
+          "title": "মেডিকেল-ডেন্টাল ভর্তি পরীক্ষার ফল প্রকাশ আজ রোববার",
+          "url": "https://shikshabarta.com/242889/",
+          "publishedAt": "Sat, 19 Dec 2026 22:31:25 +0000"
         },
         {
-          "title": "ঢাবির ‘খ’ ইউনিটের ভর্তি পরীক্ষা আজ, প্রতি আসনে লড়বেন ৩৪ জন",
-          "url": "https://shikshabarta.com/242878/",
-          "publishedAt": "Sat, 19 Dec 2026 03:49:13 +0000"
+          "title": "সরকারি চাকরিজীবীদের বেতন নির্ধারণের ৬ অপশন, কার জন্য কোনটি",
+          "url": "https://shikshabarta.com/242886/",
+          "publishedAt": "Sat, 19 Dec 2026 22:24:15 +0000"
         }
       ],
       "candidates": [
         {
+          "title": "এলএলবি পরীক্ষায় নকল, ভিসির পরিদর্শনে এবার বহিষ্কার ১৮",
+          "url": "https://shikshabarta.com/242892/",
+          "publishedAt": "Sat, 19 Dec 2026 22:46:30 +0000"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের সমাবর্তনে অংশ নেবেন ৫০ হাজার গ্র্যাজুয়েট",
+          "url": "https://shikshabarta.com/242891/",
+          "publishedAt": "Sat, 19 Dec 2026 22:44:00 +0000"
+        },
+        {
+          "title": "১১০০ কোটি টাকা পাবেন ১৩ হাজারের বেশি শিক্ষক",
+          "url": "https://shikshabarta.com/242890/",
+          "publishedAt": "Sat, 19 Dec 2026 22:35:49 +0000"
+        },
+        {
+          "title": "মেডিকেল-ডেন্টাল ভর্তি পরীক্ষার ফল প্রকাশ আজ রোববার",
+          "url": "https://shikshabarta.com/242889/",
+          "publishedAt": "Sat, 19 Dec 2026 22:31:25 +0000"
+        },
+        {
+          "title": "সরকারি চাকরিজীবীদের বেতন নির্ধারণের ৬ অপশন, কার জন্য কোনটি",
+          "url": "https://shikshabarta.com/242886/",
+          "publishedAt": "Sat, 19 Dec 2026 22:24:15 +0000"
+        },
+        {
           "title": "জিয়ার মাজারে প্রবেশে বাধার মুখে সোহেল, প্রধানমন্ত্রীকে বললেন—‘ঢুকতে দেয় নাই তো’",
           "url": "https://shikshabarta.com/242883/",
           "publishedAt": "Sat, 19 Dec 2026 11:16:08 +0000"
@@ -385,31 +410,6 @@
           "title": "ঢাবির ‘খ’ ইউনিটের ভর্তি পরীক্ষা আজ, প্রতি আসনে লড়বেন ৩৪ জন",
           "url": "https://shikshabarta.com/242878/",
           "publishedAt": "Sat, 19 Dec 2026 03:49:13 +0000"
-        },
-        {
-          "title": "২৫ হাজার টাকার বেশি বাড়িভাড়ায় নজরদারি বাড়াচ্ছে এনবিআর",
-          "url": "https://shikshabarta.com/242875/",
-          "publishedAt": "Fri, 18 Dec 2026 12:34:19 +0000"
-        },
-        {
-          "title": "১ কোটির বেশি প্রবাসীর জন্য চালু হচ্ছে ‘প্রবাসী কার্ড’",
-          "url": "https://shikshabarta.com/242874/",
-          "publishedAt": "Fri, 18 Dec 2026 10:17:35 +0000"
-        },
-        {
-          "title": "প্রাথমিকে বেতন বাড়লেও গ্রেড বৈষম্য কমেনি",
-          "url": "https://shikshabarta.com/242872/",
-          "publishedAt": "Fri, 18 Dec 2026 10:13:20 +0000"
-        },
-        {
-          "title": "ডাক্তার হওয়ার আশায় মেডিকেল ভর্তি পরীক্ষা দিলেন ৯৩ হাজার শিক্ষার্থী",
-          "url": "https://shikshabarta.com/242871/",
-          "publishedAt": "Fri, 18 Dec 2026 07:57:10 +0000"
-        },
-        {
-          "title": "বদলে যেতে পারে ২০২৭ সালের ছুটির তালিকা",
-          "url": "https://shikshabarta.com/242870/",
-          "publishedAt": "Fri, 18 Dec 2026 07:52:57 +0000"
         }
       ]
     }
