@@ -1,7 +1,21 @@
 {
   "date": "2026-12-20",
-  "updatedAt": "2026-12-20T11:22:39+06:00",
+  "updatedAt": "2026-12-20T16:57:59+06:00",
   "notices": [
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "“স্ট্রেনদেনিং ভোকেশনাল এডুকেশন ইন বাংলাদেশ (এসভিইবি)” শীর্ষক স্কিমে অর্ন্তভুক্ত স্পেসিফিকেশন ও বাজারদর প্রস্তুতকরণ বিষয়ক কর্মশালায় অংশগ্রহণের জন্য প্রতিনিধিমনোনয়ন প্রসঙ্গ",
+      "date": "2026-12-20",
+      "displayDate": "২০-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/স্ট্রেনদেনিং-ভোকেশনাল-এডুকেশন-ইন-বাংলাদেশ-এসভিইবি-শীর্ষক-স্কিমে-অর্ন্তভুক্ত-স্পেসিফিকেশন-ও-বাজারদর-প্রস্তুতকরণ-বিষয়ক-কর্মশালায়-অংশগ্রহণের-জন্য-প্রতিনিধিমনোনয়ন-প্রসঙ্গ-yc8ykf-6b27a868d48bc817599ae8de",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/cc35f905-c967-4ace-9d19-1baffaae10ff.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
@@ -116,20 +130,6 @@
       "displayDate": "১৭-১২-২০২৬",
       "noticeUrl": "https://bteb.gov.bd/pages/notices/national-web-portal-এ-মেইনটেনেন্সজনিত-কারণে-সকল-কন্টেন্ট-শুধু-নোটিশবোর্ডে-আপলোড-করা-হচ্ছে-এর-পাশাপাশি-servicebtebgovbd-সাইটেও-পাওয়া-যাবে-2f0wvg-6b23d03c2f9736b978a3d651",
       "files": []
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "সরকারি পলিটেকনিক ইন্সটিটিউটের জরাজীর্ণ ভবন মেরামত, নতুন ভবন নির্মাণ ও অবকাঠামো উন্নয়নের চাহিদা প্রেরণ প্রসঙ্গে",
-      "date": "2026-12-15",
-      "displayDate": "১৫-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/সরকারি-পলিটেকনিক-ইন্সটিটিউটের-জরাজীর্ণ-ভবন-মেরামত-নতুন-ভবন-নির্মাণ-ও-অবকাঠামো-উন্নয়নের-চাহিদা-প্রেরণ-প্রসঙ্গে-bfoz0q-6b21139e474f704c1164375f",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/a36eddb6-8838-4538-8043-acb9e0512e47.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
     }
   ]
 }
