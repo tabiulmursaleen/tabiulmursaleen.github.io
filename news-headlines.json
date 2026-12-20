@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:12:14+00:00",
+  "updatedAt": "2026-12-20T20:08:42+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,34 +7,79 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "দেশজুড়ে ৫ হাজারের বেশি প্রতিষ্ঠানে বিশেষ সুবিধা পাচ্ছেন ওয়ালটন প্লাজার সুরক্ষা কার্ডধারীরা",
-          "url": "https://thedailycampus.com/economics-business/288144",
-          "publishedAt": "2026-12-20T22:11:14+06:00"
+          "title": "ব্যাংকিং খাতে সাইবার হামলা: এখনই যা করা দরকার",
+          "url": "https://thedailycampus.com/mukto-column/288159",
+          "publishedAt": "2026-12-21T01:57:37+06:00"
         },
         {
-          "title": "বাংলাদেশ ইউনিভার্সিটিতে ৬ দিনব্যাপী ভর্তি মেলা শুরু",
-          "url": "https://thedailycampus.com/private-university/288143",
-          "publishedAt": "2026-12-20T22:07:43+06:00"
+          "title": "কী চলছে ব্যাংকে, সাইবার নিরাপত্তাঝুঁকি ও সার্ভার জটিলতায় ১০ ব্যাংকের সেবা ব্যাহত",
+          "url": "https://thedailycampus.com/economics-business/288158",
+          "publishedAt": "2026-12-21T01:20:10+06:00"
         },
         {
-          "title": "মেডিকেলে প্রথম হওয়া ইসরাকে নিয়ে স্মৃতিচারণ করে যা লিখলেন শিক্ষক",
-          "url": "https://thedailycampus.com/medical-college-news/288142",
-          "publishedAt": "2026-12-20T22:01:14+06:00"
+          "title": "সরকারি মেডিকেলে ৫২১৭, সরকারি ডেন্টালে ৫৪০ পরীক্ষার্থী নির্বাচিত, দেখুন তালিকা",
+          "url": "https://thedailycampus.com/admission-updates/288157",
+          "publishedAt": "2026-12-21T00:55:34+06:00"
+        },
+        {
+          "title": "একসঙ্গে মেডিকেলে ভর্তির সুযোগ পেলেন যমজ দুই বোন",
+          "url": "https://thedailycampus.com/admission-updates/288155",
+          "publishedAt": "2026-12-21T00:33:09+06:00"
+        },
+        {
+          "title": "তিতুমীর কলেজ ছাত্রদলের নতুন কমিটির আহ্বায়ক-সদস্যসচিব দুজনই গোপালগঞ্জের",
+          "url": "https://thedailycampus.com/student-movement-politics/288154",
+          "publishedAt": "2026-12-21T00:21:06+06:00"
+        },
+        {
+          "title": "বরাদ্দ পেয়েছিলেন ২ হাজার, হেঁটে বাঁচিয়েছেন ১৮০, ফেরত দিলেন বেঁচে যাওয়া ৩০ টাকা",
+          "url": "https://thedailycampus.com/universities/288153",
+          "publishedAt": "2026-12-21T00:01:08+06:00"
+        },
+        {
+          "title": "তিন ব্যাংকের পর সার্ভার জটিলতায় অগ্রণী ব্যাংক, সিটিতে ডিজিটাল সেবা বন্ধ",
+          "url": "https://thedailycampus.com/economics-business/288152",
+          "publishedAt": "2026-12-20T23:27:33+06:00"
+        },
+        {
+          "title": "সেই কলেজ থেকে এবার মেডিকেলে ভর্তির সুযোগ ৫৮ জনের",
+          "url": "https://thedailycampus.com/college/288151",
+          "publishedAt": "2026-12-20T23:01:05+06:00"
+        },
+        {
+          "title": "আইইউবিএটিতে আইসিপিসি ২০২৬-এর বর্ণাঢ্য সমাপ্তি",
+          "url": "https://thedailycampus.com/private-university/288150",
+          "publishedAt": "2026-12-20T22:36:30+06:00"
+        },
+        {
+          "title": "মেডিকেলে প্রথম ইসরাকে প্রধানমন্ত্রীর পক্ষে শুভেচ্ছা জানালেন স্বাস্থ্যমন্ত্রী",
+          "url": "https://thedailycampus.com/medical-college-news/288149",
+          "publishedAt": "2026-12-20T22:28:46+06:00"
+        },
+        {
+          "title": "শিক্ষার্থীদের উদ্ভাবনী উদ্যোগকে উৎসাহিত করতে বিইউএফটিতে হাল্ট প্রাইজের গ্র্যান্ড ফাইনাল অনুষ্ঠিত",
+          "url": "https://thedailycampus.com/private-university/288148",
+          "publishedAt": "2026-12-20T22:27:59+06:00"
+        },
+        {
+          "title": "ফেসবুক-ইনস্টাগ্রামে অ্যাকাউন্ট নেই ইশরার, বললেন— ‘আম্মুর আইডি ব্যবহার করছি’",
+          "url": "https://thedailycampus.com/admission-updates/288147",
+          "publishedAt": "2026-12-20T22:25:34+06:00"
+        },
+        {
+          "title": "মেডিকেলে চান্স পেয়ে শিক্ষককে খাইরুলের মেসেজ— ‘আমার বাবা রিকশাচালক, হয়তো এখনো ঢাকার কোনো রাস্তায় রিকশা চালাচ্ছেন’",
+          "url": "https://thedailycampus.com/success-story/288146",
+          "publishedAt": "2026-12-20T22:24:15+06:00"
+        },
+        {
+          "title": "ইস্ট ওয়েস্ট ইউনিভার্সিটিতে ‘বিল্ডিং রেজিলিয়েন্ট সাপ্লাই চেইনস’ শীর্ষক আন্তর্জাতিক সম্মেলন অনুষ্ঠিত",
+          "url": "https://thedailycampus.com/private-university/288145",
+          "publishedAt": "2026-12-20T22:15:55+06:00"
         },
         {
           "title": "কাবাডিতে তিনবার চ্যাম্পিয়ন, শ্রেষ্ঠ প্রতিষ্ঠানের স্বীকৃতিও একাধিকবার —তবু পানিতে ডুবে থাকে মাদ্রাসার মাঠ",
           "url": "https://thedailycampus.com/madrasha/288141",
           "publishedAt": "2026-12-20T22:00:30+06:00"
-        },
-        {
-          "title": "ডিসি সেকশন-ডি থেকে এবার মেডিকেলে বন্ধু জাহিন আবরার-সাদমান সাকিব দীপ্ত",
-          "url": "https://thedailycampus.com/youth/288140",
-          "publishedAt": "2026-12-20T21:37:56+06:00"
-        },
-        {
-          "title": "বিশেষ সুবিধার ঋণে মূলধন সংরক্ষণে ছাড় বাংলাদেশ ব্যাংকের",
-          "url": "https://thedailycampus.com/economics-business/288139",
-          "publishedAt": "2026-12-20T21:35:23+06:00"
         },
         {
           "title": "১১ ইউনিয়নে বিএনপির চেয়ারম্যান প্রার্থী চূড়ান্ত, একযোগে প্রকাশিত তালিকা",
@@ -55,83 +100,83 @@
           "title": "রাজধানীতে বাসে আগুন",
           "url": "https://thedailycampus.com/national/288134",
           "publishedAt": "2026-12-20T21:14:00+06:00"
-        },
-        {
-          "title": "চুয়েট উপাচার্যের সঙ্গে শিক্ষক সমিতির মতবিনিময়",
-          "url": "https://thedailycampus.com/engineering-university/288133",
-          "publishedAt": "2026-12-20T21:10:09+06:00"
-        },
-        {
-          "title": "নন-ক্যাডারে পিএসসির বিশাল নিয়োগ বিজ্ঞপ্তি প্রকাশ",
-          "url": "https://thedailycampus.com/psc/288132",
-          "publishedAt": "2026-12-20T21:09:07+06:00"
-        },
-        {
-          "title": "নিজ দপ্তরে কালেমা তাইয়্যেবা টানালেন শিল্পকলার ডিজি",
-          "url": "https://thedailycampus.com/entertainment-culture/288127",
-          "publishedAt": "2026-12-20T20:53:22+06:00"
-        },
-        {
-          "title": "হাসপাতাল পরিদর্শনে গিয়ে ডাক্তারের সঙ্গে এমপি হান্নান মাসউদের বাগ্‌বিতণ্ডা, হাতাহাতিতে আহত ১০",
-          "url": "https://thedailycampus.com/politics/288126",
-          "publishedAt": "2026-12-20T20:52:33+06:00"
-        },
-        {
-          "title": "নির্জন দ্বীপ থেকে পাচারের শিকার ৮১ বাংলাদেশিসহ শতাধিক উদ্ধার",
-          "url": "https://thedailycampus.com/world-news/288125",
-          "publishedAt": "2026-12-20T20:49:48+06:00"
-        },
-        {
-          "title": "নজরুল বিশ্ববিদ্যালয় পরিদর্শনে মার্কিন রাষ্ট্রদূত, ‘আমেরিকান স্টাডিজ সেন্টার’ চালুর পরিকল্পনা",
-          "url": "https://thedailycampus.com/public-university/288124",
-          "publishedAt": "2026-12-20T20:49:45+06:00"
-        },
-        {
-          "title": "মেডিকেল ভর্তিতে চতুর্থ স্থানও ছাত্রীর দখলে",
-          "url": "https://thedailycampus.com/admission-updates/288122",
-          "publishedAt": "2026-12-20T20:27:36+06:00"
-        },
-        {
-          "title": "‘প্রযুক্তির কেবল ভোক্তা হতে চাই না আমরা, হতে চাই প্রযুক্তির উদ্ভাবক, নির্মাতা ও রপ্তানিকারক’",
-          "url": "https://thedailycampus.com/public-university/288121",
-          "publishedAt": "2026-12-20T20:19:09+06:00"
-        },
-        {
-          "title": "দেশে বসেই বিদেশি নম্বর দিয়ে চাঁদাবাজি, আগেরবার পালিয়েছিলেন ছাদ টপকে— এবার ধরা দ্বিতীয় স্ত্রীর সঙ্গে রাত কাটাতে এসে",
-          "url": "https://thedailycampus.com/crime-and-discipline/288120",
-          "publishedAt": "2026-12-20T20:12:42+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "দেশজুড়ে ৫ হাজারের বেশি প্রতিষ্ঠানে বিশেষ সুবিধা পাচ্ছেন ওয়ালটন প্লাজার সুরক্ষা কার্ডধারীরা",
-          "url": "https://thedailycampus.com/economics-business/288144",
-          "publishedAt": "2026-12-20T22:11:14+06:00"
+          "title": "ব্যাংকিং খাতে সাইবার হামলা: এখনই যা করা দরকার",
+          "url": "https://thedailycampus.com/mukto-column/288159",
+          "publishedAt": "2026-12-21T01:57:37+06:00"
         },
         {
-          "title": "বাংলাদেশ ইউনিভার্সিটিতে ৬ দিনব্যাপী ভর্তি মেলা শুরু",
-          "url": "https://thedailycampus.com/private-university/288143",
-          "publishedAt": "2026-12-20T22:07:43+06:00"
+          "title": "কী চলছে ব্যাংকে, সাইবার নিরাপত্তাঝুঁকি ও সার্ভার জটিলতায় ১০ ব্যাংকের সেবা ব্যাহত",
+          "url": "https://thedailycampus.com/economics-business/288158",
+          "publishedAt": "2026-12-21T01:20:10+06:00"
         },
         {
-          "title": "মেডিকেলে প্রথম হওয়া ইসরাকে নিয়ে স্মৃতিচারণ করে যা লিখলেন শিক্ষক",
-          "url": "https://thedailycampus.com/medical-college-news/288142",
-          "publishedAt": "2026-12-20T22:01:14+06:00"
+          "title": "সরকারি মেডিকেলে ৫২১৭, সরকারি ডেন্টালে ৫৪০ পরীক্ষার্থী নির্বাচিত, দেখুন তালিকা",
+          "url": "https://thedailycampus.com/admission-updates/288157",
+          "publishedAt": "2026-12-21T00:55:34+06:00"
+        },
+        {
+          "title": "একসঙ্গে মেডিকেলে ভর্তির সুযোগ পেলেন যমজ দুই বোন",
+          "url": "https://thedailycampus.com/admission-updates/288155",
+          "publishedAt": "2026-12-21T00:33:09+06:00"
+        },
+        {
+          "title": "তিতুমীর কলেজ ছাত্রদলের নতুন কমিটির আহ্বায়ক-সদস্যসচিব দুজনই গোপালগঞ্জের",
+          "url": "https://thedailycampus.com/student-movement-politics/288154",
+          "publishedAt": "2026-12-21T00:21:06+06:00"
+        },
+        {
+          "title": "বরাদ্দ পেয়েছিলেন ২ হাজার, হেঁটে বাঁচিয়েছেন ১৮০, ফেরত দিলেন বেঁচে যাওয়া ৩০ টাকা",
+          "url": "https://thedailycampus.com/universities/288153",
+          "publishedAt": "2026-12-21T00:01:08+06:00"
+        },
+        {
+          "title": "তিন ব্যাংকের পর সার্ভার জটিলতায় অগ্রণী ব্যাংক, সিটিতে ডিজিটাল সেবা বন্ধ",
+          "url": "https://thedailycampus.com/economics-business/288152",
+          "publishedAt": "2026-12-20T23:27:33+06:00"
+        },
+        {
+          "title": "সেই কলেজ থেকে এবার মেডিকেলে ভর্তির সুযোগ ৫৮ জনের",
+          "url": "https://thedailycampus.com/college/288151",
+          "publishedAt": "2026-12-20T23:01:05+06:00"
+        },
+        {
+          "title": "আইইউবিএটিতে আইসিপিসি ২০২৬-এর বর্ণাঢ্য সমাপ্তি",
+          "url": "https://thedailycampus.com/private-university/288150",
+          "publishedAt": "2026-12-20T22:36:30+06:00"
+        },
+        {
+          "title": "মেডিকেলে প্রথম ইসরাকে প্রধানমন্ত্রীর পক্ষে শুভেচ্ছা জানালেন স্বাস্থ্যমন্ত্রী",
+          "url": "https://thedailycampus.com/medical-college-news/288149",
+          "publishedAt": "2026-12-20T22:28:46+06:00"
+        },
+        {
+          "title": "শিক্ষার্থীদের উদ্ভাবনী উদ্যোগকে উৎসাহিত করতে বিইউএফটিতে হাল্ট প্রাইজের গ্র্যান্ড ফাইনাল অনুষ্ঠিত",
+          "url": "https://thedailycampus.com/private-university/288148",
+          "publishedAt": "2026-12-20T22:27:59+06:00"
+        },
+        {
+          "title": "ফেসবুক-ইনস্টাগ্রামে অ্যাকাউন্ট নেই ইশরার, বললেন— ‘আম্মুর আইডি ব্যবহার করছি’",
+          "url": "https://thedailycampus.com/admission-updates/288147",
+          "publishedAt": "2026-12-20T22:25:34+06:00"
+        },
+        {
+          "title": "মেডিকেলে চান্স পেয়ে শিক্ষককে খাইরুলের মেসেজ— ‘আমার বাবা রিকশাচালক, হয়তো এখনো ঢাকার কোনো রাস্তায় রিকশা চালাচ্ছেন’",
+          "url": "https://thedailycampus.com/success-story/288146",
+          "publishedAt": "2026-12-20T22:24:15+06:00"
+        },
+        {
+          "title": "ইস্ট ওয়েস্ট ইউনিভার্সিটিতে ‘বিল্ডিং রেজিলিয়েন্ট সাপ্লাই চেইনস’ শীর্ষক আন্তর্জাতিক সম্মেলন অনুষ্ঠিত",
+          "url": "https://thedailycampus.com/private-university/288145",
+          "publishedAt": "2026-12-20T22:15:55+06:00"
         },
         {
           "title": "কাবাডিতে তিনবার চ্যাম্পিয়ন, শ্রেষ্ঠ প্রতিষ্ঠানের স্বীকৃতিও একাধিকবার —তবু পানিতে ডুবে থাকে মাদ্রাসার মাঠ",
           "url": "https://thedailycampus.com/madrasha/288141",
           "publishedAt": "2026-12-20T22:00:30+06:00"
-        },
-        {
-          "title": "ডিসি সেকশন-ডি থেকে এবার মেডিকেলে বন্ধু জাহিন আবরার-সাদমান সাকিব দীপ্ত",
-          "url": "https://thedailycampus.com/youth/288140",
-          "publishedAt": "2026-12-20T21:37:56+06:00"
-        },
-        {
-          "title": "বিশেষ সুবিধার ঋণে মূলধন সংরক্ষণে ছাড় বাংলাদেশ ব্যাংকের",
-          "url": "https://thedailycampus.com/economics-business/288139",
-          "publishedAt": "2026-12-20T21:35:23+06:00"
         },
         {
           "title": "১১ ইউনিয়নে বিএনপির চেয়ারম্যান প্রার্থী চূড়ান্ত, একযোগে প্রকাশিত তালিকা",
@@ -152,51 +197,6 @@
           "title": "রাজধানীতে বাসে আগুন",
           "url": "https://thedailycampus.com/national/288134",
           "publishedAt": "2026-12-20T21:14:00+06:00"
-        },
-        {
-          "title": "চুয়েট উপাচার্যের সঙ্গে শিক্ষক সমিতির মতবিনিময়",
-          "url": "https://thedailycampus.com/engineering-university/288133",
-          "publishedAt": "2026-12-20T21:10:09+06:00"
-        },
-        {
-          "title": "নন-ক্যাডারে পিএসসির বিশাল নিয়োগ বিজ্ঞপ্তি প্রকাশ",
-          "url": "https://thedailycampus.com/psc/288132",
-          "publishedAt": "2026-12-20T21:09:07+06:00"
-        },
-        {
-          "title": "নিজ দপ্তরে কালেমা তাইয়্যেবা টানালেন শিল্পকলার ডিজি",
-          "url": "https://thedailycampus.com/entertainment-culture/288127",
-          "publishedAt": "2026-12-20T20:53:22+06:00"
-        },
-        {
-          "title": "হাসপাতাল পরিদর্শনে গিয়ে ডাক্তারের সঙ্গে এমপি হান্নান মাসউদের বাগ্‌বিতণ্ডা, হাতাহাতিতে আহত ১০",
-          "url": "https://thedailycampus.com/politics/288126",
-          "publishedAt": "2026-12-20T20:52:33+06:00"
-        },
-        {
-          "title": "নির্জন দ্বীপ থেকে পাচারের শিকার ৮১ বাংলাদেশিসহ শতাধিক উদ্ধার",
-          "url": "https://thedailycampus.com/world-news/288125",
-          "publishedAt": "2026-12-20T20:49:48+06:00"
-        },
-        {
-          "title": "নজরুল বিশ্ববিদ্যালয় পরিদর্শনে মার্কিন রাষ্ট্রদূত, ‘আমেরিকান স্টাডিজ সেন্টার’ চালুর পরিকল্পনা",
-          "url": "https://thedailycampus.com/public-university/288124",
-          "publishedAt": "2026-12-20T20:49:45+06:00"
-        },
-        {
-          "title": "মেডিকেল ভর্তিতে চতুর্থ স্থানও ছাত্রীর দখলে",
-          "url": "https://thedailycampus.com/admission-updates/288122",
-          "publishedAt": "2026-12-20T20:27:36+06:00"
-        },
-        {
-          "title": "‘প্রযুক্তির কেবল ভোক্তা হতে চাই না আমরা, হতে চাই প্রযুক্তির উদ্ভাবক, নির্মাতা ও রপ্তানিকারক’",
-          "url": "https://thedailycampus.com/public-university/288121",
-          "publishedAt": "2026-12-20T20:19:09+06:00"
-        },
-        {
-          "title": "দেশে বসেই বিদেশি নম্বর দিয়ে চাঁদাবাজি, আগেরবার পালিয়েছিলেন ছাদ টপকে— এবার ধরা দ্বিতীয় স্ত্রীর সঙ্গে রাত কাটাতে এসে",
-          "url": "https://thedailycampus.com/crime-and-discipline/288120",
-          "publishedAt": "2026-12-20T20:12:42+06:00"
         }
       ]
     },
@@ -206,24 +206,29 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
-          "title": "ম্যাজিস্ট্রেসি ক্ষমতা পেলেন বিজিবিতে থাকা সেনা কর্মকর্তারা",
-          "url": "https://www.dainikshiksha.com/bn/news/army-officers-serving-in-the-bgb-have-been-granted-magistracy-powers-394161",
-          "publishedAt": "2026-12-20T21:28:53+06:00"
+          "title": "আরো এক মহিলা কলেজ জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-womens-college-394170",
+          "publishedAt": "2026-12-21T00:13:57+06:00"
+        },
+        {
+          "title": "আরো এক শিক্ষাপ্রতিষ্ঠান জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-educational-institution-394169",
+          "publishedAt": "2026-12-21T00:10:06+06:00"
+        },
+        {
+          "title": "প্রাথমিক বিদ্যালয়ের ২০২৭ খ্রিষ্টাব্দের ক্লাস রুটিন দেখুন",
+          "url": "https://www.dainikshiksha.com/bn/news/view-the-2027-class-routine-for-primary-schools-394164",
+          "publishedAt": "2026-12-20T22:26:29+06:00"
+        },
+        {
+          "title": "শিক্ষক-শিক্ষার্থীদের জন্য ‘বাংলাদেশ মানে’ ক্যাম্পেইনের অ্যাপ চালু",
+          "url": "https://www.dainikshiksha.com/bn/news/bangladesh-mane-campaign-app-launched-for-teachers-and-students-394163",
+          "publishedAt": "2026-12-20T21:57:27+06:00"
         },
         {
           "title": "শিক্ষাপ্রতিষ্ঠানে আধুনিক পাঠদানের পক্ষে ৯৩ শতাংশ",
           "url": "https://www.dainikshiksha.com/bn/news/93-in-favor-of-modern-teaching-methods-in-educational-institutions-394158",
           "publishedAt": "2026-12-20T20:41:59+06:00"
-        },
-        {
-          "title": "কারিগরি শিক্ষকদের ডিসেম্বর মাসের এমপিও বিল সাবমিটের নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/directive-to-submit-mpo-bills-for-technical-teachers-for-the-month-of-december-394154",
-          "publishedAt": "2026-12-20T20:14:21+06:00"
-        },
-        {
-          "title": "মেডিক্যাল ও ডেন্টালে ভর্তিতে লাগবে যেসব কাগজপত্র",
-          "url": "https://www.dainikshiksha.com/bn/news/documents-required-for-admission-to-medical-and-dental-programs-394153",
-          "publishedAt": "2026-12-20T20:07:14+06:00"
         },
         {
           "title": "মেডিক্যাল ভর্তি পরীক্ষায় ১০ বছরের রেকর্ড ভাঙলেন ইশরার",
@@ -244,11 +249,6 @@
           "title": "ছাত্রীদের শতভাগ উপবৃত্তি: সব শিক্ষা অফিসে নতুন নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/100-stipends-for-female-students-new-directives-issued-to-all-education-offices-394127",
           "publishedAt": "2026-12-20T16:55:07+06:00"
-        },
-        {
-          "title": "প্রশিক্ষণবিহীন কলেজ শিক্ষকদের জন্য নতুন নির্দেশনা",
-          "url": "https://www.dainikshiksha.com/bn/news/new-guidelines-for-untrained-college-teachers-394123",
-          "publishedAt": "2026-12-20T16:43:50+06:00"
         },
         {
           "title": "যাত্রা-পুতুলনাচ বন্ধ চায় সারজিস, রাষ্ট্রপতিকন্যার ক্ষো/ভ",
@@ -268,24 +268,29 @@
       ],
       "candidates": [
         {
-          "title": "ম্যাজিস্ট্রেসি ক্ষমতা পেলেন বিজিবিতে থাকা সেনা কর্মকর্তারা",
-          "url": "https://www.dainikshiksha.com/bn/news/army-officers-serving-in-the-bgb-have-been-granted-magistracy-powers-394161",
-          "publishedAt": "2026-12-20T21:28:53+06:00"
+          "title": "আরো এক মহিলা কলেজ জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-womens-college-394170",
+          "publishedAt": "2026-12-21T00:13:57+06:00"
+        },
+        {
+          "title": "আরো এক শিক্ষাপ্রতিষ্ঠান জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-educational-institution-394169",
+          "publishedAt": "2026-12-21T00:10:06+06:00"
+        },
+        {
+          "title": "প্রাথমিক বিদ্যালয়ের ২০২৭ খ্রিষ্টাব্দের ক্লাস রুটিন দেখুন",
+          "url": "https://www.dainikshiksha.com/bn/news/view-the-2027-class-routine-for-primary-schools-394164",
+          "publishedAt": "2026-12-20T22:26:29+06:00"
+        },
+        {
+          "title": "শিক্ষক-শিক্ষার্থীদের জন্য ‘বাংলাদেশ মানে’ ক্যাম্পেইনের অ্যাপ চালু",
+          "url": "https://www.dainikshiksha.com/bn/news/bangladesh-mane-campaign-app-launched-for-teachers-and-students-394163",
+          "publishedAt": "2026-12-20T21:57:27+06:00"
         },
         {
           "title": "শিক্ষাপ্রতিষ্ঠানে আধুনিক পাঠদানের পক্ষে ৯৩ শতাংশ",
           "url": "https://www.dainikshiksha.com/bn/news/93-in-favor-of-modern-teaching-methods-in-educational-institutions-394158",
           "publishedAt": "2026-12-20T20:41:59+06:00"
-        },
-        {
-          "title": "কারিগরি শিক্ষকদের ডিসেম্বর মাসের এমপিও বিল সাবমিটের নির্দেশ",
-          "url": "https://www.dainikshiksha.com/bn/news/directive-to-submit-mpo-bills-for-technical-teachers-for-the-month-of-december-394154",
-          "publishedAt": "2026-12-20T20:14:21+06:00"
-        },
-        {
-          "title": "মেডিক্যাল ও ডেন্টালে ভর্তিতে লাগবে যেসব কাগজপত্র",
-          "url": "https://www.dainikshiksha.com/bn/news/documents-required-for-admission-to-medical-and-dental-programs-394153",
-          "publishedAt": "2026-12-20T20:07:14+06:00"
         },
         {
           "title": "মেডিক্যাল ভর্তি পরীক্ষায় ১০ বছরের রেকর্ড ভাঙলেন ইশরার",
@@ -306,11 +311,6 @@
           "title": "ছাত্রীদের শতভাগ উপবৃত্তি: সব শিক্ষা অফিসে নতুন নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/100-stipends-for-female-students-new-directives-issued-to-all-education-offices-394127",
           "publishedAt": "2026-12-20T16:55:07+06:00"
-        },
-        {
-          "title": "প্রশিক্ষণবিহীন কলেজ শিক্ষকদের জন্য নতুন নির্দেশনা",
-          "url": "https://www.dainikshiksha.com/bn/news/new-guidelines-for-untrained-college-teachers-394123",
-          "publishedAt": "2026-12-20T16:43:50+06:00"
         },
         {
           "title": "যাত্রা-পুতুলনাচ বন্ধ চায় সারজিস, রাষ্ট্রপতিকন্যার ক্ষো/ভ",
