@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:08:42+00:00",
+  "updatedAt": "2026-12-21T02:43:27+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,9 +7,54 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
-          "title": "ব্যাংকিং খাতে সাইবার হামলা: এখনই যা করা দরকার",
-          "url": "https://thedailycampus.com/mukto-column/288159",
-          "publishedAt": "2026-12-21T01:57:37+06:00"
+          "title": "সাইবার ঝুঁকিতে একযোগে বন্ধ যে ২২ ব্যাংকের ডিজিটাল লেনদেন",
+          "url": "https://thedailycampus.com/economics-business/288170",
+          "publishedAt": "2026-12-21T08:40:35+06:00"
+        },
+        {
+          "title": "বিনা খরচে জাপানে গবেষণার সুযোগ",
+          "url": "https://thedailycampus.com/intern/288169",
+          "publishedAt": "2026-12-21T08:34:38+06:00"
+        },
+        {
+          "title": "সেকেন্ড টাইম, নেই জিপিএ-৫, পরীক্ষার আগেই ৬ মার্ক কাটা যাওয়া মুনতাসীরও মেডিকেলে চান্স পেলেন",
+          "url": "https://thedailycampus.com/admission-updates/288168",
+          "publishedAt": "2026-12-21T08:21:43+06:00"
+        },
+        {
+          "title": "মেডিকেল ভর্তির ফল পুনঃনিরীক্ষণ শুরু আজ, জেনে নিন নিয়ম",
+          "url": "https://thedailycampus.com/admission-test/288167",
+          "publishedAt": "2026-12-21T08:18:44+06:00"
+        },
+        {
+          "title": "আর্জেন্টিনায় ফিরেই হ্যাটট্রিক করলেন মেসি",
+          "url": "https://thedailycampus.com/football/288165",
+          "publishedAt": "2026-12-21T08:09:07+06:00"
+        },
+        {
+          "title": "৬ কোচিং ও তিন শিক্ষককে ক্রেডিট দিলেন মেডিকেলে ১৭তম নোমান",
+          "url": "https://thedailycampus.com/admission-updates/288164",
+          "publishedAt": "2026-12-21T08:07:33+06:00"
+        },
+        {
+          "title": "সেকেন্ড টাইমেও মেডিকেলে চান্স পেলেন মাসুম, বললেন— ‘এবারও ভর্তি হবেন না’",
+          "url": "https://thedailycampus.com/admission-updates/288163",
+          "publishedAt": "2026-12-21T08:06:28+06:00"
+        },
+        {
+          "title": "২০২৮ সাল পর্যন্ত চীনে ভিসামুক্ত ভ্রমণের সুযোগ, তালিকায় যে ৪৯ দেশ",
+          "url": "https://thedailycampus.com/world-news/288162",
+          "publishedAt": "2026-12-21T07:48:31+06:00"
+        },
+        {
+          "title": "নদীবন্দরে ঘন কুয়াশা, নৌযান চলাচলে সতর্কতা নির্দেশ",
+          "url": "https://thedailycampus.com/weather-environment/288161",
+          "publishedAt": "2026-12-21T07:40:52+06:00"
+        },
+        {
+          "title": "আজ শীত বাড়বে নাকি কমবে, যা বলছে আবহাওয়া অধিদপ্তর",
+          "url": "https://thedailycampus.com/weather-environment/288160",
+          "publishedAt": "2026-12-21T07:35:39+06:00"
         },
         {
           "title": "কী চলছে ব্যাংকে, সাইবার নিরাপত্তাঝুঁকি ও সার্ভার জটিলতায় ১০ ব্যাংকের সেবা ব্যাহত",
@@ -27,19 +72,9 @@
           "publishedAt": "2026-12-21T00:33:09+06:00"
         },
         {
-          "title": "তিতুমীর কলেজ ছাত্রদলের নতুন কমিটির আহ্বায়ক-সদস্যসচিব দুজনই গোপালগঞ্জের",
-          "url": "https://thedailycampus.com/student-movement-politics/288154",
-          "publishedAt": "2026-12-21T00:21:06+06:00"
-        },
-        {
           "title": "বরাদ্দ পেয়েছিলেন ২ হাজার, হেঁটে বাঁচিয়েছেন ১৮০, ফেরত দিলেন বেঁচে যাওয়া ৩০ টাকা",
           "url": "https://thedailycampus.com/universities/288153",
           "publishedAt": "2026-12-21T00:01:08+06:00"
-        },
-        {
-          "title": "তিন ব্যাংকের পর সার্ভার জটিলতায় অগ্রণী ব্যাংক, সিটিতে ডিজিটাল সেবা বন্ধ",
-          "url": "https://thedailycampus.com/economics-business/288152",
-          "publishedAt": "2026-12-20T23:27:33+06:00"
         },
         {
           "title": "সেই কলেজ থেকে এবার মেডিকেলে ভর্তির সুযোগ ৫৮ জনের",
@@ -65,48 +100,58 @@
           "title": "ফেসবুক-ইনস্টাগ্রামে অ্যাকাউন্ট নেই ইশরার, বললেন— ‘আম্মুর আইডি ব্যবহার করছি’",
           "url": "https://thedailycampus.com/admission-updates/288147",
           "publishedAt": "2026-12-20T22:25:34+06:00"
-        },
-        {
-          "title": "মেডিকেলে চান্স পেয়ে শিক্ষককে খাইরুলের মেসেজ— ‘আমার বাবা রিকশাচালক, হয়তো এখনো ঢাকার কোনো রাস্তায় রিকশা চালাচ্ছেন’",
-          "url": "https://thedailycampus.com/success-story/288146",
-          "publishedAt": "2026-12-20T22:24:15+06:00"
-        },
-        {
-          "title": "ইস্ট ওয়েস্ট ইউনিভার্সিটিতে ‘বিল্ডিং রেজিলিয়েন্ট সাপ্লাই চেইনস’ শীর্ষক আন্তর্জাতিক সম্মেলন অনুষ্ঠিত",
-          "url": "https://thedailycampus.com/private-university/288145",
-          "publishedAt": "2026-12-20T22:15:55+06:00"
-        },
-        {
-          "title": "কাবাডিতে তিনবার চ্যাম্পিয়ন, শ্রেষ্ঠ প্রতিষ্ঠানের স্বীকৃতিও একাধিকবার —তবু পানিতে ডুবে থাকে মাদ্রাসার মাঠ",
-          "url": "https://thedailycampus.com/madrasha/288141",
-          "publishedAt": "2026-12-20T22:00:30+06:00"
-        },
-        {
-          "title": "১১ ইউনিয়নে বিএনপির চেয়ারম্যান প্রার্থী চূড়ান্ত, একযোগে প্রকাশিত তালিকা",
-          "url": "https://thedailycampus.com/politics/288138",
-          "publishedAt": "2026-12-20T21:33:19+06:00"
-        },
-        {
-          "title": "বিজিবিতে থাকা সেনাবাহিনীর কর্মকর্তাদের ম্যাজিস্ট্রেসি ক্ষমতা দিয়ে প্রজ্ঞাপন জারি",
-          "url": "https://thedailycampus.com/government/288136",
-          "publishedAt": "2026-12-20T21:28:33+06:00"
-        },
-        {
-          "title": "ফের নাকভির কাছ থেকে ট্রফি নিতে অস্বীকৃতি, ভারতের অনুষ্ঠান বাতিল",
-          "url": "https://thedailycampus.com/cricket/288135",
-          "publishedAt": "2026-12-20T21:20:49+06:00"
-        },
-        {
-          "title": "রাজধানীতে বাসে আগুন",
-          "url": "https://thedailycampus.com/national/288134",
-          "publishedAt": "2026-12-20T21:14:00+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "ব্যাংকিং খাতে সাইবার হামলা: এখনই যা করা দরকার",
-          "url": "https://thedailycampus.com/mukto-column/288159",
-          "publishedAt": "2026-12-21T01:57:37+06:00"
+          "title": "সাইবার ঝুঁকিতে একযোগে বন্ধ যে ২২ ব্যাংকের ডিজিটাল লেনদেন",
+          "url": "https://thedailycampus.com/economics-business/288170",
+          "publishedAt": "2026-12-21T08:40:35+06:00"
+        },
+        {
+          "title": "বিনা খরচে জাপানে গবেষণার সুযোগ",
+          "url": "https://thedailycampus.com/intern/288169",
+          "publishedAt": "2026-12-21T08:34:38+06:00"
+        },
+        {
+          "title": "সেকেন্ড টাইম, নেই জিপিএ-৫, পরীক্ষার আগেই ৬ মার্ক কাটা যাওয়া মুনতাসীরও মেডিকেলে চান্স পেলেন",
+          "url": "https://thedailycampus.com/admission-updates/288168",
+          "publishedAt": "2026-12-21T08:21:43+06:00"
+        },
+        {
+          "title": "মেডিকেল ভর্তির ফল পুনঃনিরীক্ষণ শুরু আজ, জেনে নিন নিয়ম",
+          "url": "https://thedailycampus.com/admission-test/288167",
+          "publishedAt": "2026-12-21T08:18:44+06:00"
+        },
+        {
+          "title": "আর্জেন্টিনায় ফিরেই হ্যাটট্রিক করলেন মেসি",
+          "url": "https://thedailycampus.com/football/288165",
+          "publishedAt": "2026-12-21T08:09:07+06:00"
+        },
+        {
+          "title": "৬ কোচিং ও তিন শিক্ষককে ক্রেডিট দিলেন মেডিকেলে ১৭তম নোমান",
+          "url": "https://thedailycampus.com/admission-updates/288164",
+          "publishedAt": "2026-12-21T08:07:33+06:00"
+        },
+        {
+          "title": "সেকেন্ড টাইমেও মেডিকেলে চান্স পেলেন মাসুম, বললেন— ‘এবারও ভর্তি হবেন না’",
+          "url": "https://thedailycampus.com/admission-updates/288163",
+          "publishedAt": "2026-12-21T08:06:28+06:00"
+        },
+        {
+          "title": "২০২৮ সাল পর্যন্ত চীনে ভিসামুক্ত ভ্রমণের সুযোগ, তালিকায় যে ৪৯ দেশ",
+          "url": "https://thedailycampus.com/world-news/288162",
+          "publishedAt": "2026-12-21T07:48:31+06:00"
+        },
+        {
+          "title": "নদীবন্দরে ঘন কুয়াশা, নৌযান চলাচলে সতর্কতা নির্দেশ",
+          "url": "https://thedailycampus.com/weather-environment/288161",
+          "publishedAt": "2026-12-21T07:40:52+06:00"
+        },
+        {
+          "title": "আজ শীত বাড়বে নাকি কমবে, যা বলছে আবহাওয়া অধিদপ্তর",
+          "url": "https://thedailycampus.com/weather-environment/288160",
+          "publishedAt": "2026-12-21T07:35:39+06:00"
         },
         {
           "title": "কী চলছে ব্যাংকে, সাইবার নিরাপত্তাঝুঁকি ও সার্ভার জটিলতায় ১০ ব্যাংকের সেবা ব্যাহত",
@@ -124,19 +169,9 @@
           "publishedAt": "2026-12-21T00:33:09+06:00"
         },
         {
-          "title": "তিতুমীর কলেজ ছাত্রদলের নতুন কমিটির আহ্বায়ক-সদস্যসচিব দুজনই গোপালগঞ্জের",
-          "url": "https://thedailycampus.com/student-movement-politics/288154",
-          "publishedAt": "2026-12-21T00:21:06+06:00"
-        },
-        {
           "title": "বরাদ্দ পেয়েছিলেন ২ হাজার, হেঁটে বাঁচিয়েছেন ১৮০, ফেরত দিলেন বেঁচে যাওয়া ৩০ টাকা",
           "url": "https://thedailycampus.com/universities/288153",
           "publishedAt": "2026-12-21T00:01:08+06:00"
-        },
-        {
-          "title": "তিন ব্যাংকের পর সার্ভার জটিলতায় অগ্রণী ব্যাংক, সিটিতে ডিজিটাল সেবা বন্ধ",
-          "url": "https://thedailycampus.com/economics-business/288152",
-          "publishedAt": "2026-12-20T23:27:33+06:00"
         },
         {
           "title": "সেই কলেজ থেকে এবার মেডিকেলে ভর্তির সুযোগ ৫৮ জনের",
@@ -162,41 +197,6 @@
           "title": "ফেসবুক-ইনস্টাগ্রামে অ্যাকাউন্ট নেই ইশরার, বললেন— ‘আম্মুর আইডি ব্যবহার করছি’",
           "url": "https://thedailycampus.com/admission-updates/288147",
           "publishedAt": "2026-12-20T22:25:34+06:00"
-        },
-        {
-          "title": "মেডিকেলে চান্স পেয়ে শিক্ষককে খাইরুলের মেসেজ— ‘আমার বাবা রিকশাচালক, হয়তো এখনো ঢাকার কোনো রাস্তায় রিকশা চালাচ্ছেন’",
-          "url": "https://thedailycampus.com/success-story/288146",
-          "publishedAt": "2026-12-20T22:24:15+06:00"
-        },
-        {
-          "title": "ইস্ট ওয়েস্ট ইউনিভার্সিটিতে ‘বিল্ডিং রেজিলিয়েন্ট সাপ্লাই চেইনস’ শীর্ষক আন্তর্জাতিক সম্মেলন অনুষ্ঠিত",
-          "url": "https://thedailycampus.com/private-university/288145",
-          "publishedAt": "2026-12-20T22:15:55+06:00"
-        },
-        {
-          "title": "কাবাডিতে তিনবার চ্যাম্পিয়ন, শ্রেষ্ঠ প্রতিষ্ঠানের স্বীকৃতিও একাধিকবার —তবু পানিতে ডুবে থাকে মাদ্রাসার মাঠ",
-          "url": "https://thedailycampus.com/madrasha/288141",
-          "publishedAt": "2026-12-20T22:00:30+06:00"
-        },
-        {
-          "title": "১১ ইউনিয়নে বিএনপির চেয়ারম্যান প্রার্থী চূড়ান্ত, একযোগে প্রকাশিত তালিকা",
-          "url": "https://thedailycampus.com/politics/288138",
-          "publishedAt": "2026-12-20T21:33:19+06:00"
-        },
-        {
-          "title": "বিজিবিতে থাকা সেনাবাহিনীর কর্মকর্তাদের ম্যাজিস্ট্রেসি ক্ষমতা দিয়ে প্রজ্ঞাপন জারি",
-          "url": "https://thedailycampus.com/government/288136",
-          "publishedAt": "2026-12-20T21:28:33+06:00"
-        },
-        {
-          "title": "ফের নাকভির কাছ থেকে ট্রফি নিতে অস্বীকৃতি, ভারতের অনুষ্ঠান বাতিল",
-          "url": "https://thedailycampus.com/cricket/288135",
-          "publishedAt": "2026-12-20T21:20:49+06:00"
-        },
-        {
-          "title": "রাজধানীতে বাসে আগুন",
-          "url": "https://thedailycampus.com/national/288134",
-          "publishedAt": "2026-12-20T21:14:00+06:00"
         }
       ]
     },
@@ -206,9 +206,29 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
-          "title": "আরো এক মহিলা কলেজ জাতীয়করণের উদ্যোগ",
-          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-womens-college-394170",
-          "publishedAt": "2026-12-21T00:13:57+06:00"
+          "title": "শফিকুল আলমের ব্যাংক হিসাব থেকে উধাও ১০ লাখ টাকা",
+          "url": "https://www.dainikshiksha.com/bn/news/10-lakh-taka-disappears-from-shafiqul-alams-bank-account-394175",
+          "publishedAt": "2026-12-21T08:21:31+06:00"
+        },
+        {
+          "title": "রাবিতে পিস্তল দেখিয়ে শিক্ষকের বাসায় তল্লাশি, আরেকজনকে ফোনে হুমকি",
+          "url": "https://www.dainikshiksha.com/bn/news/teachers-home-searched-at-rajshahi-university-by-individuals-brandishing-a-pistol-another-person-receives-threats-over-the-phone-394174",
+          "publishedAt": "2026-12-21T08:14:02+06:00"
+        },
+        {
+          "title": "রাষ্ট্রপতির ভাষণ মন্ত্রিসভায় উঠছে আজ",
+          "url": "https://www.dainikshiksha.com/bn/news/presidents-speech-to-be-placed-before-the-cabinet-today-394173",
+          "publishedAt": "2026-12-21T08:04:35+06:00"
+        },
+        {
+          "title": "প্রয়োজন প্রত্যাশা, কাঠামো ও মানসিকতার সমন্বয়! (শেষ পর্ব)",
+          "url": "https://www.dainikshiksha.com/bn/news/steps-to-bring-wayward-students-back-to-the-classroom-the-need-for-aligning-expectations-structure-and-mindset-final-part-394159",
+          "publishedAt": "2026-12-21T08:00:43+06:00"
+        },
+        {
+          "title": "হ্যাকিং শঙ্কায় ব্যাংকের ডিজিটাল সেবা বন্ধ, গ্রাহকের অর্থ চুরি",
+          "url": "https://www.dainikshiksha.com/bn/news/banks-digital-services-suspended-amid-hacking-fears-customer-funds-stolen-394172",
+          "publishedAt": "2026-12-21T07:55:04+06:00"
         },
         {
           "title": "আরো এক শিক্ষাপ্রতিষ্ঠান জাতীয়করণের উদ্যোগ",
@@ -236,11 +256,6 @@
           "publishedAt": "2026-12-20T19:43:48+06:00"
         },
         {
-          "title": "মেডিক্যাল ভর্তি পরীক্ষায় দেশসেরাদের তালিকায় দ্বিতীয় সাইবা",
-          "url": "https://www.dainikshiksha.com/bn/news/saiba-ranks-second-in-the-list-of-best-in-the-country-in-medical-admission-exam-394149",
-          "publishedAt": "2026-12-20T19:41:04+06:00"
-        },
-        {
           "title": "প্রতিষ্ঠানপ্রধান নিয়োগে নতুন করে শূন্য পদ যাচাই চায় এনটিআরসিএ",
           "url": "https://www.dainikshiksha.com/bn/news/ntrca-seeks-fresh-verification-of-vacant-posts-for-the-appointment-of-heads-of-educational-institutions-394145",
           "publishedAt": "2026-12-20T18:25:44+06:00"
@@ -249,28 +264,33 @@
           "title": "ছাত্রীদের শতভাগ উপবৃত্তি: সব শিক্ষা অফিসে নতুন নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/100-stipends-for-female-students-new-directives-issued-to-all-education-offices-394127",
           "publishedAt": "2026-12-20T16:55:07+06:00"
-        },
-        {
-          "title": "যাত্রা-পুতুলনাচ বন্ধ চায় সারজিস, রাষ্ট্রপতিকন্যার ক্ষো/ভ",
-          "url": "https://www.dainikshiksha.com/bn/news/sarjis-calls-for-a-ban-on-jatra-traditional-folk-theatre-and-puppet-shows-shamaruh-mirza-expresses-indignation-394116",
-          "publishedAt": "2026-12-20T16:20:21+06:00"
-        },
-        {
-          "title": "শিক্ষকদের দক্ষতা বৃদ্ধিতে এক বছরের প্রশিক্ষণ শিগগির",
-          "url": "https://www.dainikshiksha.com/bn/news/one-year-training-to-enhance-teachers-skills-coming-soon-394107",
-          "publishedAt": "2026-12-20T15:36:15+06:00"
-        },
-        {
-          "title": "শিক্ষাপ্রতিষ্ঠানে টানা ছুটি শুরু, ক্লাস চলবে যেদিন থেকে",
-          "url": "https://www.dainikshiksha.com/bn/news/extended-holidays-begin-in-educational-institutions-date-for-resumption-of-classes-394051",
-          "publishedAt": "2026-12-19T22:41:56+06:00"
         }
       ],
       "candidates": [
         {
-          "title": "আরো এক মহিলা কলেজ জাতীয়করণের উদ্যোগ",
-          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-womens-college-394170",
-          "publishedAt": "2026-12-21T00:13:57+06:00"
+          "title": "শফিকুল আলমের ব্যাংক হিসাব থেকে উধাও ১০ লাখ টাকা",
+          "url": "https://www.dainikshiksha.com/bn/news/10-lakh-taka-disappears-from-shafiqul-alams-bank-account-394175",
+          "publishedAt": "2026-12-21T08:21:31+06:00"
+        },
+        {
+          "title": "রাবিতে পিস্তল দেখিয়ে শিক্ষকের বাসায় তল্লাশি, আরেকজনকে ফোনে হুমকি",
+          "url": "https://www.dainikshiksha.com/bn/news/teachers-home-searched-at-rajshahi-university-by-individuals-brandishing-a-pistol-another-person-receives-threats-over-the-phone-394174",
+          "publishedAt": "2026-12-21T08:14:02+06:00"
+        },
+        {
+          "title": "রাষ্ট্রপতির ভাষণ মন্ত্রিসভায় উঠছে আজ",
+          "url": "https://www.dainikshiksha.com/bn/news/presidents-speech-to-be-placed-before-the-cabinet-today-394173",
+          "publishedAt": "2026-12-21T08:04:35+06:00"
+        },
+        {
+          "title": "প্রয়োজন প্রত্যাশা, কাঠামো ও মানসিকতার সমন্বয়! (শেষ পর্ব)",
+          "url": "https://www.dainikshiksha.com/bn/news/steps-to-bring-wayward-students-back-to-the-classroom-the-need-for-aligning-expectations-structure-and-mindset-final-part-394159",
+          "publishedAt": "2026-12-21T08:00:43+06:00"
+        },
+        {
+          "title": "হ্যাকিং শঙ্কায় ব্যাংকের ডিজিটাল সেবা বন্ধ, গ্রাহকের অর্থ চুরি",
+          "url": "https://www.dainikshiksha.com/bn/news/banks-digital-services-suspended-amid-hacking-fears-customer-funds-stolen-394172",
+          "publishedAt": "2026-12-21T07:55:04+06:00"
         },
         {
           "title": "আরো এক শিক্ষাপ্রতিষ্ঠান জাতীয়করণের উদ্যোগ",
@@ -298,11 +318,6 @@
           "publishedAt": "2026-12-20T19:43:48+06:00"
         },
         {
-          "title": "মেডিক্যাল ভর্তি পরীক্ষায় দেশসেরাদের তালিকায় দ্বিতীয় সাইবা",
-          "url": "https://www.dainikshiksha.com/bn/news/saiba-ranks-second-in-the-list-of-best-in-the-country-in-medical-admission-exam-394149",
-          "publishedAt": "2026-12-20T19:41:04+06:00"
-        },
-        {
           "title": "প্রতিষ্ঠানপ্রধান নিয়োগে নতুন করে শূন্য পদ যাচাই চায় এনটিআরসিএ",
           "url": "https://www.dainikshiksha.com/bn/news/ntrca-seeks-fresh-verification-of-vacant-posts-for-the-appointment-of-heads-of-educational-institutions-394145",
           "publishedAt": "2026-12-20T18:25:44+06:00"
@@ -311,21 +326,6 @@
           "title": "ছাত্রীদের শতভাগ উপবৃত্তি: সব শিক্ষা অফিসে নতুন নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/100-stipends-for-female-students-new-directives-issued-to-all-education-offices-394127",
           "publishedAt": "2026-12-20T16:55:07+06:00"
-        },
-        {
-          "title": "যাত্রা-পুতুলনাচ বন্ধ চায় সারজিস, রাষ্ট্রপতিকন্যার ক্ষো/ভ",
-          "url": "https://www.dainikshiksha.com/bn/news/sarjis-calls-for-a-ban-on-jatra-traditional-folk-theatre-and-puppet-shows-shamaruh-mirza-expresses-indignation-394116",
-          "publishedAt": "2026-12-20T16:20:21+06:00"
-        },
-        {
-          "title": "শিক্ষকদের দক্ষতা বৃদ্ধিতে এক বছরের প্রশিক্ষণ শিগগির",
-          "url": "https://www.dainikshiksha.com/bn/news/one-year-training-to-enhance-teachers-skills-coming-soon-394107",
-          "publishedAt": "2026-12-20T15:36:15+06:00"
-        },
-        {
-          "title": "শিক্ষাপ্রতিষ্ঠানে টানা ছুটি শুরু, ক্লাস চলবে যেদিন থেকে",
-          "url": "https://www.dainikshiksha.com/bn/news/extended-holidays-begin-in-educational-institutions-date-for-resumption-of-classes-394051",
-          "publishedAt": "2026-12-19T22:41:56+06:00"
         }
       ]
     },
