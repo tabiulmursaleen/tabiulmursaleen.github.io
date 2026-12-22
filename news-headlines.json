@@ -1,11 +1,16 @@
 {
-  "updatedAt": "2026-12-21T19:30:35+00:00",
+  "updatedAt": "2026-12-22T01:47:23+00:00",
   "sources": [
     {
       "id": "daily-campus",
       "name": "দ্য ডেইলি ক্যাম্পাস",
       "url": "https://thedailycampus.com/",
       "items": [
+        {
+          "title": "চসিক প্রশাসক শাহাদাতের বাসার সামনে ককটেল বিস্ফোরণ",
+          "url": "https://thedailycampus.com/crime-and-discipline/288347",
+          "publishedAt": "2026-12-22T01:35:25+06:00"
+        },
         {
           "title": "কর্মীর স্ত্রীকে নিয়ে উধাও, বিএনপি নেতাকে দলীয় পদ থেকে অব্যাহতি",
           "url": "https://thedailycampus.com/crime-and-discipline/288345",
@@ -70,11 +75,6 @@
           "title": "অর্ধেক প্রার্থী নিয়ে ইবিতে একদিনের নোটিশে শিক্ষক নিয়োগ বোর্ড আয়োজন",
           "url": "https://thedailycampus.com/public-university/288327",
           "publishedAt": "2026-12-21T21:56:32+06:00"
-        },
-        {
-          "title": "‘কুবিতে মেধার নয়, দলীয় আনুগত্যের মূল্যায়ন হচ্ছে’, প্রশাসনের বিরুদ্ধে শিবিরের অভিযোগ",
-          "url": "https://thedailycampus.com/public-university/288326",
-          "publishedAt": "2026-12-21T21:51:28+06:00"
         },
         {
           "title": "গ্রাহকের পরিচয় যাচাই না হলে বন্ধ হবে ব্যাংক হিসাবের লেনদেন: বাংলাদেশ ব্যাংক",
@@ -104,6 +104,11 @@
       ],
       "candidates": [
         {
+          "title": "চসিক প্রশাসক শাহাদাতের বাসার সামনে ককটেল বিস্ফোরণ",
+          "url": "https://thedailycampus.com/crime-and-discipline/288347",
+          "publishedAt": "2026-12-22T01:35:25+06:00"
+        },
+        {
           "title": "কর্মীর স্ত্রীকে নিয়ে উধাও, বিএনপি নেতাকে দলীয় পদ থেকে অব্যাহতি",
           "url": "https://thedailycampus.com/crime-and-discipline/288345",
           "publishedAt": "2026-12-22T01:14:29+06:00"
@@ -167,11 +172,6 @@
           "title": "অর্ধেক প্রার্থী নিয়ে ইবিতে একদিনের নোটিশে শিক্ষক নিয়োগ বোর্ড আয়োজন",
           "url": "https://thedailycampus.com/public-university/288327",
           "publishedAt": "2026-12-21T21:56:32+06:00"
-        },
-        {
-          "title": "‘কুবিতে মেধার নয়, দলীয় আনুগত্যের মূল্যায়ন হচ্ছে’, প্রশাসনের বিরুদ্ধে শিবিরের অভিযোগ",
-          "url": "https://thedailycampus.com/public-university/288326",
-          "publishedAt": "2026-12-21T21:51:28+06:00"
         },
         {
           "title": "গ্রাহকের পরিচয় যাচাই না হলে বন্ধ হবে ব্যাংক হিসাবের লেনদেন: বাংলাদেশ ব্যাংক",
@@ -206,6 +206,11 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "নর্দান ইউনিভার্সিটি ও মেডিক্যাল কলেজের জাল জালিয়াতি",
+          "url": "https://www.dainikshiksha.com/bn/news/allegations-against-northern-university-and-northern-medical-college-owners-394293",
+          "publishedAt": "2026-12-22T06:36:01+06:00"
+        },
+        {
           "title": "মাদ্রাসার বৃত্তি পরীক্ষা: ব্যাংক হিসাব নম্বর পাঠানোসহ পরীক্ষকদের জরুরি নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/madrasa-scholarship-examination-urgent-instructions-for-examiners-including-submission-of-bank-account-numbers-394290",
           "publishedAt": "2026-12-21T23:36:19+06:00"
@@ -239,11 +244,6 @@
           "title": "শিক্ষাপ্রতিষ্ঠানে পরীক্ষার প্রশ্ন বাইরে থেকে সংগ্রহে নিষেধাজ্ঞা",
           "url": "https://www.dainikshiksha.com/bn/news/ban-on-obtaining-examination-questions-for-educational-institutions-from-outside-sources-394251",
           "publishedAt": "2026-12-21T17:51:34+06:00"
-        },
-        {
-          "title": "শিক্ষক-কর্মচারীকে ৬০ দিনের বেশি সাময়িক বরখাস্ত রাখা যাবে না: হাইকোর্ট",
-          "url": "https://www.dainikshiksha.com/bn/news/id-394250",
-          "publishedAt": "2026-12-21T17:44:26+06:00"
         },
         {
           "title": "২০২৭ খ্রিষ্টাব্দে শিক্ষাপ্রতিষ্ঠানে ছুটি কমলো",
@@ -268,6 +268,11 @@
       ],
       "candidates": [
         {
+          "title": "নর্দান ইউনিভার্সিটি ও মেডিক্যাল কলেজের জাল জালিয়াতি",
+          "url": "https://www.dainikshiksha.com/bn/news/allegations-against-northern-university-and-northern-medical-college-owners-394293",
+          "publishedAt": "2026-12-22T06:36:01+06:00"
+        },
+        {
           "title": "মাদ্রাসার বৃত্তি পরীক্ষা: ব্যাংক হিসাব নম্বর পাঠানোসহ পরীক্ষকদের জরুরি নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/madrasa-scholarship-examination-urgent-instructions-for-examiners-including-submission-of-bank-account-numbers-394290",
           "publishedAt": "2026-12-21T23:36:19+06:00"
@@ -301,11 +306,6 @@
           "title": "শিক্ষাপ্রতিষ্ঠানে পরীক্ষার প্রশ্ন বাইরে থেকে সংগ্রহে নিষেধাজ্ঞা",
           "url": "https://www.dainikshiksha.com/bn/news/ban-on-obtaining-examination-questions-for-educational-institutions-from-outside-sources-394251",
           "publishedAt": "2026-12-21T17:51:34+06:00"
-        },
-        {
-          "title": "শিক্ষক-কর্মচারীকে ৬০ দিনের বেশি সাময়িক বরখাস্ত রাখা যাবে না: হাইকোর্ট",
-          "url": "https://www.dainikshiksha.com/bn/news/id-394250",
-          "publishedAt": "2026-12-21T17:44:26+06:00"
         },
         {
           "title": "২০২৭ খ্রিষ্টাব্দে শিক্ষাপ্রতিষ্ঠানে ছুটি কমলো",
