@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:45:09+00:00",
+  "updatedAt": "2026-12-22T21:05:08+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,14 +7,79 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "‘লাশ গ্রহণের প্রস্তুতি নিন’—শেষ বার্তার পর অনশনরত চবি শিক্ষার্থীর শারীরিক অবস্থার অবনতি",
+          "url": "https://thedailycampus.com/higher-education/288524",
+          "publishedAt": "2026-12-23T01:29:11+06:00"
+        },
+        {
+          "title": "‘জয়সোয়ালের বক্তব্য শোনার পর থেকে গোপালগঞ্জে কান্নার রোল পড়ে গেছে’",
+          "url": "https://thedailycampus.com/politics/288523",
+          "publishedAt": "2026-12-23T00:57:56+06:00"
+        },
+        {
+          "title": "গভীর রাতে বেনাপোল বন্দর দিয়ে এলো ভারতের ১২ প্রশিক্ষিত ঘোড়া!",
+          "url": "https://thedailycampus.com/cities-villages/288522",
+          "publishedAt": "2026-12-23T00:37:46+06:00"
+        },
+        {
+          "title": "রাষ্ট্রপতির সঙ্গে ঢাকা সেন্ট্রাল ইউনিভার্সিটি প্রশাসনের সৌজন্য সাক্ষাৎ",
+          "url": "https://thedailycampus.com/universities/288521",
+          "publishedAt": "2026-12-23T00:28:13+06:00"
+        },
+        {
+          "title": "বিশ্ববিদ্যালয় থেকে বাড়ি ফেরার পথে প্রাণ হারালেন ওলি উদ্দীন, উপাচার্যের শোক",
+          "url": "https://thedailycampus.com/engineering-university/288520",
+          "publishedAt": "2026-12-23T00:17:49+06:00"
+        },
+        {
+          "title": "এক সার্ভারের দুর্বলতা কাজে লাগিয়ে ব্যাংকিং খাতে সাইবার হামলা, নেপথ্যে এআই!",
+          "url": "https://thedailycampus.com/economics-business/288519",
+          "publishedAt": "2026-12-23T00:04:05+06:00"
+        },
+        {
+          "title": "টিকিট কাটলেও যে কারণে নিষিদ্ধ আওয়ামী লীগ নেতারা দেশে ফিরতে পারবেন না",
+          "url": "https://thedailycampus.com/politics/288518",
+          "publishedAt": "2026-12-22T23:50:56+06:00"
+        },
+        {
+          "title": "প্রাথমিক শিক্ষকদের ১২ মাসের মৌলিক প্রশিক্ষণ শুরু ১ জানুয়ারি, রেজিস্ট্রেশন করবেন যেভাবে",
+          "url": "https://thedailycampus.com/primary-mass-education/288517",
+          "publishedAt": "2026-12-22T23:34:07+06:00"
+        },
+        {
+          "title": "ঢাবিতে শিক্ষক ছাত্রদলের আহ্বায়ক, খুবিতে এমপির ভাতিজি, পরমাণু কমিশনে ফেল করা প্রার্থী",
+          "url": "https://thedailycampus.com/country-others/288516",
+          "publishedAt": "2026-12-22T23:19:40+06:00"
+        },
+        {
+          "title": "ডিনস অ্যাওয়ার্ডধারী বাদ, সুপারিশ পেলেন ২২তম ছাত্রদল নেতা; তালিকায় ছাত্রলীগ নেতা-বিএনপি নিয়ে কটূক্তিকারীও",
+          "url": "https://thedailycampus.com/universities/288515",
+          "publishedAt": "2026-12-22T23:05:59+06:00"
+        },
+        {
+          "title": "ওসমান হাদির জানাজায় ১৫-২০ ফুট লম্বা ফেরেশতা দেখার দাবি মুফতি কাজী ইব্রাহিমের",
+          "url": "https://thedailycampus.com/country-others/288514",
+          "publishedAt": "2026-12-22T22:38:03+06:00"
+        },
+        {
+          "title": "অনার্সে অষ্টম, মাস্টার্সে ১৪তম— ফার্স্ট-সেকেন্ড-ডিনস অ্যাওয়ার্ডধারীদের ডিঙিয়ে নিয়োগ পেলেন এমপির ভাতিজি",
+          "url": "https://thedailycampus.com/public-university/288513",
+          "publishedAt": "2026-12-22T22:13:21+06:00"
+        },
+        {
+          "title": "মফস্বলের মাটি থেকে দেশসেরা হওয়ার গল্পসহ একই কলেজের ৩২ শিক্ষার্থীর মেডিকেল জয়",
+          "url": "https://thedailycampus.com/success-story/288512",
+          "publishedAt": "2026-12-22T22:09:01+06:00"
+        },
+        {
+          "title": "খুবির ভর্তি পরীক্ষায় নতুন মানবণ্টন, চার ইউনিটে ভিন্ন কাঠামো",
+          "url": "https://thedailycampus.com/admission-updates/288511",
+          "publishedAt": "2026-12-22T21:57:27+06:00"
+        },
+        {
           "title": "গোপালগঞ্জের আওয়ামী ধর্মের লোকজন হায় আপা! হায় আপা! বলে গড়াগড়ি করছে",
           "url": "https://thedailycampus.com/politics/288509",
           "publishedAt": "2026-12-22T21:40:07+06:00"
-        },
-        {
-          "title": "আড়াই ঘণ্টা ধরে ডাকাডাকি, ফায়ার সার্ভিস ডেকে দরজা ভেঙে দেখা গেল ফোনে গেম খেলছে শিশু",
-          "url": "https://thedailycampus.com/cities-villages/288508",
-          "publishedAt": "2026-12-22T21:20:54+06:00"
         },
         {
           "title": "উপাচার্যের আশ্বাসেও ভাঙেনি অনশন, সিন্ডিকেটের মাধ্যমে পোষ্য কোটার স্থায়ী বাতিলের দাবিতে অনড় শিক্ষার্থীরা",
@@ -35,83 +100,83 @@
           "title": "সৌম্যর বদলি হিসেবে ফরচুনে মামুন",
           "url": "https://thedailycampus.com/cricket/288505",
           "publishedAt": "2026-12-22T20:41:36+06:00"
-        },
-        {
-          "title": "নিষিদ্ধ ছাত্রলীগ কর্মীকে আটকের পর দড়ি দিয়ে বেঁধে মারধর ছাত্রদলের",
-          "url": "https://thedailycampus.com/student-movement-politics/288504",
-          "publishedAt": "2026-12-22T20:35:15+06:00"
-        },
-        {
-          "title": "অনশনের ৫৫ ঘণ্টা পর পোষ্য কোটা বাতিলের ঘোষণা চবি উপাচার্যের",
-          "url": "https://thedailycampus.com/universities/288503",
-          "publishedAt": "2026-12-22T20:34:01+06:00"
-        },
-        {
-          "title": "১৭ বছরে বুটেক্সের পদার্পণ, টানা দুই বছর নেই বিশ্ববিদ্যালয় দিবসের আয়োজন",
-          "url": "https://thedailycampus.com/engineering-university/288502",
-          "publishedAt": "2026-12-22T20:25:27+06:00"
-        },
-        {
-          "title": "প্রাথমিক শিক্ষায় বড় পরিবর্তন, চালু হচ্ছে ১২ মাসে ১২ থিমভিত্তিক শিখন কার্যক্রম",
-          "url": "https://thedailycampus.com/primary-mass-education/288501",
-          "publishedAt": "2026-12-22T20:25:19+06:00"
-        },
-        {
-          "title": "ঘর থেকে বের হলেই অপহরণের ভয়, টেকনাফের পাহাড়ে বন্দি মানুষের আর্তনাদ",
-          "url": "https://thedailycampus.com/crime-and-discipline/288500",
-          "publishedAt": "2026-12-22T20:22:58+06:00"
-        },
-        {
-          "title": "শিক্ষকদের পে-স্কেলের অনুমোদন সংক্রান্ত চিঠিতে যা আছে",
-          "url": "https://thedailycampus.com/education-ministry/288497",
-          "publishedAt": "2026-12-22T19:52:14+06:00"
-        },
-        {
-          "title": "শিক্ষকরা নতুন পে-স্কেলে বেতন পাবেন কবে, জানাল মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/education-ministry/288494",
-          "publishedAt": "2026-12-22T19:39:52+06:00"
-        },
-        {
-          "title": "ভারত যদি আওয়ামী লীগকে নাগরিকত্ব দেয়, তাহলে আমরা খুশি হব",
-          "url": "https://thedailycampus.com/politics/288493",
-          "publishedAt": "2026-12-22T19:38:26+06:00"
-        },
-        {
-          "title": "সাইবার হামলার শিকার ১৪ ব্যাংক ও আর্থিক প্রতিষ্ঠানের তালিকা প্রকাশ",
-          "url": "https://thedailycampus.com/economics-business/288491",
-          "publishedAt": "2026-12-22T19:15:24+06:00"
-        },
-        {
-          "title": "আর কতদিন খেলবেন, জানালেন মাহমুদউল্লাহ",
-          "url": "https://thedailycampus.com/cricket/288490",
-          "publishedAt": "2026-12-22T19:14:14+06:00"
-        },
-        {
-          "title": "কুবিতে এক যুগ পর ১১ পাকিস্তানি শিক্ষার্থীর আবেদন",
-          "url": "https://thedailycampus.com/public-university/288488",
-          "publishedAt": "2026-12-22T19:12:56+06:00"
-        },
-        {
-          "title": "১১ বছর ধরে ঢাবির অধীনে থাকলেও সুবিধা পাচ্ছেন না ১৬০ শিক্ষক-কর্মচারী, পাবেন না অবসর সুবিধাও",
-          "url": "https://thedailycampus.com/school/288487",
-          "publishedAt": "2026-12-22T19:11:08+06:00"
-        },
-        {
-          "title": "জয়ে ’বাংলাদেশ আন্তর্জাতিক ব্যাডমিন্টন সিরিজ’ শুরু বাংলাদেশের",
-          "url": "https://thedailycampus.com/other-sports/288483",
-          "publishedAt": "2026-12-22T18:49:39+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "‘লাশ গ্রহণের প্রস্তুতি নিন’—শেষ বার্তার পর অনশনরত চবি শিক্ষার্থীর শারীরিক অবস্থার অবনতি",
+          "url": "https://thedailycampus.com/higher-education/288524",
+          "publishedAt": "2026-12-23T01:29:11+06:00"
+        },
+        {
+          "title": "‘জয়সোয়ালের বক্তব্য শোনার পর থেকে গোপালগঞ্জে কান্নার রোল পড়ে গেছে’",
+          "url": "https://thedailycampus.com/politics/288523",
+          "publishedAt": "2026-12-23T00:57:56+06:00"
+        },
+        {
+          "title": "গভীর রাতে বেনাপোল বন্দর দিয়ে এলো ভারতের ১২ প্রশিক্ষিত ঘোড়া!",
+          "url": "https://thedailycampus.com/cities-villages/288522",
+          "publishedAt": "2026-12-23T00:37:46+06:00"
+        },
+        {
+          "title": "রাষ্ট্রপতির সঙ্গে ঢাকা সেন্ট্রাল ইউনিভার্সিটি প্রশাসনের সৌজন্য সাক্ষাৎ",
+          "url": "https://thedailycampus.com/universities/288521",
+          "publishedAt": "2026-12-23T00:28:13+06:00"
+        },
+        {
+          "title": "বিশ্ববিদ্যালয় থেকে বাড়ি ফেরার পথে প্রাণ হারালেন ওলি উদ্দীন, উপাচার্যের শোক",
+          "url": "https://thedailycampus.com/engineering-university/288520",
+          "publishedAt": "2026-12-23T00:17:49+06:00"
+        },
+        {
+          "title": "এক সার্ভারের দুর্বলতা কাজে লাগিয়ে ব্যাংকিং খাতে সাইবার হামলা, নেপথ্যে এআই!",
+          "url": "https://thedailycampus.com/economics-business/288519",
+          "publishedAt": "2026-12-23T00:04:05+06:00"
+        },
+        {
+          "title": "টিকিট কাটলেও যে কারণে নিষিদ্ধ আওয়ামী লীগ নেতারা দেশে ফিরতে পারবেন না",
+          "url": "https://thedailycampus.com/politics/288518",
+          "publishedAt": "2026-12-22T23:50:56+06:00"
+        },
+        {
+          "title": "প্রাথমিক শিক্ষকদের ১২ মাসের মৌলিক প্রশিক্ষণ শুরু ১ জানুয়ারি, রেজিস্ট্রেশন করবেন যেভাবে",
+          "url": "https://thedailycampus.com/primary-mass-education/288517",
+          "publishedAt": "2026-12-22T23:34:07+06:00"
+        },
+        {
+          "title": "ঢাবিতে শিক্ষক ছাত্রদলের আহ্বায়ক, খুবিতে এমপির ভাতিজি, পরমাণু কমিশনে ফেল করা প্রার্থী",
+          "url": "https://thedailycampus.com/country-others/288516",
+          "publishedAt": "2026-12-22T23:19:40+06:00"
+        },
+        {
+          "title": "ডিনস অ্যাওয়ার্ডধারী বাদ, সুপারিশ পেলেন ২২তম ছাত্রদল নেতা; তালিকায় ছাত্রলীগ নেতা-বিএনপি নিয়ে কটূক্তিকারীও",
+          "url": "https://thedailycampus.com/universities/288515",
+          "publishedAt": "2026-12-22T23:05:59+06:00"
+        },
+        {
+          "title": "ওসমান হাদির জানাজায় ১৫-২০ ফুট লম্বা ফেরেশতা দেখার দাবি মুফতি কাজী ইব্রাহিমের",
+          "url": "https://thedailycampus.com/country-others/288514",
+          "publishedAt": "2026-12-22T22:38:03+06:00"
+        },
+        {
+          "title": "অনার্সে অষ্টম, মাস্টার্সে ১৪তম— ফার্স্ট-সেকেন্ড-ডিনস অ্যাওয়ার্ডধারীদের ডিঙিয়ে নিয়োগ পেলেন এমপির ভাতিজি",
+          "url": "https://thedailycampus.com/public-university/288513",
+          "publishedAt": "2026-12-22T22:13:21+06:00"
+        },
+        {
+          "title": "মফস্বলের মাটি থেকে দেশসেরা হওয়ার গল্পসহ একই কলেজের ৩২ শিক্ষার্থীর মেডিকেল জয়",
+          "url": "https://thedailycampus.com/success-story/288512",
+          "publishedAt": "2026-12-22T22:09:01+06:00"
+        },
+        {
+          "title": "খুবির ভর্তি পরীক্ষায় নতুন মানবণ্টন, চার ইউনিটে ভিন্ন কাঠামো",
+          "url": "https://thedailycampus.com/admission-updates/288511",
+          "publishedAt": "2026-12-22T21:57:27+06:00"
+        },
+        {
           "title": "গোপালগঞ্জের আওয়ামী ধর্মের লোকজন হায় আপা! হায় আপা! বলে গড়াগড়ি করছে",
           "url": "https://thedailycampus.com/politics/288509",
           "publishedAt": "2026-12-22T21:40:07+06:00"
-        },
-        {
-          "title": "আড়াই ঘণ্টা ধরে ডাকাডাকি, ফায়ার সার্ভিস ডেকে দরজা ভেঙে দেখা গেল ফোনে গেম খেলছে শিশু",
-          "url": "https://thedailycampus.com/cities-villages/288508",
-          "publishedAt": "2026-12-22T21:20:54+06:00"
         },
         {
           "title": "উপাচার্যের আশ্বাসেও ভাঙেনি অনশন, সিন্ডিকেটের মাধ্যমে পোষ্য কোটার স্থায়ী বাতিলের দাবিতে অনড় শিক্ষার্থীরা",
@@ -132,71 +197,6 @@
           "title": "সৌম্যর বদলি হিসেবে ফরচুনে মামুন",
           "url": "https://thedailycampus.com/cricket/288505",
           "publishedAt": "2026-12-22T20:41:36+06:00"
-        },
-        {
-          "title": "নিষিদ্ধ ছাত্রলীগ কর্মীকে আটকের পর দড়ি দিয়ে বেঁধে মারধর ছাত্রদলের",
-          "url": "https://thedailycampus.com/student-movement-politics/288504",
-          "publishedAt": "2026-12-22T20:35:15+06:00"
-        },
-        {
-          "title": "অনশনের ৫৫ ঘণ্টা পর পোষ্য কোটা বাতিলের ঘোষণা চবি উপাচার্যের",
-          "url": "https://thedailycampus.com/universities/288503",
-          "publishedAt": "2026-12-22T20:34:01+06:00"
-        },
-        {
-          "title": "১৭ বছরে বুটেক্সের পদার্পণ, টানা দুই বছর নেই বিশ্ববিদ্যালয় দিবসের আয়োজন",
-          "url": "https://thedailycampus.com/engineering-university/288502",
-          "publishedAt": "2026-12-22T20:25:27+06:00"
-        },
-        {
-          "title": "প্রাথমিক শিক্ষায় বড় পরিবর্তন, চালু হচ্ছে ১২ মাসে ১২ থিমভিত্তিক শিখন কার্যক্রম",
-          "url": "https://thedailycampus.com/primary-mass-education/288501",
-          "publishedAt": "2026-12-22T20:25:19+06:00"
-        },
-        {
-          "title": "ঘর থেকে বের হলেই অপহরণের ভয়, টেকনাফের পাহাড়ে বন্দি মানুষের আর্তনাদ",
-          "url": "https://thedailycampus.com/crime-and-discipline/288500",
-          "publishedAt": "2026-12-22T20:22:58+06:00"
-        },
-        {
-          "title": "শিক্ষকদের পে-স্কেলের অনুমোদন সংক্রান্ত চিঠিতে যা আছে",
-          "url": "https://thedailycampus.com/education-ministry/288497",
-          "publishedAt": "2026-12-22T19:52:14+06:00"
-        },
-        {
-          "title": "শিক্ষকরা নতুন পে-স্কেলে বেতন পাবেন কবে, জানাল মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/education-ministry/288494",
-          "publishedAt": "2026-12-22T19:39:52+06:00"
-        },
-        {
-          "title": "ভারত যদি আওয়ামী লীগকে নাগরিকত্ব দেয়, তাহলে আমরা খুশি হব",
-          "url": "https://thedailycampus.com/politics/288493",
-          "publishedAt": "2026-12-22T19:38:26+06:00"
-        },
-        {
-          "title": "সাইবার হামলার শিকার ১৪ ব্যাংক ও আর্থিক প্রতিষ্ঠানের তালিকা প্রকাশ",
-          "url": "https://thedailycampus.com/economics-business/288491",
-          "publishedAt": "2026-12-22T19:15:24+06:00"
-        },
-        {
-          "title": "আর কতদিন খেলবেন, জানালেন মাহমুদউল্লাহ",
-          "url": "https://thedailycampus.com/cricket/288490",
-          "publishedAt": "2026-12-22T19:14:14+06:00"
-        },
-        {
-          "title": "কুবিতে এক যুগ পর ১১ পাকিস্তানি শিক্ষার্থীর আবেদন",
-          "url": "https://thedailycampus.com/public-university/288488",
-          "publishedAt": "2026-12-22T19:12:56+06:00"
-        },
-        {
-          "title": "১১ বছর ধরে ঢাবির অধীনে থাকলেও সুবিধা পাচ্ছেন না ১৬০ শিক্ষক-কর্মচারী, পাবেন না অবসর সুবিধাও",
-          "url": "https://thedailycampus.com/school/288487",
-          "publishedAt": "2026-12-22T19:11:08+06:00"
-        },
-        {
-          "title": "জয়ে ’বাংলাদেশ আন্তর্জাতিক ব্যাডমিন্টন সিরিজ’ শুরু বাংলাদেশের",
-          "url": "https://thedailycampus.com/other-sports/288483",
-          "publishedAt": "2026-12-22T18:49:39+06:00"
         }
       ]
     },
@@ -206,6 +206,31 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "মৌলিক প্রশিক্ষণে শিক্ষকদের মানতে হবে যেসব নির্দেশনা",
+          "url": "https://www.dainikshiksha.com/bn/news/guidelines-that-teachers-must-follow-during-foundational-training-394413",
+          "publishedAt": "2026-12-22T23:42:37+06:00"
+        },
+        {
+          "title": "শিক্ষকদের বছরব্যাপী প্রশিক্ষণের রেজিস্ট্রেশন ২৬ ডিসেম্বর শুরু",
+          "url": "https://www.dainikshiksha.com/bn/news/registration-for-year-long-teacher-training-begins-on-december-26-394412",
+          "publishedAt": "2026-12-22T23:37:25+06:00"
+        },
+        {
+          "title": "আরো এক মহিলা ডিগ্রি কলেজ জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-womens-degree-college-394410",
+          "publishedAt": "2026-12-22T23:15:50+06:00"
+        },
+        {
+          "title": "হিংসা ও অপপ্রচার থেকে শিক্ষামন্ত্রীকে হেফাজতে রাখতে মাদ্রাসা শিক্ষকদের মোনাজাত",
+          "url": "https://www.dainikshiksha.com/bn/news/madrasa-teachers-prayer-to-keep-the-education-minister-safe-from-violence-and-propaganda-394411",
+          "publishedAt": "2026-12-22T23:11:24+06:00"
+        },
+        {
+          "title": "ঢাকার আরো এক কলেজ জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-college-in-dhaka-394409",
+          "publishedAt": "2026-12-22T23:07:32+06:00"
+        },
+        {
           "title": "জুনিয়র বৃত্তি পরীক্ষার খাতা জমা ডিসেম্বরের মধ্যে, পরীক্ষকদের নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/junior-scholarship-examination-answer-scripts-to-be-submitted-by-december-instructions-for-examiners-394399",
           "publishedAt": "2026-12-22T21:14:11+06:00"
@@ -214,11 +239,6 @@
           "title": "শিক্ষাপ্রতিষ্ঠানের বিশেষ মঞ্জুরির টাকা পেতে আবেদন আহ্বান",
           "url": "https://www.dainikshiksha.com/bn/news/applications-invited-for-special-grants-for-educational-institutions-394396",
           "publishedAt": "2026-12-22T20:13:55+06:00"
-        },
-        {
-          "title": "১০ জানুয়ারি ছুটি পাচ্ছেন যারা",
-          "url": "https://www.dainikshiksha.com/bn/news/those-who-will-get-a-holiday-on-january-10-394393",
-          "publishedAt": "2026-12-22T20:03:32+06:00"
         },
         {
           "title": "স্কুল থেকে স্নাতকোত্তর কলেজে বার্ষিক ছুটি অভিন্ন",
@@ -231,11 +251,6 @@
           "publishedAt": "2026-12-22T19:41:21+06:00"
         },
         {
-          "title": "অনার্স ফাইনালের গোপালগঞ্জের ৯ কলেজের পরীক্ষা খুলনার ৫ কেন্দ্রে",
-          "url": "https://www.dainikshiksha.com/bn/news/honours-examinations-for-9-colleges-in-gopalganj-to-be-held-at-5-centres-in-khulna-394388",
-          "publishedAt": "2026-12-22T19:30:30+06:00"
-        },
-        {
           "title": "এমপিও শিক্ষকদের নতুন পে-স্কেলে বেতন জানুয়ারি থেকে, যা আছে চিঠিতে",
           "url": "https://www.dainikshiksha.com/bn/news/mpo-listed-teachers-are-receiving-salaries-under-the-new-pay-scale-starting-from-january-394386",
           "publishedAt": "2026-12-22T19:14:02+06:00"
@@ -244,21 +259,6 @@
           "title": "এমপিও শিক্ষকদের নতুন পে-স্কেলে অর্থ মন্ত্রণালয়ের যেসব শর্ত",
           "url": "https://www.dainikshiksha.com/bn/news/conditions-set-by-the-ministry-of-finance-for-mpo-listed-teachers-under-the-new-pay-scale-394384",
           "publishedAt": "2026-12-22T18:59:57+06:00"
-        },
-        {
-          "title": "এমপিও শিক্ষকদের নতুন পে-স্কেল অনুমোদন অর্থ বিভাগের",
-          "url": "https://www.dainikshiksha.com/bn/news/finance-division-approves-new-pay-scale-for-mpo-listed-teachers-394381",
-          "publishedAt": "2026-12-22T18:41:40+06:00"
-        },
-        {
-          "title": "ফেসবুকে প্রধানমন্ত্রী তারেক রহমানকে আপত্তিকর কমেন্ট, এক ছাত্র স্থায়ী বহিষ্কার",
-          "url": "https://www.dainikshiksha.com/bn/news/id-394379",
-          "publishedAt": "2026-12-22T18:31:34+06:00"
-        },
-        {
-          "title": "‘মিলন ভাই’ স্লোগানে মুখর রোভার মুট, শিক্ষামন্ত্রীকে ঘিরে শিক্ষার্থীদের উচ্ছ্বাস",
-          "url": "https://www.dainikshiksha.com/bn/news/rover-moot-resonates-with-chants-of-milon-bhai-students-express-enthusiasm-around-the-education-minister-394374",
-          "publishedAt": "2026-12-22T17:53:17+06:00"
         },
         {
           "title": "নর্দান ইউনিভার্সিটি ও মেডিক্যাল কলেজের জাল জালিয়াতি",
@@ -268,6 +268,31 @@
       ],
       "candidates": [
         {
+          "title": "মৌলিক প্রশিক্ষণে শিক্ষকদের মানতে হবে যেসব নির্দেশনা",
+          "url": "https://www.dainikshiksha.com/bn/news/guidelines-that-teachers-must-follow-during-foundational-training-394413",
+          "publishedAt": "2026-12-22T23:42:37+06:00"
+        },
+        {
+          "title": "শিক্ষকদের বছরব্যাপী প্রশিক্ষণের রেজিস্ট্রেশন ২৬ ডিসেম্বর শুরু",
+          "url": "https://www.dainikshiksha.com/bn/news/registration-for-year-long-teacher-training-begins-on-december-26-394412",
+          "publishedAt": "2026-12-22T23:37:25+06:00"
+        },
+        {
+          "title": "আরো এক মহিলা ডিগ্রি কলেজ জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-womens-degree-college-394410",
+          "publishedAt": "2026-12-22T23:15:50+06:00"
+        },
+        {
+          "title": "হিংসা ও অপপ্রচার থেকে শিক্ষামন্ত্রীকে হেফাজতে রাখতে মাদ্রাসা শিক্ষকদের মোনাজাত",
+          "url": "https://www.dainikshiksha.com/bn/news/madrasa-teachers-prayer-to-keep-the-education-minister-safe-from-violence-and-propaganda-394411",
+          "publishedAt": "2026-12-22T23:11:24+06:00"
+        },
+        {
+          "title": "ঢাকার আরো এক কলেজ জাতীয়করণের উদ্যোগ",
+          "url": "https://www.dainikshiksha.com/bn/news/initiative-to-nationalize-another-college-in-dhaka-394409",
+          "publishedAt": "2026-12-22T23:07:32+06:00"
+        },
+        {
           "title": "জুনিয়র বৃত্তি পরীক্ষার খাতা জমা ডিসেম্বরের মধ্যে, পরীক্ষকদের নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/junior-scholarship-examination-answer-scripts-to-be-submitted-by-december-instructions-for-examiners-394399",
           "publishedAt": "2026-12-22T21:14:11+06:00"
@@ -276,11 +301,6 @@
           "title": "শিক্ষাপ্রতিষ্ঠানের বিশেষ মঞ্জুরির টাকা পেতে আবেদন আহ্বান",
           "url": "https://www.dainikshiksha.com/bn/news/applications-invited-for-special-grants-for-educational-institutions-394396",
           "publishedAt": "2026-12-22T20:13:55+06:00"
-        },
-        {
-          "title": "১০ জানুয়ারি ছুটি পাচ্ছেন যারা",
-          "url": "https://www.dainikshiksha.com/bn/news/those-who-will-get-a-holiday-on-january-10-394393",
-          "publishedAt": "2026-12-22T20:03:32+06:00"
         },
         {
           "title": "স্কুল থেকে স্নাতকোত্তর কলেজে বার্ষিক ছুটি অভিন্ন",
@@ -293,11 +313,6 @@
           "publishedAt": "2026-12-22T19:41:21+06:00"
         },
         {
-          "title": "অনার্স ফাইনালের গোপালগঞ্জের ৯ কলেজের পরীক্ষা খুলনার ৫ কেন্দ্রে",
-          "url": "https://www.dainikshiksha.com/bn/news/honours-examinations-for-9-colleges-in-gopalganj-to-be-held-at-5-centres-in-khulna-394388",
-          "publishedAt": "2026-12-22T19:30:30+06:00"
-        },
-        {
           "title": "এমপিও শিক্ষকদের নতুন পে-স্কেলে বেতন জানুয়ারি থেকে, যা আছে চিঠিতে",
           "url": "https://www.dainikshiksha.com/bn/news/mpo-listed-teachers-are-receiving-salaries-under-the-new-pay-scale-starting-from-january-394386",
           "publishedAt": "2026-12-22T19:14:02+06:00"
@@ -306,21 +321,6 @@
           "title": "এমপিও শিক্ষকদের নতুন পে-স্কেলে অর্থ মন্ত্রণালয়ের যেসব শর্ত",
           "url": "https://www.dainikshiksha.com/bn/news/conditions-set-by-the-ministry-of-finance-for-mpo-listed-teachers-under-the-new-pay-scale-394384",
           "publishedAt": "2026-12-22T18:59:57+06:00"
-        },
-        {
-          "title": "এমপিও শিক্ষকদের নতুন পে-স্কেল অনুমোদন অর্থ বিভাগের",
-          "url": "https://www.dainikshiksha.com/bn/news/finance-division-approves-new-pay-scale-for-mpo-listed-teachers-394381",
-          "publishedAt": "2026-12-22T18:41:40+06:00"
-        },
-        {
-          "title": "ফেসবুকে প্রধানমন্ত্রী তারেক রহমানকে আপত্তিকর কমেন্ট, এক ছাত্র স্থায়ী বহিষ্কার",
-          "url": "https://www.dainikshiksha.com/bn/news/id-394379",
-          "publishedAt": "2026-12-22T18:31:34+06:00"
-        },
-        {
-          "title": "‘মিলন ভাই’ স্লোগানে মুখর রোভার মুট, শিক্ষামন্ত্রীকে ঘিরে শিক্ষার্থীদের উচ্ছ্বাস",
-          "url": "https://www.dainikshiksha.com/bn/news/rover-moot-resonates-with-chants-of-milon-bhai-students-express-enthusiasm-around-the-education-minister-394374",
-          "publishedAt": "2026-12-22T17:53:17+06:00"
         },
         {
           "title": "নর্দান ইউনিভার্সিটি ও মেডিক্যাল কলেজের জাল জালিয়াতি",
