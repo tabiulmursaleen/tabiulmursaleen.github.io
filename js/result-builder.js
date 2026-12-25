@@ -129,6 +129,7 @@ function loadManualForm(form, id = "") {
       ? cloned.students.map((student) => ({ ...student, marks: student.marks || {} }))
       : [newStudent()]
   };
+  migrateStudentDivisions(state);
   activeManualExamId = id;
   try {
     if (id) localStorage.setItem(`${storageKey}-exam-id`, id);
@@ -405,7 +406,7 @@ function renderMatrix() {
     const nameCell = row.insertCell();
     nameCell.innerHTML = `<input class="student-name" data-field="name" aria-label="শিক্ষার্থীর নাম" placeholder="শিক্ষার্থীর নাম" value="${escapeHtml(student.name)}">`;
     const divisionCell = row.insertCell();
-    divisionCell.innerHTML = `<select class="student-division" data-field="divisionTrade" aria-label="শিক্ষার্থীর বিভাগ বা ট্রেড"><option value="">প্রধান নির্বাচন</option>${divisionOptions().map((name) => `<option value="${escapeHtml(name)}" ${student.divisionTrade === name ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`;
+    divisionCell.innerHTML = `<select class="student-division" data-field="divisionTrade" aria-label="শিক্ষার্থীর বিভাগ বা ট্রেড"><option value="">বিভাগ / ট্রেড নির্বাচন</option>${divisionOptions().map((name) => `<option value="${escapeHtml(name)}" ${student.divisionTrade === name ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`;
     state.subjects.forEach((subject, subjectIndex) => {
       const components = enabledComponents(subject);
       if (!components.length) {
