@@ -103,10 +103,12 @@ async function refreshManualExams() {
     list.replaceChildren();
     manualExamList.forEach((exam) => {
       const row = document.createElement("div"); row.className = "saved-exam-row";
-      const label = document.createElement("span");
-      label.textContent = [exam.form?.institution?.name, exam.form?.className, exam.form?.exam, exam.form?.year].filter(Boolean).join(" · ");
-      const creator = exam.createdBy?.name || exam.updatedBy?.name || exam.updatedBy?.email;
-      if (creator) label.textContent += ` · প্রণেতা: ${creator}`;
+      const label = document.createElement("div"); label.className = "saved-exam-badges";
+      const creator = exam.createdBy?.name || exam.createdBy?.email;
+      for (const [kind, value] of [["institution", exam.form?.institution?.name], ["class", exam.form?.className], ["exam", exam.form?.exam], ["year", exam.form?.year], ["creator", `প্রণেতা: ${creator || "উল্লেখ নেই"}`]]) {
+        if (!value) continue;
+        const badge = document.createElement("span"); badge.className = "saved-exam-badge"; badge.dataset.kind = kind; badge.textContent = value; label.append(badge);
+      }
       const actions = document.createElement("div"); actions.className = "saved-exam-actions";
       for (const [action, text] of [["edit", "এডিট"], ["delete", "মুছুন"]]) {
         const button = document.createElement("button"); button.type = "button";

@@ -13,6 +13,10 @@
     .saved-exams-heading,.saved-exam-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     .saved-exams-heading h2{margin:0;font-size:18px;color:var(--navy)}
     .saved-exam-row{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+    .saved-exam-badges{display:flex;align-items:center;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+    .saved-exam-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid #c9dcee;border-radius:7px;background:#eef6ff;color:#234b71;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+    .saved-exam-badge[data-kind="institution"]{background:#e5f0fc;color:#173e68}
+    .saved-exam-badge[data-kind="creator"]{background:#fff7e6;border-color:#ead8ae;color:#71521d}
     .saved-exam-actions{display:flex;gap:5px}.saved-exam-actions button,.saved-exams-heading button{padding:4px 9px;font-size:14px}
     .saved-exams-note{font-size:13px;color:#536a7f;margin:4px 0}
     @font-face{font-family:Kalpurush;src:url("fonts/kalpurush.ttf") format("truetype");font-display:swap}
@@ -290,9 +294,10 @@
     <header class="builder-top"><div class="builder-brand"><img src="images/logo/logo-transparent.png" alt=""><span>ফলাফল তৈরি · একাডেমিক ফরম</span></div><a href="downloads.html">← ডাউনলোডে ফিরুন</a></header>
     <h1 class="page-title">শ্রেণিভিত্তিক ফলাফল তৈরি</h1>
     <section class="saved-exams" id="savedManualExams" hidden>
-      <div class="saved-exams-heading"><h2>সংরক্ষিত পরীক্ষা</h2><button type="button" class="secondary" id="newManualExam">+ নতুন পরীক্ষা</button></div>
+      <div class="saved-exams-heading"><h2>সংরক্ষিত পরীক্ষা</h2></div>
       <p class="saved-exams-note" id="savedExamMessage" role="status"></p>
       <div id="savedExamList"></div>
+      <button type="button" class="secondary" id="newManualExam">+ নতুন পরীক্ষা</button>
     </section>
     <section class="form-section">
       <h2 class="section-title">প্রতিষ্ঠান, পরীক্ষা ও শ্রেণির তথ্য</h2>
