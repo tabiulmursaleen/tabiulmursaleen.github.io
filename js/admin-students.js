@@ -19,6 +19,7 @@ import {
 import { auth, db } from "./firebase-config.js";
 import { getAcademicSubjects } from "./academic-subjects.js?v=20261022-subject-catalog2";
 import { studentPlaceholderForName } from "./student-placeholder.js?v=20261022-silhouette2";
+import { meritRank } from "./merit-ranking.js";
 
 const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
 const studentsCollection = "students";
@@ -3009,7 +3010,7 @@ function downloadClassResultsPdf() {
       ["ট্রেড", record.trade, display.trade !== false]
     ].filter(([, value, enabled]) => enabled && value != null && value !== "")
       .map(([label, value]) => `<span>${receiptEscape(label)}: ${receiptEscape(value)}</span>`).join("");
-    const rank = records.filter((candidate) => Number(candidate.totalMarks || 0) > Number(record.totalMarks || 0)).length + 1;
+    const rank = meritRank(record, records);
     const rankBadge = display.meritRank === false ? "" : `<p class="rank">মেধাতালিকায় ${number(rank)}তম স্থান</p>`;
     const absentBadge = record.absent === true ? '<p class="absent">অনুপস্থিত</p>' : "";
     const percentage = number(record.percentage);

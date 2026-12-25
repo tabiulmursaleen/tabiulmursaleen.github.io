@@ -1,3 +1,5 @@
+import { compareMerit } from "./merit-ranking.js";
+
 export const number = (value) => new Intl.NumberFormat('bn-BD', { maximumFractionDigits: 2 }).format(value || 0);
 const bengaliDigits = (value) => String(value ?? "").replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
 export const yearNumber = (value) => bengaliDigits(String(value ?? "0").replace(/[\s,٬]/g, ""));
@@ -151,7 +153,7 @@ export function renderResult(result, rank, options = {}) {
     const item = document.createElement("span");
     item.className = "result-identity-chip";
     item.textContent = `${label}: ${bengaliDigits(value)}`;
-    if (label === "ক্লাস রোল" || label === "শ্রেণি") studentIdentity.append(item);
+    if (label === "ক্লাস রোল" || label === "শ্রেণি" || label === "বিভাগ / ট্রেড") studentIdentity.append(item);
     else metadata.append(item);
   });
   if (displayFields.meritRank !== false) {
@@ -370,7 +372,7 @@ export function getHighestComponentMarks(results = []) {
 }
 
 export function renderMeritList(records, target, options = {}) {
-  const sorted = [...records].sort((a, b) => Number(b.totalMarks || 0) - Number(a.totalMarks || 0)
+  const sorted = [...records].sort((a, b) => compareMerit(a, b)
     || Number(b.percentage || 0) - Number(a.percentage || 0)
     || String(a.studentName || "").localeCompare(String(b.studentName || ""), "bn"));
   const section = document.createElement("section");
@@ -456,11 +458,10 @@ export function renderMeritList(records, target, options = {}) {
   });
   const body = table.createTBody();
   let rank = 0;
-  let previousMarks = null;
+  let previousStudent = null;
   sorted.forEach((student, index) => {
-    const marks = Number(student.totalMarks || 0);
-    if (marks !== previousMarks) rank = index + 1;
-    previousMarks = marks;
+    if (!previousStudent || compareMerit(student, previousStudent) !== 0) rank = index + 1;
+    previousStudent = student;
     const row = body.insertRow();
     const subjects = student.subjects || [];
     const hasPassMarks = subjects.some((subject) => subject.passGroup ||
@@ -522,5 +523,6 @@ export function renderMeritList(records, target, options = {}) {
 
 // Reuse the exact public result and merit-list layouts on the marksheet page.
 window.TMNResultRenderer = { renderResult, renderMeritList };
+
 
 

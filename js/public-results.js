@@ -7,6 +7,7 @@ import {
 
 import { db } from "./firebase-config.js";
 import { number, yearNumber, renderResult, renderMeritList, getHighestComponentMarks } from "./result-renderer.js";
+import { meritRank } from "./merit-ranking.js";
 
 const form = document.getElementById("publicResultSearch");
 const resultYearSelect = document.getElementById("publicResultYear");
@@ -149,9 +150,8 @@ if (form) form.addEventListener("submit", async (event) => {
       const cohort = allResults.filter((candidate) => candidate.className === result.className
         && Number(candidate.year) === Number(result.year)
         && candidate.exam === result.exam);
-      const higherScores = cohort.filter((candidate) => Number(candidate.totalMarks || 0) > Number(result.totalMarks || 0)).length;
       const highestTotalMarks = Math.max(...cohort.map((candidate) => Number(candidate.totalMarks) || 0));
-      resultList.append(renderResult(result, higherScores + 1, { highestMarks: getHighestComponentMarks(cohort), highestTotalMarks }));
+      resultList.append(renderResult(result, meritRank(result, cohort), { highestMarks: getHighestComponentMarks(cohort), highestTotalMarks }));
     });
   } catch (error) {
     console.error("ফলাফল খোঁজার সমস্যা:", error);

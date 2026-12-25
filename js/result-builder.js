@@ -1,4 +1,5 @@
 import { renderResult, renderMeritList, getHighestComponentMarks } from "./result-renderer.js";
+import { meritRank } from "./merit-ranking.js";
 
 const $ = (id) => document.getElementById(id);
 const storageKey = "tmn-flexible-result-builder-v1";
@@ -17,8 +18,8 @@ const institutionPresets = {
   }
 };
 const componentTypes = [
-  { key: "objective", name: "নৈর্ব্যক্তিক", enabled: true },
   { key: "composition", name: "রচনা", enabled: true },
+  { key: "objective", name: "নৈর্ব্যক্তিক", enabled: true },
   { key: "practical", name: "ব্যবহারিক", enabled: false }
 ];
 const makeId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -265,7 +266,7 @@ function renderSubjectCards() {
 }
 
 function enabledComponents(subject) {
-  return (subject.components || []).filter((component) => component.enabled);
+  return componentTypes.flatMap(({ key }) => (subject.components || []).filter((component) => component.enabled && component.key === key));
 }
 
 function renderMatrix() {
@@ -356,15 +357,15 @@ function studentTotal(student) {
 }
 function refreshComputedCells() {
   const namedStudents = state.students.filter((student) => student.name.trim());
-  const sorted = [...namedStudents].sort((a, b) => studentTotal(b) - studentTotal(a) || a.name.localeCompare(b.name, "bn"));
+  const rankingRecords = namedStudents.map((student) => ({ student, totalMarks: studentTotal(student), passedSubjectCount: studentPassedSubjectCount(student), subjects: state.subjects.map((subject) => ({ passGroup: combinedPassGroup($('className').value, subject.name) })) }));
   [...matrixHost.querySelectorAll("tbody tr")].forEach((row) => {
     const student = state.students[Number(row.dataset.studentIndex)];
     if (!student) return;
     row.querySelector(".total-cell").textContent = state.subjects.length ? new Intl.NumberFormat("bn-BD", { maximumFractionDigits: 2 }).format(studentTotal(student)) : "—";
     const passedCount = studentPassedSubjectCount(student);
     row.querySelector(".passed-cell").textContent = new Intl.NumberFormat("bn-BD").format(passedCount);
-    const index = sorted.findIndex((item) => item.id === student.id);
-    row.querySelector(".merit-cell").textContent = index < 0 ? "—" : new Intl.NumberFormat("bn-BD").format(sorted.findIndex((item) => studentTotal(item) === studentTotal(student)) + 1);
+    const record = rankingRecords.find((item) => item.student.id === student.id);
+    row.querySelector(".merit-cell").textContent = !record ? "—" : new Intl.NumberFormat("bn-BD").format(meritRank(record, rankingRecords));
   });
 }
 
@@ -375,8 +376,7 @@ function printOneCard(card) {
   window.print();
 }
 function renderOutputs(records) {
-  const ranked = [...records].sort((a, b) => b.totalMarks - a.totalMarks || b.percentage - a.percentage || a.studentName.localeCompare(b.studentName, "bn"));
-  const positions = new Map(records.map((record) => [record, ranked.findIndex((item) => item.totalMarks === record.totalMarks) + 1]));
+  const positions = new Map(records.map((record) => [record, meritRank(record, records)]));
   const highestMarks = getHighestComponentMarks(records);
   const highestTotalMarks = Math.max(0, ...records.map((record) => Number(record.totalMarks) || 0));
   individualHost.replaceChildren();
