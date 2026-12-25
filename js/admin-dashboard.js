@@ -6,8 +6,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import { auth } from "./firebase-config.js";
-
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+import { isAdminUser, isPrimaryAdmin, PRIMARY_ADMIN_UID } from "./admin-auth.js";
+import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { db } from "./firebase-config.js";
 
 const adminAvatar = document.getElementById("adminAvatar");
 const adminAvatarFallback = document.getElementById("adminAvatarFallback");
@@ -235,7 +236,7 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
-  if (user.uid !== ADMIN_UID) {
+  if (!(await isAdminUser(user))) {
     await signOut(auth);
     window.location.replace("admin.html");
     return;
@@ -244,6 +245,106 @@ onAuthStateChanged(auth, async (user) => {
   currentAdmin = user;
   renderAdminProfile(user);
   dashboardMessage.textContent = "";
+  const adminUsersCard = document.getElementById("adminUsersCard");
+  if (adminUsersCard) adminUsersCard.hidden = !isPrimaryAdmin(user);
+});
+
+const adminUserForm = document.getElementById("adminUserForm");
+const adminUserRows = document.getElementById("adminUserRows");
+const adminUserMessage = document.getElementById("adminUserMessage");
+
+async function loadAdminUsers() {
+  if (!isPrimaryAdmin(auth.currentUser)) return;
+  adminUserMessage.textContent = "অ্যাডমিন তালিকা লোড হচ্ছে...";
+  try {
+    const snapshot = await getDocs(collection(db, "adminUsers"));
+    const users = snapshot.docs.map((entry) => ({ uid: entry.id, ...entry.data() }))
+      .sort((a, b) => String(a.name || a.email).localeCompare(String(b.name || b.email), "bn"));
+    adminUserRows.replaceChildren();
+    users.forEach((entry) => {
+      const row = adminUserRows.insertRow();
+      row.insertCell().textContent = entry.name || "—";
+      row.insertCell().textContent = entry.email || "—";
+      row.insertCell().textContent = entry.uid;
+      row.insertCell().textContent = entry.active === true ? "সক্রিয়" : "নিষ্ক্রিয়";
+      const actions = row.insertCell();
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "table-action";
+      toggle.textContent = entry.active === true ? "নিষ্ক্রিয় করুন" : "সক্রিয় করুন";
+      toggle.addEventListener("click", async () => {
+        toggle.disabled = true;
+        try {
+          await setDoc(doc(db, "adminUsers", entry.uid), {
+            name: entry.name || "",
+            email: entry.email || "",
+            active: entry.active !== true,
+            updatedAt: serverTimestamp(),
+            updatedBy: auth.currentUser.uid
+          }, { merge: true });
+          await loadAdminUsers();
+        } catch (error) {
+          console.error("অ্যাডমিন অবস্থা বদলানো যায়নি:", error);
+          adminUserMessage.textContent = "অ্যাডমিনের অবস্থা বদলানো যায়নি।";
+          toggle.disabled = false;
+        }
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "table-action danger";
+      remove.textContent = "মুছুন";
+      remove.addEventListener("click", async () => {
+        if (!window.confirm("এই অ্যাডমিনের অনুমতি সরিয়ে ফেলবেন?")) return;
+        try {
+          await deleteDoc(doc(db, "adminUsers", entry.uid));
+          await loadAdminUsers();
+        } catch (error) {
+          console.error("অ্যাডমিন অনুমতি মুছে ফেলা যায়নি:", error);
+          adminUserMessage.textContent = "অ্যাডমিন অনুমতি মুছে ফেলা যায়নি।";
+        }
+      });
+      actions.append(toggle, remove);
+    });
+    adminUserMessage.textContent = users.length ? "" : "এখনো কোনো অতিরিক্ত অ্যাডমিন ম্যাপ করা হয়নি।";
+  } catch (error) {
+    console.error("অ্যাডমিন তালিকা লোড হয়নি:", error);
+    adminUserMessage.textContent = "অ্যাডমিন তালিকা লোড হয়নি।";
+  }
+}
+
+adminUserForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!isPrimaryAdmin(auth.currentUser)) return;
+  const name = document.getElementById("adminUserName").value.trim();
+  const email = document.getElementById("adminUserEmail").value.trim();
+  const uid = document.getElementById("adminUserUid").value.trim();
+  const active = document.getElementById("adminUserActive").checked;
+  if (!name || !email || !uid) {
+    adminUserMessage.textContent = "নাম, ইমেইল ও Firebase UID পূরণ করুন।";
+    return;
+  }
+  try {
+    await setDoc(doc(db, "adminUsers", uid), {
+      name,
+      email,
+      active,
+      createdAt: serverTimestamp(),
+      createdBy: auth.currentUser.uid,
+      updatedAt: serverTimestamp(),
+      updatedBy: auth.currentUser.uid
+    }, { merge: true });
+    adminUserForm.reset();
+    document.getElementById("adminUserActive").checked = true;
+    adminUserMessage.textContent = "অ্যাডমিন অনুমতি সংরক্ষিত হয়েছে।";
+    await loadAdminUsers();
+  } catch (error) {
+    console.error("অ্যাডমিন সংরক্ষণ হয়নি:", error);
+    adminUserMessage.textContent = "অ্যাডমিন সংরক্ষণ হয়নি।";
+  }
+});
+
+document.querySelector('a[href="#admin-users"]')?.addEventListener("click", () => {
+  if (isPrimaryAdmin(auth.currentUser)) loadAdminUsers();
 });
 
 logoutButton.addEventListener("click", async () => {

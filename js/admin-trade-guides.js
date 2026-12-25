@@ -2,12 +2,12 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/fi
 import { auth } from "./firebase-config.js";
 import { mountTradeGuideEditor } from "./trade-guide-editor.js";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const editor = mountTradeGuideEditor(document.getElementById("adminTradeGuideEditor"), {
-  isAdmin: () => auth.currentUser?.uid === ADMIN_UID,
+  isAdmin: () => ADMIN_UIDS.includes(auth.currentUser?.uid),
   getTeacher: () => null
 });
 
 onAuthStateChanged(auth, async (user) => {
-  if (user?.uid === ADMIN_UID) await editor?.load();
+  if (ADMIN_UIDS.includes(user?.uid)) await editor?.load();
 });

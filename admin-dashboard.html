@@ -149,6 +149,11 @@
         <h3>গ্যালারি</h3></div>
       </a>
 
+      <a class="dashboard-card" id="adminUsersCard" href="#admin-users" hidden>
+        <div class="dashboard-card-heading"><span class="card-icon">🔐</span>
+        <h3>অ্যাডমিন পরিচালনা</h3></div>
+      </a>
+
     </section>
 
     
@@ -929,6 +934,23 @@
       <p id="questionPaperMessage" class="module-message" role="status" aria-live="polite"></p>
       <h3>সংরক্ষিত প্রশ্নপত্র</h3>
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>পরীক্ষা</th><th>শ্রেণি</th><th>বিষয়</th><th>সাল</th><th>সংরক্ষণের তারিখ</th><th>প্রণেতা</th><th>কাজ</th></tr></thead><tbody id="questionPaperRows"><tr><td colspan="7">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+    </section>
+
+    <section id="admin-users" class="dashboard-section" hidden>
+      <h2>অ্যাডমিন পরিচালনা</h2>
+      <p class="section-help">প্রথমে Firebase Authentication-এ ইমেইল/পাসওয়ার্ড অ্যাকাউন্ট তৈরি করুন, তারপর এখান থেকে Firebase UID দিন। এই বিভাগ ও অ্যাডমিন ম্যাপিং কেবল প্রাথমিক অ্যাডমিন দেখতে ও পরিচালনা করতে পারবেন।</p>
+      <form id="adminUserForm" class="admin-form">
+        <div class="form-grid">
+          <label>অ্যাডমিনের নাম <span>*</span><input id="adminUserName" maxlength="120" required></label>
+          <label>ইমেইল <span>*</span><input id="adminUserEmail" type="email" maxlength="160" required></label>
+          <label>Firebase UID <span>*</span><input id="adminUserUid" maxlength="128" required></label>
+        </div>
+        <label class="check-label"><input id="adminUserActive" type="checkbox" checked> অ্যাডমিন অনুমতি সক্রিয়</label>
+        <div class="management-form-actions"><button type="submit">অ্যাডমিন সংরক্ষণ</button></div>
+      </form>
+      <p id="adminUserMessage" class="module-message" role="status" aria-live="polite"></p>
+      <h3>নিয়ন্ত্রিত অ্যাডমিন</h3>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>নাম</th><th>ইমেইল</th><th>UID</th><th>অবস্থা</th><th>কাজ</th></tr></thead><tbody id="adminUserRows"></tbody></table></div>
     </section>
 
     <section id="people-management" class="dashboard-section" hidden>

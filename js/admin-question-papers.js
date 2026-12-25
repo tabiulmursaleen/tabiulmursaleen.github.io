@@ -4,7 +4,7 @@ import { auth, db } from "./firebase-config.js";
 import { getAcademicSubjects } from "./academic-subjects.js?v=20261022-subject-catalog2";
 import { printQuestionPaper } from "./question-paper-print.js?v=20261122-page-mode1";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const collectionName = "questionPapers";
 const $ = (id) => document.getElementById(id);
 const form = $("questionPaperForm");
@@ -443,7 +443,7 @@ onAuthStateChanged(auth, async (user) => {
   if (!user) return;
   await (window.teacherDirectoryReady || Promise.resolve());
   signedInUser = user;
-  const isAdminUser = user.uid === ADMIN_UID;
+  const isAdminUser = ADMIN_UIDS.includes(user.uid);
   if (teacherPortal && !isAdminUser) {
     if (!user.isAnonymous) { setMessage("শিক্ষকের নাম ও জন্মতারিখ দিয়ে প্রবেশ করুন।", true); return; }
     const sessionSnapshot = await getDoc(doc(db, "teacherSessions", user.uid));
@@ -451,7 +451,7 @@ onAuthStateChanged(auth, async (user) => {
     const teacher = (window.teachersData || []).find((person) => person.id === teacherId);
     if (!teacher) { setMessage("প্রশ্নপত্র ব্যবহারের আগে নাম ও জন্মতারিখ দিয়ে প্রবেশ করুন।", true); return; }
     signedInTeacher = teacher;
-  } else if (user.uid !== ADMIN_UID) { setMessage("এই বিভাগ ব্যবহারের অনুমতি নেই।", true); return; }
+  } else if (!ADMIN_UIDS.includes(user.uid)) { setMessage("এই বিভাগ ব্যবহারের অনুমতি নেই।", true); return; }
   initialize();
   try {
     const teacherOwnRecords = teacherPortal && !isAdminUser;

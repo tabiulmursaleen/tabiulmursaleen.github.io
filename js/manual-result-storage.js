@@ -19,12 +19,18 @@ export async function saveManualExam(id, form, records) {
   if (!auth.currentUser) throw new Error("সার্ভারে সংরক্ষণ করতে আগে এডমিনে লগইন করুন।");
   const reference = id ? doc(exams, id) : doc(exams);
   const existing = id ? await getDoc(reference) : null;
+  const creator = {
+    uid: auth.currentUser.uid,
+    name: auth.currentUser.displayName || auth.currentUser.email || "অ্যাডমিন",
+    email: auth.currentUser.email || ""
+  };
   const totals = records.map(({ studentName, roll, totalMarks, fullMarks, percentage, passedSubjectCount }) =>
     ({ studentName, roll, totalMarks, fullMarks, percentage, passedSubjectCount }));
   await setDoc(reference, {
     form,
     totals,
-    ...(existing?.exists() ? {} : { createdAt: serverTimestamp() }),
+    ...(existing?.exists() ? {} : { createdAt: serverTimestamp(), createdBy: creator }),
+    updatedBy: creator,
     updatedAt: serverTimestamp()
   });
   return reference.id;

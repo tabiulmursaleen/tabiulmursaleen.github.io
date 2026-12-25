@@ -8,7 +8,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/fi
 import { auth, db } from "./firebase-config.js";
 import { routineDefaults, routineTeacherPhotos } from "./routines-data.js";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const branchSelect = document.getElementById("adminRoutineBranch");
 const yearInput = document.getElementById("adminRoutineYear");
 const effectiveDateInput = document.getElementById("adminRoutineEffectiveDate");
@@ -231,6 +231,6 @@ saveButton.addEventListener("click", async () => {
 });
 
 onAuthStateChanged(auth, (user) => {
-  if (user?.uid !== ADMIN_UID) return;
+  if (!ADMIN_UIDS.includes(user?.uid)) return;
   loadRoutine();
 });

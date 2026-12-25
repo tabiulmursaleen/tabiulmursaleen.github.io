@@ -13,7 +13,7 @@ const panels = {
   questions: $("teacherQuestionPanel"),
   guides: $("teacherGuidesPanel")
 };
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const bn = (value) => String(value ?? "").replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit]);
 let currentUser = null;
 let teacher = null;
@@ -65,7 +65,7 @@ tools.forEach((button) => button.addEventListener("click", async () => {
 function getTeacherContext() {
   currentUser = window.teacherPortalUser || null;
   teacher = window.teacherQuestionSignedInTeacher || null;
-  isAdmin = Boolean(window.teacherQuestionIsAdmin || currentUser?.uid === ADMIN_UID);
+  isAdmin = Boolean(window.teacherQuestionIsAdmin || ADMIN_UIDS.includes(currentUser?.uid));
   const teacherNameInput = $("teacherContentTeacher");
   if (teacherNameInput) {
     teacherNameInput.readOnly = !isAdmin;

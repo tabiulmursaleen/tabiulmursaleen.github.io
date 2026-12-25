@@ -10,7 +10,7 @@ const submitButton = document.getElementById("teacherQuestionLoginButton");
 const accountToggle = document.getElementById("teacherQuestionAccountToggle");
 const accountMenu = document.getElementById("teacherQuestionAccountMenu");
 const logoutButton = document.getElementById("teacherQuestionLogout");
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const teachers = window.teachersData || [];
 
 function populateTeacherSelect() {
@@ -92,7 +92,7 @@ onAuthStateChanged(auth, async (user) => {
   await window.teacherDirectoryReady;
   window.teacherPortalUser = user;
   if (!user) { showLogin(); return; }
-  if (user.uid === ADMIN_UID) { showWorkspace(); return; }
+  if (ADMIN_UIDS.includes(user.uid)) { showWorkspace(); return; }
   if (!user.isAnonymous) { showLogin(); return; }
 
   try {
@@ -140,7 +140,7 @@ loginForm.addEventListener("submit", async (event) => {
   showMessage("নাম ও জন্মতারিখ যাচাই করা হচ্ছে…");
   try {
     let user = auth.currentUser;
-    if (user?.uid === ADMIN_UID) { showWorkspace(); return; }
+    if (ADMIN_UIDS.includes(user?.uid)) { showWorkspace(); return; }
     if (user && !user.isAnonymous) {
       await signOut(auth);
       user = null;
@@ -178,7 +178,7 @@ logoutButton.addEventListener("click", async () => {
   accountMenu.hidden = true;
   accountToggle.setAttribute("aria-expanded", "false");
   try {
-    if (user?.uid === ADMIN_UID) await signOut(auth);
+    if (ADMIN_UIDS.includes(user?.uid)) await signOut(auth);
     else if (user?.isAnonymous) await deleteDoc(doc(db, "teacherSessions", user.uid));
     showLogin();
     loginForm.reset();

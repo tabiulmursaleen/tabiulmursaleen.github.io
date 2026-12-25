@@ -20,7 +20,7 @@ import {
 import { auth, db } from "./firebase-config.js";
 
 // আগের ফাইলগুলোর একই Admin UID বসাও।
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 
 const form = document.getElementById("noticeForm");
 const titleInput = document.getElementById("noticeTitle");
@@ -282,7 +282,7 @@ noticeList.addEventListener("click", async (event) => {
 });
 
 onAuthStateChanged(auth, async (user) => {
-  if (!user || user.uid !== ADMIN_UID) {
+  if (!user || !ADMIN_UIDS.includes(user.uid)) {
     if (user) await signOut(auth);
     window.location.replace("admin.html");
     return;

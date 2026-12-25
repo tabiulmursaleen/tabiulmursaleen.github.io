@@ -5,8 +5,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import { auth } from "./firebase-config.js";
-
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+import { isAdminUser } from "./admin-auth.js";
 
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
@@ -30,7 +29,7 @@ loginForm.addEventListener("submit", async (event) => {
       password
     );
 
-    if (result.user.uid !== ADMIN_UID) {
+    if (!(await isAdminUser(result.user))) {
       await signOut(auth);
       throw new Error("NOT_ADMIN");
     }

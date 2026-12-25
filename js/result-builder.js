@@ -105,6 +105,8 @@ async function refreshManualExams() {
       const row = document.createElement("div"); row.className = "saved-exam-row";
       const label = document.createElement("span");
       label.textContent = [exam.form?.institution?.name, exam.form?.className, exam.form?.exam, exam.form?.year].filter(Boolean).join(" · ");
+      const creator = exam.createdBy?.name || exam.updatedBy?.name || exam.updatedBy?.email;
+      if (creator) label.textContent += ` · প্রণেতা: ${creator}`;
       const actions = document.createElement("div"); actions.className = "saved-exam-actions";
       for (const [action, text] of [["edit", "এডিট"], ["delete", "মুছুন"]]) {
         const button = document.createElement("button"); button.type = "button";

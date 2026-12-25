@@ -20,8 +20,8 @@ import { auth, db } from "./firebase-config.js";
 import { getAcademicSubjects } from "./academic-subjects.js?v=20261022-subject-catalog2";
 import { studentPlaceholderForName } from "./student-placeholder.js?v=20261022-silhouette2";
 import { meritRank } from "./merit-ranking.js";
+import { isAdminUser } from "./admin-auth.js";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
 const studentsCollection = "students";
 const publicStudentsCollection = "studentDirectory";
 const feesCollection = "studentFees";
@@ -3718,7 +3718,7 @@ updateAdmitExamOptions();
 byId("expenseDate").value = localDateString();
 
 onAuthStateChanged(auth, async (user) => {
-  if (!user || user.uid !== ADMIN_UID) {
+  if (!user || !(await isAdminUser(user))) {
     if (user) await signOut(auth);
     window.location.replace("admin.html");
     return;

@@ -4,7 +4,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { auth, db } from "./firebase-config.js";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const peopleCollection = "directoryPeople";
 const privatePeopleCollection = "directoryPrivate";
 const publicTeacherDirectoryCollection = "publicTeacherDirectory";
@@ -613,5 +613,5 @@ async function loadManagementData() {
 }
 
 onAuthStateChanged(auth, (user) => {
-  if (user?.uid === ADMIN_UID) loadManagementData();
+  if (ADMIN_UIDS.includes(user?.uid)) loadManagementData();
 });

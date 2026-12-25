@@ -5,7 +5,7 @@ import {
 import { auth, db } from "./firebase-config.js";
 import { getAcademicSubjects } from "./academic-subjects.js?v=20261022-subject-catalog2";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const form = document.getElementById("examRoutineForm");
 const rowsHost = document.getElementById("examRoutineRows");
 const listBody = document.getElementById("examRoutineAdminList");
@@ -238,4 +238,4 @@ form.addEventListener("submit", async (event) => {
 });
 
 addRow();
-onAuthStateChanged(auth, (user) => { if (user?.uid === ADMIN_UID) loadRoutines(); });
+onAuthStateChanged(auth, (user) => { if (ADMIN_UIDS.includes(user?.uid)) loadRoutines(); });

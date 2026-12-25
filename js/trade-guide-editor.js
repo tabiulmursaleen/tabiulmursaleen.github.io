@@ -4,7 +4,7 @@ import {
 import { auth, db } from "./firebase-config.js";
 import { IT_SUPPORT_3_STARTER } from "./trade-guide-seed.js";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const papersByClass = { নবম: ["১", "২"], দশম: ["৩", "৪"] };
 function driveImageUrl(value) {
   const url = new URL(value);
@@ -167,7 +167,7 @@ export function mountTradeGuideEditor(root, options = {}) {
 
   async function load() {
     const user = auth.currentUser;
-    const admin = options.isAdmin?.() === true || user?.uid === ADMIN_UID;
+    const admin = options.isAdmin?.() === true || ADMIN_UIDS.includes(user?.uid);
     const teacher = options.getTeacher?.() || window.teacherQuestionSignedInTeacher;
     if (!user || (!admin && !teacher)) {
       message("গাইড ব্যবস্থাপনার জন্য শিক্ষক পোর্টালে লগইন করুন।", true);
@@ -217,7 +217,7 @@ export function mountTradeGuideEditor(root, options = {}) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const user = auth.currentUser;
-    const admin = options.isAdmin?.() === true || user?.uid === ADMIN_UID;
+    const admin = options.isAdmin?.() === true || ADMIN_UIDS.includes(user?.uid);
     const teacher = options.getTeacher?.() || window.teacherQuestionSignedInTeacher;
     if (!user || (!admin && !teacher)) { message("লগইন অবস্থায় গাইড জমা দিন।", true); return; }
     const chapters = collectChapters();

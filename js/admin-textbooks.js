@@ -3,7 +3,7 @@ import { collection, doc, getDocs, serverTimestamp, setDoc } from "https://www.g
 import { auth, db } from "./firebase-config.js";
 import { getAcademicSubjects } from "./academic-subjects.js?v=20261022-subject-catalog2";
 
-const ADMIN_UID = "wWuBEmlsaofgjAaQi7bfblsX6L62";
+const ADMIN_UIDS = ["wWuBEmlsaofgjAaQi7bfblsX6L62", "DvIuZNfTssWu6y49I6ewApHroFg2"];
 const textbooksCollection = "textbooks";
 const classSelect = document.getElementById("textbookAdminClass");
 const rows = document.getElementById("textbookAdminRows");
@@ -249,7 +249,7 @@ addForm.addEventListener("submit", async (event) => {
 classSelect.addEventListener("change", renderRows);
 
 onAuthStateChanged(auth, async (user) => {
-  if (!user || user.uid !== ADMIN_UID) {
+  if (!user || !ADMIN_UIDS.includes(user.uid)) {
     rows.replaceChildren();
     setMessage("অ্যাডমিন হিসেবে প্রবেশ করুন।", true);
     return;
