@@ -176,6 +176,11 @@ service cloud.firestore {
       allow read, create, update, delete: if isAdmin();
     }
 
+    // The flexible manual result builder is private and admin-only.
+    match /manualResultExams/{examId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
     // Teacher-entered result drafts are isolated by authenticated teacher session.
     match /teacherResultDrafts/{resultId} {
       allow read: if isAdmin() || (hasTeacherSession()

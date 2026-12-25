@@ -2799,6 +2799,13 @@ function mergeResultSubjects(previousSubjects = [], updatedSubjects = []) {
   return merged;
 }
 
+function submittedSubjectsForStudent(studentCode, year, exam) {
+  return resultDraftRecords.filter((record) => record.studentCode === studentCode
+    && Number(record.year) === Number(year) && record.exam === exam && !record.subjectConfig)
+    .sort((a, b) => (a.updatedAt?.toMillis?.() || 0) - (b.updatedAt?.toMillis?.() || 0))
+    .reduce((subjects, record) => mergeResultSubjects(subjects, record.subjects || []), []);
+}
+
 let resultSubjectSelectionKey = "";
 
 function resultSubjectConfigId(className, year, exam) {
@@ -3286,11 +3293,10 @@ resultMatrix.addEventListener("change", async (event) => {
   if (!currentAdmin || !student || !exam || !Number.isInteger(year) || !subjects.length
     || inputs.some((field) => !field.disabled && field.value !== "" && (Number(field.value) < 0 || Number(field.value) > Number(field.max)))) return;
   const draftId = resultDocumentId(studentCode, year, exam);
-  const existingDraft = resultDraftRecords.find((record) => record.id === draftId);
   const existingResult = resultRecords.find((record) => record.studentCode === studentCode && Number(record.year) === year && record.exam === exam);
   let queuedSave = null;
   try {
-    const previousSubjects = mergeResultSubjects(existingResult?.subjects || [], existingDraft?.subjects || []);
+    const previousSubjects = mergeResultSubjects(existingResult?.subjects || [], submittedSubjectsForStudent(studentCode, year, exam));
     const updatedSubjects = subjects.flatMap((subject) => {
       const subjectInputs = inputs.filter((field) => field.dataset.subjectName === subject.name);
       const subjectAbsent = studentRow.querySelector(`input.result-subject-absent-toggle[data-subject-name="${CSS.escape(subject.name)}"]`)?.checked === true;
@@ -3391,9 +3397,8 @@ resultForm.addEventListener("submit", async (event) => {
           return { name: subject.name, code: subject.code, absent: subjectAbsent, theoryFullMarks: subject.theoryFullMarks, practicalFullMarks: subject.practicalFullMarks, theoryPassMarks: subject.theoryPassMarks, practicalPassMarks: subject.practicalPassMarks, theoryMarks, practicalMarks, fullMarks: subject.theoryFullMarks + subject.practicalFullMarks, marks: theoryMarks + practicalMarks };
         });
         const previousResult = resultRecords.find((record) => record.studentCode === student.studentCode && Number(record.year) === year && record.exam === exam);
-        const previousDraft = resultDraftRecords.find((record) => record.studentCode === student.studentCode && Number(record.year) === year && record.exam === exam);
         let studentSubjects = mergeResultSubjects(
-          mergeResultSubjects(previousResult?.subjects || [], previousDraft?.subjects || []),
+          mergeResultSubjects(previousResult?.subjects || [], submittedSubjectsForStudent(student.studentCode, year, exam)),
           updatedSubjects
         );
         if (absent) studentSubjects = studentSubjects.map((subject) => ({ ...subject, theoryMarks: 0, practicalMarks: 0, marks: 0 }));
@@ -3414,16 +3419,6 @@ resultForm.addEventListener("submit", async (event) => {
         draftCleanup.delete(doc(db, resultDraftsCollection, resultDocumentId(student.studentCode, year, exam)));
       });
       await draftCleanup.commit();
-    }
-    const submittedDrafts = resultDraftRecords.filter((record) => record.authorTeacherId
-      && record.authorTeacherId !== "admin"
-      && record.className === className
-      && Number(record.year) === year
-      && record.exam === exam);
-    for (let start = 0; start < submittedDrafts.length; start += 400) {
-      const teacherDraftCleanup = writeBatch(db);
-      submittedDrafts.slice(start, start + 400).forEach((item) => teacherDraftCleanup.delete(doc(db, "teacherResultDrafts", item.id)));
-      await teacherDraftCleanup.commit();
     }
     resetResultForm();
     message("resultMessage", "শ্রেণির ফলাফল সংরক্ষণ হয়েছে।");
@@ -3479,6 +3474,107 @@ resultHomepageCardEnabled?.addEventListener("change", async () => {
     resultHomepageCardEnabled.disabled = false;
   }
 });
+
+const autoResultClass = byId("autoResultClass");
+const autoResultExam = byId("autoResultExam");
+const autoResultYear = byId("autoResultYear");
+let autoResultPreviewRecords = [];
+
+if (autoResultClass) {
+  autoResultClass.innerHTML = byId("resultClass").innerHTML;
+  autoResultExam.innerHTML = byId("resultExam").innerHTML;
+  autoResultYear.value = String(new Date().getFullYear());
+  const selectMode = (manual) => {
+    byId("resultAutoTab").setAttribute("aria-selected", String(!manual));
+    byId("resultManualTab").setAttribute("aria-selected", String(manual));
+    byId("resultAutoPanel").hidden = manual;
+    byId("resultManualPanel").hidden = !manual;
+    const frame = byId("manualResultFrame");
+    if (manual && !frame.hasAttribute("src")) frame.src = frame.dataset.src;
+  };
+  byId("resultAutoTab").addEventListener("click", () => selectMode(false));
+  byId("resultManualTab").addEventListener("click", () => selectMode(true));
+  const clearPreview = () => {
+    autoResultPreviewRecords = [];
+    byId("autoResultPreview").hidden = true;
+    byId("generateAutoResults").disabled = true;
+    byId("autoResultMessage").textContent = "";
+  };
+  [autoResultClass, autoResultExam, autoResultYear].forEach((field) => field.addEventListener("change", clearPreview));
+  byId("previewAutoResults").addEventListener("click", async () => {
+    clearPreview();
+    const className = autoResultClass.value, exam = autoResultExam.value, year = Number(autoResultYear.value);
+    const status = byId("autoResultMessage");
+    if (!className || !exam || !Number.isInteger(year) || year < 2000 || year > 2100) {
+      status.textContent = "শ্রেণি, পরীক্ষা ও শিক্ষাবর্ষ নির্বাচন করুন।"; return;
+    }
+    const button = byId("previewAutoResults");
+    button.disabled = true;
+    status.textContent = "জমা দেওয়া নম্বর লোড হচ্ছে…";
+    try {
+      await loadResults();
+      if (autoResultClass.value !== className || autoResultExam.value !== exam || Number(autoResultYear.value) !== year) return;
+      const drafts = resultDraftRecords.filter((item) => item.authorTeacherId && item.authorTeacherId !== "admin"
+        && item.studentCode && getClassCode(item.className) === getClassCode(className)
+        && item.exam === exam && Number(item.year) === year)
+        .sort((a, b) => (a.updatedAt?.toMillis?.() || 0) - (b.updatedAt?.toMillis?.() || 0));
+      const byStudent = new Map();
+      drafts.forEach((item) => {
+        const record = byStudent.get(item.studentCode) || { ...item, subjects: [] };
+        record.subjects = mergeResultSubjects(record.subjects, item.subjects || []);
+        byStudent.set(item.studentCode, record);
+      });
+      autoResultPreviewRecords = [...byStudent.values()].map((item) => {
+        const totalMarks = item.subjects.reduce((sum, subject) => sum + Number(subject.marks || 0), 0);
+        const fullMarks = item.subjects.reduce((sum, subject) => sum + Number(subject.fullMarks || 0), 0);
+        return { ...item, totalMarks, fullMarks, percentage: fullMarks ? Math.round(totalMarks / fullMarks * 10000) / 100 : 0,
+          absent: item.subjects.length > 0 && item.subjects.every((subject) => subject.absent === true) };
+      });
+      if (!autoResultPreviewRecords.length) { status.textContent = "এই শ্রেণি ও পরীক্ষার জন্য শিক্ষকদের জমা দেওয়া নম্বর পাওয়া যায়নি।"; return; }
+      const table = document.createElement("table"); table.className = "data-table";
+      const heading = table.createTHead().insertRow();
+      ["শিক্ষার্থী", "বিভাগ / ট্রেড", "বিষয়", "মোট নম্বর"].forEach((label) => { const th = document.createElement("th"); th.textContent = label; heading.append(th); });
+      const body = table.createTBody();
+      autoResultPreviewRecords.forEach((item) => {
+        const row = body.insertRow();
+        [item.studentName, item.trade || item.branch || "—", item.subjects.map((subject) => subject.name).join(", "), `${bn(item.totalMarks)} / ${bn(item.fullMarks)}`]
+          .forEach((value) => cell(row, value || "—"));
+      });
+      const preview = byId("autoResultPreview"); preview.replaceChildren(table); preview.hidden = false;
+      byId("generateAutoResults").disabled = false;
+      const classCount = students.filter((student) => getClassCode(student.className) === getClassCode(className)).length;
+      status.textContent = `${bn(autoResultPreviewRecords.length)} জনের নম্বর পাওয়া গেছে। ${classCount > autoResultPreviewRecords.length ? `${bn(classCount - autoResultPreviewRecords.length)} জনের কোনো নম্বর জমা নেই। ` : ""}বিষয় ও নম্বর মিলিয়ে সংরক্ষণ করুন। একই পরীক্ষা ও শিক্ষার্থীর পুরোনো ফলাফল প্রতিস্থাপিত হবে।`;
+    } catch (error) { console.error(error); status.textContent = "জমা দেওয়া নম্বর লোড করা যায়নি।"; }
+    finally { button.disabled = false; }
+  });
+  byId("generateAutoResults").addEventListener("click", async () => {
+    if (!currentAdmin || busy || !autoResultPreviewRecords.length) return;
+    const button = byId("generateAutoResults"), status = byId("autoResultMessage");
+    button.disabled = true; busy = true; status.textContent = "ফলাফল সংরক্ষণ হচ্ছে…";
+    try {
+      const published = byId("autoPublishResults").checked;
+      for (let start = 0; start < autoResultPreviewRecords.length; start += 200) {
+        const batch = writeBatch(db);
+        autoResultPreviewRecords.slice(start, start + 200).forEach((item) => {
+          const id = resultDocumentId(item.studentCode, item.year, item.exam);
+          const data = { studentCode: item.studentCode, studentName: item.studentName, className: item.className,
+            branch: item.branch || "", trade: item.trade || "", roll: item.roll || "", boardRoll: item.boardRoll || "",
+            rollType: item.rollType || "roll", exam: item.exam, year: Number(item.year), subjects: item.subjects,
+            absent: item.absent, totalMarks: item.totalMarks, fullMarks: item.fullMarks, percentage: item.percentage,
+            published, showPractical: item.subjects.some((subject) => subject.practicalFullMarks > 0),
+            displayFields: selectedResultDisplayFields(), meritDisplayFields: selectedMeritDisplayFields(), updatedAt: serverTimestamp() };
+          batch.set(doc(db, resultsCollection, id), data);
+          batch.set(doc(db, publicResultsCollection, id), data);
+        });
+        await batch.commit();
+      }
+      status.textContent = `${bn(autoResultPreviewRecords.length)} জনের ফলাফল সংরক্ষণ হয়েছে।`;
+      autoResultPreviewRecords = [];
+      await loadResults();
+    } catch (error) { console.error(error); status.textContent = "সংরক্ষণ সম্পূর্ণ হয়নি। কিছু ফলাফল ইতিমধ্যে সংরক্ষিত হয়ে থাকতে পারে; আবার নম্বর দেখে নিন।"; }
+    finally { busy = false; button.disabled = !autoResultPreviewRecords.length; }
+  });
+}
 
 async function loadResults() {
   const [snapshot, draftsSnapshot, teacherDraftSnapshot] = await Promise.all([

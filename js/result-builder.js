@@ -28,6 +28,15 @@ const newSubject = () => ({
   components: componentTypes.map((component) => ({ ...component, fullMarks: "", passMarks: "" }))
 });
 const newStudent = () => ({ id: makeId(), roll: "", name: "", marks: {} });
+function divisionOptions() {
+  return ["মানবিক", "ব্যবসায় শিক্ষা", "বিজ্ঞান", "অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"];
+}
+function studentDivision(student) {
+  return String(student.divisionTrade || "").trim();
+}
+function subjectApplies(subject, student) {
+  return !Array.isArray(subject.divisions) || !subject.divisions.length || subject.divisions.includes(studentDivision(student));
+}
 const defaultState = () => ({
   institution: { name: "", address: "", eiin: "", logoUrl: "" },
   exam: "", year: String(new Date().getFullYear()), className: "", branch: "", trade: "", divisionTrade: "", classTeacherName: "", showHighestMarks: false,
@@ -47,7 +56,14 @@ try {
       : [newStudent()]
   };
 } catch { /* Browser storage may be disabled. */ }
-state.divisionTrade = state.divisionTrade || state.trade || state.branch || "";
+function migrateStudentDivisions(form) {
+  const previousDefault = form.divisionTrade || form.trade || form.branch || "";
+  if (previousDefault && Array.isArray(form.students)) {
+    form.students.forEach((student) => { if (!student.divisionTrade) student.divisionTrade = previousDefault; });
+  }
+  delete form.divisionTrade; delete form.trade; delete form.branch;
+}
+migrateStudentDivisions(state);
 state.exam = String(state.exam || "").replace(/\s*পরীক্ষা\s*$/, "").trim();
 state.className = String(state.className || "").replace(/\s*(?:শ্রেণি|শ্রেণী)\s*$/, "").trim();
 if (!state.institutionId) {
@@ -65,6 +81,86 @@ const meritHost = $("builderMerit");
 const allResultsButton = $("downloadAllResults");
 const meritButton = $("downloadMeritList");
 let generatedRecords = [];
+let activeManualExamId = "";
+try { activeManualExamId = localStorage.getItem(`${storageKey}-exam-id`) || ""; } catch { /* Storage may be unavailable. */ }
+let manualExamStorage = null;
+let manualExamList = [];
+const manualStorageReady = import("./manual-result-storage.js").then((storage) => new Promise((resolve) => {
+  storage.watchResultSession((user) => {
+    manualExamStorage = storage;
+    $("savedManualExams").hidden = !user;
+    if (user) refreshManualExams();
+    resolve({ storage, user });
+  });
+})).catch(() => null);
+
+async function refreshManualExams() {
+  if (!manualExamStorage) return;
+  const message = $("savedExamMessage"), list = $("savedExamList");
+  message.textContent = "সংরক্ষিত পরীক্ষা লোড হচ্ছে…";
+  try {
+    manualExamList = await manualExamStorage.listManualExams();
+    list.replaceChildren();
+    manualExamList.forEach((exam) => {
+      const row = document.createElement("div"); row.className = "saved-exam-row";
+      const label = document.createElement("span");
+      label.textContent = [exam.form?.institution?.name, exam.form?.className, exam.form?.exam, exam.form?.year].filter(Boolean).join(" · ");
+      const actions = document.createElement("div"); actions.className = "saved-exam-actions";
+      for (const [action, text] of [["edit", "এডিট"], ["delete", "মুছুন"]]) {
+        const button = document.createElement("button"); button.type = "button";
+        button.className = action === "delete" ? "danger" : "secondary";
+        button.textContent = text; button.dataset.examAction = action; button.dataset.examId = exam.id; actions.append(button);
+      }
+      row.append(label, actions); list.append(row);
+    });
+    message.textContent = manualExamList.length ? "" : "এখনো কোনো পরীক্ষা সংরক্ষিত নেই।";
+  } catch { message.textContent = "সংরক্ষিত পরীক্ষার তালিকা লোড হয়নি।"; }
+}
+
+function loadManualForm(form, id = "") {
+  const cloned = structuredClone(form || {});
+  state = {
+    ...defaultState(),
+    ...cloned,
+    institution: { ...defaultState().institution, ...(cloned.institution || {}) },
+    subjects: Array.isArray(cloned.subjects) ? cloned.subjects : [],
+    combinedPassMarks: { bangla: "", english: "", ...(cloned.combinedPassMarks || {}) },
+    students: Array.isArray(cloned.students) && cloned.students.length
+      ? cloned.students.map((student) => ({ ...student, marks: student.marks || {} }))
+      : [newStudent()]
+  };
+  activeManualExamId = id;
+  try {
+    if (id) localStorage.setItem(`${storageKey}-exam-id`, id);
+    else localStorage.removeItem(`${storageKey}-exam-id`);
+  } catch { /* Storage may be unavailable. */ }
+  syncMetadataToForm(); refreshCombinedPassFields(); refreshGradeSubjectOptions(); renderSubjectCards(); renderMatrix();
+  saveDraft(); invalidateResults();
+}
+
+$("newManualExam").addEventListener("click", () => {
+  if (!window.confirm("বর্তমান ইনপুট সরিয়ে নতুন পরীক্ষা শুরু করবেন?")) return;
+  loadManualForm(defaultState());
+  $("savedExamMessage").textContent = "নতুন পরীক্ষার ফর্ম প্রস্তুত।";
+});
+$("savedExamList").addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-exam-action]");
+  if (!button) return;
+  const exam = manualExamList.find((item) => item.id === button.dataset.examId);
+  if (!exam) return;
+  if (button.dataset.examAction === "edit") {
+    loadManualForm(exam.form, exam.id);
+    $("savedExamMessage").textContent = "পরীক্ষাটি এডিটের জন্য খোলা হয়েছে। পরিবর্তনের পর ফলাফল তৈরি করুন চাপুন।";
+    return;
+  }
+  if (!window.confirm("এই সংরক্ষিত পরীক্ষাটি মুছে ফেলবেন?")) return;
+  button.disabled = true;
+  try {
+    await manualExamStorage.deleteManualExam(exam.id);
+    if (activeManualExamId === exam.id) loadManualForm(defaultState());
+    await refreshManualExams();
+  } catch { $("savedExamMessage").textContent = "পরীক্ষাটি মুছে ফেলা যায়নি।"; button.disabled = false; }
+});
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -91,18 +187,6 @@ function invalidateResults() {
   setStatus("তথ্য বদলেছে। PDF নেওয়ার আগে আবার ‘ফলাফল তৈরি করুন’ চাপুন।");
 }
 
-function updateDivisionTradeField() {
-  const visible = ["নবম", "দশম", "একাদশ"].includes($("className").value);
-  $("divisionTradeField").hidden = !visible;
-  $("divisionTrade").disabled = !visible;
-  if (!visible) {
-    $("divisionTrade").value = "";
-    state.divisionTrade = "";
-    state.branch = "";
-    state.trade = "";
-  }
-}
-
 function syncMetadataToForm() {
   $("institutionPreset").value = state.institutionId || "";
   $("institutionName").value = state.institution.name || "";
@@ -113,10 +197,8 @@ function syncMetadataToForm() {
   $("examName").value = state.exam || "";
   $("examYear").value = state.year || "";
   $("className").value = state.className || "";
-  $("divisionTrade").value = state.divisionTrade || "";
   $("classTeacherName").value = state.classTeacherName || "";
   $("showHighestMarks").checked = state.showHighestMarks === true;
-  updateDivisionTradeField();
 }
 
 function syncLogoPreview() {
@@ -194,10 +276,11 @@ function refreshCombinedPassFields() {
   }
 }
 function studentPassesSubject(student, subject, subjects = state.subjects) {
+  if (!subjectApplies(subject, student)) return false;
   const group = combinedPassGroup($('className')?.value || state.className, subject.name);
   if (group) {
     const threshold = Number(state.combinedPassMarks?.[group]);
-    const pair = subjects.filter((item) => combinedPassGroup($('className')?.value || state.className, item.name) === group);
+    const pair = subjects.filter((item) => subjectApplies(item, student) && combinedPassGroup($('className')?.value || state.className, item.name) === group);
     const score = pair.reduce((total, item) => total + enabledComponents(item).reduce((sum, component) => sum + Number(student.marks?.[item.id + ':' + component.key] || 0), 0), 0);
     return pair.length === 2 && Number.isFinite(threshold) && threshold > 0 && score >= threshold;
   }
@@ -211,6 +294,7 @@ function studentPassesSubject(student, subject, subjects = state.subjects) {
 function studentPassedSubjectCount(student, className = $('className')?.value || state.className) {
   const seen = new Set();
   return state.subjects.reduce((count, subject) => {
+    if (!subjectApplies(subject, student)) return count;
     const group = combinedPassGroup(className, subject.name);
     if (group) {
       if (seen.has(group)) return count;
@@ -242,7 +326,7 @@ function renderSubjectCards() {
     code.className = "field";
     code.innerHTML = `<label>বিষয় কোড</label><input data-field="code" aria-label="বিষয় কোড" placeholder="ঐচ্ছিক" value="${escapeHtml(subject.code)}">`;
     const remove = document.createElement("button");
-    remove.type = "button"; remove.className = "danger"; remove.dataset.action = "remove-subject"; remove.textContent = "বিষয় বাদ দিন";
+    remove.type = "button"; remove.className = "danger"; remove.dataset.action = "remove-subject"; remove.textContent = "×"; remove.title = "বিষয় বাদ দিন"; remove.setAttribute("aria-label", "বিষয় বাদ দিন");
     head.append(name, code, remove);
     const components = document.createElement("div");
     components.className = "component-settings";
@@ -260,7 +344,13 @@ function renderSubjectCards() {
         ${grouped ? `<label class="grouped-pass-hint">সম্মিলিত পাশ নম্বর উপরের ঘরে দিন</label>` : `<label>পাশ নম্বর<input type="number" min="0" step="any" inputmode="decimal" data-component-key="${component.key}" data-field="passMarks" value="${escapeHtml(component.passMarks)}" ${component.enabled ? "" : "disabled"}></label>`}`;
       components.append(setting);
     });
-    card.append(head, components);
+    const scope = document.createElement("details");
+    scope.className = "subject-scope";
+    const selected = subject.divisions || [];
+    scope.innerHTML = `<summary>${selected.length ? `বিভাগ / ট্রেড · ${escapeHtml(selected.join(", "))}` : "সবার জন্য"}</summary>
+      <div class="subject-scope-options"><label><input type="checkbox" data-scope-all ${selected.length ? "" : "checked"}> সবার জন্য</label>
+      ${divisionOptions().map((name) => `<label><input type="checkbox" data-scope-division value="${escapeHtml(name)}" ${selected.includes(name) ? "checked" : ""}> ${escapeHtml(name)}</label>`).join("")}</div>`;
+    card.append(head, components, scope);
     subjectCards.append(card);
   });
 }
@@ -283,6 +373,7 @@ function renderMatrix() {
   const subjectRow = head.insertRow();
   const rollHead = document.createElement("th"); rollHead.textContent = "রোল"; subjectRow.append(rollHead);
   const nameHead = document.createElement("th"); nameHead.textContent = "নাম"; subjectRow.append(nameHead);
+  const divisionHead = document.createElement("th"); divisionHead.textContent = "বিভাগ / ট্রেড"; subjectRow.append(divisionHead);
   state.subjects.forEach((subject, subjectIndex) => {
     const components = enabledComponents(subject);
     if (!components.length) {
@@ -313,6 +404,8 @@ function renderMatrix() {
     rollCell.innerHTML = `<input class="roll-input" data-field="roll" aria-label="শিক্ষার্থীর রোল" value="${escapeHtml(student.roll)}">`;
     const nameCell = row.insertCell();
     nameCell.innerHTML = `<input class="student-name" data-field="name" aria-label="শিক্ষার্থীর নাম" placeholder="শিক্ষার্থীর নাম" value="${escapeHtml(student.name)}">`;
+    const divisionCell = row.insertCell();
+    divisionCell.innerHTML = `<select class="student-division" data-field="divisionTrade" aria-label="শিক্ষার্থীর বিভাগ বা ট্রেড"><option value="">প্রধান নির্বাচন</option>${divisionOptions().map((name) => `<option value="${escapeHtml(name)}" ${student.divisionTrade === name ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`;
     state.subjects.forEach((subject, subjectIndex) => {
       const components = enabledComponents(subject);
       if (!components.length) {
@@ -327,7 +420,9 @@ function renderMatrix() {
         cell.dataset.subjectIndex = String(subjectIndex);
         const markKey = `${subject.id}:${component.key}`;
         const mark = student.marks?.[markKey] ?? "";
-        cell.innerHTML = `<input type="number" min="0" ${component.fullMarks ? `max="${escapeHtml(component.fullMarks)}"` : ""} step="any" inputmode="decimal" data-subject-index="${subjectIndex}" data-component-key="${component.key}" aria-label="${escapeHtml(subject.name)} ${component.name} নম্বর" value="${escapeHtml(mark)}">`;
+        const applicable = subjectApplies(subject, student);
+        if (!applicable) cell.classList.add("not-applicable");
+        cell.innerHTML = `<input type="number" min="0" ${applicable ? "" : "disabled placeholder='—'"} ${component.fullMarks ? `max="${escapeHtml(component.fullMarks)}"` : ""} step="any" inputmode="decimal" data-subject-index="${subjectIndex}" data-component-key="${component.key}" aria-label="${escapeHtml(subject.name)} ${component.name} নম্বর" value="${applicable ? escapeHtml(mark) : ""}">`;
       });
     });
     const total = row.insertCell(); total.className = "computed total-cell"; total.textContent = "—";
@@ -343,6 +438,7 @@ function renderMatrix() {
 }
 
 function studentSubjectScore(student, subject) {
+  if (!subjectApplies(subject, student)) return 0;
   return enabledComponents(subject).reduce((sum, component) => {
     const value = Number(student.marks?.[`${subject.id}:${component.key}`] || 0);
     return sum + value;
@@ -357,7 +453,7 @@ function studentTotal(student) {
 }
 function refreshComputedCells() {
   const namedStudents = state.students.filter((student) => student.name.trim());
-  const rankingRecords = namedStudents.map((student) => ({ student, totalMarks: studentTotal(student), passedSubjectCount: studentPassedSubjectCount(student), subjects: state.subjects.map((subject) => ({ passGroup: combinedPassGroup($('className').value, subject.name) })) }));
+  const rankingRecords = namedStudents.map((student) => ({ student, totalMarks: studentTotal(student), fullMarks: state.subjects.filter((subject) => subjectApplies(subject, student)).reduce((sum, subject) => sum + enabledComponents(subject).reduce((part, component) => part + Number(component.fullMarks || 0), 0), 0), passedSubjectCount: studentPassedSubjectCount(student), subjects: state.subjects.filter((subject) => subjectApplies(subject, student)).map((subject) => ({ passGroup: combinedPassGroup($('className').value, subject.name) })) }));
   [...matrixHost.querySelectorAll("tbody tr")].forEach((row) => {
     const student = state.students[Number(row.dataset.studentIndex)];
     if (!student) return;
@@ -405,9 +501,7 @@ function buildRecords() {
   const exam = $("examName").value.trim();
   const year = Number($("examYear").value);
   const className = $("className").value.trim();
-  const divisionTrade = $("divisionTrade").value.trim();
-  const tradeOptions = new Set(["অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"]);
-  const isTrade = tradeOptions.has(divisionTrade);
+  const tradeOptions = new Set(divisionOptions().slice(3));
   if (!institution.name || !exam || !Number.isInteger(year) || year < 2000 || !className) throw new Error("প্রতিষ্ঠানের নাম, পরীক্ষার নাম, সাল ও শ্রেণি পূরণ করুন।");
   if (!state.subjects.length) throw new Error("অন্তত একটি বিষয় যোগ করুন।");
   if (!state.students.some((student) => student.name.trim())) throw new Error("অন্তত একজন শিক্ষার্থীর নাম লিখুন।");
@@ -437,10 +531,10 @@ function buildRecords() {
   const namedStudents = state.students.filter((student) => student.name.trim());
   const records = namedStudents.map((student) => {
     if (!student.roll.trim()) throw new Error(`${student.name}: রোল নম্বর লিখুন।`);
-    const studentDivisionTrade = String(student.divisionTrade || divisionTrade).trim();
+    const studentDivisionTrade = studentDivision(student);
     const studentIsTrade = tradeOptions.has(studentDivisionTrade);
     if (['নবম', 'দশম', 'একাদশ'].includes(className) && !studentDivisionTrade) throw new Error(`${student.roll} রোল · ${student.name}: বিভাগ / ট্রেড দিন।`);
-    const subjects = state.subjects.map((subject) => {
+    const subjects = state.subjects.filter((subject) => subjectApplies(subject, student)).map((subject) => {
       const components = enabledComponents(subject).map((component) => {
         const raw = student.marks?.[`${subject.id}:${component.key}`];
         const marks = Number(raw);
@@ -452,7 +546,7 @@ function buildRecords() {
       const fullMarks = components.reduce((sum, component) => sum + component.fullMarks, 0);
       const marks = components.reduce((sum, component) => sum + component.marks, 0);
       const passGroup = combinedPassGroup(className, subject.name);
-      const pairedSubjects = passGroup ? state.subjects.filter((item) => combinedPassGroup(className, item.name) === passGroup) : [];
+      const pairedSubjects = passGroup ? state.subjects.filter((item) => subjectApplies(item, student) && combinedPassGroup(className, item.name) === passGroup) : [];
       const groupScore = passGroup ? pairedSubjects.reduce((sum, item) => sum + enabledComponents(item).reduce((part, component) => part + Number(student.marks?.[item.id + ":" + component.key] || 0), 0), 0) : 0;
       const groupPassed = passGroup ? groupScore >= Number(state.combinedPassMarks?.[passGroup]) : null;
       const groupPassDisplayKey = passGroup ? components[0]?.key : "";
@@ -472,146 +566,6 @@ function buildRecords() {
   });
   return records;
 }
-
-function englishDigits(value) {
-  return String(value ?? '').replace(/[০-৯]/g, (digit) => '0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(digit)]).trim();
-}
-function workbookCellText(sheet, address) {
-  const cell = sheet?.[address];
-  return cell ? String(cell.w ?? cell.v ?? '').trim() : '';
-}
-function workbookCellAt(sheet, row, column) {
-  const address = XLSX.utils.encode_cell({ r: row, c: column });
-  const cell = sheet?.[address];
-  return cell ? String(cell.w ?? cell.v ?? '').trim() : '';
-}
-function parseResultWorkbook(workbook) {
-  const metaSheet = workbook.Sheets['পরীক্ষা'];
-  const subjectSheet = workbook.Sheets['বিষয়'];
-  const studentSheet = workbook.Sheets['শিক্ষার্থী'];
-  const marksSheet = workbook.Sheets['নম্বর'];
-  const separateMarksSheet = Boolean(marksSheet);
-  const scoreSheet = marksSheet || studentSheet;
-  if (!metaSheet || !subjectSheet || !studentSheet) throw new Error('Excel ফাইলে “পরীক্ষা”, “শিক্ষার্থী” ও “বিষয়” ট্যাব থাকতে হবে। নির্দিষ্ট ফরম্যাট ডাউনলোড করে পূরণ করুন।');
-  const selectedInstitution = workbookCellText(metaSheet, 'C5');
-  const exam = workbookCellText(metaSheet, 'C6').replace(/\s*পরীক্ষা\s*$/, '').trim();
-  const year = englishDigits(workbookCellText(metaSheet, 'C7'));
-  const className = workbookCellText(metaSheet, 'C8').replace(/\s*(?:শ্রেণি|শ্রেণী)\s*$/, '').trim();
-  const divisionTrade = workbookCellText(metaSheet, 'C9');
-  const customName = workbookCellText(metaSheet, 'C10');
-  const customAddress = workbookCellText(metaSheet, 'C11');
-  const customEiin = workbookCellText(metaSheet, 'C12');
-  const customLogo = workbookCellText(metaSheet, 'C13');
-  const presetEntry = Object.entries(institutionPresets).find(([, preset]) => preset.name === selectedInstitution);
-  const institutionId = presetEntry?.[0] || 'custom';
-  const institution = presetEntry ? { ...presetEntry[1] } : {
-    name: selectedInstitution === 'অন্যান্য প্রতিষ্ঠান' ? customName : selectedInstitution,
-    address: customAddress, eiin: customEiin, logoUrl: customLogo
-  };
-  if (!institution.name) throw new Error('প্রতিষ্ঠানের নাম নির্বাচন বা লিখুন।');
-  if (!exam || !['প্রাক নির্বাচনী', 'নির্বাচনী', 'বার্ষিক'].includes(exam)) throw new Error('পরীক্ষার নাম ড্রপডাউন থেকে নির্বাচন করুন।');
-  if (!['2026', '2027', '2028'].includes(year)) throw new Error('২০২৬, ২০২৭ বা ২০২৮ সালের মধ্যে একটি নির্বাচন করুন।');
-  if (!['ষষ্ঠ', 'সপ্তম', 'অষ্টম', 'নবম', 'দশম', 'একাদশ'].includes(className)) throw new Error('শ্রেণি ড্রপডাউন থেকে নির্বাচন করুন।');
-  const componentsMeta = [
-    { key: 'objective', name: 'নৈর্ব্যক্তিক' },
-    { key: 'composition', name: 'রচনা' },
-    { key: 'practical', name: 'ব্যবহারিক' }
-  ];
-  const subjects = [];
-  let passedEmptySlot = false;
-  for (let slot = 0; slot < 24; slot++) {
-    const row = 5 + slot;
-    const name = workbookCellAt(subjectSheet, row, 1);
-    const code = workbookCellAt(subjectSheet, row, 2);
-    const components = componentsMeta.map((component, index) => {
-      const fullMarks = englishDigits(workbookCellAt(subjectSheet, row, 3 + index * 2));
-      const passMarks = englishDigits(workbookCellAt(subjectSheet, row, 4 + index * 2));
-      return { ...component, enabled: fullMarks !== '' || passMarks !== '', fullMarks, passMarks };
-    });
-    const hasSettings = code || components.some((component) => component.enabled);
-    if (!name) {
-      if (hasSettings) throw new Error('বিষয় শিটের ' + (slot + 1) + ' নম্বর সারিতে বিষয় নাম ফাঁকা, কিন্তু অন্য তথ্য আছে।');
-      passedEmptySlot = true;
-      continue;
-    }
-    if (passedEmptySlot) throw new Error('বিষয় শিটে মাঝখানে সারি ফাঁকা আছে। বিষয়গুলো উপর থেকে ধারাবাহিকভাবে লিখুন, যাতে শিক্ষার্থীর নম্বরের কলাম মিলে যায়।');
-    subjects.push({ id: makeId(), name, code, components });
-  }
-  if (!subjects.length) throw new Error('বিষয় শিটে অন্তত একটি বিষয় ও তার পূর্ণমান/পাশ নম্বর দিন।');
-  const students = [];
-  const seenRolls = new Set();
-  for (let row = 6; row < 206; row++) {
-    const roll = workbookCellAt(studentSheet, row, 1);
-    const name = workbookCellAt(studentSheet, row, 2);
-    const studentDivisionTrade = (separateMarksSheet ? workbookCellAt(studentSheet, row, 3) : '') || divisionTrade;
-    const scoreCells = Array.from({ length: 24 * 3 }, (_, index) => workbookCellAt(scoreSheet, row, (separateMarksSheet ? 4 : 3) + index));
-    if (!roll && !name && !studentDivisionTrade && !scoreCells.some(Boolean)) continue;
-    if (!roll || !name) throw new Error('শিক্ষার্থী শিটের ' + (row - 5) + ' নম্বর সারিতে রোল ও ইংরেজি নাম দুটোই দিন।');
-    if (!['ষষ্ঠ', 'সপ্তম', 'অষ্টম'].includes(className) && !studentDivisionTrade) throw new Error('শিক্ষার্থী শিটের ' + (row - 5) + ' নম্বর সারিতে বিভাগ / ট্রেড দিন।');
-    if (seenRolls.has(roll)) throw new Error('শিক্ষার্থী শিটে ' + roll + ' রোলটি একাধিকবার আছে।');
-    seenRolls.add(roll);
-    const marks = {};
-    for (let slot = 0; slot < 24; slot++) {
-      for (let componentIndex = 0; componentIndex < 3; componentIndex++) {
-        const raw = scoreCells[slot * 3 + componentIndex];
-        if (!raw) continue;
-        if (!subjects[slot]) throw new Error('রোল ' + roll + ': ' + (slot + 1) + ' নম্বর বিষয় না দিয়ে নম্বর লেখা হয়েছে।');
-        const component = subjects[slot].components[componentIndex];
-        if (!component?.enabled) throw new Error('রোল ' + roll + ', ' + subjects[slot].name + ': ব্যবহার না করা নম্বরের অংশে নম্বর দেওয়া হয়েছে।');
-        marks[subjects[slot].id + ':' + component.key] = englishDigits(raw);
-      }
-    }
-    students.push({ id: makeId(), roll, name, divisionTrade: studentDivisionTrade, marks });
-  }
-  if (!students.length) throw new Error('শিক্ষার্থী শিটে অন্তত একজনের রোল, নাম ও নম্বর দিন।');
-  const tradeOptions = new Set(['অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস', 'আইটি সাপোর্ট এন্ড আইওটি বেসিকস', 'জেনারেল মেকানিক্স', 'জেনারেল ইলেকট্রনিক্স', 'বিল্ডিং মেইনটেন্যান্স']);
-  const isTrade = tradeOptions.has(divisionTrade);
-  return { institutionId, institution, exam, year, className, divisionTrade, branch: isTrade ? '' : divisionTrade, trade: isTrade ? divisionTrade : '', subjects, students };
-}
-function restoreManualMetadata(previousState) {
-  state = previousState;
-  $('institutionPreset').value = state.institutionId || '';
-  $('institutionName').value = state.institution.name || '';
-  $('institutionAddress').value = state.institution.address || '';
-  $('institutionEiin').value = state.institution.eiin || '';
-  $('institutionLogo').value = state.institution.logoUrl || '';
-  syncLogoPreview();
-  $('examName').value = state.exam || '';
-  $('examYear').value = state.year || '';
-  $('className').value = state.className || '';
-  $('divisionTrade').value = state.divisionTrade || '';
-  const visible = ['নবম', 'দশম', 'একাদশ'].includes(state.className);
-  $('divisionTradeField').hidden = !visible;
-  $('divisionTrade').disabled = !visible;
-}
-async function importExcelResults() {
-  const file = $('excelResultFile').files?.[0];
-  if (!file) { setStatus('আগে পূরণ করা Excel ফাইল নির্বাচন করুন।', 'error'); return; }
-  if (!globalThis.XLSX) { setStatus('Excel পড়ার উপাদানটি লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।', 'error'); return; }
-  const button = $('importExcelResults');
-  button.disabled = true;
-  try {
-    const book = XLSX.read(await file.arrayBuffer(), { cellDates: true });
-    const imported = parseResultWorkbook(book);
-    const previousState = state;
-    try {
-      state = imported;
-      syncMetadataToForm();
-      const records = buildRecords();
-      renderOutputs(records);
-      setStatus(new Intl.NumberFormat('bn-BD').format(records.length) + ' জন শিক্ষার্থীর Excel তথ্য থেকে একক ফলাফল ও মেধাতালিকা তৈরি হয়েছে। হাতে-ইনপুট খসড়া অপরিবর্তিত আছে।', 'success');
-      $('builderResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } finally {
-      restoreManualMetadata(previousState);
-    }
-  } catch (error) {
-    setStatus(error.message || 'Excel ফাইলটি পড়া যায়নি। নির্দিষ্ট টেমপ্লেট ব্যবহার করে আবার চেষ্টা করুন।', 'error');
-    statusNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } finally {
-    button.disabled = false;
-  }
-}
-
 
 syncMetadataToForm();
 refreshCombinedPassFields();
@@ -639,21 +593,15 @@ function syncAcademicFields() {
   state.className = $("className").value;
   state.classTeacherName = $("classTeacherName").value.trim();
   state.showHighestMarks = $("showHighestMarks").checked;
-  state.divisionTrade = $("divisionTrade").value;
-  const tradeOptions = new Set(["অ্যাপারেল ম্যানুফ্যাকচারিং বেসিকস", "আইটি সাপোর্ট এন্ড আইওটি বেসিকস", "জেনারেল মেকানিক্স", "জেনারেল ইলেকট্রনিক্স", "বিল্ডিং মেইনটেন্যান্স"]);
-  state.trade = tradeOptions.has(state.divisionTrade) ? state.divisionTrade : "";
-  state.branch = state.divisionTrade && !state.trade ? state.divisionTrade : "";
   saveDraft(); invalidateResults();
 }
 $("examName").addEventListener("change", syncAcademicFields);
 $("className").addEventListener("change", () => {
-  updateDivisionTradeField();
   refreshCombinedPassFields();
   refreshGradeSubjectOptions();
   renderSubjectCards(); renderMatrix();
   syncAcademicFields();
 });
-$("divisionTrade").addEventListener("change", syncAcademicFields);
 $("classTeacherName").addEventListener("input", syncAcademicFields);
 $("showHighestMarks").addEventListener("change", syncAcademicFields);
 $("examYear").addEventListener("change", syncAcademicFields);
@@ -698,6 +646,18 @@ subjectCards.addEventListener("change", (event) => {
   if (event.target.dataset.field === "name") { renderSubjectCards(); refreshCombinedPassFields(); renderMatrix(); }
   const card = event.target.closest(".subject-card");
   if (!card) return;
+  if (event.target.matches("[data-scope-all], [data-scope-division]")) {
+    const subject = state.subjects[Number(card.dataset.subjectIndex)];
+    const scope = card.querySelector(".subject-scope");
+    const all = scope.querySelector("[data-scope-all]");
+    const choices = [...scope.querySelectorAll("[data-scope-division]")];
+    if (event.target === all && all.checked) choices.forEach((choice) => { choice.checked = false; });
+    subject.divisions = choices.filter((choice) => choice.checked).map((choice) => choice.value);
+    all.checked = !subject.divisions.length;
+    scope.querySelector("summary").textContent = subject.divisions.length ? `বিভাগ / ট্রেড · ${subject.divisions.join(", ")}` : "সবার জন্য";
+    renderMatrix(); saveDraft(); invalidateResults();
+    return;
+  }
   if (event.target.dataset.action === "toggle-component") {
     const subject = state.subjects[Number(card.dataset.subjectIndex)];
     const component = subject?.components.find((item) => item.key === event.target.dataset.componentKey);
@@ -725,6 +685,13 @@ matrixHost.addEventListener("input", (event) => {
   }
   refreshComputedCells(); saveDraft(); invalidateResults();
 });
+matrixHost.addEventListener("change", (event) => {
+  if (event.target.dataset.field !== "divisionTrade") return;
+  const row = event.target.closest("tr[data-student-index]");
+  if (!row) return;
+  state.students[Number(row.dataset.studentIndex)].divisionTrade = event.target.value;
+  renderMatrix(); saveDraft(); invalidateResults();
+});
 matrixHost.addEventListener("click", (event) => {
   if (event.target.dataset.action !== "remove-student") return;
   const index = Number(event.target.closest("tr[data-student-index]").dataset.studentIndex);
@@ -741,17 +708,27 @@ $("addStudent").addEventListener("click", () => {
   state.students.push(newStudent()); renderMatrix(); saveDraft(); invalidateResults();
   matrixHost.querySelector("tbody tr:last-child input[data-field='roll']")?.focus();
 });
-$("importExcelResults").addEventListener("click", importExcelResults);
-$("createResults").addEventListener("click", () => {
+$("createResults").addEventListener("click", async () => {
+  const button = $("createResults");
+  button.disabled = true;
   try {
     state.institution = { name: $("institutionName").value, address: $("institutionAddress").value, eiin: $("institutionEiin").value, logoUrl: $("institutionLogo").value };
     state.exam = $("examName").value; state.year = $("examYear").value; state.className = $("className").value;
     syncAcademicFields();
     saveDraft();
     const records = buildRecords();
+    const session = await manualStorageReady;
+    if (!session) throw new Error("ডাটাবেসে সংযোগ হয়নি। আবার চেষ্টা করুন।");
+    const form = JSON.parse(JSON.stringify(state));
+    const cleanRecords = JSON.parse(JSON.stringify(records));
+    activeManualExamId = await session.storage.saveManualExam(activeManualExamId, form, cleanRecords);
+    try { localStorage.setItem(`${storageKey}-exam-id`, activeManualExamId); } catch { /* Storage may be unavailable. */ }
     renderOutputs(records);
-    setStatus(`${new Intl.NumberFormat("bn-BD").format(records.length)} জন শিক্ষার্থীর একক ফলাফল ও মেধাতালিকা তৈরি হয়েছে।`, "success");
-  } catch (error) { setStatus(error.message || "ফলাফল তৈরি করা যায়নি।", "error"); }
+    await refreshManualExams();
+    setStatus(`${new Intl.NumberFormat("bn-BD").format(records.length)} জনের ফলাফল তৈরি ও পরীক্ষাটি ডাটাবেসে সংরক্ষণ হয়েছে।`, "success");
+  } catch (error) {
+    setStatus(error.code ? "ডাটাবেসে সংরক্ষণ হয়নি। এডমিন লগইন ও সংযোগ পরীক্ষা করুন।" : error.message || "ফলাফল তৈরি করা যায়নি।", "error");
+  } finally { button.disabled = false; }
 });
 allResultsButton.addEventListener("click", () => { document.body.classList.add("print-builder-single"); window.print(); });
 meritButton.addEventListener("click", () => { document.body.classList.add("print-builder-merit"); window.print(); });

@@ -10,6 +10,28 @@
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="icon" href="favicon.ico" sizes="256x256" type="image/x-icon">
+<style>
+  .result-mode-tabs,.result-mode-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .result-mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin:10px auto;justify-content:center;text-align:center}
+  .result-mode-tabs button{text-align:center}
+  .result-mode-tabs button{border:1px solid #b5cadc;border-radius:7px;padding:8px 18px;background:#eef5fa;color:#234c70;cursor:pointer;font:inherit}
+  .result-mode-tabs button[aria-selected=true]{background:#234c70;color:white;border-color:#234c70}
+  .result-auto-box{padding:12px;border:1px solid #cbdce9;border-radius:9px;background:#f6faff;margin:10px 0}
+  .result-auto-box h3{margin:0 0 5px}.result-existing-controls{margin:12px 0}.result-existing-controls summary{cursor:pointer;color:#234c70;font-weight:600}
+  .manual-result-frame{display:block;width:100%;height:85vh;min-height:520px;border:1px solid #cbdce9;border-radius:8px;background:white}
+  #resultManualPanel[hidden],#resultAutoPanel[hidden]{display:none!important}
+  .result-heading-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .result-heading-bar h2{margin:0;flex:1 1 auto}
+  #results .result-heading-bar .module-title{margin:0;line-height:1.2}
+  #results .result-mode-tabs{margin:3px auto 8px}
+  .result-home-card-setting{display:grid;gap:2px;justify-items:end;font-size:12px;text-align:right}
+  .result-home-card-setting .check-label{margin:0;font-size:12px;gap:5px}
+  .result-home-card-setting input{width:15px;height:15px;margin:0}
+  .result-home-card-setting .module-message{margin:0;font-size:11px;line-height:1.3}
+  .result-top-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .result-top-actions .module-back-button{margin:0}
+  .result-top-actions .result-home-card-setting{margin-left:auto}
+</style>
 </head>
 <body class="admin-dashboard-page">
 
@@ -730,7 +752,18 @@
     </section>
 
     <section id="results" class="dashboard-section" hidden>
-      <h2>ফলাফল ব্যবস্থাপনা</h2>
+      <div class="result-top-actions">
+        <div class="result-home-card-setting">
+          <label class="check-label"><input id="resultHomepageCardEnabled" type="checkbox" disabled> হোমের ইমেজ স্লাইডে BTEB ফলাফল কার্ড দেখান</label>
+          <p id="resultHomepageCardMessage" class="module-message" role="status" aria-live="polite">প্রকাশিত ফলাফলের কার্ড সেটিং লোড হচ্ছে...</p>
+        </div>
+      </div>
+      <div class="result-heading-bar"><h2>ফলাফল ব্যবস্থাপনা</h2></div>
+      <div class="result-mode-tabs" role="tablist" aria-label="ফলাফল তৈরির পদ্ধতি">
+        <button type="button" id="resultAutoTab" role="tab" aria-selected="true" aria-controls="resultAutoPanel">স্বয়ংক্রিয়</button>
+        <button type="button" id="resultManualTab" role="tab" aria-selected="false" aria-controls="resultManualPanel">ম্যানুয়াল</button>
+      </div>
+      <div id="resultAutoPanel" role="tabpanel" aria-labelledby="resultAutoTab">
       <p class="section-help">শ্রেণি নির্বাচন করে বিষয় ও পূর্ণমান দিন। নম্বর দেওয়ার সময় বিষয় বেছে নিলে শুধু সেই বিষয়ের কলাম দেখা যাবে। রোলের পাশে “সব বিষয়ে অনুপস্থিত” দিলে পুরো পরীক্ষায় অনুপস্থিত হবে; বিষয় কলামের “অনুপস্থিতি” টিক দিলে শুধু সেই বিষয়েই অনুপস্থিত দেখাবে।</p>
       <form id="resultForm" class="admin-form">
         <div class="form-grid">
@@ -783,13 +816,29 @@
         <button id="downloadClassResultPdf" type="button" class="secondary-button">শ্রেণির সকল একক ফলাফল PDF</button>
         <button id="saveResultButton" type="submit">ফলাফল সংরক্ষণ</button>
       </form>
-      <label class="check-label"><input id="resultHomepageCardEnabled" type="checkbox" disabled> হোমের ইমেজ স্লাইডে BTEB ফলাফল কার্ড দেখান</label>
-      <p id="resultHomepageCardMessage" class="module-message" role="status" aria-live="polite">প্রকাশিত ফলাফলের কার্ড সেটিং লোড হচ্ছে...</p>
       <p id="resultMessage" class="module-message" role="status" aria-live="polite"></p>
       <h3>শিক্ষকদের জমা দেওয়া ফলাফলের খসড়া</h3>
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>শিক্ষক</th><th>শিক্ষার্থী</th><th>শ্রেণি / ট্রেড</th><th>পরীক্ষা</th><th>বিষয়</th><th>প্রাপ্ত নম্বর</th></tr></thead><tbody id="teacherResultSubmissionRows"><tr><td colspan="6">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
       <h3>সংরক্ষিত ফলাফল</h3>
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>পরীক্ষা</th><th>শিক্ষাবর্ষ</th><th>শিক্ষার্থী</th><th>মোট নম্বর</th><th>ওয়েবসাইটে</th><th>কাজ</th></tr></thead><tbody id="resultRows"><tr><td colspan="6">তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+      <section class="result-auto-box">
+        <h3>শিক্ষকদের জমা দেওয়া নম্বর থেকে ফলাফল</h3>
+        <p class="section-help">শ্রেণি, পরীক্ষা ও শিক্ষাবর্ষ নির্বাচন করে জমা দেওয়া নম্বর দেখুন। যাচাই শেষে ফলাফল তৈরি করুন।</p>
+        <div class="form-grid">
+          <label>শ্রেণি<select id="autoResultClass"></select></label>
+          <label>পরীক্ষা<select id="autoResultExam"></select></label>
+          <label>শিক্ষাবর্ষ<input id="autoResultYear" type="number" min="2000" max="2100"></label>
+        </div>
+        <div class="result-mode-actions"><button type="button" id="previewAutoResults">জমা দেওয়া নম্বর দেখুন</button></div>
+        <div id="autoResultPreview" class="data-table-wrap" hidden></div>
+        <label class="check-label"><input type="checkbox" id="autoPublishResults" checked> ওয়েবসাইটে ফলাফল প্রকাশ করুন</label>
+        <div class="result-mode-actions"><button type="button" id="generateAutoResults" disabled>ফলাফল তৈরি ও সংরক্ষণ</button></div>
+        <p id="autoResultMessage" class="module-message" role="status" aria-live="polite"></p>
+      </section>
+      </div>
+      <div id="resultManualPanel" role="tabpanel" aria-labelledby="resultManualTab" hidden>
+        <iframe id="manualResultFrame" class="manual-result-frame" title="ম্যানুয়াল ফলাফল তৈরি" data-src="result-builder.html?embedded=1"></iframe>
+      </div>
     </section>
 
     <section id="question-papers" class="dashboard-section" hidden>

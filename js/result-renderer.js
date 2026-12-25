@@ -462,6 +462,7 @@ export function renderMeritList(records, target, options = {}) {
   sorted.forEach((student, index) => {
     if (!previousStudent || compareMerit(student, previousStudent) !== 0) rank = index + 1;
     previousStudent = student;
+    const marks = Number(student.totalMarks || 0);
     const row = body.insertRow();
     const subjects = student.subjects || [];
     const hasPassMarks = subjects.some((subject) => subject.passGroup ||

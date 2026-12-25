@@ -183,7 +183,9 @@ function showDashboardSection(sectionId) {
     backButton.className = "module-back-button";
     backButton.textContent = "← ড্যাশবোর্ডে ফিরুন";
     backButton.addEventListener("click", showDashboardHome);
-    selectedSection.prepend(backButton);
+    const resultToolbar = sectionId === "results" ? selectedSection.querySelector(".result-top-actions") : null;
+    if (resultToolbar) resultToolbar.prepend(backButton);
+    else selectedSection.prepend(backButton);
   }
 
   history.replaceState(null, "", `#${sectionId}`);

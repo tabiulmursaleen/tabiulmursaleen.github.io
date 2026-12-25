@@ -28,9 +28,15 @@ export function meritStatus(record) {
   return known ? 0 : 1;
 }
 
-// Equal marks share a rank only within the same pass-status group.
+function meritScore(record) {
+  const full = Number(record.fullMarks);
+  return full > 0 ? Number(record.totalMarks || 0) / full : Number(record.totalMarks || 0);
+}
+
+// Equal scores share a rank only within the same pass-status group.
 export function compareMerit(a, b) {
-  return meritStatus(a) - meritStatus(b) || Number(b.totalMarks || 0) - Number(a.totalMarks || 0);
+  const scoreA = meritScore(a), scoreB = meritScore(b);
+  return meritStatus(a) - meritStatus(b) || (Math.abs(scoreB - scoreA) < 1e-10 ? 0 : scoreB - scoreA);
 }
 
 export function meritRank(record, cohort) {
