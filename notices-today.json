@@ -1,81 +1,17 @@
 {
-  "date": "2026-12-17",
-  "updatedAt": "2026-12-17T21:27:14+06:00",
+  "date": "2026-12-24",
+  "updatedAt": "2026-12-24T20:28:28+06:00",
   "notices": [
     {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "২০২৫-২০২৬ ও ২০২৬-২০২৭ অর্থবছরের উপবৃত্তির জন্য নির্বাচিত শিক্ষার্থীদের ব্লকড ও EFT বাউন্সড ব্যাক অ্যাকাউন্ট সংশোধন প্রসঙ্গে",
-      "date": "2026-12-17",
-      "displayDate": "১৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/২০২৫-২০২৬-ও-২০২৬-২০২৭-অর্থবছরের-উপবৃত্তির-জন্য-নির্বাচিত-শিক্ষার্থীদের-ব্লকড-ও-eft-বাউন্সড-ব্যাক-অ্যাকাউন্ট-সংশোধন-প্রসঙ্গে-ab1tsw-6b239c28e65c12a49744922d",
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং সরাসরি ৩য় ও ৪র্থ পর্বে ভর্তিকৃত শিক্ষার্থীর তথ্য সংক্রান্ত বিজ্ঞপ্তি",
+      "date": "2026-12-24",
+      "displayDate": "২৪-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং-সরাসরি-৩য়-ও-৪র্থ-পর্বে-ভর্তিকৃত-শিক্ষার্থীর-তথ্য-সংক্রান্ত-বিজ্ঞপ্তি-qcep6e-6b2ceebda3811bf3614debea",
       "files": [
         {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/85da2c4f-5486-4ca1-8eeb-5ce796e9e2d4.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "সারাদেশে ২০২৭ শিক্ষাবর্ষের বিনামূল্যে পাঠ্যপুস্তক বিতরণ কার্যক্রমের শুভ উদ্বোধন",
-      "date": "2026-12-17",
-      "displayDate": "১৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/সারাদেশে-২০২৭-শিক্ষাবর্ষের-বিনামূল্যে-পাঠ্যপুস্তক-বিতরণ-কার্যক্রমের-শুভ-উদ্বোধন-92jfwc-6b23c09884b698f0cd4aac1f",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/7cab07fd-a920-4735-93b7-13946e292902.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "ঢাকা মহানগরীতে চলমান পরিচ্ছন্নতা কার্যক্রম জোরদারকরণে প্রধানমন্ত্রীর অনুশাসন বাস্তবায়ন",
-      "date": "2026-12-17",
-      "displayDate": "১৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/ঢাকা-মহানগরীতে-চলমান-পরিচ্ছন্নতা-কার্যক্রম-জোরদারকরণে-প্রধানমন্ত্রীর-অনুশাসন-বাস্তবায়ন-2ncl5w-6b23bf28fd33580bcff3f1e8",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/0c74a8ea-9411-4f90-b9a7-5e8c899f4796.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/4db0ee46-2e36-44e2-a49f-b94417eee9ef.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "কারিগরি শিক্ষা প্রতিষ্ঠানে পরিষ্কার-পরিচ্ছন্নতা নিশ্চিতকল্পে অবিলম্বে পরিষ্কার-পরিচ্ছন্নতা কমিটি গঠন ও জবাবদিহিতা নিশ্চিতকল্পে কার্যক্রম গ্রহণ",
-      "date": "2026-12-17",
-      "displayDate": "১৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/কারিগরি-শিক্ষা-প্রতিষ্ঠানে-পরিষ্কার-পরিচ্ছন্নতা-নিশ্চিতকল্পে-অবিলম্বে-পরিষ্কার-পরিচ্ছন্নতা-কমিটি-গঠন-ও-জবাবদিহিতা-নিশ্চিতকল্পে-কার্যক্রম-গ্রহণ-p6mz53-6b23649abc55da519ed9f67a",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/26e381cb-387e-409a-8ab4-8e766e068c4b.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/00d34210-62ed-4dc9-967a-be6a3f5bba80.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "উপবৃত্তি কার্যক্রমে শিক্ষা প্রতিষ্ঠান অন্তর্ভুক্তির বিজ্ঞপ্তি",
-      "date": "2026-12-17",
-      "displayDate": "১৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/উপবৃত্তি-কার্যক্রমে-শিক্ষা-প্রতিষ্ঠান-অন্তর্ভুক্তির-বিজ্ঞপ্তি-anejm7-6b239d6ed48bc817599a4241",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/38e61bc7-dce5-41f6-98cf-9c386d7e3908.pdf",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/38fa1b9a-3b72-4eb4-9767-c7529d93ead6.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
@@ -83,70 +19,55 @@
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "National Web Portal এ মেইনটেনেন্সজনিত কারণে সকল কন্টেন্ট শুধু নোটিশবোর্ডে আপলোড করা হচ্ছে। এর পাশাপাশি service.bteb.gov.bd সাইটেও পাওয়া যাবে।",
-      "date": "2026-12-17",
-      "displayDate": "১৭-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/national-web-portal-এ-মেইনটেনেন্সজনিত-কারণে-সকল-কন্টেন্ট-শুধু-নোটিশবোর্ডে-আপলোড-করা-হচ্ছে-এর-পাশাপাশি-servicebtebgovbd-সাইটেও-পাওয়া-যাবে-2f0wvg-6b23d03c2f9736b978a3d651",
-      "files": []
+      "title": "ডিপ্লোমা ইন মেডিকেল টেকনোলজি শিক্ষাক্রমের ৭ম পর্ব নিয়মিত ও ৮ম পর্ব অনিয়মিত পরীক্ষা-২০২৪ এর ব্যবহারিক কেন্দ্র তালিকা প্রকাশ প্রসঙ্গে।",
+      "date": "2026-12-24",
+      "displayDate": "২৪-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-মেডিকেল-টেকনোলজি-শিক্ষাক্রমের-৭ম-পর্ব-নিয়মিত-ও-৮ম-পর্ব-অনিয়মিত-পরীক্ষা-২০২৪-এর-ব্যবহারিক-কেন্দ্র-তালিকা-প্রকাশ-প্রসঙ্গে-scshyg-6b2cfb4ea3811bf3614e081f",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/e66b531e-7209-4922-80bc-32d6ab0ae480.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
     },
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "Diploma-in-Engineering Examination 2025 (held in August-September, 2026) Re-scrutiny with Re-evaluation and Revised Result (as per Revised Regulation 2022)",
-      "date": "2026-12-16",
-      "displayDate": "১৬-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/diploma-in-engineering-examination-2025-held-in-august-september-2026-re-scrutiny-with-re-evaluation-and-revised-result-as-per-revised-regulation-2022-6pc0sv-6b221f196ea04d554563e402",
+      "title": "জাতীয় দক্ষতামান বেসিক সার্টিফিকেট কোর্স জুলাই-ডিসেম্বর, অক্টোবর-ডিসেম্বর ২০২৬ চূড়ান্ত পরীক্ষার কেন্দ্র তালিকা",
+      "date": "2026-12-24",
+      "displayDate": "২৪-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/জাতীয়-দক্ষতামান-বেসিক-সার্টিফিকেট-কোর্স-জুলাই-ডিসেম্বর-অক্টোবর-ডিসেম্বর-২০২৬-চূড়ান্ত-পরীক্ষার-কেন্দ্র-তালিকা-gx737s-6b2d1192575e2c08e97cba9d",
       "files": [
         {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/1667aac9-48f0-404c-80eb-022a2edefa18.pdf",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/d726069e-9e51-4505-8790-9f10f8f869b4.pdf",
           "name": "ফাইল খুলুন"
-        },
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "ডিপ্লোমা-ইন-এগ্রিকালচার/টেক্সটাইল/লাইভস্টক/ফরেস্ট্রি/ফিসারিজ ইনস্টিটিউটের শিক্ষার্থীদের থেকে আইসিটি ফি আদায়কৃত ৫০/ (পঞ্চাশ) টাকা হতে BTEB এর অংশ ২০/- (বিশ) টাকা প্রেরণ প্রসঙ্গে",
+      "date": "2026-12-23",
+      "displayDate": "২৩-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-এগ্রিকালচারটেক্সটাইললাইভস্টকফরেস্ট্রিফিসারিজ-ইনস্টিটিউটের-শিক্ষার্থীদের-থেকে-আইসিটি-ফি-আদায়কৃত-৫০-পঞ্চাশ-টাকা-হতে-bteb-এর-অংশ-২০-বিশ-টাকা-প্রেরণ-প্রসঙ্গে-uqtahb-6b2bbd82de3f23703a8ce929",
+      "files": [
         {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/6844933c-71e2-4726-8344-b6350dea703e.pdf",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/3c47d4eb-c84a-47a5-b34d-73ab2aa2a694.pdf",
           "name": "ফাইল খুলুন"
-        },
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "ডিপ্লোমা ইন এগ্রিকালচার/টেক্সটাইল/লাইভস্টক/ফরেস্ট্রি/ফিসারিজ শিক্ষার্থীদের সংযোগ রক্ষাকারী ফি সংক্রান্ত বিজ্ঞপ্তি",
+      "date": "2026-12-23",
+      "displayDate": "২৩-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-এগ্রিকালচারটেক্সটাইললাইভস্টকফরেস্ট্রিফিসারিজ-শিক্ষার্থীদের-সংযোগ-রক্ষাকারী-ফি-সংক্রান্ত-বিজ্ঞপ্তি-bhhe15-6b2bbda1e8fa621c8e6b6ea2",
+      "files": [
         {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/dd2677c7-4599-4a3b-8a48-830e4ea5578f.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/66896ed5-93f6-49e1-a266-a28772edcc20.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/3521be52-e798-4604-ae60-9320815a2911.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/5364a667-e8fc-492f-a2d5-3129e4c1c8b0.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/ac418617-a082-47cb-8721-a7ad738f98cd.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/a844b270-3ec5-41f7-b2e5-d53073b580bc.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/ebb88c74-4cc1-41d2-90f5-b71f14a1c85e.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/0f47e78d-ce6f-4604-a88f-c6e2476253d3.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/e0d6038c-212b-40f8-895c-2eea8932ffe4.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/78ed7494-a5f2-49da-95bb-cb938077631e.pdf",
-          "name": "ফাইল খুলুন"
-        },
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/9e88a948-dddf-4a0b-934b-c02ed1ce7c74.pdf",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/4340b55b-7baa-4455-ac13-9ad976d60541.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
@@ -154,13 +75,55 @@
     {
       "sourceId": "techedu",
       "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "সরকারি পলিটেকনিক ইন্সটিটিউটের জরাজীর্ণ ভবন মেরামত, নতুন ভবন নির্মাণ ও অবকাঠামো উন্নয়নের চাহিদা প্রেরণ প্রসঙ্গে",
-      "date": "2026-12-15",
-      "displayDate": "১৫-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/সরকারি-পলিটেকনিক-ইন্সটিটিউটের-জরাজীর্ণ-ভবন-মেরামত-নতুন-ভবন-নির্মাণ-ও-অবকাঠামো-উন্নয়নের-চাহিদা-প্রেরণ-প্রসঙ্গে-bfoz0q-6b21139e474f704c1164375f",
+      "title": "৯ম গ্রেড ও তদূর্ধ্ব পর্যায়ের কর্মচারীদের গোপনীয় অনুবেদনে বর্ণিত স্বাস্থ্য পরীক্ষা সম্পাদন সংক্রান্ত",
+      "date": "2026-12-21",
+      "displayDate": "২১-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/৯ম-গ্রেড-ও-তদূর্ধ্ব-পর্যায়ের-কর্মচারীদের-গোপনীয়-অনুবেদনে-বর্ণিত-স্বাস্থ্য-পরীক্ষা-সম্পাদন-সংক্রান্ত-0le0an-6b290b65cf0a32488d01b964",
       "files": [
         {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/a36eddb6-8838-4538-8043-acb9e0512e47.pdf",
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/63784bcf-c930-48fa-9894-5bcd6e4ab165.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "গাড়ি চালকদের গোপনীয় অনুবেদনে বর্ণিত স্বাস্থ্য পরীক্ষা সম্পাদন সংক্রান্ত",
+      "date": "2026-12-21",
+      "displayDate": "২১-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/গাড়ি-চালকদের-গোপনীয়-অনুবেদনে-বর্ণিত-স্বাস্থ্য-পরীক্ষা-সম্পাদন-সংক্রান্ত-2iud2j-6b290c15de3f23703a8bc041",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/544b215d-ef3c-4077-a7f3-f48a892b9f0f.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "কারিগরি শিক্ষা অধিদপ্তরাধীন প্রতিষ্ঠানসমূহের অধ্যক্ষ/কর্মকর্তাগণের ২০২৬ সনের গোপনীয় অনুবেদন সংক্রান্ত",
+      "date": "2026-12-21",
+      "displayDate": "২১-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/কারিগরি-শিক্ষা-অধিদপ্তরাধীন-প্রতিষ্ঠানসমূহের-অধ্যক্ষকর্মকর্তাগণের-২০২৬-সনের-গোপনীয়-অনুবেদন-সংক্রান্ত-uuv8hh-6b2909d599a5e3dc6779ec2d",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/ed8307e2-67b4-4438-9447-ccb9a5cd58fb.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "“স্ট্রেনদেনিং ভোকেশনাল এডুকেশন ইন বাংলাদেশ (এসভিইবি)” শীর্ষক স্কিমে অর্ন্তভুক্ত স্পেসিফিকেশন ও বাজারদর প্রস্তুতকরণ বিষয়ক কর্মশালায় অংশগ্রহণের জন্য প্রতিনিধিমনোনয়ন প্রসঙ্গ",
+      "date": "2026-12-20",
+      "displayDate": "২০-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/স্ট্রেনদেনিং-ভোকেশনাল-এডুকেশন-ইন-বাংলাদেশ-এসভিইবি-শীর্ষক-স্কিমে-অর্ন্তভুক্ত-স্পেসিফিকেশন-ও-বাজারদর-প্রস্তুতকরণ-বিষয়ক-কর্মশালায়-অংশগ্রহণের-জন্য-প্রতিনিধিমনোনয়ন-প্রসঙ্গ-yc8ykf-6b27a868d48bc817599ae8de",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/cc35f905-c967-4ace-9d19-1baffaae10ff.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
