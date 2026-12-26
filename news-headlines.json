@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:37:06+00:00",
+  "updatedAt": "2026-12-26T20:23:43+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,14 +7,59 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "বেনাপোল সীমান্তে ছাত্রলীগ নেত্রী সন্দেহে নারী আটক",
+          "url": "https://thedailycampus.com/crime-and-discipline/289178",
+          "publishedAt": "2026-12-27T01:58:43+06:00"
+        },
+        {
+          "title": "‘এত দিন যা কল্পনাও করিস নাই, এবার তার মুখোমুখি হওয়ার সময়’— হাসনাতের হুঁশিয়ারি",
+          "url": "https://thedailycampus.com/politics/289177",
+          "publishedAt": "2026-12-27T01:26:19+06:00"
+        },
+        {
+          "title": "‘২৮ তারিখ, ভুয়া’— হঠাৎ ফেসবুকে ভাইরাল পুরোনো স্লোগান",
+          "url": "https://thedailycampus.com/politics/289176",
+          "publishedAt": "2026-12-27T01:01:11+06:00"
+        },
+        {
+          "title": "‘আসলেও লাগে, গেলেও লাগে’, হাসিনাকে নিয়ে শিশির মনিরের পোস্ট",
+          "url": "https://thedailycampus.com/politics/289175",
+          "publishedAt": "2026-12-27T00:22:30+06:00"
+        },
+        {
+          "title": "‘সময় তো তোর ফুরিয়ে আসলো’—কাফনের কাপড়সহ এনসিপি নেত্রী সাদিয়াকে চিঠি",
+          "url": "https://thedailycampus.com/crime-and-discipline/289174",
+          "publishedAt": "2026-12-27T00:04:42+06:00"
+        },
+        {
+          "title": "একান্ত বৈঠকে প্রধানমন্ত্রী ও বিরোধীদলীয় নেতা",
+          "url": "https://thedailycampus.com/politics/289173",
+          "publishedAt": "2026-12-26T23:44:50+06:00"
+        },
+        {
+          "title": "নির্বাচনে লড়তে স্ত্রীর ডিলারশিপ ছাড়লেন বিএনপি নেতা",
+          "url": "https://thedailycampus.com/politics/289172",
+          "publishedAt": "2026-12-26T23:31:16+06:00"
+        },
+        {
+          "title": "ট্রাকভর্তি বালু ফেলে মহাসড়ক অবরোধের চেষ্টা, আটক ৩",
+          "url": "https://thedailycampus.com/crime-and-discipline/289171",
+          "publishedAt": "2026-12-26T23:16:48+06:00"
+        },
+        {
+          "title": "জানুয়ারি পর্যন্ত বর্তমান সরকার থাকবে কিনা জানি না: নাহিদ",
+          "url": "https://thedailycampus.com/politics/289170",
+          "publishedAt": "2026-12-26T23:01:33+06:00"
+        },
+        {
+          "title": "নতুন তিন বিভাগ পেতে যাচ্ছে চুয়েট",
+          "url": "https://thedailycampus.com/engineering-university/289169",
+          "publishedAt": "2026-12-26T22:52:32+06:00"
+        },
+        {
           "title": "বিইউএফটিতে ৯ম আইইওএম বাংলাদেশ আন্তর্জাতিক সম্মেলন শুরু",
           "url": "https://thedailycampus.com/private-university/289167",
           "publishedAt": "2026-12-26T22:32:35+06:00"
-        },
-        {
-          "title": "সাতক্ষীরা থেকে দূরপাল্লার বাস চলাচল বন্ধ, চলবে না রবিবারেও",
-          "url": "https://thedailycampus.com/national/289165",
-          "publishedAt": "2026-12-26T22:25:32+06:00"
         },
         {
           "title": "২৮ ডিসেম্বর শেখ হাসিনা আ.লীগ নেতাকর্মীদের ফাঁকি দেবেন: রাশেদ খাঁন",
@@ -22,14 +67,9 @@
           "publishedAt": "2026-12-26T22:20:27+06:00"
         },
         {
-          "title": "ফ্যাসিবাদ প্রতিরোধে ঢাকার পাড়ায়-মহল্লায় অবস্থান কর্মসূচি চলমান থাকবে: নাহিদ ইসলাম",
-          "url": "https://thedailycampus.com/politics/289163",
-          "publishedAt": "2026-12-26T22:16:35+06:00"
-        },
-        {
-          "title": "হেফাজতের আলটিমেটামের পর ক্ষমা চাইলেন বিএনপির এমপি",
-          "url": "https://thedailycampus.com/politics/289162",
-          "publishedAt": "2026-12-26T22:08:23+06:00"
+          "title": "বেরোবিতে বছরজুড়ে হারানোর গল্প, স্মৃতিতে বেঁচে থাকবেন প্রয়াতরা",
+          "url": "https://thedailycampus.com/public-university/289161",
+          "publishedAt": "2026-12-26T22:05:10+06:00"
         },
         {
           "title": "৩২ দলের অংশগ্রহণে ডিবেট বাংলাদেশের জাতীয় বিতর্ক উৎসব সম্পন্ন",
@@ -37,39 +77,9 @@
           "publishedAt": "2026-12-26T21:54:10+06:00"
         },
         {
-          "title": "পাঁচ ক্যাটাগরিতে ফিরছে অ্যামচেম বিজনেস অ্যাওয়ার্ড, আবেদন শুরু",
-          "url": "https://thedailycampus.com/government/289159",
-          "publishedAt": "2026-12-26T21:49:58+06:00"
-        },
-        {
           "title": "চাকরিতে প্রবেশের বয়সসীমা ৩৫ বছর করার দাবিতে আলটিমেটাম",
           "url": "https://thedailycampus.com/government-jobs/289158",
           "publishedAt": "2026-12-26T21:48:49+06:00"
-        },
-        {
-          "title": "‘গেম ইজ ওভার’— হাসনাত আব্দুল্লাহর রহস্যময় স্ট্যাটাস",
-          "url": "https://thedailycampus.com/politics/289157",
-          "publishedAt": "2026-12-26T21:30:17+06:00"
-        },
-        {
-          "title": "টাঙ্গাইল ছাত্রদলের নতুন কমিটি নিয়ে তোলপাড়",
-          "url": "https://thedailycampus.com/student-movement-politics/289156",
-          "publishedAt": "2026-12-26T21:22:25+06:00"
-        },
-        {
-          "title": "নয়নের নেটওয়ার্কে ৫জি গতি, ৩১ ডিসেম্বর পর্যন্ত বিশেষ অনুরোধ",
-          "url": "https://thedailycampus.com/politics/289154",
-          "publishedAt": "2026-12-26T21:12:49+06:00"
-        },
-        {
-          "title": "শাহজালাল আন্তর্জাতিক বিমানবন্দরে সোয়াট টিম-এসআরবি মোতায়েন",
-          "url": "https://thedailycampus.com/government/289153",
-          "publishedAt": "2026-12-26T20:57:11+06:00"
-        },
-        {
-          "title": "আ.লীগ নেতাকর্মীদের ৫ মিনিট সময় বেধে দিয়ে এলাকা ছাড়ার নির্দেশ",
-          "url": "https://thedailycampus.com/politics/289152",
-          "publishedAt": "2026-12-26T20:51:42+06:00"
         },
         {
           "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়ে আবাসন সংকট: হলের বাইরে লাখো শিক্ষার্থী",
@@ -90,28 +100,63 @@
           "title": "সকালে খালি পেটে রসুন খাচ্ছেন? অজান্তেই নিজের ক্ষতি করছেন না তো",
           "url": "https://thedailycampus.com/health-tips/289143",
           "publishedAt": "2026-12-26T19:57:10+06:00"
-        },
-        {
-          "title": "জারি হয়নি সংশোধিত পরিপত্র, ৩১ ডিসেম্বরের মধ্যে ৯ম শিক্ষক নিয়োগ বিজ্ঞপ্তি প্রকাশ হবে কি?",
-          "url": "https://thedailycampus.com/ntrca/289140",
-          "publishedAt": "2026-12-26T19:44:50+06:00"
-        },
-        {
-          "title": "‘কেউ চিকিৎসা করাবেন, কেউ মেয়ের বিয়ে দেবেন, কেউ সারাবেন ভাঙা ঘর’",
-          "url": "https://thedailycampus.com/college/289137",
-          "publishedAt": "2026-12-26T19:01:42+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "বেনাপোল সীমান্তে ছাত্রলীগ নেত্রী সন্দেহে নারী আটক",
+          "url": "https://thedailycampus.com/crime-and-discipline/289178",
+          "publishedAt": "2026-12-27T01:58:43+06:00"
+        },
+        {
+          "title": "‘এত দিন যা কল্পনাও করিস নাই, এবার তার মুখোমুখি হওয়ার সময়’— হাসনাতের হুঁশিয়ারি",
+          "url": "https://thedailycampus.com/politics/289177",
+          "publishedAt": "2026-12-27T01:26:19+06:00"
+        },
+        {
+          "title": "‘২৮ তারিখ, ভুয়া’— হঠাৎ ফেসবুকে ভাইরাল পুরোনো স্লোগান",
+          "url": "https://thedailycampus.com/politics/289176",
+          "publishedAt": "2026-12-27T01:01:11+06:00"
+        },
+        {
+          "title": "‘আসলেও লাগে, গেলেও লাগে’, হাসিনাকে নিয়ে শিশির মনিরের পোস্ট",
+          "url": "https://thedailycampus.com/politics/289175",
+          "publishedAt": "2026-12-27T00:22:30+06:00"
+        },
+        {
+          "title": "‘সময় তো তোর ফুরিয়ে আসলো’—কাফনের কাপড়সহ এনসিপি নেত্রী সাদিয়াকে চিঠি",
+          "url": "https://thedailycampus.com/crime-and-discipline/289174",
+          "publishedAt": "2026-12-27T00:04:42+06:00"
+        },
+        {
+          "title": "একান্ত বৈঠকে প্রধানমন্ত্রী ও বিরোধীদলীয় নেতা",
+          "url": "https://thedailycampus.com/politics/289173",
+          "publishedAt": "2026-12-26T23:44:50+06:00"
+        },
+        {
+          "title": "নির্বাচনে লড়তে স্ত্রীর ডিলারশিপ ছাড়লেন বিএনপি নেতা",
+          "url": "https://thedailycampus.com/politics/289172",
+          "publishedAt": "2026-12-26T23:31:16+06:00"
+        },
+        {
+          "title": "ট্রাকভর্তি বালু ফেলে মহাসড়ক অবরোধের চেষ্টা, আটক ৩",
+          "url": "https://thedailycampus.com/crime-and-discipline/289171",
+          "publishedAt": "2026-12-26T23:16:48+06:00"
+        },
+        {
+          "title": "জানুয়ারি পর্যন্ত বর্তমান সরকার থাকবে কিনা জানি না: নাহিদ",
+          "url": "https://thedailycampus.com/politics/289170",
+          "publishedAt": "2026-12-26T23:01:33+06:00"
+        },
+        {
+          "title": "নতুন তিন বিভাগ পেতে যাচ্ছে চুয়েট",
+          "url": "https://thedailycampus.com/engineering-university/289169",
+          "publishedAt": "2026-12-26T22:52:32+06:00"
+        },
+        {
           "title": "বিইউএফটিতে ৯ম আইইওএম বাংলাদেশ আন্তর্জাতিক সম্মেলন শুরু",
           "url": "https://thedailycampus.com/private-university/289167",
           "publishedAt": "2026-12-26T22:32:35+06:00"
-        },
-        {
-          "title": "সাতক্ষীরা থেকে দূরপাল্লার বাস চলাচল বন্ধ, চলবে না রবিবারেও",
-          "url": "https://thedailycampus.com/national/289165",
-          "publishedAt": "2026-12-26T22:25:32+06:00"
         },
         {
           "title": "২৮ ডিসেম্বর শেখ হাসিনা আ.লীগ নেতাকর্মীদের ফাঁকি দেবেন: রাশেদ খাঁন",
@@ -119,14 +164,9 @@
           "publishedAt": "2026-12-26T22:20:27+06:00"
         },
         {
-          "title": "ফ্যাসিবাদ প্রতিরোধে ঢাকার পাড়ায়-মহল্লায় অবস্থান কর্মসূচি চলমান থাকবে: নাহিদ ইসলাম",
-          "url": "https://thedailycampus.com/politics/289163",
-          "publishedAt": "2026-12-26T22:16:35+06:00"
-        },
-        {
-          "title": "হেফাজতের আলটিমেটামের পর ক্ষমা চাইলেন বিএনপির এমপি",
-          "url": "https://thedailycampus.com/politics/289162",
-          "publishedAt": "2026-12-26T22:08:23+06:00"
+          "title": "বেরোবিতে বছরজুড়ে হারানোর গল্প, স্মৃতিতে বেঁচে থাকবেন প্রয়াতরা",
+          "url": "https://thedailycampus.com/public-university/289161",
+          "publishedAt": "2026-12-26T22:05:10+06:00"
         },
         {
           "title": "৩২ দলের অংশগ্রহণে ডিবেট বাংলাদেশের জাতীয় বিতর্ক উৎসব সম্পন্ন",
@@ -134,39 +174,9 @@
           "publishedAt": "2026-12-26T21:54:10+06:00"
         },
         {
-          "title": "পাঁচ ক্যাটাগরিতে ফিরছে অ্যামচেম বিজনেস অ্যাওয়ার্ড, আবেদন শুরু",
-          "url": "https://thedailycampus.com/government/289159",
-          "publishedAt": "2026-12-26T21:49:58+06:00"
-        },
-        {
           "title": "চাকরিতে প্রবেশের বয়সসীমা ৩৫ বছর করার দাবিতে আলটিমেটাম",
           "url": "https://thedailycampus.com/government-jobs/289158",
           "publishedAt": "2026-12-26T21:48:49+06:00"
-        },
-        {
-          "title": "‘গেম ইজ ওভার’— হাসনাত আব্দুল্লাহর রহস্যময় স্ট্যাটাস",
-          "url": "https://thedailycampus.com/politics/289157",
-          "publishedAt": "2026-12-26T21:30:17+06:00"
-        },
-        {
-          "title": "টাঙ্গাইল ছাত্রদলের নতুন কমিটি নিয়ে তোলপাড়",
-          "url": "https://thedailycampus.com/student-movement-politics/289156",
-          "publishedAt": "2026-12-26T21:22:25+06:00"
-        },
-        {
-          "title": "নয়নের নেটওয়ার্কে ৫জি গতি, ৩১ ডিসেম্বর পর্যন্ত বিশেষ অনুরোধ",
-          "url": "https://thedailycampus.com/politics/289154",
-          "publishedAt": "2026-12-26T21:12:49+06:00"
-        },
-        {
-          "title": "শাহজালাল আন্তর্জাতিক বিমানবন্দরে সোয়াট টিম-এসআরবি মোতায়েন",
-          "url": "https://thedailycampus.com/government/289153",
-          "publishedAt": "2026-12-26T20:57:11+06:00"
-        },
-        {
-          "title": "আ.লীগ নেতাকর্মীদের ৫ মিনিট সময় বেধে দিয়ে এলাকা ছাড়ার নির্দেশ",
-          "url": "https://thedailycampus.com/politics/289152",
-          "publishedAt": "2026-12-26T20:51:42+06:00"
         },
         {
           "title": "স্বায়ত্তশাসিত বিশ্ববিদ্যালয়ে আবাসন সংকট: হলের বাইরে লাখো শিক্ষার্থী",
@@ -187,16 +197,6 @@
           "title": "সকালে খালি পেটে রসুন খাচ্ছেন? অজান্তেই নিজের ক্ষতি করছেন না তো",
           "url": "https://thedailycampus.com/health-tips/289143",
           "publishedAt": "2026-12-26T19:57:10+06:00"
-        },
-        {
-          "title": "জারি হয়নি সংশোধিত পরিপত্র, ৩১ ডিসেম্বরের মধ্যে ৯ম শিক্ষক নিয়োগ বিজ্ঞপ্তি প্রকাশ হবে কি?",
-          "url": "https://thedailycampus.com/ntrca/289140",
-          "publishedAt": "2026-12-26T19:44:50+06:00"
-        },
-        {
-          "title": "‘কেউ চিকিৎসা করাবেন, কেউ মেয়ের বিয়ে দেবেন, কেউ সারাবেন ভাঙা ঘর’",
-          "url": "https://thedailycampus.com/college/289137",
-          "publishedAt": "2026-12-26T19:01:42+06:00"
         }
       ]
     },
@@ -206,6 +206,21 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "আগের সরকার অবসরের টাকা আত্মসাৎ করেছে, প্রধানমন্ত্রীর প্রশ্নে শিক্ষকের জবাব",
+          "url": "https://www.dainikshiksha.com/bn/news/the-previous-government-misappropriated-retirement-funds-a-teachers-response-to-the-prime-ministers-question-394843",
+          "publishedAt": "2026-12-26T23:10:21+06:00"
+        },
+        {
+          "title": "সোমবার শুরু প্রাথমিক বৃত্তি পরীক্ষা, মানতে হবে যেসব নির্দেশনা",
+          "url": "https://www.dainikshiksha.com/bn/news/primary-scholarship-examination-begins-monday-guidelines-to-be-followed-394842",
+          "publishedAt": "2026-12-26T23:03:27+06:00"
+        },
+        {
+          "title": "রোভার স্কাউটদের সৎ-দক্ষ নাগরিক হওয়ার আহ্বান রাষ্ট্রপতির",
+          "url": "https://www.dainikshiksha.com/bn/news/scouting-is-a-movement-for-character-building-and-human-values-president-394840",
+          "publishedAt": "2026-12-26T22:47:55+06:00"
+        },
+        {
           "title": "পে-স্কেলের জিও জারি, প্রধানমন্ত্রী ও শিক্ষামন্ত্রীকে ধন্যবাদ জাতীয় শিক্ষক ফোরামের",
           "url": "https://www.dainikshiksha.com/bn/news/pay-scale-notification-issued-national-teachers-forum-thanks-the-prime-minister-and-the-education-minister-394836",
           "publishedAt": "2026-12-26T21:19:24+06:00"
@@ -214,11 +229,6 @@
           "title": "‘জাল ইনডেক্স তৈরি, লুটপাট করতে শিক্ষকদের টাকা দুর্বল ব্যাংকে স্থানান্তর হয়েছিলো’",
           "url": "https://www.dainikshiksha.com/bn/news/fake-indices-were-created-and-teachers-funds-were-siphoned-off-by-transferring-them-to-weak-banks-to-facilitate-looting-394835",
           "publishedAt": "2026-12-26T21:16:13+06:00"
-        },
-        {
-          "title": "মাদ্রাসায় হা/মলা: এমপি সরোয়ার আলমগীরের অপসারণ দাবি হেফাজতের",
-          "url": "https://www.dainikshiksha.com/bn/news/hefazat-demands-removal-of-mp-sarwar-alamgir-394831",
-          "publishedAt": "2026-12-26T20:48:04+06:00"
         },
         {
           "title": "স্কুলে সেশন চার্জের নামে পুনঃভর্তি ফি আদায় বন্ধে রিট শুনানি রোববার",
@@ -236,11 +246,6 @@
           "publishedAt": "2026-12-26T16:53:30+06:00"
         },
         {
-          "title": "শিক্ষকের সম্মান বিঘ্নিত হলে জাতি গঠনে ব্যাঘাত ঘটে : প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/undermining-the-respect-due-to-teachers-hinders-nation-building-prime-minister-394799",
-          "publishedAt": "2026-12-26T16:42:25+06:00"
-        },
-        {
           "title": "‘MPO শিক্ষকদের উৎসব ভাতা প্রধানমন্ত্রী বাড়িয়ে দেবেন, রাজপথে যেতে হবে না’",
           "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-will-increase-the-festival-allowance-for-mpo-listed-teachers-there-will-be-no-need-to-take-to-the-streets-394791",
           "publishedAt": "2026-12-26T16:18:52+06:00"
@@ -249,11 +254,6 @@
           "title": "আবারো বলছি, ন্যায্য দাবি আদায়ে শিক্ষকদের রাস্তায় যেতে হবে না: শিক্ষামন্ত্রী",
           "url": "https://www.dainikshiksha.com/bn/news/i-repeat-teachers-will-not-have-to-take-to-the-streets-to-have-their-legitimate-demands-met-says-education-minister-394782",
           "publishedAt": "2026-12-26T15:50:04+06:00"
-        },
-        {
-          "title": "ইশতেহারে না থাকলেও শিক্ষকদের অবসর কল্যাণের টাকায় গুরুত্ব সর্বাধিক: মাহদী আমিন",
-          "url": "https://www.dainikshiksha.com/bn/news/id-394778",
-          "publishedAt": "2026-12-26T15:43:16+06:00"
         },
         {
           "title": "শিক্ষকদের স্বার্থ রক্ষায় পাশে থাকবে সরকার: রিজভী",
@@ -268,6 +268,21 @@
       ],
       "candidates": [
         {
+          "title": "আগের সরকার অবসরের টাকা আত্মসাৎ করেছে, প্রধানমন্ত্রীর প্রশ্নে শিক্ষকের জবাব",
+          "url": "https://www.dainikshiksha.com/bn/news/the-previous-government-misappropriated-retirement-funds-a-teachers-response-to-the-prime-ministers-question-394843",
+          "publishedAt": "2026-12-26T23:10:21+06:00"
+        },
+        {
+          "title": "সোমবার শুরু প্রাথমিক বৃত্তি পরীক্ষা, মানতে হবে যেসব নির্দেশনা",
+          "url": "https://www.dainikshiksha.com/bn/news/primary-scholarship-examination-begins-monday-guidelines-to-be-followed-394842",
+          "publishedAt": "2026-12-26T23:03:27+06:00"
+        },
+        {
+          "title": "রোভার স্কাউটদের সৎ-দক্ষ নাগরিক হওয়ার আহ্বান রাষ্ট্রপতির",
+          "url": "https://www.dainikshiksha.com/bn/news/scouting-is-a-movement-for-character-building-and-human-values-president-394840",
+          "publishedAt": "2026-12-26T22:47:55+06:00"
+        },
+        {
           "title": "পে-স্কেলের জিও জারি, প্রধানমন্ত্রী ও শিক্ষামন্ত্রীকে ধন্যবাদ জাতীয় শিক্ষক ফোরামের",
           "url": "https://www.dainikshiksha.com/bn/news/pay-scale-notification-issued-national-teachers-forum-thanks-the-prime-minister-and-the-education-minister-394836",
           "publishedAt": "2026-12-26T21:19:24+06:00"
@@ -276,11 +291,6 @@
           "title": "‘জাল ইনডেক্স তৈরি, লুটপাট করতে শিক্ষকদের টাকা দুর্বল ব্যাংকে স্থানান্তর হয়েছিলো’",
           "url": "https://www.dainikshiksha.com/bn/news/fake-indices-were-created-and-teachers-funds-were-siphoned-off-by-transferring-them-to-weak-banks-to-facilitate-looting-394835",
           "publishedAt": "2026-12-26T21:16:13+06:00"
-        },
-        {
-          "title": "মাদ্রাসায় হা/মলা: এমপি সরোয়ার আলমগীরের অপসারণ দাবি হেফাজতের",
-          "url": "https://www.dainikshiksha.com/bn/news/hefazat-demands-removal-of-mp-sarwar-alamgir-394831",
-          "publishedAt": "2026-12-26T20:48:04+06:00"
         },
         {
           "title": "স্কুলে সেশন চার্জের নামে পুনঃভর্তি ফি আদায় বন্ধে রিট শুনানি রোববার",
@@ -298,11 +308,6 @@
           "publishedAt": "2026-12-26T16:53:30+06:00"
         },
         {
-          "title": "শিক্ষকের সম্মান বিঘ্নিত হলে জাতি গঠনে ব্যাঘাত ঘটে : প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/undermining-the-respect-due-to-teachers-hinders-nation-building-prime-minister-394799",
-          "publishedAt": "2026-12-26T16:42:25+06:00"
-        },
-        {
           "title": "‘MPO শিক্ষকদের উৎসব ভাতা প্রধানমন্ত্রী বাড়িয়ে দেবেন, রাজপথে যেতে হবে না’",
           "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-will-increase-the-festival-allowance-for-mpo-listed-teachers-there-will-be-no-need-to-take-to-the-streets-394791",
           "publishedAt": "2026-12-26T16:18:52+06:00"
@@ -311,11 +316,6 @@
           "title": "আবারো বলছি, ন্যায্য দাবি আদায়ে শিক্ষকদের রাস্তায় যেতে হবে না: শিক্ষামন্ত্রী",
           "url": "https://www.dainikshiksha.com/bn/news/i-repeat-teachers-will-not-have-to-take-to-the-streets-to-have-their-legitimate-demands-met-says-education-minister-394782",
           "publishedAt": "2026-12-26T15:50:04+06:00"
-        },
-        {
-          "title": "ইশতেহারে না থাকলেও শিক্ষকদের অবসর কল্যাণের টাকায় গুরুত্ব সর্বাধিক: মাহদী আমিন",
-          "url": "https://www.dainikshiksha.com/bn/news/id-394778",
-          "publishedAt": "2026-12-26T15:43:16+06:00"
         },
         {
           "title": "শিক্ষকদের স্বার্থ রক্ষায় পাশে থাকবে সরকার: রিজভী",
