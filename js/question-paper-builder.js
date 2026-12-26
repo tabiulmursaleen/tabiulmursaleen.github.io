@@ -21,9 +21,22 @@ function addQuestion(section, focus = false) {
   row.className = "question-row";
   row.innerHTML = '<div class="question-main"><span class="question-number"></span><textarea class="question-text" rows="1" aria-label="প্রশ্ন লিখুন" placeholder="প্রশ্ন লিখুন"></textarea><input class="mark" aria-label="প্রশ্নের পূর্ণমান" placeholder="মান" inputmode="decimal"><input type="checkbox" class="creative-check" hidden><button class="remove" type="button" aria-label="প্রশ্ন বাদ দিন">×</button></div><div class="creative-fields" hidden><textarea class="stimulus" rows="1" aria-label="উদ্দীপক" placeholder="উদ্দীপক লিখুন"></textarea><div class="subquestions"></div></div>';
   const questions = section.querySelector(".questions");
+  const field = row.querySelector(".question-text");
+  const extras = document.createElement("div");
+  extras.className = "regular-subquestions";
+  extras.innerHTML = '<div class="extra-sub-list"></div>';
+  row.append(extras);
+  const addSub = document.createElement("button");
+  addSub.type = "button";
+  addSub.className = "secondary add-subquestion";
+  addSub.textContent = "+ উপপ্রশ্ন";
+  const inputWrap = document.createElement("div");
+  inputWrap.className = "question-input-wrap";
+  field.before(inputWrap);
+  inputWrap.append(field, addSub);
+  addSub.addEventListener("click", () => addRegularSubquestion(row, true));
   row.querySelector(".mark").value = questions.lastElementChild?.querySelector(".mark")?.value || "";
   questions.append(row);
-  const field = row.querySelector(".question-text");
   const subquestions = row.querySelector(".subquestions");
   const subHints = { "ক": "জ্ঞানমূলক", "খ": "অনুধাবনমূলক", "গ": "প্রয়োগমূলক", "ঘ": "উচ্চতর দক্ষতা" };
   for (const letter of "কখগঘ") {
@@ -37,7 +50,7 @@ function addQuestion(section, focus = false) {
   }
   row.querySelectorAll("textarea").forEach(input => input.addEventListener("input", () => grow(input)));
   setCreativeMode(row, section.querySelector(".section-creative").checked);
-  row.querySelector("button").addEventListener("click", () => { row.remove(); renumberQuestions(section); });
+  row.querySelector(".question-main .remove").addEventListener("click", () => { row.remove(); renumberQuestions(section); });
   renumberQuestions(section);
   if (focus) field.focus();
   return row;
@@ -46,7 +59,10 @@ function setCreativeMode(row, creative, copyMarks = true) {
   row.querySelector(".creative-check").checked = creative;
   row.querySelector(".creative-fields").hidden = !creative;
   row.querySelector(".question-text").hidden = creative;
+  row.querySelector(".question-input-wrap").hidden = creative;
   row.querySelector(".mark").hidden = creative;
+  row.querySelector(".regular-subquestions").hidden = creative;
+  row.querySelector(".add-subquestion").hidden = creative;
   if (creative) row.querySelectorAll(".creative-fields textarea").forEach(grow);
   else grow(row.querySelector(".question-text"));
   if (!creative || !copyMarks) return;
@@ -56,6 +72,25 @@ function setCreativeMode(row, creative, copyMarks = true) {
     const marks = [...previous.querySelectorAll(".sub-mark")];
     row.querySelectorAll(".sub-mark").forEach((input, i) => { if (!input.value) input.value = marks[i].value; });
   }
+}
+function renumberRegularSubquestions(row) {
+  row.querySelectorAll(".extra-subquestion").forEach((sub, index) => {
+    sub.querySelector("span").textContent = (letters[index] || bn(index + 1)) + "।";
+  });
+}
+function addRegularSubquestion(row, focus = false) {
+  const list = row.querySelector(".extra-sub-list");
+  const sub = document.createElement("div");
+  sub.className = "extra-subquestion subquestion";
+  sub.innerHTML = '<span></span><textarea rows="1" aria-label="উপপ্রশ্ন" placeholder="উপপ্রশ্ন লিখুন"></textarea><input class="sub-mark" aria-label="উপপ্রশ্নের মান" placeholder="মান" inputmode="decimal"><button type="button" class="remove" aria-label="উপপ্রশ্ন বাদ দিন">×</button>';
+  sub.querySelector(".sub-mark").value = list.lastElementChild?.querySelector(".sub-mark")?.value || "";
+  const field = sub.querySelector("textarea");
+  field.addEventListener("input", () => grow(field));
+  sub.querySelector("button").addEventListener("click", () => { sub.remove(); renumberRegularSubquestions(row); });
+  list.append(sub);
+  renumberRegularSubquestions(row);
+  if (focus) field.focus();
+  return sub;
 }
 function renumberSections() {
   [...sections.children].forEach((section, i) => {
@@ -173,7 +208,18 @@ function buildPrintSheet() {
       }
       const mark = row.querySelector(".mark").value.trim();
       if (mark) q.append(element("span", "qmark", mark));
+      if (row.querySelector(".extra-subquestion")) q.dataset.numberForSubs = number;
       columns.append(q);
+      for (const sub of row.querySelectorAll(".extra-subquestion")) {
+        const text = sub.querySelector("textarea").value.trim();
+        if (!text) continue;
+        const item = element("div", "print-question");
+        item.dataset.creativeNumber = number;
+        item.append(element("span", "", sub.firstElementChild.textContent), element("span", "qtext", text));
+        const subMark = sub.querySelector(".sub-mark").value.trim();
+        if (subMark) item.append(element("span", "qmark", subMark));
+        columns.append(item);
+      }
       markSource();
     });
   }
@@ -222,6 +268,11 @@ function paginatePrintSheet(doc) {
       const numberWidth = instruction.firstElementChild.getBoundingClientRect().width;
       indent.style.width = numberWidth + "px";
       creativeIndents.set(instruction.firstElementChild.textContent, numberWidth);
+    }
+    for (const node of group) {
+      if (node.dataset.numberForSubs) {
+        creativeIndents.set(node.dataset.numberForSubs, node.firstElementChild.getBoundingClientRect().width);
+      }
     }
     for (const node of group) {
       const width = creativeIndents.get(node.dataset.creativeNumber);
@@ -476,7 +527,11 @@ function collectDraft() {
           mark: row.querySelector(".mark").value,
           creative: row.querySelector(".creative-check").checked,
           stimulus: row.querySelector(".stimulus").value,
-          subquestions: [...row.querySelectorAll(".subquestion")].map(sub => ({
+          regularSubquestions: [...row.querySelectorAll(".extra-subquestion")].map(sub => ({
+            text: sub.querySelector("textarea").value,
+            mark: sub.querySelector(".sub-mark").value
+          })),
+          subquestions: [...row.querySelectorAll(".creative-fields .subquestion")].map(sub => ({
             text: sub.querySelector("textarea").value,
             mark: sub.querySelector(".sub-mark").value
           }))
@@ -530,10 +585,16 @@ function restorePaper(draft) {
         field.value = question.text || "";
         row.querySelector(".mark").value = question.mark || "";
         row.querySelector(".stimulus").value = question.stimulus || "";
-        row.querySelectorAll(".subquestion").forEach((sub, i) => {
+        row.querySelectorAll(".creative-fields .subquestion").forEach((sub, i) => {
           sub.querySelector("textarea").value = question.subquestions?.[i]?.text || "";
           sub.querySelector(".sub-mark").value = question.subquestions?.[i]?.mark || "";
         });
+        for (const data of Array.isArray(question.regularSubquestions) ? question.regularSubquestions : []) {
+          const sub = addRegularSubquestion(row);
+          sub.querySelector("textarea").value = data.text || "";
+          sub.querySelector(".sub-mark").value = data.mark || "";
+          grow(sub.querySelector("textarea"));
+        }
         setCreativeMode(row, creative, false);
         grow(field);
       }
@@ -569,10 +630,11 @@ let paperStorage;
 const paperMessage = byId("paperSaveMessage");
 const savedPaperList = byId("savedPaperList");
 async function loadPaperStorage() {
-  if (!paperStorage) paperStorage = await import("./question-paper-form-storage.js?v=20261226-db1");
+  if (!paperStorage) paperStorage = await import("./question-paper-form-storage.js?v=20261227-list2");
   return paperStorage;
 }
 async function refreshSavedPapers() {
+  savedPaperList.textContent = "সংরক্ষিত প্রশ্নপত্র লোড হচ্ছে…";
   try {
     const storage = await loadPaperStorage();
     const papers = await storage.listPapers();
@@ -626,8 +688,8 @@ async function refreshSavedPapers() {
       row.append(label, actions);
       savedPaperList.append(row);
     }
-  } catch {
-    savedPaperList.textContent = "ডাটাবেসের তালিকা লোড হয়নি।";
+  } catch (error) {
+    savedPaperList.textContent = "সংরক্ষিত তালিকা লোড হয়নি। " + (error.message || "");
   }
 }
 byId("savePaper").addEventListener("click", async () => {

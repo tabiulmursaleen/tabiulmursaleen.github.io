@@ -94,6 +94,35 @@ export async function savePaper(draft, id = "") {
   return reference.id;
 }
 
+function normalizePaperForList(paper) {
+  if (paper.draft && Array.isArray(paper.draft.sections)) return paper;
+  if (!Array.isArray(paper.questions) && !Array.isArray(paper.sections)) return null;
+  const meta = {
+    institution: typeof paper.institution === "string" ? paper.institution : paper.institution?.name || "",
+    exam: paper.exam || "", year: String(paper.year || ""), subject: paper.subject || "",
+    code: paper.subjectCode || "", duration: paper.duration || "", total: String(paper.fullMarks || ""),
+    note: ""
+  };
+  const sourceSections = Array.isArray(paper.sections) && paper.sections.length
+    ? paper.sections : [{ questions: paper.questions || [] }];
+  const sections = sourceSections.map((section, index) => {
+    const questions = Array.isArray(section.questions) ? section.questions : index === 0 ? paper.questions || [] : [];
+    return {
+      letter: section.letter || "কখগঘ"[index] || String(index + 1),
+      name: section.name || "", marks: section.marksText || "",
+      creative: Boolean(section.creative || paper.creative),
+      questions: questions.filter(q => q && typeof q === "object").map(q => ({
+        text: q.text || "", mark: String(q.mark || q.marks || ""),
+        creative: Boolean(q.stimulus || paper.creative), stimulus: q.stimulus || "",
+        subquestions: (Array.isArray(q.branches) ? q.branches : []).map(branch => ({
+          text: branch.text || "", mark: String(branch.marks || "")
+        }))
+      }))
+    };
+  });
+  return { ...paper, draft: { meta, sections }, legacyFormat: true };
+}
+
 export async function listPapers() {
   const session = await getSessionIdentity();
   const source = session.kind === "teacher"
@@ -101,7 +130,7 @@ export async function listPapers() {
     : papers;
   const snapshot = await getDocs(source);
   return snapshot.docs.map(item => ({ id: item.id, ...item.data() }))
-    .filter(item => item.draft && Array.isArray(item.draft.sections))
+    .map(normalizePaperForList).filter(Boolean)
     .sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
 }
 

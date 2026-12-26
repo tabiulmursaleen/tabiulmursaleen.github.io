@@ -10,6 +10,7 @@ button{border:1px solid #235888;border-radius:7px;background:#235888;color:white
 button.secondary{background:#edf5fd;color:#204f7b;border-color:#bed3e7}
 button.remove{background:#fff;color:#a33a3a;border-color:#e4c6c6;padding:5px 9px}
 .paper-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px;background:white;border:1px solid #cbddec;border-radius:9px;margin-bottom:10px}
+.paper-meta input,.paper-meta input::placeholder{font-weight:700}
 label{display:grid;gap:3px;font-size:13px;color:#355570;min-width:0}
 .wide,.paper-meta label:has(#subject),.paper-meta label:has(#code){grid-column:1 / -1}
 .paper-meta label:has(#institution),.paper-meta label:has(#subject),.paper-meta label:has(#code){text-align:center}
@@ -45,6 +46,12 @@ input:focus,textarea:focus{border-color:#367bb6;box-shadow:0 0 0 2px #d9eafd}
 .subquestion span{padding-top:6px}
 .subquestion textarea{min-height:34px;resize:vertical}
 .sub-mark{width:65px;flex:none}
+.regular-subquestions{margin:4px 0 0 30px}
+.extra-sub-list{display:grid;gap:4px}
+.question-input-wrap{position:relative;flex:1;min-width:0}
+.question-input-wrap[hidden]{display:none!important}
+.question-input-wrap .question-text{display:block;width:100%;padding-right:94px}
+.question-input-wrap .add-subquestion{position:absolute;right:4px;top:4px;margin:0;padding:3px 6px;font-size:12px;line-height:1.4}
 .question-number{min-width:30px;padding-top:6px;color:#244c70}
 .question-row textarea{flex:1;resize:none;overflow:hidden;min-height:34px;line-height:1.4}
 .question-row .mark{width:65px;flex:none}
