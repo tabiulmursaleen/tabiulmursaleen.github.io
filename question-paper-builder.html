@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>প্রশ্নপত্র তৈরি</title>
+  <link rel="stylesheet" href="css/question-paper-builder.css">
+</head>
+<body>
+  <main class="paper-editor">
+    <header class="editor-heading">
+      <h1>প্রশ্নপত্র তৈরি</h1>
+    </header>
+    <form id="paperForm">
+      <div class="paper-meta">
+        <label class="wide"><input id="institution" aria-label="প্রতিষ্ঠানের নাম" placeholder="প্রতিষ্ঠানের নাম"></label>
+        <label><input id="exam" aria-label="পরীক্ষার নাম" placeholder="পরীক্ষার নাম"></label>
+        <label><input id="year" aria-label="সাল" placeholder="সাল" inputmode="numeric"></label>
+        <label><input id="subject" aria-label="বিষয়ের নাম" placeholder="বিষয়ের নাম"></label>
+        <label><input id="code" aria-label="বিষয় কোড" placeholder="বিষয় কোড"></label>
+        <label><input id="duration" aria-label="সময়" placeholder="সময়, যেমন ৩ ঘণ্টা"></label>
+        <label><input id="total" aria-label="পূর্ণমান" placeholder="পূর্ণমান, যেমন ১০০" inputmode="numeric"></label>
+        <label class="wide"><input id="note" aria-label="দ্রষ্টব্য" placeholder="দ্রষ্টব্য" value="ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক।"></label>
+      </div>
+      <div id="sections"></div>
+      <button type="button" class="secondary" id="addSection">+ নতুন বিভাগ</button>
+      <section class="page-mapping">
+        <h2>পেজ বিন্যাস</h2>
+        <table>
+          <thead><tr><th>আসল পেজ</th><th>প্রিন্ট পেজ</th></tr></thead>
+          <tbody id="pageMappingRows"></tbody>
+        </table>
+      </section>
+      <button type="button" id="printPaper">প্রিন্ট করুন</button>
+    </form>
+  </main>
+  <div id="printSheet" aria-hidden="true"></div>
+  <script src="js/question-paper-builder.js" defer></script>
+</body>
+</html>

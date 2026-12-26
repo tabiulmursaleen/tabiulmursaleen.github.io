@@ -1,0 +1,114 @@
+@font-face{font-family:"Kalpurush";src:url("../fonts/kalpurush.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8fc;color:#19344e;font-family:"Kalpurush","Noto Sans Bengali",Arial,sans-serif;font-size:15px}
+.paper-editor{max-width:1250px;margin:auto;padding:12px}
+.editor-heading,.section-fields,.question-row{display:flex;align-items:center;gap:8px}
+.editor-heading{justify-content:space-between;margin-bottom:9px}
+h1{font-size:21px;margin:0;color:#173e65}
+button,input,textarea,select{font:inherit}
+button{border:1px solid #235888;border-radius:7px;background:#235888;color:white;padding:6px 12px;cursor:pointer}
+button.secondary{background:#edf5fd;color:#204f7b;border-color:#bed3e7}
+button.remove{background:#fff;color:#a33a3a;border-color:#e4c6c6;padding:5px 9px}
+.paper-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px;background:white;border:1px solid #cbddec;border-radius:9px;margin-bottom:10px}
+label{display:grid;gap:3px;font-size:13px;color:#355570;min-width:0}
+.wide,.paper-meta label:has(#subject),.paper-meta label:has(#code){grid-column:1 / -1}
+.paper-meta label:has(#institution),.paper-meta label:has(#subject),.paper-meta label:has(#code){text-align:center}
+.paper-meta label:has(#institution) input,.paper-meta label:has(#subject) input,.paper-meta label:has(#code) input{text-align:center}
+.paper-meta label:has(#year),.paper-meta label:has(#total){text-align:right}
+.paper-meta label:has(#year) input,.paper-meta label:has(#total) input{text-align:right}
+input,textarea{width:100%;min-width:0;border:1px solid #bdd1e3;background:#fff;color:#18354e;border-radius:5px;padding:5px 7px;outline:none}
+input:focus,textarea:focus{border-color:#367bb6;box-shadow:0 0 0 2px #d9eafd}
+.paper-section{background:white;border:1px solid #cbddec;border-radius:9px;padding:8px;margin:0 0 9px}
+.section-fields{display:grid;grid-template-columns:auto 76px minmax(0,1fr) minmax(150px,185px) 30px;align-items:end;background:#eaf3fc;border-radius:6px;padding:6px;margin-bottom:6px}
+.section-fields .letter-field{width:76px}
+.section-fields .name-field{min-width:0}
+.section-fields .marks-field{text-align:center}
+.section-fields .marks-field input{text-align:center}
+.section-fields .marks-field{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0}
+.marks-field .factor-one,.marks-field .factor-two{width:32%;padding:5px 2px}
+.marks-field .factor-total{font-size:14px;overflow-wrap:anywhere}
+.section-fields .creative-toggle{grid-column:1;grid-row:1;align-self:center;padding-top:0}
+.section-fields button{grid-column:5;grid-row:1}
+.question-row{display:block;margin:5px 0}
+.question-main,.subquestion{display:flex;align-items:start;gap:8px}
+.creative-toggle{display:flex;align-items:center;gap:4px;white-space:nowrap;padding-top:6px}
+.creative-toggle input{width:auto;margin:0;accent-color:#235888}
+.creative-fields{margin-left:30px}
+.creative-fields[hidden],.question-row [hidden]{display:none!important}
+.question-row:has(.creative-check:checked){display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 8px;align-items:start}
+.question-row:has(.creative-check:checked) .question-main,.question-row:has(.creative-check:checked) .creative-fields{display:contents}
+.question-row:has(.creative-check:checked) .question-number{grid-column:1;grid-row:1}
+.question-row:has(.creative-check:checked) .stimulus{grid-column:2;grid-row:1}
+.question-row:has(.creative-check:checked) .question-main .remove{grid-column:3;grid-row:1}
+.question-row:has(.creative-check:checked) .subquestions{grid-column:2 / -1;grid-row:2}
+.subquestions{display:grid;gap:4px;margin-top:4px}
+.subquestion span{padding-top:6px}
+.subquestion textarea{min-height:34px;resize:vertical}
+.sub-mark{width:65px;flex:none}
+.question-number{min-width:30px;padding-top:6px;color:#244c70}
+.question-row textarea{flex:1;resize:none;overflow:hidden;min-height:34px;line-height:1.4}
+.question-row .mark{width:65px;flex:none}
+.question-row button{flex:none}
+.page-mapping{max-width:420px;margin:12px auto 0;padding:8px;background:#fff;border:1px solid #cbddec;border-radius:8px}
+.page-mapping h2{font-size:17px;text-align:center;margin:0 0 6px}
+.page-mapping table{width:100%;border-collapse:collapse;text-align:center}
+.page-mapping th,.page-mapping td{border:1px solid #cbddec;padding:4px}
+.page-mapping th{background:#eaf3fc}
+.page-mapping select{border:1px solid #bdd1e3;border-radius:5px;background:#fff;color:#19344e;padding:3px 8px}
+.page-copy-button{margin-left:6px;padding:2px 6px;font-size:12px;vertical-align:middle;background:#edf5fd;color:#204f7b;border-color:#bed3e7}
+.source-page-marker{font-size:12px;color:#456a89;border-bottom:1px solid #d8e6f2;margin:5px 0 2px}
+#printPaper{display:block;margin:8px auto 0}
+.add-question{display:block;margin-left:auto}
+#addSection{display:block;margin-inline:auto}
+#printSheet{display:none}
+#printSheet:has(.paper-pages){display:block}
+.paper-pages{position:absolute;left:-10000px;top:0;width:273mm;color:#000;font-size:12pt;line-height:1.1}
+.paper-page{width:273mm;height:184mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}
+.paper-column{display:flow-root;height:184mm;min-width:0}
+.paper-pages .print-heading{text-align:center;padding:0;margin:0;break-inside:avoid}
+.paper-pages .print-heading h2{font-size:17pt;margin:0;line-height:1.1}
+.paper-pages .print-heading p{margin:0}
+.paper-pages .print-timing{display:flex;justify-content:space-between}
+.paper-pages .print-note{margin:0;border-top:1px solid #333;font-size:11pt;text-align:center}
+.paper-pages .print-section-title{display:flex;justify-content:center;align-items:baseline;text-align:center;gap:2mm;font-weight:bold;margin:0;padding:0}
+.paper-pages .print-question{display:flex;align-items:baseline;gap:2mm;margin:0;line-height:1.1}
+.print-creative-instruction > span:first-child,.q-indent{flex:none}
+.paper-pages .print-creative-instruction,.paper-pages .print-stimulus{column-gap:2mm}
+.paper-pages .qtext{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.stimulus,.print-stimulus .qtext{text-align:justify}
+.paper-pages .qmark{margin-left:auto;white-space:nowrap}
+@media(max-width:650px){
+ .paper-editor{padding:6px}
+ .paper-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+ .section-fields{grid-template-columns:65px minmax(0,1fr) 115px 28px;gap:4px}
+ .section-fields .letter-field{width:auto}
+ .section-fields .creative-toggle{grid-column:1 / -1;grid-row:1;justify-self:start;padding-top:0}
+ .section-fields .letter-field{grid-column:1;grid-row:2}
+ .section-fields .name-field{grid-column:2;grid-row:2}
+ .section-fields .marks-field{grid-column:3;grid-row:2}
+ .section-fields button{grid-column:4;grid-row:2}
+ .question-main,.subquestion{flex-wrap:wrap;gap:4px}
+ .question-main .question-text:not([hidden]){flex-basis:calc(100% - 38px)}
+ .question-main .mark{margin-left:34px}
+ .creative-fields{margin-left:0}
+}
+@page{size:A4 landscape;margin:12mm}
+@page :first{margin-top:6mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:white!important;color:#000;font-size:12pt}
+ .paper-editor{display:none!important}
+ #printSheet{display:block!important}
+ .paper-pages{position:static;left:auto;top:auto;width:273mm}
+ .paper-page{break-after:page;break-inside:avoid}
+ .paper-page:last-child{break-after:auto}
+ .print-heading{break-inside:avoid;column-span:none;text-align:center;padding:0;margin:0}
+ .print-heading h2{font-size:17pt;margin:0;line-height:1.1}
+ .print-heading p{margin:0}
+ .print-heading .print-timing{display:flex;justify-content:space-between}
+ .print-note{margin:0;border-top:1px solid #333;font-size:11pt;text-align:center}
+ .print-columns{column-count:2;column-gap:8mm;column-rule:1px solid #777}
+ .print-section-title{break-after:avoid;display:flex;justify-content:center;align-items:baseline;text-align:center;gap:2mm;font-weight:bold;margin:0;padding:0}
+ .print-question{break-inside:avoid;display:flex;align-items:baseline;gap:2mm;margin:0;line-height:1.1}
+ .print-question .qtext{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+ .print-question .qmark{margin-left:auto;white-space:nowrap}
+}
