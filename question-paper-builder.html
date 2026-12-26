@@ -31,10 +31,19 @@
           <tbody id="pageMappingRows"></tbody>
         </table>
       </section>
-      <button type="button" id="printPaper">প্রিন্ট করুন</button>
+      <div class="saved-paper-actions">
+        <button type="button" id="savePaper">সংরক্ষণ</button>
+        <button type="button" id="printPaper">প্রিন্ট</button>
+        <button type="button" class="secondary" id="newPaper">নতুন প্রশ্নপত্র</button>
+      </div>
+      <section class="saved-papers">
+        <p id="paperSaveMessage" role="status" aria-live="polite"></p>
+        <h2>সংরক্ষিত প্রশ্নপত্র</h2>
+        <div id="savedPaperList"></div>
+      </section>
     </form>
   </main>
   <div id="printSheet" aria-hidden="true"></div>
-  <script src="js/question-paper-builder.js" defer></script>
+  <script src="js/question-paper-builder.js?v=20261226-db1" defer></script>
 </body>
 </html>

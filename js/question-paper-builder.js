@@ -3,7 +3,7 @@ const letters = "কখগঘঙচছজঝঞটঠডঢণতথদধন";
 const bn = n => String(n).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
 const sections = byId("sections");
 let pageMap = [];
-let pageCopyDestination = 0;
+let pageCopies = {};
 byId("institution").value = "তাবিউল মুরসালীন নগর কারিগরি স্কুল এন্ড কলেজ";
 
 function renumberQuestions() {
@@ -266,58 +266,53 @@ function paginatePrintSheet(doc) {
   return printColumns;
 }
 function printPageCapacity(count) {
-  return Math.max(4, Math.ceil(count / 2) * 2);
+  return Math.max(4, Math.ceil((count + 2) / 2) * 2);
 }
 function normalizedPageMap(count) {
-  const available = new Set(Array.from({ length: printPageCapacity(count) }, (_, i) => i + 1));
-  const result = Array(count).fill(0);
-  for (let i = 0; i < count; i++) {
-    if (available.has(pageMap[i])) {
-      result[i] = pageMap[i];
-      available.delete(pageMap[i]);
-    }
-  }
-  for (let i = 0; i < count; i++) {
-    if (!result[i]) {
-      const next = available.values().next().value;
-      result[i] = next;
-      available.delete(next);
-    }
-  }
-  return result;
+  return Array.from({ length: count }, (_, index) => {
+    const selected = Number(pageMap[index]);
+    return Number.isInteger(selected) && selected >= 1 && selected <= printPageCapacity(count)
+      ? selected : index + 1;
+  });
 }
 function renderPageMapping() {
   const body = byId("pageMappingRows");
   body.replaceChildren();
+  const used = new Set(pageMap);
+  Object.values(pageCopies).forEach(page => used.add(page));
   pageMap.forEach((destination, index) => {
     const row = document.createElement("tr");
     const source = document.createElement("td");
     source.textContent = "আসল পেজ " + bn(index + 1);
-    if (pageMap.length === 1 && !pageCopyDestination) {
+    if (index < 2 && !pageCopies[index]) {
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "page-copy-button";
       copy.textContent = "কপি";
       copy.addEventListener("click", () => {
-        pageCopyDestination = [2, 1, 3, 4].find(page => page !== pageMap[0]);
+        const next = Array.from({ length: printPageCapacity(pageMap.length) }, (_, i) => i + 1).find(page => !used.has(page));
+        if (!next) return;
+        pageCopies[index] = next;
         renderPageMapping();
         scheduleDraft();
       });
+      copy.disabled = used.size >= printPageCapacity(pageMap.length);
       source.append(copy);
     }
     const cell = document.createElement("td");
     const select = document.createElement("select");
     select.setAttribute("aria-label", "আসল পেজ " + bn(index + 1) + " কোথায় প্রিন্ট হবে");
-    for (let page = 1; page <= printPageCapacity(pageMap.length); page++) {
+    for (let page = 1; page <= 4; page++) {
       select.add(new Option("প্রিন্ট পেজ " + bn(page), String(page)));
+    }
+    if (destination > 4) {
+      const current = new Option("প্রিন্ট পেজ " + bn(destination), String(destination), true, true);
+      current.hidden = current.disabled = true;
+      select.add(current);
     }
     select.value = String(destination);
     select.addEventListener("change", () => {
       const next = Number(select.value);
-      const other = pageMap.indexOf(next);
-      const previous = pageMap[index];
-      if (pageMap.length === 1 && pageCopyDestination === next) pageCopyDestination = previous;
-      if (other !== -1) pageMap[other] = previous;
       pageMap[index] = next;
       renderPageMapping();
       scheduleDraft();
@@ -325,30 +320,40 @@ function renderPageMapping() {
     cell.append(select);
     row.append(source, cell);
     body.append(row);
-  });
-  if (pageMap.length === 1 && pageCopyDestination) {
-    const row = document.createElement("tr");
-    const source = document.createElement("td");
-    source.textContent = "আসল পেজ ১";
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "page-copy-button";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "কপি বাদ দিন");
-    remove.addEventListener("click", () => { pageCopyDestination = 0; renderPageMapping(); scheduleDraft(); });
-    source.append(remove);
-    const cell = document.createElement("td");
-    const select = document.createElement("select");
-    select.setAttribute("aria-label", "কপির প্রিন্ট পেজ");
-    for (let page = 1; page <= printPageCapacity(1); page++) {
-      if (page !== pageMap[0]) select.add(new Option("প্রিন্ট পেজ " + bn(page), String(page)));
+    if (pageCopies[index]) {
+      const copyRow = document.createElement("tr");
+      const copySource = document.createElement("td");
+      copySource.textContent = "আসল পেজ " + bn(index + 1);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "page-copy-button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "কপি বাদ দিন");
+      remove.addEventListener("click", () => { delete pageCopies[index]; renderPageMapping(); scheduleDraft(); });
+      copySource.append(remove);
+      const copyCell = document.createElement("td");
+      const copySelect = document.createElement("select");
+      copySelect.setAttribute("aria-label", "কপির প্রিন্ট পেজ");
+      for (let page = 1; page <= 4; page++) {
+        copySelect.add(new Option("প্রিন্ট পেজ " + bn(page), String(page)));
+      }
+      if (pageCopies[index] > 4) {
+        const current = new Option("প্রিন্ট পেজ " + bn(pageCopies[index]), String(pageCopies[index]), true, true);
+        current.hidden = current.disabled = true;
+        copySelect.add(current);
+      }
+      copySelect.value = String(pageCopies[index]);
+      copySelect.addEventListener("change", () => {
+        const next = Number(copySelect.value);
+        pageCopies[index] = next;
+        renderPageMapping();
+        scheduleDraft();
+      });
+      copyCell.append(copySelect);
+      copyRow.append(copySource, copyCell);
+      body.append(copyRow);
     }
-    select.value = String(pageCopyDestination);
-    select.addEventListener("change", () => { pageCopyDestination = Number(select.value); scheduleDraft(); });
-    cell.append(select);
-    row.append(source, cell);
-    body.append(row);
-  }
+  });
 }
 function refreshPageMapping() {
   buildPrintSheet();
@@ -357,8 +362,10 @@ function refreshPageMapping() {
   let count = 1;
   columns.forEach((column, i) => { if (column.children.length) count = i + 1; });
   pageMap = normalizedPageMap(count);
-  if (count !== 1) pageCopyDestination = 0;
-  else if (pageCopyDestination === pageMap[0]) pageCopyDestination = pageMap[0] === 2 ? 1 : 2;
+  for (const key of Object.keys(pageCopies)) {
+    if (Number(key) >= Math.min(count, 2)) { delete pageCopies[key]; continue; }
+    if (!Number.isInteger(pageCopies[key]) || pageCopies[key] < 1 || pageCopies[key] > printPageCapacity(count)) delete pageCopies[key];
+  }
   renderPageMapping();
   sections.querySelectorAll(".source-page-marker").forEach(marker => marker.remove());
   const rows = [...sections.querySelectorAll(".question-row")];
@@ -385,10 +392,11 @@ function applyPageMapping(columns) {
   columns.forEach((column, i) => { if (column.children.length) count = i + 1; });
   const mapping = normalizedPageMap(count);
   const contents = columns.map(column => [...column.childNodes]);
-  const copyDestination = count === 1 && pageCopyDestination !== mapping[0] ? pageCopyDestination : 0;
-  const copy = copyDestination ? contents[0].map(node => node.cloneNode(true)) : [];
+  const copies = Object.entries(pageCopies).filter(([index, destination]) => Number(index) < count && destination > 0)
+    .map(([index, destination]) => [destination, contents[Number(index)].map(node => node.cloneNode(true))]);
   const pages = columns[0].closest(".paper-pages");
-  while (columns.length < Math.max(...mapping, copyDestination)) {
+  function ensureColumn(index) {
+    while (columns.length <= index) {
     const page = pages.ownerDocument.createElement("div");
     page.className = "paper-page";
     for (let side = 0; side < 2; side++) {
@@ -398,12 +406,24 @@ function applyPageMapping(columns) {
       columns.push(column);
     }
     pages.append(page);
+    }
+    return columns[index];
   }
   columns.forEach(column => column.replaceChildren());
-  contents.forEach((nodes, index) => {
-    if (index < count) columns[mapping[index] - 1].append(...nodes);
-  });
-  if (copyDestination) columns[copyDestination - 1].append(...copy);
+  const jobs = mapping.map((destination, index) => [destination, contents[index]]).concat(copies);
+  const starts = new Set(jobs.map(([destination]) => destination - 1));
+  for (const [destination, nodes] of jobs) {
+    let index = destination - 1;
+    let column = ensureColumn(index);
+    for (const node of nodes) {
+      column.append(node);
+      if (column.scrollHeight <= column.clientHeight + 1 || column.children.length <= 1) continue;
+      node.remove();
+      do { index++; } while (starts.has(index) || (columns[index]?.children.length || 0) > 0);
+      column = ensureColumn(index);
+      column.append(node);
+    }
+  }
 }
 byId("addSection").addEventListener("click", () => addSection(true));
 byId("paperForm").addEventListener("submit", e => e.preventDefault());
@@ -439,13 +459,12 @@ window.addEventListener("beforeprint", () => {
 const draftKey = "question-paper-builder-draft-v1";
 const metaFields = ["institution", "exam", "year", "subject", "code", "duration", "total", "note"];
 let draftTimer;
-function saveDraft() {
-  clearTimeout(draftTimer);
-  try {
-    const draft = {
+let savedPaperId = "";
+function collectDraft() {
+    return {
       meta: Object.fromEntries(metaFields.map(id => [id, byId(id).value])),
       pageMap,
-      pageCopyDestination,
+      pageCopies,
       sections: [...sections.children].map(section => ({
         letter: section.querySelector(".section-letter").value,
         name: section.querySelector(".section-name").value,
@@ -464,7 +483,11 @@ function saveDraft() {
         }))
       }))
     };
-    localStorage.setItem(draftKey, JSON.stringify(draft));
+}
+function saveDraft() {
+  clearTimeout(draftTimer);
+  try {
+    localStorage.setItem(draftKey, JSON.stringify({ ...collectDraft(), savedPaperId }));
   } catch {
     // Browser storage may be unavailable.
   }
@@ -476,9 +499,16 @@ function scheduleDraft() {
 function restoreDraft() {
   try {
     const draft = JSON.parse(localStorage.getItem(draftKey) || "null");
+    return restorePaper(draft);
+  } catch { return false; }
+}
+function restorePaper(draft) {
+  try {
     if (!draft || !Array.isArray(draft.sections)) return false;
+    savedPaperId = typeof draft.savedPaperId === "string" ? draft.savedPaperId : "";
     if (Array.isArray(draft.pageMap)) pageMap = draft.pageMap;
-    pageCopyDestination = Number(draft.pageCopyDestination) || 0;
+    pageCopies = draft.pageCopies && typeof draft.pageCopies === "object" ? { ...draft.pageCopies } :
+      Number(draft.pageCopyDestination) ? { 0: Number(draft.pageCopyDestination) } : {};
     for (const id of metaFields) if (typeof draft.meta?.[id] === "string") byId(id).value = draft.meta[id];
     sections.replaceChildren();
     for (const data of draft.sections) {
@@ -534,3 +564,97 @@ byId("paperForm").addEventListener("click", event => {
   if (event.target.closest("button")) scheduleDraft();
 });
 window.addEventListener("pagehide", saveDraft);
+
+let paperStorage;
+const paperMessage = byId("paperSaveMessage");
+const savedPaperList = byId("savedPaperList");
+async function loadPaperStorage() {
+  if (!paperStorage) paperStorage = await import("./question-paper-form-storage.js?v=20261226-db1");
+  return paperStorage;
+}
+async function refreshSavedPapers() {
+  try {
+    const storage = await loadPaperStorage();
+    const papers = await storage.listPapers();
+    savedPaperList.replaceChildren();
+    if (!papers.length) {
+      savedPaperList.textContent = "এখনো কোনো প্রশ্নপত্র সংরক্ষিত নেই।";
+      return;
+    }
+    for (const paper of papers) {
+      const row = document.createElement("div");
+      row.className = "saved-paper-row";
+      const label = document.createElement("span");
+      label.textContent = ["institution", "exam", "year", "subject"].map(id => paper.draft.meta?.[id]).filter(Boolean).join(" · ") || "নামহীন প্রশ্নপত্র";
+      const author = paper.createdBy?.name || paper.createdBy?.email || "উল্লেখ নেই";
+      label.textContent += " · প্রণেতা: " + author;
+      const actions = document.createElement("div");
+      actions.className = "saved-paper-row-actions";
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "secondary";
+      open.textContent = "খুলুন";
+      open.addEventListener("click", () => {
+        if (!window.confirm("বর্তমান ফর্মের জায়গায় এই প্রশ্নপত্র খুলবেন?")) return;
+        if (!restorePaper({ ...paper.draft, savedPaperId: paper.id })) return;
+        refreshPageMapping();
+        resizeVisibleQuestions();
+        saveDraft();
+        paperMessage.textContent = "প্রশ্নপত্র খোলা হয়েছে।";
+        byId("paperForm").scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "secondary";
+      remove.textContent = "মুছুন";
+      remove.addEventListener("click", async () => {
+        if (!window.confirm("এই প্রশ্নপত্রটি ডাটাবেস থেকে মুছে ফেলবেন?")) return;
+        remove.disabled = true;
+        try {
+          const storage = await loadPaperStorage();
+          await storage.deletePaper(paper.id);
+          if (savedPaperId === paper.id) savedPaperId = "";
+          saveDraft();
+          paperMessage.textContent = "প্রশ্নপত্র মুছে ফেলা হয়েছে।";
+          await refreshSavedPapers();
+        } catch (error) {
+          paperMessage.textContent = "প্রশ্নপত্র মুছে ফেলা হয়নি। " + (error.message || "আবার চেষ্টা করুন।");
+          remove.disabled = false;
+        }
+      });
+      actions.append(open, remove);
+      row.append(label, actions);
+      savedPaperList.append(row);
+    }
+  } catch {
+    savedPaperList.textContent = "ডাটাবেসের তালিকা লোড হয়নি।";
+  }
+}
+byId("savePaper").addEventListener("click", async () => {
+  const button = byId("savePaper");
+  button.disabled = true;
+  paperMessage.textContent = "সংরক্ষণ হচ্ছে…";
+  try {
+    const draft = collectDraft();
+    const storage = await loadPaperStorage();
+    savedPaperId = await storage.savePaper(draft, savedPaperId);
+    saveDraft();
+    paperMessage.textContent = "প্রশ্নপত্র ডাটাবেসে সংরক্ষিত হয়েছে।";
+    await refreshSavedPapers();
+  } catch (error) {
+    paperMessage.textContent = "ডাটাবেসে সংরক্ষণ হয়নি। " + (error.message || "আবার চেষ্টা করুন।");
+  } finally { button.disabled = false; }
+});
+byId("newPaper").addEventListener("click", () => {
+  if (!window.confirm("বর্তমান ফর্ম খালি করে নতুন প্রশ্নপত্র শুরু করবেন?")) return;
+  const meta = Object.fromEntries(metaFields.map(id => [id, id === "institution" ? byId(id).value : id === "note" ? "ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক।" : ""]));
+  restorePaper({ meta, sections: [] });
+  savedPaperId = "";
+  pageMap = [];
+  pageCopies = {};
+  addSection();
+  refreshPageMapping();
+  saveDraft();
+  paperMessage.textContent = "";
+});
+refreshSavedPapers();

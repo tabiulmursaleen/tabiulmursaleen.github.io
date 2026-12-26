@@ -185,7 +185,7 @@ service cloud.firestore {
         && resource.data.authorTeacherId == currentTeacherId()
         && request.resource.data.authorName == resource.data.authorName
         && request.resource.data.authorTeacherId == resource.data.authorTeacherId
-        && request.resource.data.ownerUid == request.auth.uid);
+        && request.resource.data.ownerUid == resource.data.ownerUid);
       allow delete: if isAdmin() || (hasTeacherSession()
         && resource.data.authorTeacherId == currentTeacherId());
     }

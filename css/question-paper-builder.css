@@ -57,19 +57,27 @@ input:focus,textarea:focus{border-color:#367bb6;box-shadow:0 0 0 2px #d9eafd}
 .page-mapping select{border:1px solid #bdd1e3;border-radius:5px;background:#fff;color:#19344e;padding:3px 8px}
 .page-copy-button{margin-left:6px;padding:2px 6px;font-size:12px;vertical-align:middle;background:#edf5fd;color:#204f7b;border-color:#bed3e7}
 .source-page-marker{font-size:12px;color:#456a89;border-bottom:1px solid #d8e6f2;margin:5px 0 2px}
-#printPaper{display:block;margin:8px auto 0}
+#printPaper{display:inline-block;margin:0}
+.saved-papers{width:100%;margin:12px 0;background:#fff;border:1px solid #cbddec;border-radius:8px;padding:10px}
+.saved-paper-actions,.saved-paper-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.saved-paper-actions{justify-content:center}
+.saved-papers h2{font-size:17px;margin:8px 0;text-align:center}
+.saved-paper-row{justify-content:space-between;border-top:1px solid #cbddec;padding:6px 0}
+.saved-paper-row-actions{display:flex;align-items:center;gap:6px}
+#paperSaveMessage:empty{display:none}
+#paperSaveMessage{font-size:14px;text-align:center;margin:5px 0}
 .add-question{display:block;margin-left:auto}
 #addSection{display:block;margin-inline:auto}
 #printSheet{display:none}
 #printSheet:has(.paper-pages){display:block}
 .paper-pages{position:absolute;left:-10000px;top:0;width:273mm;color:#000;font-size:12pt;line-height:1.1}
-.paper-page{width:273mm;height:184mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}
+.paper-page{width:273mm;height:184mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10mm}
 .paper-column{display:flow-root;height:184mm;min-width:0}
 .paper-pages .print-heading{text-align:center;padding:0;margin:0;break-inside:avoid}
 .paper-pages .print-heading h2{font-size:17pt;margin:0;line-height:1.1}
 .paper-pages .print-heading p{margin:0}
 .paper-pages .print-timing{display:flex;justify-content:space-between}
-.paper-pages .print-note{margin:0;border-top:1px solid #333;font-size:11pt;text-align:center}
+.paper-pages .print-note{margin:0;border-top:1px solid #333;padding-top:1mm;font-size:11pt;text-align:center}
 .paper-pages .print-section-title{display:flex;justify-content:center;align-items:baseline;text-align:center;gap:2mm;font-weight:bold;margin:0;padding:0}
 .paper-pages .print-question{display:flex;align-items:baseline;gap:2mm;margin:0;line-height:1.1}
 .print-creative-instruction > span:first-child,.q-indent{flex:none}
@@ -93,7 +101,7 @@ input:focus,textarea:focus{border-color:#367bb6;box-shadow:0 0 0 2px #d9eafd}
  .creative-fields{margin-left:0}
 }
 @page{size:A4 landscape;margin:12mm}
-@page :first{margin-top:6mm}
+@page :first{margin-top:8mm}
 @media print{
  html,body{margin:0!important;padding:0!important;background:white!important;color:#000;font-size:12pt}
  .paper-editor{display:none!important}
@@ -105,8 +113,8 @@ input:focus,textarea:focus{border-color:#367bb6;box-shadow:0 0 0 2px #d9eafd}
  .print-heading h2{font-size:17pt;margin:0;line-height:1.1}
  .print-heading p{margin:0}
  .print-heading .print-timing{display:flex;justify-content:space-between}
- .print-note{margin:0;border-top:1px solid #333;font-size:11pt;text-align:center}
- .print-columns{column-count:2;column-gap:8mm;column-rule:1px solid #777}
+ .print-note{margin:0;border-top:1px solid #333;padding-top:1mm;font-size:11pt;text-align:center}
+ .print-columns{column-count:2;column-gap:10mm;column-rule:1px solid #777}
  .print-section-title{break-after:avoid;display:flex;justify-content:center;align-items:baseline;text-align:center;gap:2mm;font-weight:bold;margin:0;padding:0}
  .print-question{break-inside:avoid;display:flex;align-items:baseline;gap:2mm;margin:0;line-height:1.1}
  .print-question .qtext{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}

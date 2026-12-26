@@ -422,7 +422,8 @@ form.addEventListener("submit", async (event) => {
   const id = $("questionPaperId").value || doc(collection(db, collectionName)).id;
   busy = true; $("saveQuestionPaper").disabled = true; setMessage("প্রশ্নপত্র সংরক্ষণ হচ্ছে…");
   try {
-    const author = teacherPortal && signedInTeacher
+    const existingPaper = papers.find((paper) => paper.id === id);
+    const author = teacherPortal && signedInTeacher && !existingPaper
       ? { ownerUid: signedInUser.uid, authorName: signedInTeacher.name, authorTeacherId: signedInTeacher.id }
       : {};
     const saved = { ...record, ...author, updatedAt: serverTimestamp() };
