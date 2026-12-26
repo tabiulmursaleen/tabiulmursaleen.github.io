@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T19:55:14+00:00",
+  "updatedAt": "2026-12-26T03:26:50+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,19 +7,69 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "নড়াইল থেকে সব রুটে বাস চলাচল বন্ধ",
+          "url": "https://thedailycampus.com/cities-villages/289045",
+          "publishedAt": "2026-12-26T09:20:58+06:00"
+        },
+        {
+          "title": "বিসিএসে নতুন ক্যাডার সৃজনের প্রস্তাব, যুক্ত হতে পারেন তিন গ্রেডের কর্মকর্তারা",
+          "url": "https://thedailycampus.com/primary-mass-education/289044",
+          "publishedAt": "2026-12-26T09:12:36+06:00"
+        },
+        {
+          "title": "এবার ডাকাতের কবলে ইসলামী বক্তা আলী হাসান",
+          "url": "https://thedailycampus.com/politics/289043",
+          "publishedAt": "2026-12-26T09:07:43+06:00"
+        },
+        {
+          "title": "৫ হাজার শিক্ষক-কর্মচারী ৬২০ কোটি টাকার অবসর সুবিধা পাচ্ছেন আজ",
+          "url": "https://thedailycampus.com/education-ministry/289042",
+          "publishedAt": "2026-12-26T08:53:53+06:00"
+        },
+        {
+          "title": "বাংলাদেশ ব্যাংকে সহকারী পরিচালক পদে আবেদনের সময়সীমা বৃদ্ধি",
+          "url": "https://thedailycampus.com/bank-jobs/289041",
+          "publishedAt": "2026-12-26T08:48:00+06:00"
+        },
+        {
+          "title": "হাত-পা বরফের মতো ঠান্ডা থাকে? শরীরে কিসের অভাবে দেখা দেয় এ সমস্যা?",
+          "url": "https://thedailycampus.com/healthcare/289040",
+          "publishedAt": "2026-12-26T08:36:33+06:00"
+        },
+        {
+          "title": "বেনাপোল দিয়ে শেখ হাসিনার দেশে ফেরার চেষ্টার নতুন আরেকটি তারিখ ঘোষণা",
+          "url": "https://thedailycampus.com/politics/289039",
+          "publishedAt": "2026-12-26T08:33:42+06:00"
+        },
+        {
+          "title": "ট্রেনের অগ্রিম টিকিট কাটার সময় সাত দিন চূড়ান্ত করল রেলওয়ে",
+          "url": "https://thedailycampus.com/government/289038",
+          "publishedAt": "2026-12-26T08:29:46+06:00"
+        },
+        {
+          "title": "আজ ভরিতে কত দামে বিক্রি হচ্ছে সোনা",
+          "url": "https://thedailycampus.com/economics-business/289037",
+          "publishedAt": "2026-12-26T08:20:48+06:00"
+        },
+        {
+          "title": "ঢাবির ব্যবসায় শিক্ষা ইউনিটের ভর্তি পরীক্ষা আজ, আসনপ্রতি লড়বেন ২৯ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/289036",
+          "publishedAt": "2026-12-26T07:41:25+06:00"
+        },
+        {
+          "title": "আজ টানা ১০ ঘণ্টা বিদ্যুৎ থাকবে না যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/289035",
+          "publishedAt": "2026-12-26T07:36:35+06:00"
+        },
+        {
+          "title": "শীতের দাপটের মধ্যেই তাপমাত্রা নিয়ে স্বস্তির আভাস আবহাওয়া অধিদপ্তরের",
+          "url": "https://thedailycampus.com/weather-environment/289034",
+          "publishedAt": "2026-12-26T07:34:23+06:00"
+        },
+        {
           "title": "‘থানা-ইউপি’ ভবনের দেয়ালে আওয়ামী লীগের পোস্টার, শেখ হাসিনাকে নিয়ে যাা লেখা",
           "url": "https://thedailycampus.com/politics/289032",
           "publishedAt": "2026-12-26T01:42:20+06:00"
-        },
-        {
-          "title": "১২ বছর বয়সেই আন্তর্জাতিক কোরআন প্রতিযোগিতায় প্রথম, তাওহীদের বিশ্বজয়",
-          "url": "https://thedailycampus.com/cities-villages/289029",
-          "publishedAt": "2026-12-26T01:03:46+06:00"
-        },
-        {
-          "title": "বিয়ে ও সামাজিক অনুষ্ঠানের ভিডিও ধারণে নতুন নিয়ম আমিরাতে",
-          "url": "https://thedailycampus.com/world-news/289021",
-          "publishedAt": "2026-12-25T23:12:24+06:00"
         },
         {
           "title": "পলাতক হাসিনার ‘ফেরা’ নিয়ে প্রশ্ন, রহস্যময় উত্তর শুভেন্দুর",
@@ -32,16 +82,6 @@
           "publishedAt": "2026-12-25T22:49:20+06:00"
         },
         {
-          "title": "হাতবোমা বানাতে গিয়ে বিস্ফোরণ, ৩ দিন পর ছাত্রলীগ কর্মীর মৃত্যু",
-          "url": "https://thedailycampus.com/cities-villages/289017",
-          "publishedAt": "2026-12-25T22:40:37+06:00"
-        },
-        {
-          "title": "বাংলাদেশ পেঁয়াজ না কেনায় কপাল পুড়ছে ভারতের চাষীদের, উৎপাদন খরচ না ওঠায় আন্দোলনের হুমকি",
-          "url": "https://thedailycampus.com/world-news/289016",
-          "publishedAt": "2026-12-25T22:28:54+06:00"
-        },
-        {
           "title": "এক বছরে যাদের হারিয়েছে ইসলামী বিশ্ববিদ্যালয়",
           "url": "https://thedailycampus.com/public-university/289015",
           "publishedAt": "2026-12-25T22:28:10+06:00"
@@ -52,16 +92,6 @@
           "publishedAt": "2026-12-25T22:12:21+06:00"
         },
         {
-          "title": "নগদের বিশেষ বিজ্ঞপ্তি, বন্ধ থাকবে সেবা",
-          "url": "https://thedailycampus.com/economics-business/289012",
-          "publishedAt": "2026-12-25T21:51:19+06:00"
-        },
-        {
-          "title": "বিএনপির কার্যালয়ের দখল নিয়ে সংঘর্ষ, ছাত্রদলের সাবেক নেতা নিহত",
-          "url": "https://thedailycampus.com/national/289010",
-          "publishedAt": "2026-12-25T21:39:28+06:00"
-        },
-        {
           "title": "ফান্ড পেয়েছেন মাত্র ৫ হাজার, ব্যক্তিগত উদ্যোগে লাখ টাকা ব্যয়ে ২৫টির বেশি কাজ করেছেন আলভী",
           "url": "https://thedailycampus.com/universities/289008",
           "publishedAt": "2026-12-25T21:19:33+06:00"
@@ -70,53 +100,73 @@
           "title": "‘ব্যাচমেটদের বলিও দোয়া করতে, যেন দ্রুত রিকভার হতে পারি’— সুস্থতার আকুতি জানিয়ে না ফেরার দেশে ঢাবির রাফি",
           "url": "https://thedailycampus.com/universities/289007",
           "publishedAt": "2026-12-25T21:17:27+06:00"
-        },
-        {
-          "title": "বিদায়ী ২০২৬: দেশ হারিয়েছে যেসব বরেণ্য ব্যক্তিত্বকে",
-          "url": "https://thedailycampus.com/national/289005",
-          "publishedAt": "2026-12-25T21:08:38+06:00"
-        },
-        {
-          "title": "স্ট্রোকের পর না ফেরার দেশে ঢাবি শিক্ষার্থী গোলাম রসুল রাফি",
-          "url": "https://thedailycampus.com/universities/289004",
-          "publishedAt": "2026-12-25T21:07:36+06:00"
-        },
-        {
-          "title": "প্রাথমিক বিদ্যালয়ে স্বেচ্ছাসেবক হতে রোভার স্কাউটদের আহ্বান ববি হাজ্জাজের",
-          "url": "https://thedailycampus.com/primary-mass-education/288996",
-          "publishedAt": "2026-12-25T19:26:30+06:00"
-        },
-        {
-          "title": "‘বরাদ্দ ১ লাখ ৪০ হাজার, প্রশাসনের অসহযোগিতা-ছাত্রদলের ভাঙচুরের পরও কাজ করেছি সাড়ে ৫ কোটি টাকার’",
-          "url": "https://thedailycampus.com/interview/288995",
-          "publishedAt": "2026-12-25T19:17:53+06:00"
-        },
-        {
-          "title": "নম্বর বাড়িয়ে দেওয়ার প্রলোভনে দুই ছাত্রীর সঙ্গে লিভটুগেদার, সিন্ডিকেটে চাকরিচ্যুত না হওয়ায় বহাল সেই বাহলুল",
-          "url": "https://thedailycampus.com/universities/288992",
-          "publishedAt": "2026-12-25T19:14:48+06:00"
-        },
-        {
-          "title": "সরকারি হাসপাতালে ভাঙা-অচল-অকার্যকর শয্যার তথ্য চাইল স্বাস্থ্য মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/healthcare/288991",
-          "publishedAt": "2026-12-25T18:55:36+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "নড়াইল থেকে সব রুটে বাস চলাচল বন্ধ",
+          "url": "https://thedailycampus.com/cities-villages/289045",
+          "publishedAt": "2026-12-26T09:20:58+06:00"
+        },
+        {
+          "title": "বিসিএসে নতুন ক্যাডার সৃজনের প্রস্তাব, যুক্ত হতে পারেন তিন গ্রেডের কর্মকর্তারা",
+          "url": "https://thedailycampus.com/primary-mass-education/289044",
+          "publishedAt": "2026-12-26T09:12:36+06:00"
+        },
+        {
+          "title": "এবার ডাকাতের কবলে ইসলামী বক্তা আলী হাসান",
+          "url": "https://thedailycampus.com/politics/289043",
+          "publishedAt": "2026-12-26T09:07:43+06:00"
+        },
+        {
+          "title": "৫ হাজার শিক্ষক-কর্মচারী ৬২০ কোটি টাকার অবসর সুবিধা পাচ্ছেন আজ",
+          "url": "https://thedailycampus.com/education-ministry/289042",
+          "publishedAt": "2026-12-26T08:53:53+06:00"
+        },
+        {
+          "title": "বাংলাদেশ ব্যাংকে সহকারী পরিচালক পদে আবেদনের সময়সীমা বৃদ্ধি",
+          "url": "https://thedailycampus.com/bank-jobs/289041",
+          "publishedAt": "2026-12-26T08:48:00+06:00"
+        },
+        {
+          "title": "হাত-পা বরফের মতো ঠান্ডা থাকে? শরীরে কিসের অভাবে দেখা দেয় এ সমস্যা?",
+          "url": "https://thedailycampus.com/healthcare/289040",
+          "publishedAt": "2026-12-26T08:36:33+06:00"
+        },
+        {
+          "title": "বেনাপোল দিয়ে শেখ হাসিনার দেশে ফেরার চেষ্টার নতুন আরেকটি তারিখ ঘোষণা",
+          "url": "https://thedailycampus.com/politics/289039",
+          "publishedAt": "2026-12-26T08:33:42+06:00"
+        },
+        {
+          "title": "ট্রেনের অগ্রিম টিকিট কাটার সময় সাত দিন চূড়ান্ত করল রেলওয়ে",
+          "url": "https://thedailycampus.com/government/289038",
+          "publishedAt": "2026-12-26T08:29:46+06:00"
+        },
+        {
+          "title": "আজ ভরিতে কত দামে বিক্রি হচ্ছে সোনা",
+          "url": "https://thedailycampus.com/economics-business/289037",
+          "publishedAt": "2026-12-26T08:20:48+06:00"
+        },
+        {
+          "title": "ঢাবির ব্যবসায় শিক্ষা ইউনিটের ভর্তি পরীক্ষা আজ, আসনপ্রতি লড়বেন ২৯ ভর্তিচ্ছু",
+          "url": "https://thedailycampus.com/admission-updates/289036",
+          "publishedAt": "2026-12-26T07:41:25+06:00"
+        },
+        {
+          "title": "আজ টানা ১০ ঘণ্টা বিদ্যুৎ থাকবে না যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/289035",
+          "publishedAt": "2026-12-26T07:36:35+06:00"
+        },
+        {
+          "title": "শীতের দাপটের মধ্যেই তাপমাত্রা নিয়ে স্বস্তির আভাস আবহাওয়া অধিদপ্তরের",
+          "url": "https://thedailycampus.com/weather-environment/289034",
+          "publishedAt": "2026-12-26T07:34:23+06:00"
+        },
+        {
           "title": "‘থানা-ইউপি’ ভবনের দেয়ালে আওয়ামী লীগের পোস্টার, শেখ হাসিনাকে নিয়ে যাা লেখা",
           "url": "https://thedailycampus.com/politics/289032",
           "publishedAt": "2026-12-26T01:42:20+06:00"
-        },
-        {
-          "title": "১২ বছর বয়সেই আন্তর্জাতিক কোরআন প্রতিযোগিতায় প্রথম, তাওহীদের বিশ্বজয়",
-          "url": "https://thedailycampus.com/cities-villages/289029",
-          "publishedAt": "2026-12-26T01:03:46+06:00"
-        },
-        {
-          "title": "বিয়ে ও সামাজিক অনুষ্ঠানের ভিডিও ধারণে নতুন নিয়ম আমিরাতে",
-          "url": "https://thedailycampus.com/world-news/289021",
-          "publishedAt": "2026-12-25T23:12:24+06:00"
         },
         {
           "title": "পলাতক হাসিনার ‘ফেরা’ নিয়ে প্রশ্ন, রহস্যময় উত্তর শুভেন্দুর",
@@ -129,16 +179,6 @@
           "publishedAt": "2026-12-25T22:49:20+06:00"
         },
         {
-          "title": "হাতবোমা বানাতে গিয়ে বিস্ফোরণ, ৩ দিন পর ছাত্রলীগ কর্মীর মৃত্যু",
-          "url": "https://thedailycampus.com/cities-villages/289017",
-          "publishedAt": "2026-12-25T22:40:37+06:00"
-        },
-        {
-          "title": "বাংলাদেশ পেঁয়াজ না কেনায় কপাল পুড়ছে ভারতের চাষীদের, উৎপাদন খরচ না ওঠায় আন্দোলনের হুমকি",
-          "url": "https://thedailycampus.com/world-news/289016",
-          "publishedAt": "2026-12-25T22:28:54+06:00"
-        },
-        {
           "title": "এক বছরে যাদের হারিয়েছে ইসলামী বিশ্ববিদ্যালয়",
           "url": "https://thedailycampus.com/public-university/289015",
           "publishedAt": "2026-12-25T22:28:10+06:00"
@@ -149,16 +189,6 @@
           "publishedAt": "2026-12-25T22:12:21+06:00"
         },
         {
-          "title": "নগদের বিশেষ বিজ্ঞপ্তি, বন্ধ থাকবে সেবা",
-          "url": "https://thedailycampus.com/economics-business/289012",
-          "publishedAt": "2026-12-25T21:51:19+06:00"
-        },
-        {
-          "title": "বিএনপির কার্যালয়ের দখল নিয়ে সংঘর্ষ, ছাত্রদলের সাবেক নেতা নিহত",
-          "url": "https://thedailycampus.com/national/289010",
-          "publishedAt": "2026-12-25T21:39:28+06:00"
-        },
-        {
           "title": "ফান্ড পেয়েছেন মাত্র ৫ হাজার, ব্যক্তিগত উদ্যোগে লাখ টাকা ব্যয়ে ২৫টির বেশি কাজ করেছেন আলভী",
           "url": "https://thedailycampus.com/universities/289008",
           "publishedAt": "2026-12-25T21:19:33+06:00"
@@ -167,36 +197,6 @@
           "title": "‘ব্যাচমেটদের বলিও দোয়া করতে, যেন দ্রুত রিকভার হতে পারি’— সুস্থতার আকুতি জানিয়ে না ফেরার দেশে ঢাবির রাফি",
           "url": "https://thedailycampus.com/universities/289007",
           "publishedAt": "2026-12-25T21:17:27+06:00"
-        },
-        {
-          "title": "বিদায়ী ২০২৬: দেশ হারিয়েছে যেসব বরেণ্য ব্যক্তিত্বকে",
-          "url": "https://thedailycampus.com/national/289005",
-          "publishedAt": "2026-12-25T21:08:38+06:00"
-        },
-        {
-          "title": "স্ট্রোকের পর না ফেরার দেশে ঢাবি শিক্ষার্থী গোলাম রসুল রাফি",
-          "url": "https://thedailycampus.com/universities/289004",
-          "publishedAt": "2026-12-25T21:07:36+06:00"
-        },
-        {
-          "title": "প্রাথমিক বিদ্যালয়ে স্বেচ্ছাসেবক হতে রোভার স্কাউটদের আহ্বান ববি হাজ্জাজের",
-          "url": "https://thedailycampus.com/primary-mass-education/288996",
-          "publishedAt": "2026-12-25T19:26:30+06:00"
-        },
-        {
-          "title": "‘বরাদ্দ ১ লাখ ৪০ হাজার, প্রশাসনের অসহযোগিতা-ছাত্রদলের ভাঙচুরের পরও কাজ করেছি সাড়ে ৫ কোটি টাকার’",
-          "url": "https://thedailycampus.com/interview/288995",
-          "publishedAt": "2026-12-25T19:17:53+06:00"
-        },
-        {
-          "title": "নম্বর বাড়িয়ে দেওয়ার প্রলোভনে দুই ছাত্রীর সঙ্গে লিভটুগেদার, সিন্ডিকেটে চাকরিচ্যুত না হওয়ায় বহাল সেই বাহলুল",
-          "url": "https://thedailycampus.com/universities/288992",
-          "publishedAt": "2026-12-25T19:14:48+06:00"
-        },
-        {
-          "title": "সরকারি হাসপাতালে ভাঙা-অচল-অকার্যকর শয্যার তথ্য চাইল স্বাস্থ্য মন্ত্রণালয়",
-          "url": "https://thedailycampus.com/healthcare/288991",
-          "publishedAt": "2026-12-25T18:55:36+06:00"
         }
       ]
     },
@@ -206,14 +206,29 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "অবসর-কল্যাণের এক হাজার ৬২ কোটি টাকা বিতরণ শুরু আজ, উদ্বোধন করবেন প্রধানমন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/distribution-of-1062-crore-taka-for-retirement-welfare-begins-today-prime-minister-to-inaugurate-the-process-394736",
+          "publishedAt": "2026-12-26T09:18:07+06:00"
+        },
+        {
+          "title": "৬ দিন পর গোপালগঞ্জ হয়ে ১১ জেলায় যান চলাচল শুরু, যাত্রীদের উপচে পড়া ভিড়",
+          "url": "https://www.dainikshiksha.com/bn/news/transport-services-to-11-districts-resume-via-gopalganj-after-6-days-passenger-demand-is-high-394734",
+          "publishedAt": "2026-12-26T08:41:20+06:00"
+        },
+        {
+          "title": "উনুনের আঁচ ও ফুটপাতের পিঠা",
+          "url": "https://www.dainikshiksha.com/bn/news/stove-heat-and-sidewalk-pithas-394725",
+          "publishedAt": "2026-12-26T08:06:01+06:00"
+        },
+        {
+          "title": "প্রচ্ছন্ন অসহযোগিতা ও তৃণমূল প্রশাসনে জবাবদিহি সংকট",
+          "url": "https://www.dainikshiksha.com/bn/news/covert-non-cooperation-and-the-crisis-of-accountability-in-grassroots-administration-394726",
+          "publishedAt": "2026-12-26T08:00:00+06:00"
+        },
+        {
           "title": "প্রাথমিক শিক্ষক প্রশিক্ষণে প্রথম ধাপে ফেল করলে ফের সুযোগ",
           "url": "https://www.dainikshiksha.com/bn/news/another-chance-provided-if-one-fails-the-first-stage-of-primary-teacher-training-394733",
           "publishedAt": "2026-12-25T22:35:32+06:00"
-        },
-        {
-          "title": "নতুন বই কেমন হয়েছে, শিক্ষার্থীদের কাছে জানতে চাইলেন প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-asked-the-students-how-they-found-the-new-books-394732",
-          "publishedAt": "2026-12-25T22:29:37+06:00"
         },
         {
           "title": "প্রাথমিক শিক্ষকদের প্রশিক্ষণে প্রযুক্তি দক্ষতা যাচাই, নম্বর থাকছে যেসব কাজে",
@@ -221,19 +236,9 @@
           "publishedAt": "2026-12-25T21:17:59+06:00"
         },
         {
-          "title": "চিকিৎসাবঞ্চিতদের সেবা নিশ্চিতে কার্যকর স্বাস্থ্যব্যবস্থা গড়ে তোলার আহ্বান রাষ্ট্রপতির",
-          "url": "https://www.dainikshiksha.com/bn/news/president-calls-for-building-effective-health-system-to-ensure-medical-services-for-all-394729",
-          "publishedAt": "2026-12-25T21:00:31+06:00"
-        },
-        {
           "title": "স্বতন্ত্র প্রাথমিক শিক্ষা ক্যাডার গঠনের উদ্যোগ",
           "url": "https://www.dainikshiksha.com/bn/news/initiative-to-form-a-separate-primary-education-cadre-394727",
           "publishedAt": "2026-12-25T20:17:48+06:00"
-        },
-        {
-          "title": "আন্দোলন নয়: দায়িত্বশীলতাই হোক শিক্ষকদের অগ্রযাত্রার মূলমন্ত্র",
-          "url": "https://www.dainikshiksha.com/bn/news/not-agitation-let-responsibility-be-the-guiding-principle-for-teachers-progress-394713",
-          "publishedAt": "2026-12-25T19:40:43+06:00"
         },
         {
           "title": "শিক্ষাপ্রতিষ্ঠানে নতুন বছরের প্রথম তিন মাসে যত ছুটি",
@@ -244,11 +249,6 @@
           "title": "১৯তম শিক্ষক নিবন্ধনের সার্কুলার প্রকাশের দাবিতে নতুন কর্মসূচি রোববার",
           "url": "https://www.dainikshiksha.com/bn/news/new-program-of-action-on-sunday-demanding-the-release-of-the-19th-teacher-registration-circular-394717",
           "publishedAt": "2026-12-25T19:08:09+06:00"
-        },
-        {
-          "title": "১৪ কোটি টাকা বকেয়া, ভিকারুননিসার ২৩ ব্যাংক হিসাব জব্দ",
-          "url": "https://www.dainikshiksha.com/bn/news/140-million-taka-in-arrears-23-bank-accounts-of-viqarunnisa-frozen-394710",
-          "publishedAt": "2026-12-25T19:00:03+06:00"
         },
         {
           "title": "প্রধানমন্ত্রীর হাত থেকে শিক্ষক কল্যাণ ট্রাস্টের টাকা পাবেন যারা, জেলাভিত্তিক তালিকা",
@@ -268,14 +268,29 @@
       ],
       "candidates": [
         {
+          "title": "অবসর-কল্যাণের এক হাজার ৬২ কোটি টাকা বিতরণ শুরু আজ, উদ্বোধন করবেন প্রধানমন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/distribution-of-1062-crore-taka-for-retirement-welfare-begins-today-prime-minister-to-inaugurate-the-process-394736",
+          "publishedAt": "2026-12-26T09:18:07+06:00"
+        },
+        {
+          "title": "৬ দিন পর গোপালগঞ্জ হয়ে ১১ জেলায় যান চলাচল শুরু, যাত্রীদের উপচে পড়া ভিড়",
+          "url": "https://www.dainikshiksha.com/bn/news/transport-services-to-11-districts-resume-via-gopalganj-after-6-days-passenger-demand-is-high-394734",
+          "publishedAt": "2026-12-26T08:41:20+06:00"
+        },
+        {
+          "title": "উনুনের আঁচ ও ফুটপাতের পিঠা",
+          "url": "https://www.dainikshiksha.com/bn/news/stove-heat-and-sidewalk-pithas-394725",
+          "publishedAt": "2026-12-26T08:06:01+06:00"
+        },
+        {
+          "title": "প্রচ্ছন্ন অসহযোগিতা ও তৃণমূল প্রশাসনে জবাবদিহি সংকট",
+          "url": "https://www.dainikshiksha.com/bn/news/covert-non-cooperation-and-the-crisis-of-accountability-in-grassroots-administration-394726",
+          "publishedAt": "2026-12-26T08:00:00+06:00"
+        },
+        {
           "title": "প্রাথমিক শিক্ষক প্রশিক্ষণে প্রথম ধাপে ফেল করলে ফের সুযোগ",
           "url": "https://www.dainikshiksha.com/bn/news/another-chance-provided-if-one-fails-the-first-stage-of-primary-teacher-training-394733",
           "publishedAt": "2026-12-25T22:35:32+06:00"
-        },
-        {
-          "title": "নতুন বই কেমন হয়েছে, শিক্ষার্থীদের কাছে জানতে চাইলেন প্রধানমন্ত্রী",
-          "url": "https://www.dainikshiksha.com/bn/news/the-prime-minister-asked-the-students-how-they-found-the-new-books-394732",
-          "publishedAt": "2026-12-25T22:29:37+06:00"
         },
         {
           "title": "প্রাথমিক শিক্ষকদের প্রশিক্ষণে প্রযুক্তি দক্ষতা যাচাই, নম্বর থাকছে যেসব কাজে",
@@ -283,19 +298,9 @@
           "publishedAt": "2026-12-25T21:17:59+06:00"
         },
         {
-          "title": "চিকিৎসাবঞ্চিতদের সেবা নিশ্চিতে কার্যকর স্বাস্থ্যব্যবস্থা গড়ে তোলার আহ্বান রাষ্ট্রপতির",
-          "url": "https://www.dainikshiksha.com/bn/news/president-calls-for-building-effective-health-system-to-ensure-medical-services-for-all-394729",
-          "publishedAt": "2026-12-25T21:00:31+06:00"
-        },
-        {
           "title": "স্বতন্ত্র প্রাথমিক শিক্ষা ক্যাডার গঠনের উদ্যোগ",
           "url": "https://www.dainikshiksha.com/bn/news/initiative-to-form-a-separate-primary-education-cadre-394727",
           "publishedAt": "2026-12-25T20:17:48+06:00"
-        },
-        {
-          "title": "আন্দোলন নয়: দায়িত্বশীলতাই হোক শিক্ষকদের অগ্রযাত্রার মূলমন্ত্র",
-          "url": "https://www.dainikshiksha.com/bn/news/not-agitation-let-responsibility-be-the-guiding-principle-for-teachers-progress-394713",
-          "publishedAt": "2026-12-25T19:40:43+06:00"
         },
         {
           "title": "শিক্ষাপ্রতিষ্ঠানে নতুন বছরের প্রথম তিন মাসে যত ছুটি",
@@ -306,11 +311,6 @@
           "title": "১৯তম শিক্ষক নিবন্ধনের সার্কুলার প্রকাশের দাবিতে নতুন কর্মসূচি রোববার",
           "url": "https://www.dainikshiksha.com/bn/news/new-program-of-action-on-sunday-demanding-the-release-of-the-19th-teacher-registration-circular-394717",
           "publishedAt": "2026-12-25T19:08:09+06:00"
-        },
-        {
-          "title": "১৪ কোটি টাকা বকেয়া, ভিকারুননিসার ২৩ ব্যাংক হিসাব জব্দ",
-          "url": "https://www.dainikshiksha.com/bn/news/140-million-taka-in-arrears-23-bank-accounts-of-viqarunnisa-frozen-394710",
-          "publishedAt": "2026-12-25T19:00:03+06:00"
         },
         {
           "title": "প্রধানমন্ত্রীর হাত থেকে শিক্ষক কল্যাণ ট্রাস্টের টাকা পাবেন যারা, জেলাভিত্তিক তালিকা",
