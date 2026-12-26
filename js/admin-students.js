@@ -3494,6 +3494,8 @@ if (autoResultClass) {
   };
   byId("resultAutoTab").addEventListener("click", () => selectMode(false));
   byId("resultManualTab").addEventListener("click", () => selectMode(true));
+  selectMode(true);
+  document.querySelector('.dashboard-card[href="#results"]')?.addEventListener("click", () => selectMode(true));
   const clearPreview = () => {
     autoResultPreviewRecords = [];
     byId("autoResultPreview").hidden = true;

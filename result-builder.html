@@ -288,17 +288,17 @@
       .subject-structure .component-enable input{width:13px;height:13px;min-height:13px}
     }
   </style>
+  <style>
+    @media print {
+      .print-builder-single .result-print-watermark,
+      .print-builder-merit .merit-print-watermark { opacity: .035 !important; }
+    }
+  </style>
 </head>
 <body>
   <main class="builder-page">
     <header class="builder-top"><div class="builder-brand"><img src="images/logo/logo-transparent.png" alt=""><span>ফলাফল তৈরি · একাডেমিক ফরম</span></div><a href="downloads.html">← ডাউনলোডে ফিরুন</a></header>
     <h1 class="page-title">শ্রেণিভিত্তিক ফলাফল তৈরি</h1>
-    <section class="saved-exams" id="savedManualExams" hidden>
-      <div class="saved-exams-heading"><h2>সংরক্ষিত পরীক্ষা</h2></div>
-      <p class="saved-exams-note" id="savedExamMessage" role="status"></p>
-      <div id="savedExamList"></div>
-      <button type="button" class="secondary" id="newManualExam">+ নতুন পরীক্ষা</button>
-    </section>
     <section class="form-section">
       <h2 class="section-title">প্রতিষ্ঠান, পরীক্ষা ও শ্রেণির তথ্য</h2>
       <div class="field-grid">
@@ -332,15 +332,22 @@
       <div class="section-actions"><button type="button" class="secondary" id="addStudent">+ শিক্ষার্থী যোগ করুন</button><button type="button" id="createResults">ফলাফল তৈরি করুন</button></div>
     </section>
     <p id="builderStatus" class="builder-status" role="status" hidden></p>
+    <section class="saved-exams" id="savedManualExams" hidden>
+      <div class="saved-exams-heading"><h2>সংরক্ষিত পরীক্ষা</h2></div>
+      <p class="saved-exams-note" id="savedExamMessage" role="status"></p>
+      <div id="savedExamList"></div>
+      <button type="button" class="secondary" id="newManualExam">+ নতুন পরীক্ষা</button>
+    </section>
     <section class="result-output" id="builderResults">
-      <h2>একক ফলাফল</h2><div id="builderIndividuals"></div>
-      <h2>চূড়ান্ত মেধাতালিকা</h2><div id="builderMerit"></div>
+      <div id="builderIndividuals"></div>
+      <div id="builderMerit"></div>
       <div class="output-actions">
         <button type="button" id="downloadAllResults" disabled>একক ফলাফল PDF ডাউনলোড</button>
         <button type="button" id="downloadMeritList" disabled>মেধাতালিকা PDF ডাউনলোড</button>
       </div>
     </section>
   </main>
+  <style>@media screen{#builderIndividuals,#builderMerit{display:none!important}}</style>
   <div class="autosave-chip" id="autosaveStatus" role="status">এই ব্রাউজারে অটো-সেভ</div>
   <script type="module" src="js/result-renderer.js"></script>
   <script type="module" src="js/result-builder.js"></script>
