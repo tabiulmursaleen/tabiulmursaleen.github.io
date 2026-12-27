@@ -666,8 +666,14 @@ subjectCards.addEventListener("change", (event) => {
   if (event.target.dataset.action === "toggle-component") {
     const subject = state.subjects[Number(card.dataset.subjectIndex)];
     const component = subject?.components.find((item) => item.key === event.target.dataset.componentKey);
-    if (component) component.enabled = event.target.checked;
-    renderSubjectCards(); renderMatrix(); saveDraft(); invalidateResults();
+    if (!component) return;
+    component.enabled = event.target.checked;
+    const setting = event.target.closest(".component-setting");
+    setting.classList.toggle("disabled", !component.enabled);
+    setting.querySelectorAll("input[data-field]").forEach((input) => {
+      input.disabled = !component.enabled;
+    });
+    renderMatrix(); saveDraft(); invalidateResults();
   }
 });
 subjectCards.addEventListener("click", (event) => {
