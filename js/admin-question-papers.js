@@ -305,7 +305,7 @@ function loadPaper(paper) {
   const pageHeaders = new Set(paper.pageHeaders || [1]);
   document.querySelectorAll(".qp-page-header-rule").forEach((input) => { input.checked = pageHeaders.has(Number(input.value)); });
   document.querySelectorAll('input[name="questionPaperPageMode"]').forEach((input) => { input.checked = input.value === (paper.pageMode || "single"); });
-  $("questionPrintFont").value = Math.max(13, Math.min(22, paper.printFont || 16)); $("questionPrintFontValue").value = `${$("questionPrintFont").value}px`;
+  $("questionPrintFont").value = Math.max(14, Math.min(18, Math.round(paper.printFont || 16))); $("questionPrintFontValue").value = `${$("questionPrintFont").value}px`;
   form.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -330,7 +330,7 @@ async function printPaper(downloadWord = false) {
   try { validatePaper(paper); } catch (error) { setMessage(error.message, true); return; }
   const english = paper.english;
   const landscape = true;
-  const baseFont = Math.max(13, paper.printFont || 16);
+  const baseFont = Math.max(14, Math.min(18, Math.round(paper.printFont || 16)));
   const examName = english ? ({ "অর্ধবার্ষিক পরীক্ষা":"Half-Yearly Examination", "নির্বাচনী পরীক্ষা":"Selection Examination", "বার্ষিক পরীক্ষা":"Annual Examination", "প্রাক-নির্বাচনী পরীক্ষা":"Pre-Selection Examination" }[paper.exam] || paper.exam) : paper.exam;
   const className = classOrdinal(paper.className, english);
   const heading = `${className} — ${examName} · ${english ? paper.year : bnDigits(paper.year)}`;

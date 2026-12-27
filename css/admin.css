@@ -1270,6 +1270,12 @@ button:disabled {
 .question-print-settings-grid { display: grid; grid-template-columns: minmax(220px, 360px); gap: 10px 14px; margin-top: 10px; }
 .question-print-settings-grid label { display: grid; gap: 4px; color: #31445c; font-size: .88rem; }
 .question-print-settings-grid input[type="range"] { width: 100%; min-width: 0; }
+.qp-print-settings-layout { display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 10px; }
+.qp-print-settings-layout .question-print-settings-grid { grid-template-columns: minmax(0, 1fr); gap: 5px; margin: 0; padding: 8px; border: 1px solid #d7e0eb; border-radius: 7px; background: #fff; }
+.qp-print-settings-layout .question-print-settings-grid input { margin: 2px 0; accent-color: #285780; }
+.qp-print-settings-layout .question-print-settings-grid output { color: #183d63; font-size: .85rem; text-align: center; }
+.qp-print-settings-layout .qp-page-copy-settings { margin-top: 0; min-width: 0; }
+@media (max-width: 600px) { .qp-print-settings-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 .question-print-settings-grid select { min-height: 36px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font: inherit; }
 .qp-page-copy-settings { margin-top: 10px; padding: 9px 10px 10px; border: 1px solid #d7e0eb; border-radius: 7px; }
 .qp-page-copy-settings legend { padding: 0 5px; color: #183d63; font-size: .88rem; font-weight: 700; }

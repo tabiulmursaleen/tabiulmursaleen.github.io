@@ -1,6 +1,46 @@
 const byId = id => document.getElementById(id);
 const letters = "কখগঘঙচছজঝঞটঠডঢণতথদধন";
-const bn = n => String(n).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+let englishPaper = false;
+const bn = n => englishPaper ? String(n).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d))) : String(n).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+const sectionLetter = i => englishPaper ? String.fromCharCode(65+i) : letters[i] || bn(i+1);
+const subLetter = i => englishPaper ? String.fromCharCode(97+i) + ")" : (letters[i] || bn(i+1)) + "।";
+const questionNumberLabel = n => bn(n) + (englishPaper ? "." : "।");
+const defaultNoteBn = "ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক।";
+const defaultNoteEn = "Figures in the right margin indicate full marks.";
+function updatePassageAvailability() {
+  sections.querySelectorAll(".question-row").forEach(row=>{
+    row._refreshLanguageMode?.(englishPaper);
+    if(!englishPaper && row.dataset.passage==="true"){
+      const count=row.querySelectorAll(".creative-fields .subquestion").length;
+      setPassageMode(row,false);
+      row._pendingPassageCount=count;
+    } else if(englishPaper && row._pendingPassageCount){
+      const count=row._pendingPassageCount;
+      setPassageMode(row,true,count);
+    }
+  });
+}
+function syncPaperLanguage() {
+  const name=byId("institution").value;
+  const next=/[A-Za-z]/.test(name) && !/[\u0980-\u09FF]/.test(name);
+  if(next===englishPaper){updatePassageAvailability();return;}
+  englishPaper=next;
+  const note=byId("note");
+  if([defaultNoteBn,defaultNoteEn].includes(note.value.trim())) note.value=next?defaultNoteEn:defaultNoteBn;
+  [...sections.children].forEach((section,i)=>{
+    const field=section.querySelector(".section-letter");
+    if(field.value===letters[i] || field.value===String.fromCharCode(65+i))field.value=sectionLetter(i);
+    section.querySelectorAll(".subquestion > span").forEach((span,j)=>{
+      const sub=span.parentElement;
+      const list=[...sub.parentElement.querySelectorAll(":scope > .subquestion")];
+      span.textContent=subLetter(list.indexOf(sub));
+    });
+    section.querySelectorAll('.question-row[data-passage="true"]').forEach(row=>refreshPassageFields(row,true));
+    if(section.querySelector(".factor-one").value || section.querySelector(".factor-two").value) updateSectionMarks(section);
+  });
+  renumberQuestions();
+  updatePassageAvailability();
+}
 const sections = byId("sections");
 let pageMap = [];
 let pageCopies = {};
@@ -8,7 +48,7 @@ byId("institution").value = "তাবিউল মুরসালীন নগ�
 
 function renumberQuestions() {
   sections.querySelectorAll(".question-row").forEach((row, i) => {
-    row.querySelector(".question-number").textContent = bn(i + 1) + "।";
+    row.querySelector(".question-number").textContent = questionNumberLabel(i + 1);
   });
 }
 function grow(field) {
@@ -29,34 +69,75 @@ function addQuestion(section, focus = false) {
   const addSub = document.createElement("button");
   addSub.type = "button";
   addSub.className = "secondary add-subquestion";
-  addSub.textContent = "+ উপপ্রশ্ন";
+  addSub.textContent = "উপপ্রশ্ন";
+  addSub.setAttribute("aria-label", "উপপ্রশ্ন যোগ করুন");
   const inputWrap = document.createElement("div");
   inputWrap.className = "question-input-wrap";
   field.before(inputWrap);
   inputWrap.append(field, addSub);
+  const makeQuestionFrame=(textarea,creative)=>{
+    const frame=document.createElement("div");
+    frame.className="question-text-frame"+(creative?" stimulus-frame":"");
+    textarea.before(frame);
+    frame.append(textarea);
+    const add=document.createElement("button");
+    add.type="button";
+    add.className="add-inline-question";
+    add.textContent="+";
+    add.title="নতুন প্রশ্ন যোগ করুন";
+    add.setAttribute("aria-label","নতুন প্রশ্ন যোগ করুন");
+    add.addEventListener("click",()=>{
+      const next=addQuestion(section);
+      row.after(next);
+      const mode=row.querySelector(".creative-check").checked;
+      setCreativeMode(next,mode);
+      if(row.dataset.passage==="true")setPassageMode(next,true,1);
+      if(!mode)next.querySelector(".mark").value=row.querySelector(".mark").value;
+      renumberQuestions();
+      next.querySelector(mode?".stimulus":".question-text").focus();
+    });
+    frame.append(add);
+  };
+  makeQuestionFrame(field,false);
+  makeQuestionFrame(row.querySelector(".stimulus"),true);
   addSub.addEventListener("click", () => addRegularSubquestion(row, true));
   row.querySelector(".mark").value = questions.lastElementChild?.querySelector(".mark")?.value || "";
   questions.append(row);
   const subquestions = row.querySelector(".subquestions");
   const subHints = { "ক": "জ্ঞানমূলক", "খ": "অনুধাবনমূলক", "গ": "প্রয়োগমূলক", "ঘ": "উচ্চতর দক্ষতা" };
-  for (const letter of "কখগঘ") {
+  for (const [index,letter] of [..."কখগঘ"].entries()) {
     const sub = document.createElement("div");
     sub.className = "subquestion";
     sub.innerHTML = '<span></span><textarea rows="1" aria-label="উপপ্রশ্ন" placeholder="উপপ্রশ্ন লিখুন"></textarea><input class="sub-mark" aria-label="উপপ্রশ্নের মার্ক" placeholder="মান" inputmode="decimal">';
-    sub.firstElementChild.textContent = letter + "।";
+    sub.firstElementChild.textContent = subLetter(index);
     sub.querySelector("textarea").placeholder = subHints[letter];
     sub.querySelector("textarea").setAttribute("aria-label", letter + " — " + subHints[letter]);
+    attachSubquestionAdd(sub,row,true);
     subquestions.append(sub);
   }
   row.querySelectorAll("textarea").forEach(input => input.addEventListener("input", () => grow(input)));
   setCreativeMode(row, section.querySelector(".section-creative").checked);
+  QuestionPaperRich.attach(row, scheduleDraft);
   row.querySelector(".question-main .remove").addEventListener("click", () => { row.remove(); renumberQuestions(section); });
   renumberQuestions(section);
   if (focus) field.focus();
   return row;
 }
 function setCreativeMode(row, creative, copyMarks = true) {
+  row._pendingPassageCount=null;
+  if(creative){
+    const list=row.querySelector(".subquestions");
+    while(list.querySelectorAll(":scope > .subquestion").length<4){
+      const sub=createExtraCreativeSub(row);
+      sub.querySelector(".remove")?.remove();
+      list.append(sub);
+    }
+  }
+  row._placeRichToggle?.(creative);
   row.querySelector(".creative-check").checked = creative;
+  row.dataset.passage="false";
+  refreshPassageFields(row,false);
+  row._refreshQuestionMode?.();
   row.querySelector(".creative-fields").hidden = !creative;
   row.querySelector(".question-text").hidden = creative;
   row.querySelector(".question-input-wrap").hidden = creative;
@@ -70,13 +151,109 @@ function setCreativeMode(row, creative, copyMarks = true) {
   const previous = rows.slice(0, rows.indexOf(row)).reverse().find(item => item.querySelector(".creative-check").checked);
   if (previous) {
     const marks = [...previous.querySelectorAll(".sub-mark")];
-    row.querySelectorAll(".sub-mark").forEach((input, i) => { if (!input.value) input.value = marks[i].value; });
+    row.querySelectorAll(".sub-mark").forEach((input, i) => { if (!input.value) input.value = marks[i]?.value || ""; });
   }
+}
+function refreshPassageFields(row,passage) {
+  const stimulus=row.querySelector(".stimulus");
+  stimulus.placeholder=passage?"Write the passage here":"উদ্দীপক লিখুন";
+  const hints=englishPaper?["Knowledge","Comprehension","Application","Higher Order Skills"]:["জ্ঞানমূলক","অনুধাবনমূলক","প্রয়োগমূলক","উচ্চতর দক্ষতা"];
+  const subs=[...row.querySelectorAll(".creative-fields .subquestion")];
+  subs.forEach((sub,i)=>{
+    sub.firstElementChild.textContent=passage?String.fromCharCode(97+i)+")":subLetter(i);
+    sub.querySelector("textarea").placeholder=passage?"Write question "+(i+1):hints[i] || "উপপ্রশ্ন লিখুন";
+    if(passage){
+      if(!sub.querySelector(".remove"))attachCreativeSubRemove(sub,row,true);
+      sub.querySelector(".remove").hidden=subs.length<=1;
+      row._ensurePassageOptions?.(sub);
+    } else {
+      sub.querySelector(".passage-question-options")?.remove();
+      sub.querySelector(".passage-remove")?.remove();
+      const remove=sub.querySelector(".remove");if(remove)remove.hidden=false;
+    }
+  });
+}
+function setPassageMode(row,enabled,savedCount=null) {
+  const wasCreative=row.querySelector(".creative-check").checked;
+  setCreativeMode(row,enabled,false);
+  row.dataset.passage=String(enabled);
+  if(enabled){
+    const list=row.querySelector(".subquestions");
+    const subs=[...list.querySelectorAll(":scope > .subquestion")];
+    while(subs.length>1){
+      const i=subs.length-1,sub=subs[i];
+      if(savedCount!==null ? i<Math.max(1,savedCount) :
+        sub.querySelector("textarea").value.trim() || row._rich?.["sub"+i]?.length ||
+        (wasCreative && sub.querySelector(".sub-mark").value.trim())) break;
+      sub.remove();subs.pop();
+    }
+  }
+  refreshPassageFields(row,enabled);
+  row._refreshQuestionMode?.();
 }
 function renumberRegularSubquestions(row) {
   row.querySelectorAll(".extra-subquestion").forEach((sub, index) => {
-    sub.querySelector("span").textContent = (letters[index] || bn(index + 1)) + "।";
+    sub.querySelector("span").textContent = subLetter(index);
   });
+}
+function attachSubquestionAdd(sub,row,creative) {
+  const field=sub.querySelector("textarea");
+  const frame=document.createElement("div");
+  frame.className="question-text-frame";
+  field.before(frame);frame.append(field);
+  const add=document.createElement("button");
+  add.type="button";add.className="add-inline-question";add.textContent="+";
+  add.title="নতুন উপপ্রশ্ন যোগ করুন";add.setAttribute("aria-label",add.title);
+  frame.append(add);
+  add.addEventListener("click",()=>{
+    const parent=sub.parentElement;
+    const list=[...parent.children].filter(node=>node.classList.contains("subquestion"));
+    const position=list.indexOf(sub)+1, prefix=creative?"sub":"extra";
+    for(let i=list.length-1;i>=position;i--){
+      const from=prefix+i,to=prefix+(i+1);
+      if(row._rich?.[from]) {row._rich[to]=row._rich[from];delete row._rich[from];}
+      else if(row._rich)delete row._rich[to];
+    }
+    const next=creative?createExtraCreativeSub(row):addRegularSubquestion(row);
+    sub.after(next);
+    next.querySelector(".sub-mark").value=sub.querySelector(".sub-mark").value;
+    if(creative) [...parent.querySelectorAll(":scope > .subquestion")].forEach((item,i)=>{item.firstElementChild.textContent=subLetter(i);});
+    else renumberRegularSubquestions(row);
+    if(row.dataset.passage==="true")refreshPassageFields(row,true);
+    next.querySelector("textarea").focus();
+  });
+}
+function createExtraCreativeSub(row) {
+  const sub=document.createElement("div");
+  sub.className="subquestion";
+  sub.innerHTML='<span></span><textarea rows="1" aria-label="উপপ্রশ্ন" placeholder="উপপ্রশ্ন লিখুন"></textarea><input class="sub-mark" aria-label="উপপ্রশ্নের মান" placeholder="মান" inputmode="decimal">';
+  const field=sub.querySelector("textarea");
+  field.addEventListener("input",()=>grow(field));
+  attachSubquestionAdd(sub,row,true);
+  attachCreativeSubRemove(sub,row);
+  return sub;
+}
+function attachCreativeSubRemove(sub,row,temporary=false) {
+  const remove=document.createElement("button");
+  remove.type="button";remove.className="remove";remove.textContent="×";
+  if(temporary)remove.classList.add("passage-remove");
+  remove.setAttribute("aria-label","উপপ্রশ্ন বাদ দিন");
+  remove.addEventListener("click",()=>{
+    const parent=sub.parentElement;
+    const list=[...parent.querySelectorAll(":scope > .subquestion")];
+    const index=list.indexOf(sub);
+    if(row._rich){
+      for(let i=index;i<list.length-1;i++){
+        if(row._rich["sub"+(i+1)])row._rich["sub"+i]=row._rich["sub"+(i+1)];
+        else delete row._rich["sub"+i];
+      }
+      delete row._rich["sub"+(list.length-1)];
+    }
+    sub.remove();
+    parent.querySelectorAll(":scope > .subquestion").forEach((item,i)=>item.firstElementChild.textContent=subLetter(i));
+    if(row.dataset.passage==="true")refreshPassageFields(row,true);
+  });
+  sub.append(remove);
 }
 function addRegularSubquestion(row, focus = false) {
   const list = row.querySelector(".extra-sub-list");
@@ -87,6 +264,7 @@ function addRegularSubquestion(row, focus = false) {
   const field = sub.querySelector("textarea");
   field.addEventListener("input", () => grow(field));
   sub.querySelector("button").addEventListener("click", () => { sub.remove(); renumberRegularSubquestions(row); });
+  attachSubquestionAdd(sub,row,false);
   list.append(sub);
   renumberRegularSubquestions(row);
   if (focus) field.focus();
@@ -94,7 +272,7 @@ function addRegularSubquestion(row, focus = false) {
 }
 function renumberSections() {
   [...sections.children].forEach((section, i) => {
-    section.querySelector(".section-letter").value = letters[i] || bn(i + 1);
+    section.querySelector(".section-letter").value = sectionLetter(i);
   });
   renumberQuestions();
 }
@@ -103,15 +281,50 @@ function addSection(focus = false) {
   section.className = "paper-section";
   section.innerHTML = '<div class="section-fields"><label class="creative-toggle"><input type="checkbox" class="section-creative"> সৃজনশীল</label><label class="letter-field"><input class="section-letter" aria-label="বিভাগ নং" placeholder="বিভাগ নং"></label><label class="name-field"><input class="section-name" aria-label="বিভাগের নাম" placeholder="বিভাগের নাম"></label><span class="marks-field"><input class="factor-one" aria-label="প্রতি প্রশ্নের মান" placeholder="১" inputmode="decimal"><span>×</span><input class="factor-two" aria-label="প্রশ্নের সংখ্যা" placeholder="২০" inputmode="decimal"><span>=</span><output class="factor-total">—</output><input type="hidden" class="section-marks"></span><button class="remove" type="button" aria-label="বিভাগ বাদ দিন">×</button></div><div class="questions"></div><button class="secondary add-question" type="button">+ নতুন প্রশ্ন</button>';
   sections.append(section);
+  const nameField=section.querySelector(".name-field");
+  const nameTools=document.createElement("div");
+  nameTools.className="section-name-tools";
+  nameField.before(nameTools);
+  const instructionButton=document.createElement("button");
+  instructionButton.type="button";
+  instructionButton.className="section-instruction-toggle";
+  instructionButton.textContent="নির্দেশনা";
+  instructionButton.setAttribute("aria-expanded","false");
+  nameTools.append(nameField,instructionButton);
+  const instructionBox=document.createElement("div");
+  instructionBox.className="section-instruction-box";
+  const instruction=document.createElement("textarea");
+  instruction.className="section-instruction";
+  instruction.rows=2;
+  instruction.placeholder="বিভাগের নির্দেশনা লিখুন";
+  instruction.setAttribute("aria-label","বিভাগের নির্দেশনা");
+  instruction.hidden=true;
+  const instructionPreview=document.createElement("p");
+  instructionPreview.className="section-instruction-preview";
+  instructionPreview.hidden=true;
+  instructionBox.append(instruction,instructionPreview);
+  section.querySelector(".section-fields").after(instructionBox);
+  const updateInstruction=()=>{
+    instructionPreview.textContent=instruction.value.trim();
+    instructionPreview.hidden=!instruction.hidden || !instruction.value.trim();
+    instructionButton.setAttribute("aria-expanded",String(!instruction.hidden));
+  };
+  instructionButton.addEventListener("click",()=>{
+    instruction.hidden=!instruction.hidden;
+    updateInstruction();
+    if(!instruction.hidden)instruction.focus();
+  });
+  instruction.addEventListener("input",updateInstruction);
+  section._refreshInstruction=updateInstruction;
   for (const input of section.querySelectorAll(".factor-one,.factor-two")) {
     input.addEventListener("input", () => updateSectionMarks(section));
   }
-  section.querySelector(".section-letter").value = letters[sections.children.length - 1] || bn(sections.children.length);
+  section.querySelector(".section-letter").value = sectionLetter(sections.children.length - 1);
   section.querySelector(".add-question").addEventListener("click", () => addQuestion(section, true));
   section.querySelector(".section-creative").addEventListener("change", event => {
     section.querySelectorAll(".question-row").forEach(row => setCreativeMode(row, event.target.checked));
   });
-  section.querySelector(".section-fields button").addEventListener("click", () => { section.remove(); renumberSections(); });
+  section.querySelector(".section-fields .remove").addEventListener("click", () => { section.remove(); renumberSections(); });
   addQuestion(section);
   if (focus) section.querySelector(".section-name").focus();
   return section;
@@ -145,63 +358,88 @@ function element(tag, className, text) {
   if (text) node.textContent = text;
   return node;
 }
+function paperValue(text) {
+  if(!englishPaper)return text;
+  const terms={
+    "ষষ্ঠ":"Six","সপ্তম":"Seven","অষ্টম":"Eight","নবম":"Nine","দশম":"Ten","একাদশ":"Eleven","দ্বাদশ":"Twelve",
+    "বার্ষিক":"Annual","নির্বাচনী":"Selection","প্রাক নির্বাচনী":"Pre-selection",
+    "সংক্ষিপ্ত প্রশ্ন":"Short Questions","সৃজনশীল প্রশ্ন":"Creative Questions",
+    "বাংলা":"Bangla","ইংরেজি":"English","গণিত":"Mathematics","সাধারণ বিজ্ঞান":"General Science",
+    "পদার্থবিজ্ঞান":"Physics","রসায়ন":"Chemistry","রসায়ন":"Chemistry","আইসিটি":"ICT"
+  };
+  let value=terms[text] || text;
+  value=value.replace(/(ঘণ্টা|ঘন্টা)/g,"hours").replace(/মিনিট/g,"minutes");
+  return bn(value);
+}
 function buildPrintSheet() {
   const sheet = byId("printSheet");
+  sheet.style.setProperty("--paper-print-font", byId("paperPrintFont").value + "px");
   sheet.replaceChildren();
-  const value = id => byId(id).value.trim();
+  const value = id => paperValue(byId(id).value.trim());
+  const questionText=(row,key,text)=>{
+    const node=element("span","qtext",text);
+    if(row._richAlign?.[key])node.style.textAlign=row._richAlign[key];
+    return node;
+  };
   const header = element("header", "print-heading");
   header.append(element("h2", "", value("institution")));
   header.append(element("p", "", [value("exam"), value("year")].filter(Boolean).join(" · ")));
+  if (value("paperClass")) header.append(element("p", "", (englishPaper?"Class: ":"শ্রেণি: ") + value("paperClass")));
   header.append(element("p", "", [value("subject"), value("code") ? "(" + value("code") + ")" : ""].filter(Boolean).join(" ")));
   const timing = element("p", "print-timing");
-  timing.append(element("span", "", value("duration") ? "সময়: " + value("duration") : ""), element("span", "", value("total") ? "পূর্ণমান: " + value("total") : ""));
+  timing.append(element("span", "", value("duration") ? (englishPaper?"Time: ":"সময়: ") + value("duration") : ""), element("span", "", value("total") ? (englishPaper?"Full Marks: ":"পূর্ণমান: ") + value("total") : ""));
   header.append(timing);
   const columns = element("div", "print-columns");
   columns.append(header);
-  if (value("note")) columns.append(element("p", "print-note", "দ্রষ্টব্য: " + value("note")));
+  if (value("note")) columns.append(element("p", "print-note", (englishPaper?"Note: ":"দ্রষ্টব্য: ") + value("note")));
   let questionNumber = 0;
   const sourceRows = new Map([...sections.querySelectorAll(".question-row")].map((row, index) => [row, index]));
   for (const section of sections.children) {
     const rows = [...section.querySelectorAll(".question-row")].filter(row => {
-      if (!row.querySelector(".creative-check").checked) return row.querySelector(".question-text").value.trim();
-      return [...row.querySelectorAll(".creative-fields textarea")].some(field => field.value.trim());
+      const hasRich = Object.values(row._rich || {}).some(blocks => blocks.length);
+      if (!row.querySelector(".creative-check").checked) return row.querySelector(".question-text").value.trim() || hasRich;
+      return [...row.querySelectorAll(".creative-fields textarea")].some(field => field.value.trim()) || hasRich;
     });
     if (!rows.length) continue;
     const heading = element("div", "print-section-title");
     const letter = section.querySelector(".section-letter").value.trim();
-    const name = section.querySelector(".section-name").value.trim();
-    heading.append(element("span", "", [letter ? letter + " বিভাগ" : "", name].filter(Boolean).join(" — ")));
+    const name = paperValue(section.querySelector(".section-name").value.trim());
+    heading.append(element("span", "", [letter ? (englishPaper?"Section " + letter:letter + " বিভাগ") : "", name].filter(Boolean).join(" — ")));
     const sectionMarks = section.querySelector(".section-marks").value.trim();
     if (sectionMarks) heading.append(element("span", "", "(" + sectionMarks.replace(/^\((.*)\)$/, "$1") + ")"));
     columns.append(heading);
+    const instruction=section.querySelector(".section-instruction").value.trim();
+    if(instruction) columns.append(element("p","print-section-instruction",paperValue(instruction)));
     rows.forEach(row => {
       const start = columns.children.length;
       const markSource = () => { columns.children[start].dataset.sourceIndex = String(sourceRows.get(row)); };
       const q = element("div", "print-question");
       const creative = row.querySelector(".creative-check").checked;
-      const number = bn(++questionNumber) + "।";
-      q.append(element("span", "", number), element("span", "qtext", row.querySelector(creative ? ".stimulus" : ".question-text").value.trim()));
+      const number = questionNumberLabel(++questionNumber);
+      q.append(element("span", "", number), questionText(row,creative?"stimulus":"text",row.querySelector(creative ? ".stimulus" : ".question-text").value.trim()));
       if (creative) {
-        const hasStimulus = !!row.querySelector(".stimulus").value.trim();
+        const hasStimulus = !!row.querySelector(".stimulus").value.trim() || !!row._rich?.stimulus?.length;
         if (hasStimulus) {
           const instruction = element("div", "print-question print-creative-instruction");
-          instruction.append(element("span", "", number), element("span", "qtext", "উদ্দীপকটি পড় ও নিচের প্রশ্নগুলোর উত্তর দাও।"));
+          instruction.append(element("span", "", number), element("span", "qtext", row.dataset.passage==="true" || englishPaper?"Read the passage and answer the following questions.":"উদ্দীপকটি পড় ও নিচের প্রশ্নগুলোর উত্তর দাও।"));
           q.classList.add("print-stimulus");
           q.firstElementChild.textContent = "";
           q.firstElementChild.className = "q-indent";
           columns.append(instruction, q);
+          QuestionPaperRich.appendPrint(columns, row, "stimulus", englishPaper);
         }
         let firstSub = true;
-        for (const sub of row.querySelectorAll(".subquestion")) {
+        for (const [subIndex, sub] of [...row.querySelectorAll(".subquestion")].entries()) {
           const text = sub.querySelector("textarea").value.trim();
-          if (!text) continue;
+          if (!text && !row._rich?.["sub" + subIndex]?.length) continue;
           const item = element("div", "print-question");
           if (hasStimulus) item.dataset.creativeNumber = number;
-          item.append(element("span", "", (!hasStimulus && firstSub ? number + " " : "") + sub.firstElementChild.textContent), element("span", "qtext", text));
+          item.append(element("span", "", (!hasStimulus && firstSub ? number + " " : "") + sub.firstElementChild.textContent), questionText(row,"sub"+subIndex,text));
           firstSub = false;
           const mark = sub.querySelector(".sub-mark").value.trim();
           if (mark) item.append(element("span", "qmark", mark));
           columns.append(item);
+          QuestionPaperRich.appendPrint(columns, row, "sub" + subIndex, englishPaper);
         }
         markSource();
         return;
@@ -210,20 +448,26 @@ function buildPrintSheet() {
       if (mark) q.append(element("span", "qmark", mark));
       if (row.querySelector(".extra-subquestion")) q.dataset.numberForSubs = number;
       columns.append(q);
-      for (const sub of row.querySelectorAll(".extra-subquestion")) {
+      QuestionPaperRich.appendPrint(columns, row, "text", englishPaper);
+      for (const [subIndex, sub] of [...row.querySelectorAll(".extra-subquestion")].entries()) {
         const text = sub.querySelector("textarea").value.trim();
-        if (!text) continue;
+        if (!text && !row._rich?.["extra" + subIndex]?.length) continue;
         const item = element("div", "print-question");
         item.dataset.creativeNumber = number;
-        item.append(element("span", "", sub.firstElementChild.textContent), element("span", "qtext", text));
+        item.append(element("span", "", sub.firstElementChild.textContent), questionText(row,"extra"+subIndex,text));
         const subMark = sub.querySelector(".sub-mark").value.trim();
         if (subMark) item.append(element("span", "qmark", subMark));
         columns.append(item);
+        QuestionPaperRich.appendPrint(columns, row, "extra" + subIndex, englishPaper);
       }
       markSource();
     });
   }
   sheet.append(columns);
+  if(englishPaper) {
+    const walker=document.createTreeWalker(sheet,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()) walker.currentNode.nodeValue=bn(walker.currentNode.nodeValue);
+  }
 }
 function paginatePrintSheet(doc) {
   const sheet = doc.getElementById("printSheet");
@@ -257,7 +501,7 @@ function paginatePrintSheet(doc) {
   column = getColumn(0);
   for (let i = 0; i < blocks.length; i++) {
     const group = [blocks[i]];
-    while ((blocks[i].classList.contains("print-section-title") || blocks[i].classList.contains("print-creative-instruction")) && blocks[i + 1]) {
+    while ((blocks[i].classList.contains("print-section-title") || blocks[i].classList.contains("print-section-instruction") || blocks[i].classList.contains("print-creative-instruction")) && blocks[i + 1]) {
       group.push(blocks[++i]);
       if (blocks[i].classList.contains("print-question") && !blocks[i].classList.contains("print-creative-instruction")) break;
     }
@@ -334,7 +578,7 @@ function renderPageMapping() {
   pageMap.forEach((destination, index) => {
     const row = document.createElement("tr");
     const source = document.createElement("td");
-    source.textContent = "আসল পেজ " + bn(index + 1);
+    source.textContent = (englishPaper ? "Original Page " : "আসল পেজ ") + bn(index + 1);
     if (index < 2 && !pageCopies[index]) {
       const copy = document.createElement("button");
       copy.type = "button";
@@ -374,7 +618,7 @@ function renderPageMapping() {
     if (pageCopies[index]) {
       const copyRow = document.createElement("tr");
       const copySource = document.createElement("td");
-      copySource.textContent = "আসল পেজ " + bn(index + 1);
+      copySource.textContent = (englishPaper ? "Original Page " : "আসল পেজ ") + bn(index + 1);
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "page-copy-button";
@@ -419,23 +663,6 @@ function refreshPageMapping() {
   }
   renderPageMapping();
   sections.querySelectorAll(".source-page-marker").forEach(marker => marker.remove());
-  const rows = [...sections.querySelectorAll(".question-row")];
-  const seenQuestions = new Set();
-  columns.forEach((column, index) => {
-    let marked = false;
-    for (const node of column.querySelectorAll("[data-source-index]")) {
-      const sourceIndex = Number(node.dataset.sourceIndex);
-      if (seenQuestions.has(sourceIndex)) continue;
-      seenQuestions.add(sourceIndex);
-      if (!marked && rows[sourceIndex]) {
-        const marker = document.createElement("div");
-        marker.className = "source-page-marker";
-        marker.textContent = "আসল পেজ " + bn(index + 1);
-        rows[sourceIndex].before(marker);
-        marked = true;
-      }
-    }
-  });
 }
 function applyPageMapping(columns) {
   if (!columns?.length) return;
@@ -485,10 +712,10 @@ byId("printPaper").addEventListener("click", () => {
   if (!printWindow) { window.print(); return; }
   const doc = printWindow.document;
   doc.documentElement.lang = "bn";
-  doc.title = "প্রশ্নপত্র";
+  doc.title = englishPaper?"Question Paper":"প্রশ্নপত্র";
   const style = doc.createElement("link");
   style.rel = "stylesheet";
-  style.href = new URL("css/question-paper-builder.css", document.baseURI).href;
+  style.href = document.querySelector('link[href*="question-paper-builder.css"]').href;
   style.onload = async () => {
     await doc.fonts.load('12pt "Kalpurush"').catch(() => {});
     await doc.fonts.ready;
@@ -508,17 +735,29 @@ window.addEventListener("beforeprint", () => {
 });
 
 const draftKey = "question-paper-builder-draft-v1";
-const metaFields = ["institution", "exam", "year", "subject", "code", "duration", "total", "note"];
+const metaFields = ["institution", "exam", "year", "paperClass", "subject", "code", "duration", "total", "note"];
+function setPrintFont(value) {
+  const size = Math.max(10, Math.min(16, Math.round(Number(value) || 16)));
+  byId("paperPrintFont").value = size;
+  byId("paperPrintFontValue").value = bn(size) + " px";
+  byId("printSheet").style.setProperty("--paper-print-font", size + "px");
+}
+byId("paperPrintFont").addEventListener("input", event => {
+  setPrintFont(event.target.value);
+  scheduleDraft();
+});
 let draftTimer;
 let savedPaperId = "";
 function collectDraft() {
     return {
       meta: Object.fromEntries(metaFields.map(id => [id, byId(id).value])),
+      printFont: Number(byId("paperPrintFont").value),
       pageMap,
       pageCopies,
       sections: [...sections.children].map(section => ({
         letter: section.querySelector(".section-letter").value,
         name: section.querySelector(".section-name").value,
+        instruction: section.querySelector(".section-instruction").value,
         marks: section.querySelector(".section-marks").value,
         factors: [section.querySelector(".factor-one").value, section.querySelector(".factor-two").value],
         creative: section.querySelector(".section-creative").checked,
@@ -526,7 +765,10 @@ function collectDraft() {
           text: row.querySelector(".question-text").value,
           mark: row.querySelector(".mark").value,
           creative: row.querySelector(".creative-check").checked,
+          passage: row.dataset.passage==="true",
           stimulus: row.querySelector(".stimulus").value,
+          rich: row._rich || {},
+          richAlign: row._richAlign || {},
           regularSubquestions: [...row.querySelectorAll(".extra-subquestion")].map(sub => ({
             text: sub.querySelector("textarea").value,
             mark: sub.querySelector(".sub-mark").value
@@ -560,6 +802,7 @@ function restoreDraft() {
 function restorePaper(draft) {
   try {
     if (!draft || !Array.isArray(draft.sections)) return false;
+    setPrintFont(draft.printFont);
     savedPaperId = typeof draft.savedPaperId === "string" ? draft.savedPaperId : "";
     if (Array.isArray(draft.pageMap)) pageMap = draft.pageMap;
     pageCopies = draft.pageCopies && typeof draft.pageCopies === "object" ? { ...draft.pageCopies } :
@@ -570,6 +813,8 @@ function restorePaper(draft) {
       const section = addSection();
       section.querySelector(".section-letter").value = data.letter || "";
       section.querySelector(".section-name").value = data.name || "";
+      section.querySelector(".section-instruction").value = data.instruction || "";
+      section._refreshInstruction();
       restoreSectionMarks(section, data.marks);
       if (Array.isArray(data.factors)) {
         section.querySelector(".factor-one").value = data.factors[0] || "";
@@ -585,6 +830,12 @@ function restorePaper(draft) {
         field.value = question.text || "";
         row.querySelector(".mark").value = question.mark || "";
         row.querySelector(".stimulus").value = question.stimulus || "";
+        const creativeSubs=row.querySelector(".subquestions");
+        for(let i=4;i<(question.subquestions?.length || 0);i++){
+          const sub=createExtraCreativeSub(row);
+          sub.firstElementChild.textContent=subLetter(i);
+          creativeSubs.append(sub);
+        }
         row.querySelectorAll(".creative-fields .subquestion").forEach((sub, i) => {
           sub.querySelector("textarea").value = question.subquestions?.[i]?.text || "";
           sub.querySelector(".sub-mark").value = question.subquestions?.[i]?.mark || "";
@@ -595,14 +846,19 @@ function restorePaper(draft) {
           sub.querySelector(".sub-mark").value = data.mark || "";
           grow(sub.querySelector("textarea"));
         }
-        setCreativeMode(row, creative, false);
+        setCreativeMode(row, typeof question.creative==="boolean"?question.creative:creative, false);
+        if(question.passage)setPassageMode(row,true,question.subquestions?.length || 1);
+        row._restoreRich(question.rich,question.richAlign);
         grow(field);
       }
     }
+    syncPaperLanguage();
     return true;
   } catch { return false; }
 }
 if (!restoreDraft()) addSection();
+syncPaperLanguage();
+byId("institution").addEventListener("input",syncPaperLanguage);
 refreshPageMapping();
 function resizeVisibleQuestions() {
   sections.querySelectorAll("textarea").forEach(grow);
@@ -698,6 +954,9 @@ byId("savePaper").addEventListener("click", async () => {
   paperMessage.textContent = "সংরক্ষণ হচ্ছে…";
   try {
     const draft = collectDraft();
+    if (new TextEncoder().encode(JSON.stringify(draft)).length > 1000000) {
+      throw new Error("প্রশ্নপত্রের তথ্য অনেক বড় হয়েছে। কয়েকটি ছবি সরিয়ে বা ছোট করে আবার চেষ্টা করুন।");
+    }
     const storage = await loadPaperStorage();
     savedPaperId = await storage.savePaper(draft, savedPaperId);
     saveDraft();
@@ -707,16 +966,24 @@ byId("savePaper").addEventListener("click", async () => {
     paperMessage.textContent = "ডাটাবেসে সংরক্ষণ হয়নি। " + (error.message || "আবার চেষ্টা করুন।");
   } finally { button.disabled = false; }
 });
-byId("newPaper").addEventListener("click", () => {
-  if (!window.confirm("বর্তমান ফর্ম খালি করে নতুন প্রশ্নপত্র শুরু করবেন?")) return;
-  const meta = Object.fromEntries(metaFields.map(id => [id, id === "institution" ? byId(id).value : id === "note" ? "ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক।" : ""]));
-  restorePaper({ meta, sections: [] });
-  savedPaperId = "";
+function clearPaperForm(keepSavedId) {
+  const id=keepSavedId?savedPaperId:"";
+  const meta = Object.fromEntries(metaFields.map(id => [id, id === "institution" ? byId(id).value : id === "note" ? (englishPaper?defaultNoteEn:defaultNoteBn) : ""]));
+  restorePaper({ meta, sections: [], savedPaperId:id });
+  savedPaperId = id;
   pageMap = [];
   pageCopies = {};
   addSection();
   refreshPageMapping();
   saveDraft();
   paperMessage.textContent = "";
+}
+byId("resetPaper").addEventListener("click",()=>{
+  if(!window.confirm("বর্তমান ফর্মের ইনপুট খালি করবেন? সংরক্ষিত প্রশ্নপত্র ডাটাবেসে অপরিবর্তিত থাকবে।"))return;
+  clearPaperForm(true);
+});
+byId("newPaper").addEventListener("click", () => {
+  if (!window.confirm("বর্তমান ফর্ম খালি করে নতুন প্রশ্নপত্র শুরু করবেন?")) return;
+  clearPaperForm(false);
 });
 refreshSavedPapers();

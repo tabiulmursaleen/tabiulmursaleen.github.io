@@ -4,23 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>প্রশ্নপত্র তৈরি</title>
-  <link rel="stylesheet" href="css/question-paper-builder.css">
+  <link rel="stylesheet" href="css/question-paper-builder.css?v=passage-options43">
 </head>
 <body>
   <main class="paper-editor">
-    <header class="editor-heading">
-      <h1>প্রশ্নপত্র তৈরি</h1>
-    </header>
     <form id="paperForm">
+      <div class="paper-meta-layout">
+        <label class="print-font-control" for="paperPrintFont">ফন্ট সাইজ
+          <input id="paperPrintFont" type="range" min="10" max="16" step="1" value="16" list="paperPrintFontSteps">
+          <datalist id="paperPrintFontSteps"><option value="10"><option value="11"><option value="12"><option value="13"><option value="14"><option value="15"><option value="16"></datalist>
+          <output id="paperPrintFontValue" for="paperPrintFont">১৬ px</output>
+        </label>
       <div class="paper-meta">
         <label class="wide"><input id="institution" aria-label="প্রতিষ্ঠানের নাম" placeholder="প্রতিষ্ঠানের নাম"></label>
         <label><input id="exam" aria-label="পরীক্ষার নাম" placeholder="পরীক্ষার নাম"></label>
         <label><input id="year" aria-label="সাল" placeholder="সাল" inputmode="numeric"></label>
+        <label class="wide"><input id="paperClass" aria-label="শ্রেণি" placeholder="শ্রেণি"></label>
         <label><input id="subject" aria-label="বিষয়ের নাম" placeholder="বিষয়ের নাম"></label>
         <label><input id="code" aria-label="বিষয় কোড" placeholder="বিষয় কোড"></label>
         <label><input id="duration" aria-label="সময়" placeholder="সময়, যেমন ৩ ঘণ্টা"></label>
         <label><input id="total" aria-label="পূর্ণমান" placeholder="পূর্ণমান, যেমন ১০০" inputmode="numeric"></label>
         <label class="wide"><input id="note" aria-label="দ্রষ্টব্য" placeholder="দ্রষ্টব্য" value="ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক।"></label>
+      </div>
       </div>
       <div id="sections"></div>
       <button type="button" class="secondary" id="addSection">+ নতুন বিভাগ</button>
@@ -34,6 +39,7 @@
       <div class="saved-paper-actions">
         <button type="button" id="savePaper">সংরক্ষণ</button>
         <button type="button" id="printPaper">প্রিন্ট</button>
+        <button type="button" class="secondary" id="resetPaper">রিসেট</button>
         <button type="button" class="secondary" id="newPaper">নতুন প্রশ্নপত্র</button>
       </div>
       <section class="saved-papers">
@@ -44,6 +50,7 @@
     </form>
   </main>
   <div id="printSheet" aria-hidden="true"></div>
-  <script src="js/question-paper-builder.js?v=20261227-field-fix" defer></script>
+  <script src="js/question-paper-rich.js?v=english-passage44" defer></script>
+  <script src="js/question-paper-builder.js?v=reset45" defer></script>
 </body>
 </html>

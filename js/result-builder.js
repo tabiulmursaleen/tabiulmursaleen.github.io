@@ -104,7 +104,11 @@ async function refreshManualExams() {
     manualExamList.forEach((exam) => {
       const row = document.createElement("div"); row.className = "saved-exam-row";
       const label = document.createElement("div"); label.className = "saved-exam-badges";
-      const creator = exam.createdBy?.name || exam.createdBy?.email;
+      const isGoradoba = exam.form?.institutionId === "goradoba"
+        || exam.form?.institution?.name?.trim() === institutionPresets.goradoba.name;
+      const isTabiul = exam.form?.institutionId === "tabiul"
+        || exam.form?.institution?.name?.trim() === institutionPresets.tabiul.name;
+      const creator = exam.createdBy?.name || (isGoradoba ? "সামিউল বারী তালুকদার" : isTabiul ? "জামিল হোসেন" : exam.createdBy?.email);
       for (const [kind, value] of [["institution", exam.form?.institution?.name], ["class", exam.form?.className], ["exam", exam.form?.exam], ["year", exam.form?.year], ["creator", `প্রণেতা: ${creator || "উল্লেখ নেই"}`]]) {
         if (!value) continue;
         const badge = document.createElement("span"); badge.className = "saved-exam-badge"; badge.dataset.kind = kind; badge.textContent = value; label.append(badge);
