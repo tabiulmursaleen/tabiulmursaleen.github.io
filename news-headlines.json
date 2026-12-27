@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:58:00+00:00",
+  "updatedAt": "2026-12-27T22:03:42+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,46 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "বেনাপোলে বিএনপির টহল, মঞ্চ বানিয়ে জামায়াতের অবস্থান",
+          "url": "https://thedailycampus.com/cities-villages/289365",
+          "publishedAt": "2026-12-28T02:09:09+06:00"
+        },
+        {
+          "title": "চবির রেলক্রসিং এলাকায় গোলাগুলিতে দুই যুবলীগ কর্মী নিহত",
+          "url": "https://thedailycampus.com/universities/289364",
+          "publishedAt": "2026-12-28T01:53:11+06:00"
+        },
+        {
+          "title": "সর্বদলীয় বৈঠক ডেকেছেন প্রধানমন্ত্রী তারেক রহমান",
+          "url": "https://thedailycampus.com/government/289363",
+          "publishedAt": "2026-12-28T01:32:22+06:00"
+        },
+        {
+          "title": "চবির ১ নম্বর গেটে গ্রামীণ ব্যাংকের কার্যালয়ে নিষিদ্ধ ছাত্রলীগের হামলা",
+          "url": "https://thedailycampus.com/universities/289362",
+          "publishedAt": "2026-12-28T01:12:03+06:00"
+        },
+        {
+          "title": "যশোরে অতিরিক্ত সেনাসদস্য মোতায়েনের নির্দেশ সরকারের",
+          "url": "https://thedailycampus.com/government/289361",
+          "publishedAt": "2026-12-28T00:36:01+06:00"
+        },
+        {
+          "title": "রাজধানীতে দাঁড়িয়ে থাকা বাসে আগুন",
+          "url": "https://thedailycampus.com/cities-villages/289360",
+          "publishedAt": "2026-12-28T00:26:32+06:00"
+        },
+        {
+          "title": "যশোরে জুলাই স্মৃতিস্তম্ভে আগুন, এলাকায় উত্তেজনা",
+          "url": "https://thedailycampus.com/crime-and-discipline/289359",
+          "publishedAt": "2026-12-28T00:15:05+06:00"
+        },
+        {
+          "title": "শীতের ছুটিতে বন্ধ ক্যাম্পাসে চলছে অবাধে বৃক্ষনিধন",
+          "url": "https://thedailycampus.com/public-university/289358",
+          "publishedAt": "2026-12-27T23:53:45+06:00"
+        },
+        {
           "title": "যশোরে সংসদ সদস্যের ভাই গুলিবিদ্ধ",
           "url": "https://thedailycampus.com/crime-and-discipline/289357",
           "publishedAt": "2026-12-27T23:32:27+06:00"
@@ -20,26 +60,6 @@
           "title": "আঞ্চলিক নিরাপত্তা ও কুকি-চিন-জো সংকট নিয়ে এসআইপিজির ওয়েবিনার",
           "url": "https://thedailycampus.com/private-university/289355",
           "publishedAt": "2026-12-27T23:02:01+06:00"
-        },
-        {
-          "title": "স্ট্যান্ডার্ড ইসলামী ব্যাংকের ৪৩৯তম বোর্ড সভা অনুষ্ঠিত",
-          "url": "https://thedailycampus.com/economics-business/289354",
-          "publishedAt": "2026-12-27T23:01:33+06:00"
-        },
-        {
-          "title": "লিডিং ইউনিভার্সিটিতে ৪ দিনব্যাপী আন্তর্জাতিক ছায়া জাতিসংঘ সম্মেলন সম্পন্ন",
-          "url": "https://thedailycampus.com/private-university/289353",
-          "publishedAt": "2026-12-27T22:58:00+06:00"
-        },
-        {
-          "title": "এনএসইউ ও আমাল ফাউন্ডেশনের মধ্যে সমঝোতা স্মারক স্বাক্ষর",
-          "url": "https://thedailycampus.com/private-university/289352",
-          "publishedAt": "2026-12-27T22:56:52+06:00"
-        },
-        {
-          "title": "মির্জা গালিবের জন্মদিন আজ",
-          "url": "https://thedailycampus.com/personality/289351",
-          "publishedAt": "2026-12-27T22:53:49+06:00"
         },
         {
           "title": "শেষ বিমানেও দেশে ফেরেননি টিকিট বুকিং দেওয়া সেই ৭০ নেতা",
@@ -57,19 +77,9 @@
           "publishedAt": "2026-12-27T22:27:00+06:00"
         },
         {
-          "title": "জাতি হিসেবে ছোট হতে পারি, সাহসে কারো চেয়ে কম নই",
-          "url": "https://thedailycampus.com/country-others/289346",
-          "publishedAt": "2026-12-27T22:14:19+06:00"
-        },
-        {
           "title": "১১ জেলায় আওয়ামী লীগের নৈরাজ্য-সহিংসতা, এক পুলিশ কর্মকর্তা নিহত",
           "url": "https://thedailycampus.com/politics/289345",
           "publishedAt": "2026-12-27T22:05:17+06:00"
-        },
-        {
-          "title": "‘মা, তোমার ছেলে ম্যাজিস্ট্রেট হয়ে গেছে’—প্রথম বিসিএসেই প্রশাসন ক্যাডারে সজল",
-          "url": "https://thedailycampus.com/success-story/289344",
-          "publishedAt": "2026-12-27T22:00:41+06:00"
         },
         {
           "title": "পিছিয়ে গেল শেখ হাসিনার দেশে ফেরার সময়",
@@ -82,11 +92,6 @@
           "publishedAt": "2026-12-27T21:02:00+06:00"
         },
         {
-          "title": "হাসিনার ফেরা নিয়ে নতুন তথ্য দিলেন শুভেন্দু",
-          "url": "https://thedailycampus.com/national/289336",
-          "publishedAt": "2026-12-27T20:42:22+06:00"
-        },
-        {
           "title": "বিএমইউতে সাইনাস সার্জারি বিষয়ে হাতে-কলমে প্রশিক্ষণ কর্মশালা অনুষ্ঠিত",
           "url": "https://thedailycampus.com/healthcare/289333",
           "publishedAt": "2026-12-27T20:32:10+06:00"
@@ -95,15 +100,50 @@
           "title": "পাবনায় বিএনপির আহ্বায়ককে গুলি করে হত্যা",
           "url": "https://thedailycampus.com/politics/289332",
           "publishedAt": "2026-12-27T20:23:19+06:00"
-        },
-        {
-          "title": "বালক উচ্চ বিদ্যালয়ের ভর্তি পরীক্ষায় উত্তীর্ণ হলেন মেয়ে, তোলপাড়",
-          "url": "https://thedailycampus.com/school/289330",
-          "publishedAt": "2026-12-27T20:14:38+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "বেনাপোলে বিএনপির টহল, মঞ্চ বানিয়ে জামায়াতের অবস্থান",
+          "url": "https://thedailycampus.com/cities-villages/289365",
+          "publishedAt": "2026-12-28T02:09:09+06:00"
+        },
+        {
+          "title": "চবির রেলক্রসিং এলাকায় গোলাগুলিতে দুই যুবলীগ কর্মী নিহত",
+          "url": "https://thedailycampus.com/universities/289364",
+          "publishedAt": "2026-12-28T01:53:11+06:00"
+        },
+        {
+          "title": "সর্বদলীয় বৈঠক ডেকেছেন প্রধানমন্ত্রী তারেক রহমান",
+          "url": "https://thedailycampus.com/government/289363",
+          "publishedAt": "2026-12-28T01:32:22+06:00"
+        },
+        {
+          "title": "চবির ১ নম্বর গেটে গ্রামীণ ব্যাংকের কার্যালয়ে নিষিদ্ধ ছাত্রলীগের হামলা",
+          "url": "https://thedailycampus.com/universities/289362",
+          "publishedAt": "2026-12-28T01:12:03+06:00"
+        },
+        {
+          "title": "যশোরে অতিরিক্ত সেনাসদস্য মোতায়েনের নির্দেশ সরকারের",
+          "url": "https://thedailycampus.com/government/289361",
+          "publishedAt": "2026-12-28T00:36:01+06:00"
+        },
+        {
+          "title": "রাজধানীতে দাঁড়িয়ে থাকা বাসে আগুন",
+          "url": "https://thedailycampus.com/cities-villages/289360",
+          "publishedAt": "2026-12-28T00:26:32+06:00"
+        },
+        {
+          "title": "যশোরে জুলাই স্মৃতিস্তম্ভে আগুন, এলাকায় উত্তেজনা",
+          "url": "https://thedailycampus.com/crime-and-discipline/289359",
+          "publishedAt": "2026-12-28T00:15:05+06:00"
+        },
+        {
+          "title": "শীতের ছুটিতে বন্ধ ক্যাম্পাসে চলছে অবাধে বৃক্ষনিধন",
+          "url": "https://thedailycampus.com/public-university/289358",
+          "publishedAt": "2026-12-27T23:53:45+06:00"
+        },
+        {
           "title": "যশোরে সংসদ সদস্যের ভাই গুলিবিদ্ধ",
           "url": "https://thedailycampus.com/crime-and-discipline/289357",
           "publishedAt": "2026-12-27T23:32:27+06:00"
@@ -117,26 +157,6 @@
           "title": "আঞ্চলিক নিরাপত্তা ও কুকি-চিন-জো সংকট নিয়ে এসআইপিজির ওয়েবিনার",
           "url": "https://thedailycampus.com/private-university/289355",
           "publishedAt": "2026-12-27T23:02:01+06:00"
-        },
-        {
-          "title": "স্ট্যান্ডার্ড ইসলামী ব্যাংকের ৪৩৯তম বোর্ড সভা অনুষ্ঠিত",
-          "url": "https://thedailycampus.com/economics-business/289354",
-          "publishedAt": "2026-12-27T23:01:33+06:00"
-        },
-        {
-          "title": "লিডিং ইউনিভার্সিটিতে ৪ দিনব্যাপী আন্তর্জাতিক ছায়া জাতিসংঘ সম্মেলন সম্পন্ন",
-          "url": "https://thedailycampus.com/private-university/289353",
-          "publishedAt": "2026-12-27T22:58:00+06:00"
-        },
-        {
-          "title": "এনএসইউ ও আমাল ফাউন্ডেশনের মধ্যে সমঝোতা স্মারক স্বাক্ষর",
-          "url": "https://thedailycampus.com/private-university/289352",
-          "publishedAt": "2026-12-27T22:56:52+06:00"
-        },
-        {
-          "title": "মির্জা গালিবের জন্মদিন আজ",
-          "url": "https://thedailycampus.com/personality/289351",
-          "publishedAt": "2026-12-27T22:53:49+06:00"
         },
         {
           "title": "শেষ বিমানেও দেশে ফেরেননি টিকিট বুকিং দেওয়া সেই ৭০ নেতা",
@@ -154,19 +174,9 @@
           "publishedAt": "2026-12-27T22:27:00+06:00"
         },
         {
-          "title": "জাতি হিসেবে ছোট হতে পারি, সাহসে কারো চেয়ে কম নই",
-          "url": "https://thedailycampus.com/country-others/289346",
-          "publishedAt": "2026-12-27T22:14:19+06:00"
-        },
-        {
           "title": "১১ জেলায় আওয়ামী লীগের নৈরাজ্য-সহিংসতা, এক পুলিশ কর্মকর্তা নিহত",
           "url": "https://thedailycampus.com/politics/289345",
           "publishedAt": "2026-12-27T22:05:17+06:00"
-        },
-        {
-          "title": "‘মা, তোমার ছেলে ম্যাজিস্ট্রেট হয়ে গেছে’—প্রথম বিসিএসেই প্রশাসন ক্যাডারে সজল",
-          "url": "https://thedailycampus.com/success-story/289344",
-          "publishedAt": "2026-12-27T22:00:41+06:00"
         },
         {
           "title": "পিছিয়ে গেল শেখ হাসিনার দেশে ফেরার সময়",
@@ -179,11 +189,6 @@
           "publishedAt": "2026-12-27T21:02:00+06:00"
         },
         {
-          "title": "হাসিনার ফেরা নিয়ে নতুন তথ্য দিলেন শুভেন্দু",
-          "url": "https://thedailycampus.com/national/289336",
-          "publishedAt": "2026-12-27T20:42:22+06:00"
-        },
-        {
           "title": "বিএমইউতে সাইনাস সার্জারি বিষয়ে হাতে-কলমে প্রশিক্ষণ কর্মশালা অনুষ্ঠিত",
           "url": "https://thedailycampus.com/healthcare/289333",
           "publishedAt": "2026-12-27T20:32:10+06:00"
@@ -192,11 +197,6 @@
           "title": "পাবনায় বিএনপির আহ্বায়ককে গুলি করে হত্যা",
           "url": "https://thedailycampus.com/politics/289332",
           "publishedAt": "2026-12-27T20:23:19+06:00"
-        },
-        {
-          "title": "বালক উচ্চ বিদ্যালয়ের ভর্তি পরীক্ষায় উত্তীর্ণ হলেন মেয়ে, তোলপাড়",
-          "url": "https://thedailycampus.com/school/289330",
-          "publishedAt": "2026-12-27T20:14:38+06:00"
         }
       ]
     },
@@ -206,6 +206,11 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "প্রাথমিক বৃত্তি পরীক্ষার হলে প্রবেশের আগে মানতে হবে যেসব নির্দেশনা",
+          "url": "https://www.dainikshiksha.com/bn/news/primary-scholarship-examination-instructions-for-examinees-before-entering-the-examination-hall-394947",
+          "publishedAt": "2026-12-28T00:21:52+06:00"
+        },
+        {
           "title": "বিদেশি বৃত্তি: কারিগরি শিক্ষার্থীদের সুবর্ণ সুযোগ",
           "url": "https://www.dainikshiksha.com/bn/news/scholarships-abroad-a-golden-opportunity-for-technical-students-394946",
           "publishedAt": "2026-12-27T23:52:12+06:00"
@@ -259,15 +264,15 @@
           "title": "কারিগরির ২০২৭ শিক্ষাবর্ষের ছুটির তালিকা প্রকাশ, মানতে হবে ১২ নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/holiday-list-for-the-2027-academic-year-in-technical-education-published-12-directives-must-be-followed-394906",
           "publishedAt": "2026-12-27T17:29:01+06:00"
-        },
-        {
-          "title": "প্রাথমিক বৃত্তি পরীক্ষায় প্রায় ৭ লাখ পরীক্ষার্থী, কেন্দ্র ১১৭১টি",
-          "url": "https://www.dainikshiksha.com/bn/news/around-700000-candidates-to-take-primary-scholarship-examination-1171-centres-set-up-394892",
-          "publishedAt": "2026-12-27T16:09:51+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "প্রাথমিক বৃত্তি পরীক্ষার হলে প্রবেশের আগে মানতে হবে যেসব নির্দেশনা",
+          "url": "https://www.dainikshiksha.com/bn/news/primary-scholarship-examination-instructions-for-examinees-before-entering-the-examination-hall-394947",
+          "publishedAt": "2026-12-28T00:21:52+06:00"
+        },
+        {
           "title": "বিদেশি বৃত্তি: কারিগরি শিক্ষার্থীদের সুবর্ণ সুযোগ",
           "url": "https://www.dainikshiksha.com/bn/news/scholarships-abroad-a-golden-opportunity-for-technical-students-394946",
           "publishedAt": "2026-12-27T23:52:12+06:00"
@@ -321,11 +326,6 @@
           "title": "কারিগরির ২০২৭ শিক্ষাবর্ষের ছুটির তালিকা প্রকাশ, মানতে হবে ১২ নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/holiday-list-for-the-2027-academic-year-in-technical-education-published-12-directives-must-be-followed-394906",
           "publishedAt": "2026-12-27T17:29:01+06:00"
-        },
-        {
-          "title": "প্রাথমিক বৃত্তি পরীক্ষায় প্রায় ৭ লাখ পরীক্ষার্থী, কেন্দ্র ১১৭১টি",
-          "url": "https://www.dainikshiksha.com/bn/news/around-700000-candidates-to-take-primary-scholarship-examination-1171-centres-set-up-394892",
-          "publishedAt": "2026-12-27T16:09:51+06:00"
         }
       ]
     },
@@ -335,36 +335,66 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
-          "title": "রমজানে সরকারি অফিসের সময়সূচি নির্ধারণ",
-          "url": "https://shikshabarta.com/243131/",
-          "publishedAt": "Sun, 27 Dec 2026 16:57:34 +0000"
+          "title": "বোলার অ্যাটকিনসনের ব্যাটে ইংল্যান্ডের লড়াই, দিন শেষে এগিয়ে দক্ষিণ আফ্রিকা",
+          "url": "https://shikshabarta.com/243147/",
+          "publishedAt": "Sun, 27 Dec 2026 19:01:06 +0000"
         },
         {
-          "title": "রমজানে নতুন সময়ে অফিস করতে হবে যাদের",
-          "url": "https://shikshabarta.com/243128/",
-          "publishedAt": "Sun, 27 Dec 2026 15:35:15 +0000"
+          "title": "জোয়াও পেদ্রোর হ্যাটট্রিক, চেলসির দাপুটে জয়",
+          "url": "https://shikshabarta.com/243143/",
+          "publishedAt": "Sun, 27 Dec 2026 18:52:09 +0000"
         },
         {
-          "title": "প্রাথমিকে শিক্ষক নিয়োগ: হাইকোর্টের আদেশ স্থগিত, বহাল আলাদা পাসের নিয়ম",
-          "url": "https://shikshabarta.com/243124/",
-          "publishedAt": "Sun, 27 Dec 2026 10:26:00 +0000"
+          "title": "সূর্যবংশীর তিন বিশ্ব রেকর্ড, ভারতের কাছে ধবলধোলাই শ্রীলঙ্কা",
+          "url": "https://shikshabarta.com/243142/",
+          "publishedAt": "Sun, 27 Dec 2026 18:44:48 +0000"
         },
         {
-          "title": "বিসিএস: ফুরিয়ে যাচ্ছে চাকরির বয়স, বিজ্ঞপ্তি কবে?",
-          "url": "https://shikshabarta.com/243121/",
-          "publishedAt": "Sun, 27 Dec 2026 09:19:46 +0000"
+          "title": "চাকরি দিচ্ছে ট্রাস্ট ব্যাংক, অভিজ্ঞতা ছাড়াই আবেদনের সুযোগ",
+          "url": "https://shikshabarta.com/243136/",
+          "publishedAt": "Sun, 27 Dec 2026 18:35:23 +0000"
         },
         {
-          "title": "সোমবার থেকে প্রাথমিক বৃত্তি পরীক্ষা শুরু, মানতে হবে বিশেষ নির্দেশনা",
-          "url": "https://shikshabarta.com/243123/",
-          "publishedAt": "Sun, 27 Dec 2026 09:18:38 +0000"
+          "title": "৫০১ রানের’ টি-টোয়েন্টি ম্যাচে মাত্র ১৭ রানে হারল লঙ্কানরা",
+          "url": "https://shikshabarta.com/243135/",
+          "publishedAt": "Sun, 27 Dec 2026 18:29:05 +0000"
         }
       ],
       "candidates": [
         {
-          "title": "রমজানে সরকারি অফিসের সময়সূচি নির্ধারণ",
-          "url": "https://shikshabarta.com/243131/",
-          "publishedAt": "Sun, 27 Dec 2026 16:57:34 +0000"
+          "title": "বোলার অ্যাটকিনসনের ব্যাটে ইংল্যান্ডের লড়াই, দিন শেষে এগিয়ে দক্ষিণ আফ্রিকা",
+          "url": "https://shikshabarta.com/243147/",
+          "publishedAt": "Sun, 27 Dec 2026 19:01:06 +0000"
+        },
+        {
+          "title": "জোয়াও পেদ্রোর হ্যাটট্রিক, চেলসির দাপুটে জয়",
+          "url": "https://shikshabarta.com/243143/",
+          "publishedAt": "Sun, 27 Dec 2026 18:52:09 +0000"
+        },
+        {
+          "title": "সূর্যবংশীর তিন বিশ্ব রেকর্ড, ভারতের কাছে ধবলধোলাই শ্রীলঙ্কা",
+          "url": "https://shikshabarta.com/243142/",
+          "publishedAt": "Sun, 27 Dec 2026 18:44:48 +0000"
+        },
+        {
+          "title": "চাকরি দিচ্ছে ট্রাস্ট ব্যাংক, অভিজ্ঞতা ছাড়াই আবেদনের সুযোগ",
+          "url": "https://shikshabarta.com/243136/",
+          "publishedAt": "Sun, 27 Dec 2026 18:35:23 +0000"
+        },
+        {
+          "title": "৫০১ রানের’ টি-টোয়েন্টি ম্যাচে মাত্র ১৭ রানে হারল লঙ্কানরা",
+          "url": "https://shikshabarta.com/243135/",
+          "publishedAt": "Sun, 27 Dec 2026 18:29:05 +0000"
+        },
+        {
+          "title": "রাজধানীতে ২০০ চেকপোস্ট, সর্বোচ্চ সতর্কতায় পুলিশ",
+          "url": "https://shikshabarta.com/243134/",
+          "publishedAt": "Sun, 27 Dec 2026 18:25:11 +0000"
+        },
+        {
+          "title": "প্রধান শিক্ষকের গাফিলতিতে বৃত্তি পরীক্ষা দেওয়া হচ্ছে না ৭ শিক্ষার্থীর",
+          "url": "https://shikshabarta.com/243133/",
+          "publishedAt": "Sun, 27 Dec 2026 18:12:30 +0000"
         },
         {
           "title": "রমজানে নতুন সময়ে অফিস করতে হবে যাদের",
@@ -380,36 +410,6 @@
           "title": "বিসিএস: ফুরিয়ে যাচ্ছে চাকরির বয়স, বিজ্ঞপ্তি কবে?",
           "url": "https://shikshabarta.com/243121/",
           "publishedAt": "Sun, 27 Dec 2026 09:19:46 +0000"
-        },
-        {
-          "title": "সোমবার থেকে প্রাথমিক বৃত্তি পরীক্ষা শুরু, মানতে হবে বিশেষ নির্দেশনা",
-          "url": "https://shikshabarta.com/243123/",
-          "publishedAt": "Sun, 27 Dec 2026 09:18:38 +0000"
-        },
-        {
-          "title": "বছরের শুরুতে বাংলাদেশ সফরে আসছে শ্রীলঙ্কার অনূর্ধ্ব-১৯ নারী দল",
-          "url": "https://shikshabarta.com/243120/",
-          "publishedAt": "Sun, 27 Dec 2026 09:09:33 +0000"
-        },
-        {
-          "title": "এপ্রিলের মধ্যে সারা দেশে প্রধান শিক্ষকের শূন্য পদে নিয়োগ শুরু হবে: শিক্ষা প্রতিমন্ত্রী",
-          "url": "https://shikshabarta.com/243118/",
-          "publishedAt": "Sun, 27 Dec 2026 09:04:35 +0000"
-        },
-        {
-          "title": "সোমবার শুরু হচ্ছে প্রাথমিক বৃত্তি পরীক্ষা",
-          "url": "https://shikshabarta.com/243115/",
-          "publishedAt": "Sun, 27 Dec 2026 09:01:00 +0000"
-        },
-        {
-          "title": "এইচএসসির সাপ্লিমেন্টারি পরীক্ষার ফল বৃহস্পতিবার, যেভাবে জানা যাবে",
-          "url": "https://shikshabarta.com/243111/",
-          "publishedAt": "Sun, 27 Dec 2026 08:52:49 +0000"
-        },
-        {
-          "title": "৪৬তম বিসিএস শিক্ষা ক্যাডারের ২১৪ প্রভাষকের পদায়ন",
-          "url": "https://shikshabarta.com/243110/",
-          "publishedAt": "Sun, 27 Dec 2026 08:46:02 +0000"
         }
       ]
     }
