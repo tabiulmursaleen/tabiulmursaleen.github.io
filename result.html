@@ -575,6 +575,50 @@
     body.print-merit .merit-table th,body.print-merit .merit-table td{font-size:8.5pt!important}
   }
 </style>
+  <style>
+    @media print {
+      html body.print-single-result .result-print-watermark,
+      html body.print-single-result #singleResultPrintRoot .result-print-watermark,
+      html body.print-all-single-results .result-print-watermark {
+        display: none !important; opacity: 0 !important; z-index: 0 !important; pointer-events: none !important;
+      }
+      body.print-single-result .public-result-card > :not(.result-print-watermark):not(.result-floral-frame),
+      body.print-all-single-results .public-result-card > :not(.result-print-watermark):not(.result-floral-frame) {
+        position: relative; z-index: 1 !important;
+      }
+    }
+  </style>
+<style>
+.student-result-card { position: relative; }
+.student-result-card .result-floral-frame,
+.result-output .student-result-card .result-floral-frame {
+  position: absolute; z-index: 4; inset: 2px; pointer-events: none;
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke='%23183d63' stroke-width='1'%3E%3Cpath d='M9 8C4 8 5 2 9 2c4 0 5 6 0 6Zm0 2c5 0 4 6 0 6-4 0-5-6 0-6Zm-1-1C8 4 2 5 2 9c0 4 6 5 6 0Zm2 0c0 5 6 4 6 0 0-4-6-5-6 0Z'/%3E%3Ccircle cx='9' cy='9' r='1.2' fill='%23183d63'/%3E%3C/g%3E%3C/svg%3E");
+}
+.student-result-card .result-floral-edge,
+.result-output .student-result-card .result-floral-edge {
+  position: absolute; display: block; background-image: var(--flower); background-repeat: repeat;
+}
+.student-result-card .result-floral-edge.top,
+.student-result-card .result-floral-edge.bottom,
+.result-output .student-result-card .result-floral-edge.top,
+.result-output .student-result-card .result-floral-edge.bottom {
+  left: 6px; right: 6px; height: 18px; background-size: 18px 18px; background-repeat: repeat-x;
+}
+.student-result-card .result-floral-edge.top { top: 0; }
+.student-result-card .result-floral-edge.bottom { bottom: 0; }
+.student-result-card .result-floral-edge.left,
+.student-result-card .result-floral-edge.right,
+.result-output .student-result-card .result-floral-edge.left,
+.result-output .student-result-card .result-floral-edge.right {
+  top: 6px; bottom: 6px; width: 18px; background-size: 18px 18px; background-repeat: repeat-y;
+}
+.student-result-card .result-floral-edge.left { left: 0; }
+.student-result-card .result-floral-edge.right { right: 0; }
+@media print {
+  .student-result-card .result-floral-frame { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
 </head>
 
 <body>
