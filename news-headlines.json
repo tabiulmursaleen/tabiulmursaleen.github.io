@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:03:42+00:00",
+  "updatedAt": "2026-12-28T02:00:53+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,31 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "বেনাপোলের কাছাকাছি এসআরবির বিশাল বহর, নেতৃত্বে মহাপরিচালক",
+          "url": "https://thedailycampus.com/crime-and-discipline/289370",
+          "publishedAt": "2026-12-28T07:57:37+06:00"
+        },
+        {
+          "title": "৫ বিভাগে বৃষ্টির আভাস",
+          "url": "https://thedailycampus.com/weather-environment/289369",
+          "publishedAt": "2026-12-28T07:56:21+06:00"
+        },
+        {
+          "title": "টানা ৯ ঘণ্টা আজ বিদ্যুৎ থাকবে না যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/289368",
+          "publishedAt": "2026-12-28T07:39:13+06:00"
+        },
+        {
+          "title": "খোঁজ নেই শেখ হাসিনার, পেট্রাপোলের পথে রওনা কার্যক্রম নিষিদ্ধ আ. লীগ নেতা-কর্মীদের",
+          "url": "https://thedailycampus.com/politics/289367",
+          "publishedAt": "2026-12-28T07:36:22+06:00"
+        },
+        {
+          "title": "ফ্যাসিবাদ প্রতিরোধে ৪ পয়েন্টে প্রতিবাদ সমাবেশ করবে হেফাজত",
+          "url": "https://thedailycampus.com/politics/289366",
+          "publishedAt": "2026-12-28T07:17:58+06:00"
+        },
+        {
           "title": "বেনাপোলে বিএনপির টহল, মঞ্চ বানিয়ে জামায়াতের অবস্থান",
           "url": "https://thedailycampus.com/cities-villages/289365",
           "publishedAt": "2026-12-28T02:09:09+06:00"
@@ -32,11 +57,6 @@
           "publishedAt": "2026-12-28T00:36:01+06:00"
         },
         {
-          "title": "রাজধানীতে দাঁড়িয়ে থাকা বাসে আগুন",
-          "url": "https://thedailycampus.com/cities-villages/289360",
-          "publishedAt": "2026-12-28T00:26:32+06:00"
-        },
-        {
           "title": "যশোরে জুলাই স্মৃতিস্তম্ভে আগুন, এলাকায় উত্তেজনা",
           "url": "https://thedailycampus.com/crime-and-discipline/289359",
           "publishedAt": "2026-12-28T00:15:05+06:00"
@@ -45,11 +65,6 @@
           "title": "শীতের ছুটিতে বন্ধ ক্যাম্পাসে চলছে অবাধে বৃক্ষনিধন",
           "url": "https://thedailycampus.com/public-university/289358",
           "publishedAt": "2026-12-27T23:53:45+06:00"
-        },
-        {
-          "title": "যশোরে সংসদ সদস্যের ভাই গুলিবিদ্ধ",
-          "url": "https://thedailycampus.com/crime-and-discipline/289357",
-          "publishedAt": "2026-12-27T23:32:27+06:00"
         },
         {
           "title": "জাবিতে উত্তরপত্র মূল্যায়নে অনিয়মের অভিযোগ, দুই শিক্ষকের কক্ষে তালা",
@@ -77,16 +92,6 @@
           "publishedAt": "2026-12-27T22:27:00+06:00"
         },
         {
-          "title": "১১ জেলায় আওয়ামী লীগের নৈরাজ্য-সহিংসতা, এক পুলিশ কর্মকর্তা নিহত",
-          "url": "https://thedailycampus.com/politics/289345",
-          "publishedAt": "2026-12-27T22:05:17+06:00"
-        },
-        {
-          "title": "পিছিয়ে গেল শেখ হাসিনার দেশে ফেরার সময়",
-          "url": "https://thedailycampus.com/politics/289342",
-          "publishedAt": "2026-12-27T21:24:24+06:00"
-        },
-        {
           "title": "এক বছরের ব্যবধানে ১০ হাজারের বেশি শিক্ষার্থী কমেছে ঢাকা বিশ্ববিদ্যালয়ে",
           "url": "https://thedailycampus.com/universities/289338",
           "publishedAt": "2026-12-27T21:02:00+06:00"
@@ -95,15 +100,35 @@
           "title": "বিএমইউতে সাইনাস সার্জারি বিষয়ে হাতে-কলমে প্রশিক্ষণ কর্মশালা অনুষ্ঠিত",
           "url": "https://thedailycampus.com/healthcare/289333",
           "publishedAt": "2026-12-27T20:32:10+06:00"
-        },
-        {
-          "title": "পাবনায় বিএনপির আহ্বায়ককে গুলি করে হত্যা",
-          "url": "https://thedailycampus.com/politics/289332",
-          "publishedAt": "2026-12-27T20:23:19+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "বেনাপোলের কাছাকাছি এসআরবির বিশাল বহর, নেতৃত্বে মহাপরিচালক",
+          "url": "https://thedailycampus.com/crime-and-discipline/289370",
+          "publishedAt": "2026-12-28T07:57:37+06:00"
+        },
+        {
+          "title": "৫ বিভাগে বৃষ্টির আভাস",
+          "url": "https://thedailycampus.com/weather-environment/289369",
+          "publishedAt": "2026-12-28T07:56:21+06:00"
+        },
+        {
+          "title": "টানা ৯ ঘণ্টা আজ বিদ্যুৎ থাকবে না যেসব এলাকায়",
+          "url": "https://thedailycampus.com/water-and-energy/289368",
+          "publishedAt": "2026-12-28T07:39:13+06:00"
+        },
+        {
+          "title": "খোঁজ নেই শেখ হাসিনার, পেট্রাপোলের পথে রওনা কার্যক্রম নিষিদ্ধ আ. লীগ নেতা-কর্মীদের",
+          "url": "https://thedailycampus.com/politics/289367",
+          "publishedAt": "2026-12-28T07:36:22+06:00"
+        },
+        {
+          "title": "ফ্যাসিবাদ প্রতিরোধে ৪ পয়েন্টে প্রতিবাদ সমাবেশ করবে হেফাজত",
+          "url": "https://thedailycampus.com/politics/289366",
+          "publishedAt": "2026-12-28T07:17:58+06:00"
+        },
+        {
           "title": "বেনাপোলে বিএনপির টহল, মঞ্চ বানিয়ে জামায়াতের অবস্থান",
           "url": "https://thedailycampus.com/cities-villages/289365",
           "publishedAt": "2026-12-28T02:09:09+06:00"
@@ -129,11 +154,6 @@
           "publishedAt": "2026-12-28T00:36:01+06:00"
         },
         {
-          "title": "রাজধানীতে দাঁড়িয়ে থাকা বাসে আগুন",
-          "url": "https://thedailycampus.com/cities-villages/289360",
-          "publishedAt": "2026-12-28T00:26:32+06:00"
-        },
-        {
           "title": "যশোরে জুলাই স্মৃতিস্তম্ভে আগুন, এলাকায় উত্তেজনা",
           "url": "https://thedailycampus.com/crime-and-discipline/289359",
           "publishedAt": "2026-12-28T00:15:05+06:00"
@@ -142,11 +162,6 @@
           "title": "শীতের ছুটিতে বন্ধ ক্যাম্পাসে চলছে অবাধে বৃক্ষনিধন",
           "url": "https://thedailycampus.com/public-university/289358",
           "publishedAt": "2026-12-27T23:53:45+06:00"
-        },
-        {
-          "title": "যশোরে সংসদ সদস্যের ভাই গুলিবিদ্ধ",
-          "url": "https://thedailycampus.com/crime-and-discipline/289357",
-          "publishedAt": "2026-12-27T23:32:27+06:00"
         },
         {
           "title": "জাবিতে উত্তরপত্র মূল্যায়নে অনিয়মের অভিযোগ, দুই শিক্ষকের কক্ষে তালা",
@@ -174,16 +189,6 @@
           "publishedAt": "2026-12-27T22:27:00+06:00"
         },
         {
-          "title": "১১ জেলায় আওয়ামী লীগের নৈরাজ্য-সহিংসতা, এক পুলিশ কর্মকর্তা নিহত",
-          "url": "https://thedailycampus.com/politics/289345",
-          "publishedAt": "2026-12-27T22:05:17+06:00"
-        },
-        {
-          "title": "পিছিয়ে গেল শেখ হাসিনার দেশে ফেরার সময়",
-          "url": "https://thedailycampus.com/politics/289342",
-          "publishedAt": "2026-12-27T21:24:24+06:00"
-        },
-        {
           "title": "এক বছরের ব্যবধানে ১০ হাজারের বেশি শিক্ষার্থী কমেছে ঢাকা বিশ্ববিদ্যালয়ে",
           "url": "https://thedailycampus.com/universities/289338",
           "publishedAt": "2026-12-27T21:02:00+06:00"
@@ -192,11 +197,6 @@
           "title": "বিএমইউতে সাইনাস সার্জারি বিষয়ে হাতে-কলমে প্রশিক্ষণ কর্মশালা অনুষ্ঠিত",
           "url": "https://thedailycampus.com/healthcare/289333",
           "publishedAt": "2026-12-27T20:32:10+06:00"
-        },
-        {
-          "title": "পাবনায় বিএনপির আহ্বায়ককে গুলি করে হত্যা",
-          "url": "https://thedailycampus.com/politics/289332",
-          "publishedAt": "2026-12-27T20:23:19+06:00"
         }
       ]
     },
@@ -335,6 +335,16 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
+          "title": "এগিয়ে গিয়েও প্যালেসের মাঠে পয়েন্ট হারাল আর্সেনাল",
+          "url": "https://shikshabarta.com/243157/",
+          "publishedAt": "Mon, 28 Dec 2026 01:05:08 +0000"
+        },
+        {
+          "title": "আজকের নামাজের সময়সূচি: ২৮ ডিসেম্বর ২০২৬",
+          "url": "https://shikshabarta.com/243154/",
+          "publishedAt": "Mon, 28 Dec 2026 00:42:24 +0000"
+        },
+        {
           "title": "বোলার অ্যাটকিনসনের ব্যাটে ইংল্যান্ডের লড়াই, দিন শেষে এগিয়ে দক্ষিণ আফ্রিকা",
           "url": "https://shikshabarta.com/243147/",
           "publishedAt": "Sun, 27 Dec 2026 19:01:06 +0000"
@@ -348,19 +358,19 @@
           "title": "সূর্যবংশীর তিন বিশ্ব রেকর্ড, ভারতের কাছে ধবলধোলাই শ্রীলঙ্কা",
           "url": "https://shikshabarta.com/243142/",
           "publishedAt": "Sun, 27 Dec 2026 18:44:48 +0000"
-        },
-        {
-          "title": "চাকরি দিচ্ছে ট্রাস্ট ব্যাংক, অভিজ্ঞতা ছাড়াই আবেদনের সুযোগ",
-          "url": "https://shikshabarta.com/243136/",
-          "publishedAt": "Sun, 27 Dec 2026 18:35:23 +0000"
-        },
-        {
-          "title": "৫০১ রানের’ টি-টোয়েন্টি ম্যাচে মাত্র ১৭ রানে হারল লঙ্কানরা",
-          "url": "https://shikshabarta.com/243135/",
-          "publishedAt": "Sun, 27 Dec 2026 18:29:05 +0000"
         }
       ],
       "candidates": [
+        {
+          "title": "এগিয়ে গিয়েও প্যালেসের মাঠে পয়েন্ট হারাল আর্সেনাল",
+          "url": "https://shikshabarta.com/243157/",
+          "publishedAt": "Mon, 28 Dec 2026 01:05:08 +0000"
+        },
+        {
+          "title": "আজকের নামাজের সময়সূচি: ২৮ ডিসেম্বর ২০২৬",
+          "url": "https://shikshabarta.com/243154/",
+          "publishedAt": "Mon, 28 Dec 2026 00:42:24 +0000"
+        },
         {
           "title": "বোলার অ্যাটকিনসনের ব্যাটে ইংল্যান্ডের লড়াই, দিন শেষে এগিয়ে দক্ষিণ আফ্রিকা",
           "url": "https://shikshabarta.com/243147/",
@@ -400,16 +410,6 @@
           "title": "রমজানে নতুন সময়ে অফিস করতে হবে যাদের",
           "url": "https://shikshabarta.com/243128/",
           "publishedAt": "Sun, 27 Dec 2026 15:35:15 +0000"
-        },
-        {
-          "title": "প্রাথমিকে শিক্ষক নিয়োগ: হাইকোর্টের আদেশ স্থগিত, বহাল আলাদা পাসের নিয়ম",
-          "url": "https://shikshabarta.com/243124/",
-          "publishedAt": "Sun, 27 Dec 2026 10:26:00 +0000"
-        },
-        {
-          "title": "বিসিএস: ফুরিয়ে যাচ্ছে চাকরির বয়স, বিজ্ঞপ্তি কবে?",
-          "url": "https://shikshabarta.com/243121/",
-          "publishedAt": "Sun, 27 Dec 2026 09:19:46 +0000"
         }
       ]
     }
