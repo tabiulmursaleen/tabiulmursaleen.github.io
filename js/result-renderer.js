@@ -86,6 +86,10 @@ export function renderResult(result, rank, options = {}) {
   card.className = "public-result-card student-result-card";
   const watermark = document.createElement("img");
   watermark.className = "result-print-watermark";
+  const institutionName=String(result.institution?.name || "").normalize("NFC");
+  if(/গ(?:ড়|ড়)াডোবা|garadoba|goradoba/i.test(institutionName)) {
+    watermark.style.setProperty("opacity",".02","important");
+  }
   watermark.src = result.institution?.name ? (result.institution.logoUrl || "") : "images/logo/logo-transparent.png";
   watermark.hidden = !watermark.src;
   watermark.alt = "";
