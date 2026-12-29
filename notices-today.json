@@ -1,7 +1,43 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T16:48:11+06:00",
+  "updatedAt": "2026-12-30T00:20:11+06:00",
   "notices": [
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "সরকারি দপ্তরে টেন্ডারিং কার্যক্রমে টেস্ট রিপোর্ট প্রদানকারী প্রতিষ্ঠান হিসেবে বিএসটিআই-কে অন্তর্ভূক্তকরণ প্রসঙ্গে",
+      "date": "2026-12-29",
+      "displayDate": "২৯-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/সরকারি-দপ্তরে-টেন্ডারিং-কার্যক্রমে-টেস্ট-রিপোর্ট-প্রদানকারী-প্রতিষ্ঠান-হিসেবে-বিএসটিআই-কে-অন্তর্ভূক্তকরণ-প্রসঙ্গে-g6f7mk-6b33a6780d6bec1e4a8844d7",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/58b0df61-1094-4e30-89e7-a15492366e10.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "techedu",
+      "source": "কারিগরি শিক্ষা অধিদপ্তর",
+      "title": "ডিবেট ক্লাব ও আবৃত্তি সংঘ, হেলথ ক্যাম্প ও বাল্য বিবাহ-নোটিশ।",
+      "date": "2026-12-29",
+      "displayDate": "২৯-১২-২০২৬",
+      "noticeUrl": "https://techedu.gov.bd/pages/notices/ডিবেট-ক্লাব-ও-আবৃত্তি-সংঘ-হেলথ-ক্যাম্প-ও-বাল্য-বিবাহ-নোটিশ-l0h3rq-6b33a2b648a6d294c920237c",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/4f0baa9b-1f8e-4b8c-9a6e-24eb59476bc6.pdf",
+          "name": "ফাইল খুলুন"
+        },
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/a3f03bce-075c-465c-8d81-173b5be5434f.pdf",
+          "name": "ফাইল খুলুন"
+        },
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/d382e126-48cb-43d4-be08-fc1633e0cfc0.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
@@ -12,6 +48,20 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/eb8d903d-5980-4459-b0f4-3b0a18a2181d.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "জাতীয় দক্ষতামান বেসিক সার্টিফিকেট কোর্স শিক্ষাক্রমের জুলাই-ডিসেম্বর ও অক্টোবর-ডিসেম্বর, ২০২৬ সেশনের চূড়ান্ত লিখিত ও ব্যবহারিক পরীক্ষা কেন্দ্র তালিকা (একই স্মারক ও তারিখের বিকল্প প্রতিলিপি)",
+      "date": "2026-12-29",
+      "displayDate": "২৯-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/জাতীয়-দক্ষতামান-বেসিক-সার্টিফিকেট-কোর্স-শিক্ষাক্রমের-জুলাই-ডিসেম্বর-ও-অক্টোবর-ডিসেম্বর-২০২৬-সেশনের-চূড়ান্ত-লিখিত-ও-ব্যবহারিক-পরীক্ষা-কেন্দ্র-তালিকা-একই-স্মারক-ও-তারিখের-বিকল্প-প্রতিলিপি-dzotvx-6b33a49f96e52d606edff255",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/0f433d3c-042e-4885-bf99-372fb2c1ff2e.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
@@ -68,90 +118,6 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/390679e8-74fc-4163-a962-c2da3dcf1d37.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "সরকারি কর্মচারী (আচরণ) বিধিমালা, ১৯৭৯ যথাযথ প্রতিপালন।",
-      "date": "2026-12-27",
-      "displayDate": "২৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/সরকারি-কর্মচারী-আচরণ-বিধিমালা-১৯৭৯-যথাযথ-প্রতিপালন-srcm2y-6b30af50763d548cd50203a4",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/61e0aac5-bda1-4a5c-b121-d0358b4b1186.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "রাষ্টীয় মালিকানাধীন শিল্প প্রতিষ্ঠানসমূহের উৎপাদিত/সংযোজিত পণ্য-সামগ্রী সরাসরি ক্রয় পদ্ধতিতে (ডিপিএম) ক্রয় সংক্রান্ত।",
-      "date": "2026-12-27",
-      "displayDate": "২৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/রাষ্টীয়-মালিকানাধীন-শিল্প-প্রতিষ্ঠানসমূহের-উৎপাদিতসংযোজিত-পণ্য-সামগ্রী-সরাসরি-ক্রয়-পদ্ধতিতে-ডিপিএম-ক্রয়-সংক্রান্ত-9mkivc-6b30b029763d548cd5020574",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/d1653026-6b0d-412d-9597-4137d5d74185.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "বায়ুদূষণ রোধে বর্জ্য ও পাতা পোড়ানো বন্ধ এবং সচেতনতা সৃষ্টির কার্যকর ব্যবস্থা গ্রহণ প্রসঙ্গে।",
-      "date": "2026-12-27",
-      "displayDate": "২৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/বায়ুদূষণ-রোধে-বর্জ্য-ও-পাতা-পোড়ানো-বন্ধ-এবং-সচেতনতা-সৃষ্টির-কার্যকর-ব্যবস্থা-গ্রহণ-প্রসঙ্গে-glgk5t-6b30b913a1c4e13bec7b83ae",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/343250d2-04f6-4758-b2b2-486c4de7b386.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "নন-টেক্স রেভিনিউ আয়ের হিসাব প্রেরণ প্রসংঙ্গে",
-      "date": "2026-12-27",
-      "displayDate": "২৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/নন-টেক্স-রেভিনিউ-আয়ের-হিসাব-প্রেরণ-প্রসংঙ্গে-8gi3u1-6b30f78ef12c36c04864a301",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/e899b43e-5d3f-41a6-8c04-35fce2116779.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "জুলাই-ডিসেম্বর ২০২৬ মেয়াদে উপবৃত্তি প্রদানের নিমিত্ত নতুন শিক্ষার্থীদের তথ্য এন্ট্রি (প্রযোজ্য ক্ষেত্রে) এবং বিদ্যমান শিক্ষার্থীদের তথ্য আপডেট প্রসংগে সভার কার্যবিবরণী",
-      "date": "2026-12-27",
-      "displayDate": "২৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/জুলাই-ডিসেম্বর-২০২৬-মেয়াদে-উপবৃত্তি-প্রদানের-নিমিত্ত-নতুন-শিক্ষার্থীদের-তথ্য-এন্ট্রি-প্রযোজ্য-ক্ষেত্রে-এবং-বিদ্যমান-শিক্ষার্থীদের-তথ্য-আপডেট-প্রসংগে-সভার-কার্যবিবরণী-wzlolb-6b30ddce6bde8d6b1f3ff388",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/5c7c5472-ba89-4037-815f-a89d4cf3eab5.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "techedu",
-      "source": "কারিগরি শিক্ষা অধিদপ্তর",
-      "title": "IsDB Scholarship Programs for the Academic Year 2027-2028",
-      "date": "2026-12-27",
-      "displayDate": "২৭-১২-২০২৬",
-      "noticeUrl": "https://techedu.gov.bd/pages/notices/isdb-scholarship-programs-for-the-academic-year-2027-2028-n9cyqv-6b30f70ef12c36c04864a26e",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/7ef6d4b1-ef47-4543-9f6e-5418f23aee64.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
