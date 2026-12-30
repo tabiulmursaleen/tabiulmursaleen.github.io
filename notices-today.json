@@ -1,7 +1,35 @@
 {
-  "date": "2026-12-29",
-  "updatedAt": "2026-12-30T00:20:11+06:00",
+  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T17:22:02+06:00",
   "notices": [
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "ডিপ্লোমা ইন টেক্সটাইল ইঞ্জিনিয়ারিং শিক্ষাক্রমের বর্ষপঞ্জি ২০২৭",
+      "date": "2026-12-30",
+      "displayDate": "৩০-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-টেক্সটাইল-ইঞ্জিনিয়ারিং-শিক্ষাক্রমের-বর্ষপঞ্জি-২০২৭-6b3496f4f12c36c048661b96",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/56135ce6-1bb3-42c9-9dd6-54f99bfe52da.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "ডিপ্লোমা ইন টেকনিক্যাল এডুকেশন শিক্ষাক্রমের সমাপনী পরীক্ষা ২০২৬ এর সময়সূচী।",
+      "date": "2026-12-30",
+      "displayDate": "৩০-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-টেকনিক্যাল-এডুকেশন-শিক্ষাক্রমের-সমাপনী-পরীক্ষা-২০২৬-এর-সময়সূচী-6b34db4b11e9304ed4040e2e",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/110825fe-34d7-4855-a1f7-b84e3a557641.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
     {
       "sourceId": "techedu",
       "source": "কারিগরি শিক্ষা অধিদপ্তর",
@@ -90,20 +118,6 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/0a9e7409-5833-4360-b5a7-4431ebe7baab.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "২ বছর মেয়াদি সার্টিফিকেট ইন মেরিন ট্রেড-এর ফরম ফিলাপের বিজ্ঞপ্তি",
-      "date": "2026-12-28",
-      "displayDate": "২৮-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/২-বছর-মেয়াদি-সার্টিফিকেট-ইন-মেরিন-ট্রেড-এর-ফরম-ফিলাপের-বিজ্ঞপ্তি-k6pdyc-6b324bfe96e52d606edf39bb",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/310efb86-dc59-46b7-9503-62bfa683a10f.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
