@@ -1,7 +1,35 @@
 {
   "date": "2026-12-30",
-  "updatedAt": "2026-12-30T17:22:02+06:00",
+  "updatedAt": "2026-12-31T00:35:47+06:00",
   "notices": [
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "২০২৬ সালের এইচএসসি (বিএমটি), এইচএসসি (ভোক.) ও ডিপ্লোমা ইন কমার্স সাপ্লিমেন্টারি পরীক্ষার ফলাফল প্রকাশ সংক্রান্ত বিজ্ঞপ্তি",
+      "date": "2026-12-30",
+      "displayDate": "৩০-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/২০২৬-সালের-এইচএসসি-বিএমটি-এইচএসসি-ভোক-ও-ডিপ্লোমা-ইন-কমার্স-সাপ্লিমেন্টারি-পরীক্ষার-ফলাফল-প্রকাশ-সংক্রান্ত-বিজ্ঞপ্তি-spxveq-6b34fb3691b401e2e2ddff11",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/24475513-c505-4c1f-b6ba-1420718b0997.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "বোর্ডের আওতাধীন শিক্ষাপ্রতিষ্ঠানে জরুরী নির্দেশনা প্রদান",
+      "date": "2026-12-30",
+      "displayDate": "৩০-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/বোর্ডের-আওতাধীন-শিক্ষাপ্রতিষ্ঠানে-জরুরী-নির্দেশনা-প্রদান-o6rz84-6b34fa6899a5e3dc677ece0b",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/ff86a54d-1f8d-411e-a17c-1ba585ffe931.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
@@ -26,6 +54,20 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/110825fe-34d7-4855-a1f7-b84e3a557641.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "এসএসসি (ভোকেশনাল) ও দাখিল (ভোকেশনাল) পরীক্ষা ২০২৭ এর কেন্দ্র তালিকা",
+      "date": "2026-12-30",
+      "displayDate": "৩০-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/এসএসসি-ভোকেশনাল-ও-দাখিল-ভোকেশনাল-পরীক্ষা-২০২৭-এর-কেন্দ্র-তালিকা-sd1j60-6b34faba5105f411aca46a57",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/074be46e-b56f-443e-85e3-9adb0971b554.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
