@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:54:34+00:00",
+  "updatedAt": "2026-12-30T00:21:22+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,16 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "বাংলাদেশের অভিযোগ প্রত্যাখ্যান করে পাল্টা বিবৃতি দিল ভারত",
+          "url": "https://thedailycampus.com/world-news/289781",
+          "publishedAt": "2026-12-30T01:34:36+06:00"
+        },
+        {
+          "title": "সবার আগে ডি থ্রি টুর্নামেন্ট থেকে বাদ পড়ল মাহমুদুল্লাহর দল",
+          "url": "https://thedailycampus.com/cricket/289780",
+          "publishedAt": "2026-12-30T01:10:19+06:00"
+        },
+        {
           "title": "হল সংসদের উদ্যোগে প্রতিষ্ঠিত কম্পিউটার ল্যাবের নামফলক ঢেকে ছাত্রদলের পোস্টারিং",
           "url": "https://thedailycampus.com/universities/289779",
           "publishedAt": "2026-12-30T00:34:58+06:00"
@@ -72,11 +82,6 @@
           "publishedAt": "2026-12-29T22:13:40+06:00"
         },
         {
-          "title": "শেখ হাসিনার ফাঁসির বিষয়ে একমত হয়েছে সব দল",
-          "url": "https://thedailycampus.com/politics/289762",
-          "publishedAt": "2026-12-29T22:06:14+06:00"
-        },
-        {
           "title": "পদ ফিরে পেলেন ঢাকা কলেজ ছাত্রদলের ৩ নেতা",
           "url": "https://thedailycampus.com/college/289761",
           "publishedAt": "2026-12-29T21:57:56+06:00"
@@ -95,15 +100,20 @@
           "title": "সালতামামি ২০২৬ : বছরজুড়ে যেসব ঘটনায় আলোচনায় ছিল পবিপ্রবি",
           "url": "https://thedailycampus.com/engineering-university/289757",
           "publishedAt": "2026-12-29T21:29:48+06:00"
-        },
-        {
-          "title": "দেশজুড়ে শুরু হচ্ছে যৌথ অভিযান, ৫ জেলায় সেনা মোতায়েন",
-          "url": "https://thedailycampus.com/national/289756",
-          "publishedAt": "2026-12-29T21:23:57+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "বাংলাদেশের অভিযোগ প্রত্যাখ্যান করে পাল্টা বিবৃতি দিল ভারত",
+          "url": "https://thedailycampus.com/world-news/289781",
+          "publishedAt": "2026-12-30T01:34:36+06:00"
+        },
+        {
+          "title": "সবার আগে ডি থ্রি টুর্নামেন্ট থেকে বাদ পড়ল মাহমুদুল্লাহর দল",
+          "url": "https://thedailycampus.com/cricket/289780",
+          "publishedAt": "2026-12-30T01:10:19+06:00"
+        },
+        {
           "title": "হল সংসদের উদ্যোগে প্রতিষ্ঠিত কম্পিউটার ল্যাবের নামফলক ঢেকে ছাত্রদলের পোস্টারিং",
           "url": "https://thedailycampus.com/universities/289779",
           "publishedAt": "2026-12-30T00:34:58+06:00"
@@ -169,11 +179,6 @@
           "publishedAt": "2026-12-29T22:13:40+06:00"
         },
         {
-          "title": "শেখ হাসিনার ফাঁসির বিষয়ে একমত হয়েছে সব দল",
-          "url": "https://thedailycampus.com/politics/289762",
-          "publishedAt": "2026-12-29T22:06:14+06:00"
-        },
-        {
           "title": "পদ ফিরে পেলেন ঢাকা কলেজ ছাত্রদলের ৩ নেতা",
           "url": "https://thedailycampus.com/college/289761",
           "publishedAt": "2026-12-29T21:57:56+06:00"
@@ -192,11 +197,6 @@
           "title": "সালতামামি ২০২৬ : বছরজুড়ে যেসব ঘটনায় আলোচনায় ছিল পবিপ্রবি",
           "url": "https://thedailycampus.com/engineering-university/289757",
           "publishedAt": "2026-12-29T21:29:48+06:00"
-        },
-        {
-          "title": "দেশজুড়ে শুরু হচ্ছে যৌথ অভিযান, ৫ জেলায় সেনা মোতায়েন",
-          "url": "https://thedailycampus.com/national/289756",
-          "publishedAt": "2026-12-29T21:23:57+06:00"
         }
       ]
     },
