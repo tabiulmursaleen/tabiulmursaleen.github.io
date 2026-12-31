@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:56:14+00:00",
+  "updatedAt": "2026-12-31T01:36:40+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,16 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "পানি খেলেই ওজন কমে, দিনে কতটুকু ও কখন খাবেন?",
+          "url": "https://thedailycampus.com/health-and-medical/289980",
+          "publishedAt": "2026-12-31T07:36:26+06:00"
+        },
+        {
+          "title": "এইচএসসি ও সমমানের সাপ্লিমেন্টারি পরীক্ষার ফল আজ, দেখবেন যেভাবে",
+          "url": "https://thedailycampus.com/academic-exam/289979",
+          "publishedAt": "2026-12-31T07:28:58+06:00"
+        },
+        {
           "title": "এল নিনোর ভয়াবহ দাপটের মুখে পড়তে যাচ্ছে ২০২৭, বাড়বে গরম",
           "url": "https://thedailycampus.com/weather-environment/289978",
           "publishedAt": "2026-12-31T01:44:22+06:00"
@@ -90,20 +100,20 @@
           "title": "‘ওবায়দুল কাদের বাসে উঠতে গেলে ঘাড় ধাক্কা দিয়ে নামিয়ে দেয় নানকের কর্মীরা’",
           "url": "https://thedailycampus.com/politics/289957",
           "publishedAt": "2026-12-30T21:22:07+06:00"
-        },
-        {
-          "title": "নৌকাডুবির ঘটনায় সান্তোসের গোলরক্ষকের মৃত্যু",
-          "url": "https://thedailycampus.com/football/289954",
-          "publishedAt": "2026-12-30T21:05:54+06:00"
-        },
-        {
-          "title": "পাশে অনেক মানুষ, মশা শুধু আপনাকেই কামড়ায়—কারণ কী?",
-          "url": "https://thedailycampus.com/tips-tutorial/289953",
-          "publishedAt": "2026-12-30T21:01:57+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "পানি খেলেই ওজন কমে, দিনে কতটুকু ও কখন খাবেন?",
+          "url": "https://thedailycampus.com/health-and-medical/289980",
+          "publishedAt": "2026-12-31T07:36:26+06:00"
+        },
+        {
+          "title": "এইচএসসি ও সমমানের সাপ্লিমেন্টারি পরীক্ষার ফল আজ, দেখবেন যেভাবে",
+          "url": "https://thedailycampus.com/academic-exam/289979",
+          "publishedAt": "2026-12-31T07:28:58+06:00"
+        },
+        {
           "title": "এল নিনোর ভয়াবহ দাপটের মুখে পড়তে যাচ্ছে ২০২৭, বাড়বে গরম",
           "url": "https://thedailycampus.com/weather-environment/289978",
           "publishedAt": "2026-12-31T01:44:22+06:00"
@@ -187,16 +197,6 @@
           "title": "‘ওবায়দুল কাদের বাসে উঠতে গেলে ঘাড় ধাক্কা দিয়ে নামিয়ে দেয় নানকের কর্মীরা’",
           "url": "https://thedailycampus.com/politics/289957",
           "publishedAt": "2026-12-30T21:22:07+06:00"
-        },
-        {
-          "title": "নৌকাডুবির ঘটনায় সান্তোসের গোলরক্ষকের মৃত্যু",
-          "url": "https://thedailycampus.com/football/289954",
-          "publishedAt": "2026-12-30T21:05:54+06:00"
-        },
-        {
-          "title": "পাশে অনেক মানুষ, মশা শুধু আপনাকেই কামড়ায়—কারণ কী?",
-          "url": "https://thedailycampus.com/tips-tutorial/289953",
-          "publishedAt": "2026-12-30T21:01:57+06:00"
         }
       ]
     },
@@ -335,6 +335,16 @@
       "url": "https://shikshabarta.com/",
       "items": [
         {
+          "title": "গানে মেতে ছিল দর্শক-শ্রোতা ফয়সাল আহমেদ",
+          "url": "https://shikshabarta.com/243473/",
+          "publishedAt": "Thu, 31 Dec 2026 01:32:40 +0000"
+        },
+        {
+          "title": "নাইটহুড পেলেন কেন উইলিয়ামসন",
+          "url": "https://shikshabarta.com/243471/",
+          "publishedAt": "Thu, 31 Dec 2026 01:17:41 +0000"
+        },
+        {
           "title": "বৃত্তি, উপবৃত্তিসহ মাউশির ই-ডেস্কে শিক্ষার্থীরা পাবেন যেসব সেবা",
           "url": "https://shikshabarta.com/243470/",
           "publishedAt": "Wed, 30 Dec 2026 15:56:05 +0000"
@@ -348,19 +358,19 @@
           "title": "অনূর্ধ্ব-১৯ নারী বিশ্বকাপে নিরাপত্তা শঙ্কা নেই, জানাল বিসিবি",
           "url": "https://shikshabarta.com/243468/",
           "publishedAt": "Wed, 30 Dec 2026 15:51:46 +0000"
-        },
-        {
-          "title": "সরকারি কর্মকর্তা-কর্মচারীদের জন্য কঠোর নির্দেশনা",
-          "url": "https://shikshabarta.com/243467/",
-          "publishedAt": "Wed, 30 Dec 2026 15:46:44 +0000"
-        },
-        {
-          "title": "মায়ের কবরে প্রধানমন্ত্রীর শ্রদ্ধা",
-          "url": "https://shikshabarta.com/243466/",
-          "publishedAt": "Wed, 30 Dec 2026 14:59:05 +0000"
         }
       ],
       "candidates": [
+        {
+          "title": "গানে মেতে ছিল দর্শক-শ্রোতা ফয়সাল আহমেদ",
+          "url": "https://shikshabarta.com/243473/",
+          "publishedAt": "Thu, 31 Dec 2026 01:32:40 +0000"
+        },
+        {
+          "title": "নাইটহুড পেলেন কেন উইলিয়ামসন",
+          "url": "https://shikshabarta.com/243471/",
+          "publishedAt": "Thu, 31 Dec 2026 01:17:41 +0000"
+        },
         {
           "title": "বৃত্তি, উপবৃত্তিসহ মাউশির ই-ডেস্কে শিক্ষার্থীরা পাবেন যেসব সেবা",
           "url": "https://shikshabarta.com/243470/",
@@ -400,16 +410,6 @@
           "title": "মেয়েদের স্নাতক পর্যন্ত শিক্ষা যেন কোনোভাবেই থেমে না যায়: প্রধানমন্ত্রী",
           "url": "https://shikshabarta.com/243462/",
           "publishedAt": "Wed, 30 Dec 2026 13:19:22 +0000"
-        },
-        {
-          "title": "স্কুল-কলেজে ১১ হাজার ৭১৩ পদে নিয়োগ দেবে এনটিআরসিএ",
-          "url": "https://shikshabarta.com/243461/",
-          "publishedAt": "Wed, 30 Dec 2026 13:14:09 +0000"
-        },
-        {
-          "title": "কাল জানুয়ারি-মার্চ প্রান্তিকের মুদ্রানীতি ঘোষণা করবে বাংলাদেশ ব্যাংক",
-          "url": "https://shikshabarta.com/243459/",
-          "publishedAt": "Wed, 30 Dec 2026 13:11:52 +0000"
         }
       ]
     }
