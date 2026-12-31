@@ -1,7 +1,35 @@
 {
-  "date": "2026-12-30",
-  "updatedAt": "2026-12-31T00:35:47+06:00",
+  "date": "2026-12-31",
+  "updatedAt": "2026-12-31T12:05:16+06:00",
   "notices": [
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "সার্টিফিকেট কোর্স (১ বছর মেয়াদি) শিক্ষাক্রমের বর্ষপঞ্জি-২০২৭",
+      "date": "2026-12-31",
+      "displayDate": "৩১-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/সার্টিফিকেট-কোর্স-১-বছর-মেয়াদি-শিক্ষাক্রমের-বর্ষপঞ্জি-২০২৭-6b35edd9a3811bf3615111f1",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/df28e263-b51e-432e-9c92-012b1c33053e.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "জাতীয় দক্ষতামান বেসিক (৩৬০ ঘন্টা মেয়াদি) শিক্ষাক্রমের বর্ষপঞ্জি-২০২৭",
+      "date": "2026-12-31",
+      "displayDate": "৩১-১২-২০২৬",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/জাতীয়-দক্ষতামান-বেসিক-৩৬০-ঘন্টা-মেয়াদি-শিক্ষাক্রমের-বর্ষপঞ্জি-২০২৭-6b35ed3f5105f411aca4b7c2",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/1a843f24-3749-40d2-917b-c73e57df8303.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
     {
       "sourceId": "bteb",
       "source": "কারিগরি শিক্ষা বোর্ড",
@@ -104,62 +132,6 @@
         },
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/d382e126-48cb-43d4-be08-fc1633e0cfc0.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "ডিপ্লোমা ইন ইঞ্জিনিয়ারিং (নেভাল) শিক্ষাক্রমের ২০২৬ শিক্ষাবর্ষের ২৬-০২ ব্যাচে ভর্তিকৃত শিক্ষার্থীদের অনলাইনে রেজিস্ট্রেশন কার্যক্রম গ্রহণের বিজ্ঞপ্তি",
-      "date": "2026-12-29",
-      "displayDate": "২৯-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং-নেভাল-শিক্ষাক্রমের-২০২৬-শিক্ষাবর্ষের-২৬-০২-ব্যাচে-ভর্তিকৃত-শিক্ষার্থীদের-অনলাইনে-রেজিস্ট্রেশন-কার্যক্রম-গ্রহণের-বিজ্ঞপ্তি-6b33418ec3a7e0781acd1603",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/eb8d903d-5980-4459-b0f4-3b0a18a2181d.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "জাতীয় দক্ষতামান বেসিক সার্টিফিকেট কোর্স শিক্ষাক্রমের জুলাই-ডিসেম্বর ও অক্টোবর-ডিসেম্বর, ২০২৬ সেশনের চূড়ান্ত লিখিত ও ব্যবহারিক পরীক্ষা কেন্দ্র তালিকা (একই স্মারক ও তারিখের বিকল্প প্রতিলিপি)",
-      "date": "2026-12-29",
-      "displayDate": "২৯-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/জাতীয়-দক্ষতামান-বেসিক-সার্টিফিকেট-কোর্স-শিক্ষাক্রমের-জুলাই-ডিসেম্বর-ও-অক্টোবর-ডিসেম্বর-২০২৬-সেশনের-চূড়ান্ত-লিখিত-ও-ব্যবহারিক-পরীক্ষা-কেন্দ্র-তালিকা-একই-স্মারক-ও-তারিখের-বিকল্প-প্রতিলিপি-dzotvx-6b33a49f96e52d606edff255",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/0f433d3c-042e-4885-bf99-372fb2c1ff2e.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "এইচএসসি (ভোকেশনাল) এইচএসসি (বিএমটি) ও ডিপ্লোমা ইন কমার্স শিক্ষাক্রমের বর্ষপঞ্জি: ২০২৭",
-      "date": "2026-12-29",
-      "displayDate": "২৯-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/এইচএসসি-ভোকেশনাল-এইচএসসি-বিএমটি-ও-ডিপ্লোমা-ইন-কমার্স-শিক্ষাক্রমের-বর্ষপঞ্জি-২০২৭-6b334c3e60b142750eb5d1dc",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/0d5027b2-fd4b-4010-8386-bacf9940d875.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "অ্যাডভান্সড সার্টিফিকেট কোর্স (১বছর মেয়াদি) শিক্ষাক্রমের বর্ষপঞ্জি: ২০২৭",
-      "date": "2026-12-29",
-      "displayDate": "২৯-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/অ্যাডভান্সড-সার্টিফিকেট-কোর্স-১বছর-মেয়াদি-শিক্ষাক্রমের-বর্ষপঞ্জি-২০২৭-6b3384ae11e9304ed40325b4",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/0a9e7409-5833-4360-b5a7-4431ebe7baab.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
