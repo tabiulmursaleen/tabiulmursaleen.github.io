@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>অ্যাডমিন ড্যাশবোর্ড | TMNKSC</title>
-  <link rel="stylesheet" href="css/admin.css?v=20261122-page-mode1">
+  <link rel="stylesheet" href="css/admin.css?v=20261231-seat-title-input">
   <link rel="stylesheet" href="css/trade-guides.css?v=20261214-firestore-guides1">
 <link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="images/logo/favicon-512.png">
@@ -363,7 +363,23 @@
           <button id="prepareBlankAdmitCards" type="button" class="secondary-button">ব্ল্যাংক প্রবেশপত্র</button>
           <button id="prepareBlankAttendanceSheet" type="button" class="secondary-button">ব্ল্যাংক হাজিরা শিট</button>
           <button id="prepareBlankSeatPlan" type="button" class="secondary-button">ব্ল্যাংক সিট প্ল্যান</button>
+          <button id="manualAdmitCards" type="button">প্রবেশপত্র তৈরি</button>
+          <button id="manualAttendanceSheet" type="button">হাজিরা শিট তৈরি</button>
+          <button id="manualSeatPlan" type="button" aria-expanded="false" aria-controls="manualSeatPlanForm">সিট প্ল্যান তৈরি</button>
         </div>
+        <form id="manualSeatPlanForm" class="manual-seat-form" hidden>
+          <h3>সিট প্ল্যানের তথ্য</h3>
+          <div id="manualSeatTitles"></div>
+          <button id="addManualSeatTitle" type="button" class="secondary-button">+ শিরোনাম যোগ</button>
+          <label class="manual-seat-number-type">নম্বরের ধরন
+            <input id="manualSeatNumberType" type="text" value="রোল" placeholder="যেমন রোল বা রেজিস্ট্রেশন">
+          </label>
+          <div class="manual-seat-range">
+            <label>রোল শুরু <input id="manualSeatStart" type="number" min="1" step="1" required></label>
+            <label>রোল শেষ <input id="manualSeatEnd" type="number" min="1" step="1" required></label>
+          </div>
+          <button type="submit">সিট প্ল্যান প্রস্তুত করুন</button>
+        </form>
         <fieldset class="seat-plan-fields admit-card-fields">
           <legend>প্রবেশপত্রে প্রদর্শিত তথ্য</legend>
           <label><input class="admit-card-field" type="checkbox" value="name" checked> শিক্ষার্থীর নাম</label>
@@ -971,7 +987,7 @@
   <script type="module" src="js/dashboard-language.js?v=20261206-bteb-result-card"></script>
   <script type="module" src="js/admin-dashboard.js?v=20261021-1"></script>
   <script type="module" src="js/admin-notices.js?v=20261025-footer-edit22"></script>
-  <script type="module" src="js/admin-students.js?v=20261206-bteb-result-card"></script>
+  <script type="module" src="js/admin-students.js?v=20261231-seat-title-input"></script>
   <script type="module" src="js/admin-routines.js?v=20261019-1"></script>
   <script type="module" src="js/admin-exam-routines.js?v=20261025-footer-edit22"></script>
   <script src="js/teachers-data.js?v=20261023-private-dob1"></script>

@@ -4133,3 +4133,199 @@ input[type="week"]::-webkit-calendar-picker-indicator:hover {
   }
 }
 
+
+.manual-seat-form[hidden] { display:none !important; }
+.manual-seat-form { margin:12px 0; padding:14px; border:1px solid #c9d8e6; border-radius:10px; background:#f4f8fc; }
+.manual-seat-form h3 { margin:0 0 10px; color:#183d63; }
+.manual-seat-title,.manual-seat-range { display:flex; gap:8px; align-items:center; margin:6px 0; }
+.manual-seat-title input,.manual-seat-range input { min-width:0; width:100%; padding:7px 9px; border:1px solid #b9cbdc; border-radius:6px; font:inherit; background:white; }
+.manual-seat-title input:first-child { flex:0 1 32%; }
+.manual-seat-title input:nth-child(2) { flex:1; }
+.manual-seat-title button { flex:none; }
+.manual-seat-range label { flex:1; min-width:0; }
+.manual-seat-form > button[type=submit] { margin-top:8px; }
+@media(max-width:560px) { .manual-seat-form { padding:9px; } .manual-seat-title,.manual-seat-range { gap:5px; } }
+
+/* Compact exam actions and seat-plan fields */
+.blank-exam-forms .blank-exam-form-actions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  max-width:760px;
+}
+.blank-exam-forms .blank-exam-form-actions button {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:36px;
+  margin:0;
+  padding:6px 8px;
+  border:1px solid #b7cadd;
+  border-radius:7px;
+  background:#edf4fb;
+  color:#183d63;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.3;
+  text-align:center;
+  white-space:normal;
+}
+.blank-exam-forms .blank-exam-form-actions button:nth-child(n+4) {
+  border-color:#285981;
+  background:#285981;
+  color:#fff;
+}
+.blank-exam-forms .blank-exam-form-actions button:hover {
+  border-color:#183d63;
+  background:#183d63;
+  color:#fff;
+}
+.blank-exam-forms .manual-seat-form {
+  box-sizing:border-box;
+  width:100%;
+  max-width:760px;
+  margin:10px 0;
+  padding:10px;
+}
+.blank-exam-forms .manual-seat-form[hidden] { display:none !important; }
+.blank-exam-forms .manual-seat-title {
+  display:grid;
+  grid-template-columns:minmax(0, 30%) minmax(0, 1fr) 32px;
+  gap:6px;
+  align-items:center;
+  margin:5px 0;
+}
+.blank-exam-forms .manual-seat-title input,
+.blank-exam-forms .manual-seat-range input {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:36px;
+  min-height:0;
+  max-width:none;
+  margin:0;
+  padding:5px 8px;
+  border:1px solid #b9cbdc;
+  border-radius:6px;
+  background:#fff;
+  color:#183d63;
+  font:inherit;
+  font-size:14px;
+}
+.blank-exam-forms .manual-seat-title button {
+  width:32px;
+  height:32px;
+  min-height:0;
+  margin:0;
+  padding:0;
+  border-radius:6px;
+}
+.blank-exam-forms .manual-seat-range {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:8px 0;
+}
+.blank-exam-forms .manual-seat-range label {
+  display:grid;
+  gap:3px;
+  min-width:0;
+  color:#183d63;
+  font-size:14px;
+}
+.blank-exam-forms .manual-seat-form > button {
+  width:auto;
+  min-height:34px;
+  padding:5px 12px;
+  font-size:14px;
+}
+@media(max-width:560px) {
+  .blank-exam-forms { padding:9px; }
+  .blank-exam-forms .blank-exam-form-actions { gap:4px; }
+  .blank-exam-forms .blank-exam-form-actions button {
+    padding:5px 3px;
+    min-height:36px;
+    font-size:12px;
+  }
+  .blank-exam-forms .manual-seat-form { padding:7px; }
+  .blank-exam-forms .manual-seat-title {
+    grid-template-columns:minmax(0, 31%) minmax(0, 1fr) 28px;
+    gap:4px;
+  }
+  .blank-exam-forms .manual-seat-title button { width:28px; height:30px; }
+  .blank-exam-forms .manual-seat-title input { padding:4px 5px; font-size:13px; }
+}
+
+.seat-plan-card.seat-plan-custom-card {
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:0;
+}
+.seat-plan-custom-titles {
+  width:100%;
+  display:grid;
+  gap:2px;
+  color:#183d63;
+  font-weight:700;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.seat-plan-custom-titles p { margin:0; }
+.seat-plan-roll-badge {
+  display:inline-block;
+  margin-top:8px;
+  padding:3px 14px;
+  border:1px solid #285981;
+  border-radius:999px;
+  background:#eaf2fa;
+  color:#183d63;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.2;
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+}
+@media print {
+  .seat-plan-custom-titles { font-size:9pt; gap:.5mm; }
+  .seat-plan-roll-badge { margin-top:2mm; padding:1mm 4mm; font-size:12pt; }
+}
+
+.manual-seat-number-type {
+  display:grid;
+  gap:3px;
+  margin:8px 0 4px;
+  color:#183d63;
+  font-size:14px;
+}
+.manual-seat-number-type select {
+  box-sizing:border-box;
+  width:100%;
+  min-height:36px;
+  margin:0;
+  padding:5px 8px;
+  border:1px solid #b9cbdc;
+  border-radius:6px;
+  background:#fff;
+  color:#183d63;
+  font:inherit;
+}
+.manual-seat-number-type input {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:36px;
+  margin:0;
+  padding:5px 8px;
+  border:1px solid #b9cbdc;
+  border-radius:6px;
+  background:#fff;
+  color:#183d63;
+  font:inherit;
+}
+.blank-exam-forms .manual-seat-title {
+  grid-template-columns:minmax(0,1fr) 32px;
+}
+@media(max-width:560px) {
+  .blank-exam-forms .manual-seat-title { grid-template-columns:minmax(0,1fr) 28px; }
+}

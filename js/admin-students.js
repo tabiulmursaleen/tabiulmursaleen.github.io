@@ -3769,3 +3769,89 @@ document.addEventListener("dashboard-language-change", () => {
 
 
 
+
+// Input-based seat plans use the same printable cards as the student list.
+const manualSeatForm = byId("manualSeatPlanForm");
+const manualSeatTitles = byId("manualSeatTitles");
+function addManualSeatTitle(value = "") {
+  const row = document.createElement("div");
+  row.className = "manual-seat-title";
+  const content = document.createElement("input");
+  content.type = "text";
+  content.setAttribute("aria-label", "শিরোনামের তথ্য");
+  content.value = value;
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "secondary-button";
+  remove.textContent = "×";
+  remove.setAttribute("aria-label", "শিরোনাম বাদ দিন");
+  remove.addEventListener("click", () => row.remove());
+  row.append(content, remove);
+  manualSeatTitles.append(row);
+}
+for (let index = 0; index < 3; index++) addManualSeatTitle();
+byId("addManualSeatTitle").addEventListener("click", () => addManualSeatTitle());
+byId("manualSeatNumberType").addEventListener("input", (event) => {
+  const type = event.target.value.trim() || "নম্বর";
+  const startLabel = byId("manualSeatStart").parentElement;
+  const endLabel = byId("manualSeatEnd").parentElement;
+  startLabel.firstChild.textContent = type + " শুরু ";
+  endLabel.firstChild.textContent = type + " শেষ ";
+});
+byId("manualSeatPlan").addEventListener("click", () => {
+  manualSeatForm.hidden = !manualSeatForm.hidden;
+  byId("manualSeatPlan").setAttribute("aria-expanded", String(!manualSeatForm.hidden));
+  if (!manualSeatForm.hidden) manualSeatForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+manualSeatForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const start = Number(normalizeDigits(byId("manualSeatStart").value));
+  const end = Number(normalizeDigits(byId("manualSeatEnd").value));
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end - start >= 3000) {
+    message("admitMessage", "রোলের শুরু ও শেষ সঠিকভাবে দিন। একবারে সর্বোচ্চ ৩০০০টি সিট তৈরি করা যাবে।", true);
+    return;
+  }
+  const titles = [...manualSeatTitles.querySelectorAll(".manual-seat-title input")]
+    .map(input => input.value.trim()).filter(Boolean);
+  const area = byId("admitPrintArea");
+  const pages = document.createDocumentFragment();
+  let grid;
+  for (let roll = start; roll <= end; roll++) {
+    if ((roll - start) % 15 === 0) {
+      const page = document.createElement("section");
+      page.className = "seat-plan-page";
+      grid = document.createElement("div");
+      grid.className = "seat-plan-grid";
+      page.append(grid);
+      pages.append(page);
+    }
+    const card = document.createElement("article");
+    card.className = "seat-plan-card";
+    const titleLines = document.createElement("div");
+    titleLines.className = "seat-plan-custom-titles";
+    titles.forEach(value => {
+      const line = document.createElement("p");
+      line.textContent = value;
+      titleLines.append(line);
+    });
+    const rollBadge = document.createElement("div");
+    rollBadge.className = "seat-plan-roll-badge";
+    const numberType = byId("manualSeatNumberType").value.trim();
+    const startText = normalizeDigits(byId("manualSeatStart").value);
+    const width = /^0\d/.test(startText) ? startText.length : 0;
+    const displayNumber = String(roll).padStart(width, "0").replace(/\d/g, digit => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+    rollBadge.textContent = [numberType, displayNumber].filter(Boolean).join(" - ");
+    card.classList.add("seat-plan-custom-card");
+    card.append(titleLines, rollBadge);
+    grid.append(card);
+  }
+  area.replaceChildren(pages);
+  admitPrintMode = "seat-plan";
+  area.hidden = false;
+  byId("printAdmitCards").hidden = true;
+  byId("printSeatPlan").hidden = false;
+  byId("printAttendanceSheet").hidden = true;
+  area.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+byId("manualAdmitCards").addEventListener("click", generateAdmitCards);
+byId("manualAttendanceSheet").addEventListener("click", () => generateAttendanceSheets(false));
