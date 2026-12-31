@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T16:41:09+00:00",
+  "updatedAt": "2026-12-31T22:17:28+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,51 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "নতুন বছরে ইসলামী বিশ্ববিদ্যালয়ের সাংবাদিক নেতৃবৃন্দের ভাবনা ও প্রত্যাশা",
+          "url": "https://thedailycampus.com/opinion/290174",
+          "publishedAt": "2027-01-01T01:46:48+06:00"
+        },
+        {
+          "title": "চিরকুটে কী লিখে গেলেন ঢাকা বিশ্ববিদ্যালয় ছাত্র মেহেদী?",
+          "url": "https://thedailycampus.com/universities/290173",
+          "publishedAt": "2027-01-01T01:21:47+06:00"
+        },
+        {
+          "title": "ঢাবি শিক্ষার্থীর আত্মহত্যার চেষ্টা, হাসপাতালে নেওয়ার পর মৃত ঘোষণা",
+          "url": "https://thedailycampus.com/universities/290171",
+          "publishedAt": "2027-01-01T00:34:32+06:00"
+        },
+        {
+          "title": "ঢাবির কবি জসীম উদ্দীন হলে শিক্ষার্থীর আত্মহত্যার চেষ্টা, হাসপাতালে নেওয়ার পর মৃত ঘোষণা",
+          "url": "https://thedailycampus.com/universities/290169",
+          "publishedAt": "2027-01-01T00:11:29+06:00"
+        },
+        {
+          "title": "এনআরবি ব্যাংকের এনআরবি ক্লিক ও ইন্টারনেট ব্যাংকিং সাময়িকভাবে বন্ধ",
+          "url": "https://thedailycampus.com/economics-business/290168",
+          "publishedAt": "2026-12-31T23:57:16+06:00"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের কেন্দ্র ফিরল গোপালগঞ্জে",
+          "url": "https://thedailycampus.com/public-university/290167",
+          "publishedAt": "2026-12-31T23:47:00+06:00"
+        },
+        {
+          "title": "৬ দেশ ও ৪৯ দূতাবাসে নববর্ষের শুভেচ্ছা-উপহার পাঠিয়ে কূটনৈতিক শিষ্টাচারের নতুন দিগন্ত উন্মোচন প্রধানমন্ত্রীর",
+          "url": "https://thedailycampus.com/government/290166",
+          "publishedAt": "2026-12-31T23:34:32+06:00"
+        },
+        {
+          "title": "রাবিতে সাপ্লিমেন্টারি পরীক্ষায় পাশকৃতদের আবেদন শুরু কাল",
+          "url": "https://thedailycampus.com/admission-test/290165",
+          "publishedAt": "2026-12-31T23:26:44+06:00"
+        },
+        {
+          "title": "৩৯ বছর পর ফের ঢাবিতে ভর্তি হচ্ছেন এমপি রতন, ক্লাস করবেন প্রথম বর্ষেই",
+          "url": "https://thedailycampus.com/universities/290162",
+          "publishedAt": "2026-12-31T22:46:48+06:00"
+        },
+        {
           "title": "‘নারায়নগঞ্জের সন্ত্রাসীদের ভাগাভাগি করে নিয়েছে বিএনপি-জামায়াত’— বক্তব্যের ব্যাখ্যা দিলেন এসপি",
           "url": "https://thedailycampus.com/crime-and-discipline/290161",
           "publishedAt": "2026-12-31T22:36:35+06:00"
@@ -20,11 +65,6 @@
           "title": "‘পবন নিশ্চয়ই সাহায্য করবে’— হাসিনার দেশে ফেরা নিয়ে বজরঙ্গি ভাইজানের পরিচালক",
           "url": "https://thedailycampus.com/entertainment-news/290158",
           "publishedAt": "2026-12-31T22:03:22+06:00"
-        },
-        {
-          "title": "এবার ইতালি থেকে আসছে ইউরোফাইটার টাইফুন!",
-          "url": "https://thedailycampus.com/government/290157",
-          "publishedAt": "2026-12-31T22:01:55+06:00"
         },
         {
           "title": "জবির ‘এ’ ইউনিটের ভর্তি পরীক্ষা আগামীকাল, মানতে হবে যেসব নির্দেশনা",
@@ -57,53 +97,58 @@
           "publishedAt": "2026-12-31T21:01:34+06:00"
         },
         {
-          "title": "শহীদ মিনারে ছাত্রসমাবেশে থাকবেন প্রধানমন্ত্রী তারেক রহমান",
-          "url": "https://thedailycampus.com/student-movement-politics/290146",
-          "publishedAt": "2026-12-31T21:01:08+06:00"
-        },
-        {
-          "title": "প্রকৃতি ও প্রাণীর সুরক্ষায় থার্টি ফার্স্ট নাইটে চবিতে আতশবাজি-পটকা নিষিদ্ধ",
-          "url": "https://thedailycampus.com/universities/290144",
-          "publishedAt": "2026-12-31T20:55:47+06:00"
-        },
-        {
           "title": "প্রতিষ্ঠাবার্ষিকীর আগে দুঃখ প্রকাশ করল ছাত্রদল",
           "url": "https://thedailycampus.com/student-movement-politics/290140",
           "publishedAt": "2026-12-31T20:23:18+06:00"
-        },
-        {
-          "title": "নরেন্দ্র মোদিকে ‘জামদানি কুর্তা’ উপহার পাঠালেন তারেক রহমান",
-          "url": "https://thedailycampus.com/politics/290139",
-          "publishedAt": "2026-12-31T20:21:59+06:00"
-        },
-        {
-          "title": "দুই মন্ত্রণালয়ে নতুন সচিব",
-          "url": "https://thedailycampus.com/government/290138",
-          "publishedAt": "2026-12-31T20:07:25+06:00"
-        },
-        {
-          "title": "যশোর বোর্ডের সাপ্লিমেন্টারিতে পাসের হার ৫৪.৩৬%, জিপিএ-৫ পেলেন দুই জন",
-          "url": "https://thedailycampus.com/education-board/290137",
-          "publishedAt": "2026-12-31T19:59:33+06:00"
-        },
-        {
-          "title": "জানুয়ারিতে ৫টি শৈত্যপ্রবাহ",
-          "url": "https://thedailycampus.com/weather-environment/290136",
-          "publishedAt": "2026-12-31T19:53:04+06:00"
-        },
-        {
-          "title": "কোটি টাকা থাকলেও ২ লাখ করে পাবেন সবাই— বেশি টাকা থাকা গ্রাহকদের কী হবে, আপাতত সিদ্ধান্ত নেই",
-          "url": "https://thedailycampus.com/economics-business/290135",
-          "publishedAt": "2026-12-31T19:51:09+06:00"
-        },
-        {
-          "title": "‘শেখ হাসিনা ফিরলে দুজনকে কোপাব’, মেসেঞ্জার বার্তার অভিযোগে বাকৃবিতে ছাত্রলীগ কর্মী আটক",
-          "url": "https://thedailycampus.com/agri-university/290134",
-          "publishedAt": "2026-12-31T19:42:10+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "নতুন বছরে ইসলামী বিশ্ববিদ্যালয়ের সাংবাদিক নেতৃবৃন্দের ভাবনা ও প্রত্যাশা",
+          "url": "https://thedailycampus.com/opinion/290174",
+          "publishedAt": "2027-01-01T01:46:48+06:00"
+        },
+        {
+          "title": "চিরকুটে কী লিখে গেলেন ঢাকা বিশ্ববিদ্যালয় ছাত্র মেহেদী?",
+          "url": "https://thedailycampus.com/universities/290173",
+          "publishedAt": "2027-01-01T01:21:47+06:00"
+        },
+        {
+          "title": "ঢাবি শিক্ষার্থীর আত্মহত্যার চেষ্টা, হাসপাতালে নেওয়ার পর মৃত ঘোষণা",
+          "url": "https://thedailycampus.com/universities/290171",
+          "publishedAt": "2027-01-01T00:34:32+06:00"
+        },
+        {
+          "title": "ঢাবির কবি জসীম উদ্দীন হলে শিক্ষার্থীর আত্মহত্যার চেষ্টা, হাসপাতালে নেওয়ার পর মৃত ঘোষণা",
+          "url": "https://thedailycampus.com/universities/290169",
+          "publishedAt": "2027-01-01T00:11:29+06:00"
+        },
+        {
+          "title": "এনআরবি ব্যাংকের এনআরবি ক্লিক ও ইন্টারনেট ব্যাংকিং সাময়িকভাবে বন্ধ",
+          "url": "https://thedailycampus.com/economics-business/290168",
+          "publishedAt": "2026-12-31T23:57:16+06:00"
+        },
+        {
+          "title": "জাতীয় বিশ্ববিদ্যালয়ের কেন্দ্র ফিরল গোপালগঞ্জে",
+          "url": "https://thedailycampus.com/public-university/290167",
+          "publishedAt": "2026-12-31T23:47:00+06:00"
+        },
+        {
+          "title": "৬ দেশ ও ৪৯ দূতাবাসে নববর্ষের শুভেচ্ছা-উপহার পাঠিয়ে কূটনৈতিক শিষ্টাচারের নতুন দিগন্ত উন্মোচন প্রধানমন্ত্রীর",
+          "url": "https://thedailycampus.com/government/290166",
+          "publishedAt": "2026-12-31T23:34:32+06:00"
+        },
+        {
+          "title": "রাবিতে সাপ্লিমেন্টারি পরীক্ষায় পাশকৃতদের আবেদন শুরু কাল",
+          "url": "https://thedailycampus.com/admission-test/290165",
+          "publishedAt": "2026-12-31T23:26:44+06:00"
+        },
+        {
+          "title": "৩৯ বছর পর ফের ঢাবিতে ভর্তি হচ্ছেন এমপি রতন, ক্লাস করবেন প্রথম বর্ষেই",
+          "url": "https://thedailycampus.com/universities/290162",
+          "publishedAt": "2026-12-31T22:46:48+06:00"
+        },
+        {
           "title": "‘নারায়নগঞ্জের সন্ত্রাসীদের ভাগাভাগি করে নিয়েছে বিএনপি-জামায়াত’— বক্তব্যের ব্যাখ্যা দিলেন এসপি",
           "url": "https://thedailycampus.com/crime-and-discipline/290161",
           "publishedAt": "2026-12-31T22:36:35+06:00"
@@ -117,11 +162,6 @@
           "title": "‘পবন নিশ্চয়ই সাহায্য করবে’— হাসিনার দেশে ফেরা নিয়ে বজরঙ্গি ভাইজানের পরিচালক",
           "url": "https://thedailycampus.com/entertainment-news/290158",
           "publishedAt": "2026-12-31T22:03:22+06:00"
-        },
-        {
-          "title": "এবার ইতালি থেকে আসছে ইউরোফাইটার টাইফুন!",
-          "url": "https://thedailycampus.com/government/290157",
-          "publishedAt": "2026-12-31T22:01:55+06:00"
         },
         {
           "title": "জবির ‘এ’ ইউনিটের ভর্তি পরীক্ষা আগামীকাল, মানতে হবে যেসব নির্দেশনা",
@@ -154,49 +194,9 @@
           "publishedAt": "2026-12-31T21:01:34+06:00"
         },
         {
-          "title": "শহীদ মিনারে ছাত্রসমাবেশে থাকবেন প্রধানমন্ত্রী তারেক রহমান",
-          "url": "https://thedailycampus.com/student-movement-politics/290146",
-          "publishedAt": "2026-12-31T21:01:08+06:00"
-        },
-        {
-          "title": "প্রকৃতি ও প্রাণীর সুরক্ষায় থার্টি ফার্স্ট নাইটে চবিতে আতশবাজি-পটকা নিষিদ্ধ",
-          "url": "https://thedailycampus.com/universities/290144",
-          "publishedAt": "2026-12-31T20:55:47+06:00"
-        },
-        {
           "title": "প্রতিষ্ঠাবার্ষিকীর আগে দুঃখ প্রকাশ করল ছাত্রদল",
           "url": "https://thedailycampus.com/student-movement-politics/290140",
           "publishedAt": "2026-12-31T20:23:18+06:00"
-        },
-        {
-          "title": "নরেন্দ্র মোদিকে ‘জামদানি কুর্তা’ উপহার পাঠালেন তারেক রহমান",
-          "url": "https://thedailycampus.com/politics/290139",
-          "publishedAt": "2026-12-31T20:21:59+06:00"
-        },
-        {
-          "title": "দুই মন্ত্রণালয়ে নতুন সচিব",
-          "url": "https://thedailycampus.com/government/290138",
-          "publishedAt": "2026-12-31T20:07:25+06:00"
-        },
-        {
-          "title": "যশোর বোর্ডের সাপ্লিমেন্টারিতে পাসের হার ৫৪.৩৬%, জিপিএ-৫ পেলেন দুই জন",
-          "url": "https://thedailycampus.com/education-board/290137",
-          "publishedAt": "2026-12-31T19:59:33+06:00"
-        },
-        {
-          "title": "জানুয়ারিতে ৫টি শৈত্যপ্রবাহ",
-          "url": "https://thedailycampus.com/weather-environment/290136",
-          "publishedAt": "2026-12-31T19:53:04+06:00"
-        },
-        {
-          "title": "কোটি টাকা থাকলেও ২ লাখ করে পাবেন সবাই— বেশি টাকা থাকা গ্রাহকদের কী হবে, আপাতত সিদ্ধান্ত নেই",
-          "url": "https://thedailycampus.com/economics-business/290135",
-          "publishedAt": "2026-12-31T19:51:09+06:00"
-        },
-        {
-          "title": "‘শেখ হাসিনা ফিরলে দুজনকে কোপাব’, মেসেঞ্জার বার্তার অভিযোগে বাকৃবিতে ছাত্রলীগ কর্মী আটক",
-          "url": "https://thedailycampus.com/agri-university/290134",
-          "publishedAt": "2026-12-31T19:42:10+06:00"
         }
       ]
     },
@@ -206,6 +206,16 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "প্রাথমিক শিক্ষকদের ট্রেনিং উদ্বোধন রোববার, রেজিস্ট্রেশন সাড়ে ৮ হাজার",
+          "url": "https://www.dainikshiksha.com/bn/news/training-for-primary-school-teachers-to-be-inaugurated-sunday-8500-registered-395454",
+          "publishedAt": "2026-12-31T23:42:49+06:00"
+        },
+        {
+          "title": "৩৯ বছর পর ঢাবির শ্রেণিকক্ষে ছাত্র হয়ে ফিরছেন এমপি রতন",
+          "url": "https://www.dainikshiksha.com/bn/news/mp-ratan-returns-to-a-du-classroom-as-a-student-after-39-years-395453",
+          "publishedAt": "2026-12-31T23:21:12+06:00"
+        },
+        {
           "title": "SSC-2027: পরীক্ষা কেন্দ্রের প্রতি কক্ষে সিসি ক্যামেরা বাধ্যতামূলক, প্রস্তুতি শুরু",
           "url": "https://www.dainikshiksha.com/bn/news/ssc-2027-cctv-cameras-mandatory-in-every-exam-hall-preparations-underway-395451",
           "publishedAt": "2026-12-31T22:35:36+06:00"
@@ -216,29 +226,14 @@
           "publishedAt": "2026-12-31T20:59:18+06:00"
         },
         {
-          "title": "কেমন আছো তোমরা, লেখাপড়া ঠিকমতো করছো তো?",
-          "url": "https://www.dainikshiksha.com/bn/news/how-are-you-all-are-you-keeping-up-with-your-studies-properly-395445",
-          "publishedAt": "2026-12-31T20:50:27+06:00"
-        },
-        {
           "title": "শিক্ষায় সমৃদ্ধ হতে না পারলে পথ হারাবে বাংলাদেশ: প্রধানমন্ত্রী",
           "url": "https://www.dainikshiksha.com/bn/news/bangladesh-will-lose-its-way-if-it-fails-to-prosper-through-education-prime-minister-395439",
           "publishedAt": "2026-12-31T19:47:07+06:00"
         },
         {
-          "title": "মাদ্রাসার পরিচ্ছন্নতা কার্যক্রম, প্রধানদের জন্য নতুন নির্দেশনা",
-          "url": "https://www.dainikshiksha.com/bn/news/cleanliness-initiatives-in-madrasas-new-directives-for-heads-of-institutions-395431",
-          "publishedAt": "2026-12-31T18:41:38+06:00"
-        },
-        {
           "title": "সব প্রাথমিক বিদ্যালয়ে মানতে হবে যেসব নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/guidelines-to-be-followed-in-all-primary-schools-395427",
           "publishedAt": "2026-12-31T18:32:56+06:00"
-        },
-        {
-          "title": "প্রাথমিক বিদ্যালয়ের ২০২৭ খ্রিষ্টাব্দের পরীক্ষার সূচি দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/see-the-2027-examination-schedule-for-primary-schools-395415",
-          "publishedAt": "2026-12-31T17:55:01+06:00"
         },
         {
           "title": "মাদ্রাসা শিক্ষকদের ডিসেম্বর মাসের এমপিওর চেক ছাড়",
@@ -256,18 +251,33 @@
           "publishedAt": "2026-12-31T17:11:54+06:00"
         },
         {
-          "title": "MPO শিক্ষকদের বদলি আন্দোলনের দিনগুলোতে বেতন পাওয়া উচিত কি না, প্রশ্ন শিক্ষামন্ত্রীর",
-          "url": "https://www.dainikshiksha.com/bn/news/should-mpo-listed-teachers-receive-their-salaries-during-the-days-they-spend-protesting-for-transfers-395389",
-          "publishedAt": "2026-12-31T15:25:37+06:00"
+          "title": "পুরোনো সিলেবাসে আর প্রশ্ন হবে না: শিক্ষামন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/no-more-questions-based-on-the-old-syllabus-education-minister-395377",
+          "publishedAt": "2026-12-31T14:43:50+06:00"
         },
         {
           "title": "প্রাথমিক বৃত্তি পরীক্ষার ফল প্রকাশের তারিখ",
           "url": "https://www.dainikshiksha.com/bn/news/date-of-publication-of-the-primary-scholarship-examination-results-395364",
           "publishedAt": "2026-12-31T13:32:30+06:00"
+        },
+        {
+          "title": "MPO শিক্ষকদের বদলি নিয়ে নতুন তথ্য জানালেন শিক্ষামন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/education-minister-shares-new-information-regarding-the-transfer-of-mpo-listed-teachers-395362",
+          "publishedAt": "2026-12-31T13:27:40+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "প্রাথমিক শিক্ষকদের ট্রেনিং উদ্বোধন রোববার, রেজিস্ট্রেশন সাড়ে ৮ হাজার",
+          "url": "https://www.dainikshiksha.com/bn/news/training-for-primary-school-teachers-to-be-inaugurated-sunday-8500-registered-395454",
+          "publishedAt": "2026-12-31T23:42:49+06:00"
+        },
+        {
+          "title": "৩৯ বছর পর ঢাবির শ্রেণিকক্ষে ছাত্র হয়ে ফিরছেন এমপি রতন",
+          "url": "https://www.dainikshiksha.com/bn/news/mp-ratan-returns-to-a-du-classroom-as-a-student-after-39-years-395453",
+          "publishedAt": "2026-12-31T23:21:12+06:00"
+        },
+        {
           "title": "SSC-2027: পরীক্ষা কেন্দ্রের প্রতি কক্ষে সিসি ক্যামেরা বাধ্যতামূলক, প্রস্তুতি শুরু",
           "url": "https://www.dainikshiksha.com/bn/news/ssc-2027-cctv-cameras-mandatory-in-every-exam-hall-preparations-underway-395451",
           "publishedAt": "2026-12-31T22:35:36+06:00"
@@ -278,29 +288,14 @@
           "publishedAt": "2026-12-31T20:59:18+06:00"
         },
         {
-          "title": "কেমন আছো তোমরা, লেখাপড়া ঠিকমতো করছো তো?",
-          "url": "https://www.dainikshiksha.com/bn/news/how-are-you-all-are-you-keeping-up-with-your-studies-properly-395445",
-          "publishedAt": "2026-12-31T20:50:27+06:00"
-        },
-        {
           "title": "শিক্ষায় সমৃদ্ধ হতে না পারলে পথ হারাবে বাংলাদেশ: প্রধানমন্ত্রী",
           "url": "https://www.dainikshiksha.com/bn/news/bangladesh-will-lose-its-way-if-it-fails-to-prosper-through-education-prime-minister-395439",
           "publishedAt": "2026-12-31T19:47:07+06:00"
         },
         {
-          "title": "মাদ্রাসার পরিচ্ছন্নতা কার্যক্রম, প্রধানদের জন্য নতুন নির্দেশনা",
-          "url": "https://www.dainikshiksha.com/bn/news/cleanliness-initiatives-in-madrasas-new-directives-for-heads-of-institutions-395431",
-          "publishedAt": "2026-12-31T18:41:38+06:00"
-        },
-        {
           "title": "সব প্রাথমিক বিদ্যালয়ে মানতে হবে যেসব নির্দেশনা",
           "url": "https://www.dainikshiksha.com/bn/news/guidelines-to-be-followed-in-all-primary-schools-395427",
           "publishedAt": "2026-12-31T18:32:56+06:00"
-        },
-        {
-          "title": "প্রাথমিক বিদ্যালয়ের ২০২৭ খ্রিষ্টাব্দের পরীক্ষার সূচি দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/see-the-2027-examination-schedule-for-primary-schools-395415",
-          "publishedAt": "2026-12-31T17:55:01+06:00"
         },
         {
           "title": "মাদ্রাসা শিক্ষকদের ডিসেম্বর মাসের এমপিওর চেক ছাড়",
@@ -318,14 +313,19 @@
           "publishedAt": "2026-12-31T17:11:54+06:00"
         },
         {
-          "title": "MPO শিক্ষকদের বদলি আন্দোলনের দিনগুলোতে বেতন পাওয়া উচিত কি না, প্রশ্ন শিক্ষামন্ত্রীর",
-          "url": "https://www.dainikshiksha.com/bn/news/should-mpo-listed-teachers-receive-their-salaries-during-the-days-they-spend-protesting-for-transfers-395389",
-          "publishedAt": "2026-12-31T15:25:37+06:00"
+          "title": "পুরোনো সিলেবাসে আর প্রশ্ন হবে না: শিক্ষামন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/no-more-questions-based-on-the-old-syllabus-education-minister-395377",
+          "publishedAt": "2026-12-31T14:43:50+06:00"
         },
         {
           "title": "প্রাথমিক বৃত্তি পরীক্ষার ফল প্রকাশের তারিখ",
           "url": "https://www.dainikshiksha.com/bn/news/date-of-publication-of-the-primary-scholarship-examination-results-395364",
           "publishedAt": "2026-12-31T13:32:30+06:00"
+        },
+        {
+          "title": "MPO শিক্ষকদের বদলি নিয়ে নতুন তথ্য জানালেন শিক্ষামন্ত্রী",
+          "url": "https://www.dainikshiksha.com/bn/news/education-minister-shares-new-information-regarding-the-transfer-of-mpo-listed-teachers-395362",
+          "publishedAt": "2026-12-31T13:27:40+06:00"
         }
       ]
     },
@@ -334,6 +334,11 @@
       "name": "শিক্ষাবার্তা",
       "url": "https://shikshabarta.com/",
       "items": [
+        {
+          "title": "সংকট কাটিয়ে ঘুরে দাঁড়ানোর পথে শিক্ষা খাত, বছরজুড়ে নানা অর্জন",
+          "url": "https://shikshabarta.com/243592/",
+          "publishedAt": "Thu, 31 Dec 2026 16:49:27 +0000"
+        },
         {
           "title": "শিক্ষার্থীদের ঝরে পড়া রোধ সমাজের জন্য বিনিয়োগ: এমপি মুনতাকিম",
           "url": "https://shikshabarta.com/243588/",
@@ -353,14 +358,14 @@
           "title": "১০ মাসে সরকারের ২৬ অর্জন তুলে ধরল প্রধানমন্ত্রীর কার্যালয়",
           "url": "https://shikshabarta.com/243565/",
           "publishedAt": "Thu, 31 Dec 2026 15:42:42 +0000"
-        },
-        {
-          "title": "বিদায়ী বছরে ব্যাটিংয়ে হৃদয় ও বোলিংয়ে নাহিদের দাপট",
-          "url": "https://shikshabarta.com/243580/",
-          "publishedAt": "Thu, 31 Dec 2026 15:39:43 +0000"
         }
       ],
       "candidates": [
+        {
+          "title": "সংকট কাটিয়ে ঘুরে দাঁড়ানোর পথে শিক্ষা খাত, বছরজুড়ে নানা অর্জন",
+          "url": "https://shikshabarta.com/243592/",
+          "publishedAt": "Thu, 31 Dec 2026 16:49:27 +0000"
+        },
         {
           "title": "শিক্ষার্থীদের ঝরে পড়া রোধ সমাজের জন্য বিনিয়োগ: এমপি মুনতাকিম",
           "url": "https://shikshabarta.com/243588/",
@@ -405,11 +410,6 @@
           "title": "ইংরেজি নববর্ষ উপলক্ষে দেশবাসীকে শুভেচ্ছা জানালেন প্রধানমন্ত্রী",
           "url": "https://shikshabarta.com/243555/",
           "publishedAt": "Thu, 31 Dec 2026 14:42:33 +0000"
-        },
-        {
-          "title": "বৈসাবিতে শিক্ষাপ্রতিষ্ঠানে ছুটি ঘোষণা",
-          "url": "https://shikshabarta.com/243553/",
-          "publishedAt": "Thu, 31 Dec 2026 14:35:58 +0000"
         }
       ]
     }
