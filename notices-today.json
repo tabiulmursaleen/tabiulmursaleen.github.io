@@ -1,7 +1,21 @@
 {
-  "date": "2026-12-31",
-  "updatedAt": "2026-12-31T20:22:03+06:00",
+  "date": "2027-01-01",
+  "updatedAt": "2027-01-01T14:58:32+06:00",
   "notices": [
+    {
+      "sourceId": "bteb",
+      "source": "কারিগরি শিক্ষা বোর্ড",
+      "title": "শিক্ষা প্রতিষ্ঠান স্থাপন, পাঠদান, একাডেমিক স্বীকৃতি, পাঠদান নবায়ন, শিক্ষাক্রম/টেকনোলজি/ট্রেড সংযোজন, ব্যাচ/শিফট বৃদ্ধি, স্থান/নাম পরিবর্তন, ব্যবস্থাপনা/নিয়োগ বাছাই কমিটি অনুমোদন সংক্রান্ত আবেদন অনলাইনে দাখিল প্রসঙ্গে",
+      "date": "2027-01-01",
+      "displayDate": "০১-০১-২০২৭",
+      "noticeUrl": "https://bteb.gov.bd/pages/notices/শিক্ষা-প্রতিষ্ঠান-স্থাপন-পাঠদান-একাডেমিক-স্বীকৃতি-পাঠদান-নবায়ন-শিক্ষাক্রমটেকনোলজিট্রেড-সংযোজন-ব্যাচশিফট-বৃদ্ধি-স্থাননাম-পরিবর্তন-ব্যবস্থাপনানিয়োগ-বাছাই-কমিটি-অনুমোদন-সংক্রান্ত-আবেদন-অনলাইনে-দাখিল-প্রসঙ্গে-8ci63m-6b37547899a5e3dc677fc050",
+      "files": [
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2027/0/b2942b7f-0c2f-4680-b824-8356f1300595.pdf",
+          "name": "ফাইল খুলুন"
+        }
+      ]
+    },
     {
       "sourceId": "techedu",
       "source": "কারিগরি শিক্ষা অধিদপ্তর",
@@ -114,62 +128,6 @@
       "files": [
         {
           "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-techedu/2026/11/92bc7783-24eb-4627-ba60-63e8174b86a9.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "২০২৬ সালের এইচএসসি (বিএমটি), এইচএসসি (ভোক.) ও ডিপ্লোমা ইন কমার্স সাপ্লিমেন্টারি পরীক্ষার ফলাফল প্রকাশ সংক্রান্ত বিজ্ঞপ্তি",
-      "date": "2026-12-30",
-      "displayDate": "৩০-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/২০২৬-সালের-এইচএসসি-বিএমটি-এইচএসসি-ভোক-ও-ডিপ্লোমা-ইন-কমার্স-সাপ্লিমেন্টারি-পরীক্ষার-ফলাফল-প্রকাশ-সংক্রান্ত-বিজ্ঞপ্তি-spxveq-6b34fb3691b401e2e2ddff11",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/24475513-c505-4c1f-b6ba-1420718b0997.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "বোর্ডের আওতাধীন শিক্ষাপ্রতিষ্ঠানে জরুরী নির্দেশনা প্রদান",
-      "date": "2026-12-30",
-      "displayDate": "৩০-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/বোর্ডের-আওতাধীন-শিক্ষাপ্রতিষ্ঠানে-জরুরী-নির্দেশনা-প্রদান-o6rz84-6b34fa6899a5e3dc677ece0b",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/ff86a54d-1f8d-411e-a17c-1ba585ffe931.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "ডিপ্লোমা ইন টেকনিক্যাল এডুকেশন শিক্ষাক্রমের সমাপনী পরীক্ষা ২০২৬ এর সময়সূচী।",
-      "date": "2026-12-30",
-      "displayDate": "৩০-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/ডিপ্লোমা-ইন-টেকনিক্যাল-এডুকেশন-শিক্ষাক্রমের-সমাপনী-পরীক্ষা-২০২৬-এর-সময়সূচী-6b34db4b11e9304ed4040e2e",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/110825fe-34d7-4855-a1f7-b84e3a557641.pdf",
-          "name": "ফাইল খুলুন"
-        }
-      ]
-    },
-    {
-      "sourceId": "bteb",
-      "source": "কারিগরি শিক্ষা বোর্ড",
-      "title": "এসএসসি (ভোকেশনাল) ও দাখিল (ভোকেশনাল) পরীক্ষা ২০২৭ এর কেন্দ্র তালিকা",
-      "date": "2026-12-30",
-      "displayDate": "৩০-১২-২০২৬",
-      "noticeUrl": "https://bteb.gov.bd/pages/notices/এসএসসি-ভোকেশনাল-ও-দাখিল-ভোকেশনাল-পরীক্ষা-২০২৭-এর-কেন্দ্র-তালিকা-sd1j60-6b34faba5105f411aca46a57",
-      "files": [
-        {
-          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bteb/2026/11/074be46e-b56f-443e-85e3-9adb0971b554.pdf",
           "name": "ফাইল খুলুন"
         }
       ]
