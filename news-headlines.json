@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:18:41+00:00",
+  "updatedAt": "2027-01-01T23:50:11+00:00",
   "sources": [
     {
       "id": "daily-campus",
@@ -7,6 +7,26 @@
       "url": "https://thedailycampus.com/",
       "items": [
         {
+          "title": "‘ভাইকে চিনিস?’—বলে ছাত্রদল নেতার সামনে বাইক থামানোয় ঢাবি শিক্ষার্থীকে দলবদ্ধভাবে মারধরের অভিযোগ",
+          "url": "https://thedailycampus.com/universities/290301",
+          "publishedAt": "2027-01-02T01:44:45+06:00"
+        },
+        {
+          "title": "কৃষি গুচ্ছের ভর্তি পরীক্ষায় নকলের নতুন কৌশল, ৩০ ব্লুটুথ ডিভাইসসহ গ্রেপ্তার ২",
+          "url": "https://thedailycampus.com/admission-updates/290300",
+          "publishedAt": "2027-01-02T01:24:24+06:00"
+        },
+        {
+          "title": "গোপালগঞ্জে যৌথ বাহিনীর সঙ্গে আ.লীগের সংঘর্ষ, নিহত ৬",
+          "url": "https://thedailycampus.com/crime-and-discipline/290298",
+          "publishedAt": "2027-01-02T00:44:53+06:00"
+        },
+        {
+          "title": "যুবলীগ থেকে বিএনপি, ভাইকে প্রতিষ্ঠিত করতে তিন ভাইয়ের ‘রাজনৈতিক মিশন’!",
+          "url": "https://thedailycampus.com/politics/290297",
+          "publishedAt": "2027-01-02T00:29:53+06:00"
+        },
+        {
           "title": "ট্রাম্পকে ইংরেজি নববর্ষের শুভেচ্ছা জানিয়ে যা লিখলেন তারেক রহমান",
           "url": "https://thedailycampus.com/government/290296",
           "publishedAt": "2027-01-02T00:10:34+06:00"
@@ -25,11 +45,6 @@
           "title": "গোপালগঞ্জে ১৪৪ ধারা জারি",
           "url": "https://thedailycampus.com/crime-and-discipline/290293",
           "publishedAt": "2027-01-01T23:14:22+06:00"
-        },
-        {
-          "title": "গাযার এক হাজার শিক্ষার্থীর দায়িত্ব নিতে শিবিরের প্রতি আহ্বান ফিলিস্তিনি সংগঠকের",
-          "url": "https://thedailycampus.com/student-movement-politics/290291",
-          "publishedAt": "2027-01-01T22:41:13+06:00"
         },
         {
           "title": "ট্রেনের বগির মেঝেতে শুয়ে-বসে সম্মেলনে যাত্রা রাবি ছাত্রদলের, নেতাকর্মীদের ক্ষোভ",
@@ -85,25 +100,30 @@
           "title": "চিম্বুকের দুর্গম পাহাড়ে শিক্ষার আলো, যাত্রা শুরু করলো রেঞ্জ ম্রো স্কুল এন্ড কলেজ",
           "url": "https://thedailycampus.com/school/290277",
           "publishedAt": "2027-01-01T21:13:33+06:00"
-        },
-        {
-          "title": "গোপালগঞ্জের চারদিক ঘিরে ফেলেছে যৌথ বাহিনী, সন্ত্রাসীদের আত্মসমর্পণের আহ্বান",
-          "url": "https://thedailycampus.com/politics/290275",
-          "publishedAt": "2027-01-01T20:46:52+06:00"
-        },
-        {
-          "title": "গর্তের ভেতর থেকে হলেও গোপালগঞ্জের সন্ত্রাসীদের বের করে আনবে যৌথ বাহিনী",
-          "url": "https://thedailycampus.com/politics/290274",
-          "publishedAt": "2027-01-01T20:31:17+06:00"
-        },
-        {
-          "title": "জবির ৪ ইউনিটের ভর্তি পরীক্ষার সময় পরিবর্তন",
-          "url": "https://thedailycampus.com/admission-updates/290273",
-          "publishedAt": "2027-01-01T20:30:47+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "‘ভাইকে চিনিস?’—বলে ছাত্রদল নেতার সামনে বাইক থামানোয় ঢাবি শিক্ষার্থীকে দলবদ্ধভাবে মারধরের অভিযোগ",
+          "url": "https://thedailycampus.com/universities/290301",
+          "publishedAt": "2027-01-02T01:44:45+06:00"
+        },
+        {
+          "title": "কৃষি গুচ্ছের ভর্তি পরীক্ষায় নকলের নতুন কৌশল, ৩০ ব্লুটুথ ডিভাইসসহ গ্রেপ্তার ২",
+          "url": "https://thedailycampus.com/admission-updates/290300",
+          "publishedAt": "2027-01-02T01:24:24+06:00"
+        },
+        {
+          "title": "গোপালগঞ্জে যৌথ বাহিনীর সঙ্গে আ.লীগের সংঘর্ষ, নিহত ৬",
+          "url": "https://thedailycampus.com/crime-and-discipline/290298",
+          "publishedAt": "2027-01-02T00:44:53+06:00"
+        },
+        {
+          "title": "যুবলীগ থেকে বিএনপি, ভাইকে প্রতিষ্ঠিত করতে তিন ভাইয়ের ‘রাজনৈতিক মিশন’!",
+          "url": "https://thedailycampus.com/politics/290297",
+          "publishedAt": "2027-01-02T00:29:53+06:00"
+        },
+        {
           "title": "ট্রাম্পকে ইংরেজি নববর্ষের শুভেচ্ছা জানিয়ে যা লিখলেন তারেক রহমান",
           "url": "https://thedailycampus.com/government/290296",
           "publishedAt": "2027-01-02T00:10:34+06:00"
@@ -122,11 +142,6 @@
           "title": "গোপালগঞ্জে ১৪৪ ধারা জারি",
           "url": "https://thedailycampus.com/crime-and-discipline/290293",
           "publishedAt": "2027-01-01T23:14:22+06:00"
-        },
-        {
-          "title": "গাযার এক হাজার শিক্ষার্থীর দায়িত্ব নিতে শিবিরের প্রতি আহ্বান ফিলিস্তিনি সংগঠকের",
-          "url": "https://thedailycampus.com/student-movement-politics/290291",
-          "publishedAt": "2027-01-01T22:41:13+06:00"
         },
         {
           "title": "ট্রেনের বগির মেঝেতে শুয়ে-বসে সম্মেলনে যাত্রা রাবি ছাত্রদলের, নেতাকর্মীদের ক্ষোভ",
@@ -182,21 +197,6 @@
           "title": "চিম্বুকের দুর্গম পাহাড়ে শিক্ষার আলো, যাত্রা শুরু করলো রেঞ্জ ম্রো স্কুল এন্ড কলেজ",
           "url": "https://thedailycampus.com/school/290277",
           "publishedAt": "2027-01-01T21:13:33+06:00"
-        },
-        {
-          "title": "গোপালগঞ্জের চারদিক ঘিরে ফেলেছে যৌথ বাহিনী, সন্ত্রাসীদের আত্মসমর্পণের আহ্বান",
-          "url": "https://thedailycampus.com/politics/290275",
-          "publishedAt": "2027-01-01T20:46:52+06:00"
-        },
-        {
-          "title": "গর্তের ভেতর থেকে হলেও গোপালগঞ্জের সন্ত্রাসীদের বের করে আনবে যৌথ বাহিনী",
-          "url": "https://thedailycampus.com/politics/290274",
-          "publishedAt": "2027-01-01T20:31:17+06:00"
-        },
-        {
-          "title": "জবির ৪ ইউনিটের ভর্তি পরীক্ষার সময় পরিবর্তন",
-          "url": "https://thedailycampus.com/admission-updates/290273",
-          "publishedAt": "2027-01-01T20:30:47+06:00"
         }
       ]
     },
@@ -206,6 +206,11 @@
       "url": "https://www.dainikshiksha.com/",
       "items": [
         {
+          "title": "গোপালগঞ্জে যৌথবাহিনীর সঙ্গে কার্যক্রম নিষিদ্ধ আ.লীগের সং/ঘর্ষ, নি/হত ১",
+          "url": "https://www.dainikshiksha.com/bn/news/clash-between-awami-league-and-law-enforcement-in-gopalganj-1-killed-395533",
+          "publishedAt": "2027-01-01T23:59:43+06:00"
+        },
+        {
           "title": "প্রশ্নফাঁস চক্রের সদস্য গ্রেফতার",
           "url": "https://www.dainikshiksha.com/bn/news/member-of-question-paper-leak-ring-arrested-395527",
           "publishedAt": "2027-01-01T22:02:34+06:00"
@@ -259,15 +264,15 @@
           "title": "স্নাতক ও ফাজিল শিক্ষার্থীদের উপবৃত্তি, আবেদন শেষ যেদিন",
           "url": "https://www.dainikshiksha.com/bn/news/stipends-for-undergraduate-and-fazil-students-application-deadline-395474",
           "publishedAt": "2027-01-01T12:51:56+06:00"
-        },
-        {
-          "title": "জবির ‘এ’ ইউনিটের পরীক্ষার প্রশ্ন দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/see-the-questions-for-the-a-unit-admission-test-at-jnu-395472",
-          "publishedAt": "2027-01-01T12:24:03+06:00"
         }
       ],
       "candidates": [
         {
+          "title": "গোপালগঞ্জে যৌথবাহিনীর সঙ্গে কার্যক্রম নিষিদ্ধ আ.লীগের সং/ঘর্ষ, নি/হত ১",
+          "url": "https://www.dainikshiksha.com/bn/news/clash-between-awami-league-and-law-enforcement-in-gopalganj-1-killed-395533",
+          "publishedAt": "2027-01-01T23:59:43+06:00"
+        },
+        {
           "title": "প্রশ্নফাঁস চক্রের সদস্য গ্রেফতার",
           "url": "https://www.dainikshiksha.com/bn/news/member-of-question-paper-leak-ring-arrested-395527",
           "publishedAt": "2027-01-01T22:02:34+06:00"
@@ -321,11 +326,6 @@
           "title": "স্নাতক ও ফাজিল শিক্ষার্থীদের উপবৃত্তি, আবেদন শেষ যেদিন",
           "url": "https://www.dainikshiksha.com/bn/news/stipends-for-undergraduate-and-fazil-students-application-deadline-395474",
           "publishedAt": "2027-01-01T12:51:56+06:00"
-        },
-        {
-          "title": "জবির ‘এ’ ইউনিটের পরীক্ষার প্রশ্ন দেখুন",
-          "url": "https://www.dainikshiksha.com/bn/news/see-the-questions-for-the-a-unit-admission-test-at-jnu-395472",
-          "publishedAt": "2027-01-01T12:24:03+06:00"
         }
       ]
     },
